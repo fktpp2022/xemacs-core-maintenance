@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2002-06-08 14:31:15 (steve)>
+;; Last-Modified: <2002-06-26 13:28:31 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -276,7 +276,7 @@ The output from the compilations is appended to `pkg-log-buffer'."
       (setq default-directory (concat pkg-std-directory pkg "/")
 	    copy-to (concat pkg-working-std-directory pkg "/")))
      ((string= type "mule")
-      (setq default-directory (concat pkg-mule-packages pkg "/")
+      (setq default-directory (concat pkg-mule-directory pkg "/")
 	    copy-to (concat pkg-working-mule-directory pkg "/")))
      (t
       (error (format "Type: %s is not valid for package: %s" type pkg))))
@@ -409,6 +409,7 @@ upload them to the FTP site."
        (format "Packages released: %s." packages))
       (while (re-search-backward "(\\|)" nil t)
 	(replace-match "" nil nil))
+      (fill-paragraph 1)
       (change-log-exit))
     (if (file-readable-p pkg-online-status-file)
 	(progn
