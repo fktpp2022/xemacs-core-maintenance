@@ -1,3 +1,8 @@
+2002-06-08  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-release-packages): Switch to the log
+	buffer after prompting for args.
+
 2002-06-04  Steve Youngs  <youngs@xemacs.org>
 
 	* youngs/pkg-build.el (pkg-upload-directory): New.

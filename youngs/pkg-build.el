@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2002-06-04 09:18:04 (steve)>
+;; Last-Modified: <2002-06-08 14:31:15 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -386,7 +386,6 @@ entry, commits those changes to CVS, and start the ball rolling on
 tagging the CVS repository, building the binary distribution, and
 upload them to the FTP site."
   (interactive)
-  (switch-to-buffer (get-buffer-create pkg-log-buffer))
   (let* ((changelog (concat pkg-base-directory "ChangeLog"))
 	 (log-entry "\"Package release\"")
 	 (ci-top-changelog (concat "cvs commit -m "
@@ -397,6 +396,7 @@ upload them to the FTP site."
       (setq package (read-string "Enter package: "))
       (if (not (string= package ""))
 	  (setq packages (push package packages))))
+    (switch-to-buffer (get-buffer-create pkg-log-buffer))
     (insert
      (format "Releasing the following packages:\n\t%s" packages))
     (insert "\n===================================================\n")
