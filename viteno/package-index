@@ -289,19 +289,19 @@
 (package-get-update-base-entry (quote
 (ecrypto
   (standards-version 1.1
-   version "0.14"
+   version "0.15"
    author-version "2.0"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2003-12-16"
+   build-date "2003-12-16"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Crypto functionality in Emacs Lisp."
-   filename "ecrypto-0.14-pkg.tar.gz"
-   md5sum "59207e5f5a5300ccf0d21f27b018de91"
-   size 68741
+   filename "ecrypto-0.15-pkg.tar.gz"
+   md5sum "2ad2f488d0f84aa7b2c0eb2c8eaf159a"
+   size 69371
    provides (ascii-armor blowfish des hex-util md4 md5-dl md5-el md5 paranoid rander rc16 rijndael sha1-dl sha1-el sha1)
    requires ()
    type regular
