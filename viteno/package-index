@@ -453,19 +453,19 @@
 (package-get-update-base-entry (quote
 (ess
   (standards-version 1.1
-   version "1.08"
+   version "1.09"
    author-version "5.2.1"
-   date "2004-06-30"
-   build-date "2004-06-30"
+   date "2004-07-05"
+   build-date "2004-07-05"
    maintainer "Rodney Sparapani <rodney.sparapani@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "ESS: Emacs Speaks Statistics."
-   filename "ess-1.08-pkg.tar.gz"
-   md5sum "8450f801c1043da15c1d6d2cf6b48a8c"
-   size 476425
+   filename "ess-1.09-pkg.tar.gz"
+   md5sum "3895c07905e89d40322a55553e6d8965"
+   size 513365
    provides (essa-r
 essa-sas
 ess-comp
@@ -490,7 +490,6 @@ essd-vst
 essd-xls
 ess
 ess-emcs
-ess-find-rterm
 ess-font-lock
 ess-help
 ess-inf
@@ -512,7 +511,6 @@ ess-rdired
 ess-send2
 ess-send
 ess-site
-ess-sqpe-versions-create
 ess-sysdp
 ess-toolbar
 ess-trns
@@ -2646,21 +2644,21 @@ semantic-sas
 (package-get-update-base-entry (quote
 (edebug
   (standards-version 1.1
-   version "1.20"
+   version "1.21"
    author-version "No-Upstream-Ver"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2004-07-05"
+   build-date "2004-07-05"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "An Emacs Lisp debugger."
-   filename "edebug-1.20-pkg.tar.gz"
-   md5sum "ff397fa7dba09ab0a52a83649b8a14d8"
-   size 115244
+   filename "edebug-1.21-pkg.tar.gz"
+   md5sum "c3807d0c7bf76758b81f4d1837861758"
+   size 115585
    provides (edebug cl-read cust-print eval-reg cl-specs)
-   requires (xemacs-base)
+   requires (xemacs-base xemacs-devel)
    type regular
 ))
 ))
