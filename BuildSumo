@@ -115,7 +115,7 @@ for package in 	xemacs-packages/ada \
 	xemacs-packages/pcl-cvs \
 	xemacs-packages/pcomplete \
 	xemacs-packages/prog-modes \
-	xemacs-packages/ps-print-nomule \
+	xemacs-packages/ps-print \
 	xemacs-packages/psgml \
 	xemacs-packages/reftex \
 	xemacs-packages/rmail \
@@ -123,6 +123,7 @@ for package in 	xemacs-packages/ada \
 	xemacs-packages/semantic \
 	xemacs-packages/sgml \
 	xemacs-packages/sh-script \
+	xemacs-packages/sieve \
 	xemacs-packages/slider \
 	xemacs-packages/sounds-au \
 	xemacs-packages/sounds-wav \
@@ -160,6 +161,7 @@ for package in mule-packages/edict \
 	mule-packages/locale \
 	mule-packages/lookup \
 	mule-packages/mule-base \
+	mule-packages/mule-ucs \
 	mule-packages/skk; do
 
 	(cd $package

@@ -1,3 +1,8 @@
+2002-01-13  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Add sieve, mule-ucs.
+	Change 'ps-print-nomule' to 'ps-print'.
+
 2001-12-12  Steve Youngs  <youngs@xemacs.org>
 
 	* BuildSumo: Improve sumo tag, also tag as "sumo-current". 
