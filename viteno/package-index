@@ -730,20 +730,20 @@ semantic-sas
 (package-get-update-base-entry (quote
 (pcl-cvs
   (standards-version 1.1
-   version "1.65"
+   version "1.66"
    author-version "R-2_9_9"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2004-12-22"
+   build-date "2004-12-22"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "CVS frontend."
-   filename "pcl-cvs-1.65-pkg.tar.gz"
-   md5sum "53b8cbd4d0b7709cfaf9d51e11888324"
-   size 161016
-   provides (cvs-compat cvs-edit cvs-log cvs-status easy-mmode pcl-cvs-defs pcl-cvs-info pcl-cvs-parse pcl-cvs-util pcl-cvs)
+   filename "pcl-cvs-1.66-pkg.tar.gz"
+   md5sum "04101b03e5d8e929471875b30e1a2c31"
+   size 161505
+   provides (cvs-compat cvs-edit cvs-log cvs-status pcl-cvs-defs pcl-cvs-info pcl-cvs-parse pcl-cvs-util pcl-cvs)
    requires (xemacs-base elib vc dired edebug ediff edit-utils mail-lib prog-modes)
    type regular
 ))
