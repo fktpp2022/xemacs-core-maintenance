@@ -1,3 +1,9 @@
+2003-08-29  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-build-version): Bump.
+	(pkg-release-sumo): Error when non-Mule.
+	(pkg-release-packages): Ditto.
+
 2003-07-31  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/website/package-info2table.pl: Remove -quiet switch.

@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2003-04-15 07:13:39 (steve)>
+;; Last-Modified: <2003-08-20 12:24:16 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -98,7 +98,7 @@
   (autoload 'with-electric-help "ehelp"))
 
 
-(defconst pkg-build-version "3.0.2"
+(defconst pkg-build-version "3.0.3"
   "The version of pkg-build.")
 
 (defgroup pkg-build nil
@@ -573,6 +573,9 @@ entry, commits those changes to CVS, and start the ball rolling on
 tagging the CVS repository, building the binary distribution, and
 upload them to the FTP site."
   (interactive "sWhitespace separated list of 1 or more packages: ")
+  (when (not (featurep 'mule))
+    (error 'unimplemented
+	   "`mule': It is best to build packages with a Mule-enabled XEmacs"))
   (let* ((pkg-list (with-temp-buffer
 		     (insert packages)
 		     (remove-if (lambda (s) (string= "" s))
@@ -725,6 +728,9 @@ of keeping a list to do later."
 (defun pkg-release-sumo ()
   "Builds the SUMO packages."
   (interactive)
+  (when (not (featurep 'mule))
+    (error 'unimplemented
+	   "`mule': Sumos built with a non-Mule XEmacs is discouraged"))
   (switch-to-buffer (get-buffer-create pkg-log-buffer))
   (let ((sumo-std (reverse pkg-std-packages))
 	(sumo-mule pkg-mule-packages)
