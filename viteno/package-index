@@ -453,20 +453,78 @@
 (package-get-update-base-entry (quote
 (ess
   (standards-version 1.1
-   version "1.07"
-   author-version "5.1.21"
-   date "2004-01-30"
-   build-date "2004-01-30"
-   maintainer "A.J. Rossini <rossini@xemacs.org>"
+   version "1.08"
+   author-version "5.2.1"
+   date "2004-06-30"
+   build-date "2004-06-30"
+   maintainer "Rodney Sparapani <rodney.sparapani@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "ESS: Emacs Speaks Statistics."
-   filename "ess-1.07-pkg.tar.gz"
-   md5sum "5ce5dc370ad14be16911cd2bba2a48a4"
-   size 445772
-   provides (ess-batch ess-comp ess-cust ess-dump ess-emcs ess-font-lock ess-help ess-inf ess-iw32 ess-latex-mode ess-menu ess-mode ess-mous ess-noweb ess-site ess-sysdp ess-utils ess-vars ess essa-r essa-sas essd-arc essd-els essd-r essd-omg essd-r essd-s3 essd-s4 essd-sas essd-sp3 essd-sp4 essd-sp5 essd-sp6 essd-sta essd-vst essd-xls essddr essdsp6w essl-bug essl-lsp essl-omg essl-py essl-s essl-sas essl-sta make-regexp mouseme msdos noweb-font-lock-mode noweb-mode)
+   filename "ess-1.08-pkg.tar.gz"
+   md5sum "8450f801c1043da15c1d6d2cf6b48a8c"
+   size 476425
+   provides (essa-r
+essa-sas
+ess-comp
+ess-cust
+essd-arc
+essddr
+ess-debug
+essd-els
+essd-omg
+essd-r
+essd-s3
+essd-s4
+essd-sas
+essd-sp3
+essd-sp4
+essd-sp5
+essd-sp6
+essdsp6w
+essd-sta
+ess-dump
+essd-vst
+essd-xls
+ess
+ess-emcs
+ess-find-rterm
+ess-font-lock
+ess-help
+ess-inf
+ess-iw32b
+ess-iw32
+ess-latex
+essl-bug
+essl-lsp
+essl-omg
+essl-sas
+essl-s
+essl-sta
+ess-menu
+ess-mode
+ess-mous
+ess-noweb
+essnt204
+ess-rdired
+ess-send2
+ess-send
+ess-site
+ess-sqpe-versions-create
+ess-sysdp
+ess-toolbar
+ess-trns
+ess-utils
+make-regexp
+mouseme
+msdos
+noweb-font-lock-mode
+noweb-mode
+semantic-r
+semantic-sas
+)
    requires (xemacs-base mail-lib fsf-compat edit-utils speedbar sh-script eterm)
    type regular
 ))
@@ -2522,19 +2580,19 @@
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.63"
+   version "1.64"
    author-version "No-Upstream-Ver"
-   date "2004-05-14"
-   build-date "2004-05-14"
+   date "2004-06-30"
+   build-date "2004-06-30"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.63-pkg.tar.gz"
-   md5sum "534a778040a1a630c074a071f3ba4f90"
-   size 233638
+   filename "xemacs-devel-1.64-pkg.tar.gz"
+   md5sum "2a9c2e375c0be9a56540cf243134d8ac"
+   size 234476
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm)
    type single
