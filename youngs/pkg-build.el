@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2003-03-17 14:56:54 (steve)>
+;; Last-Modified: <2003-04-03 13:10:34 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -43,15 +43,9 @@
 ;;     - GnuPG sign package-index file.
 ;;     - Upload packages to FTP site.
 ;;     - Handle Sumo packages.  Building, tagging, uploading.
-
-;;; Todo:
+;;     - Keep a "packages to be released later" file
+;;     - Release packages using above file as input.
 ;;
-;;     - Automated release announcements.
-;;     - Lots and lots of code clean up.
-;;     - Work out why I can't specify multiple packages at once, but
-;;       have to put them in one at a time.  Hey, I know what I mean,
-;;       I think...
-
 ;;##################### W A R N I N G ################################
 ;;                                                         
 ;;              DANGER Will Robinson! DANGER!!
@@ -65,7 +59,7 @@
 ;; huh.
 ;;
 ;;####################################################################
-
+;;
 ;; OK, warnings over, now Setup and Usage:
 ;;
 ;;   1) Stick this file somewhere in your load-path and byte-compile
@@ -75,18 +69,36 @@
 ;;
 ;;   2) Run 'M-x pkg-customize'  (remember those big fat warnings?)
 ;;
-;;   3) There's only two functions you need to remember:
-;;      'pkg-release-packages' and 'pkg-release-sumo'.  Do I really
-;;      need to tell you what they do?
+;;   3) The only functions you need to worry about are:
+;;      - `pkg-release-packages'
+;;      - `pkg-release-packages-from-file'
+;;      - `pkg-release-packages-later'
+;;      - `pkg-release-sumo'
+
+;;; Todo:
+;;
+;;     - Automated release announcements.
+;;     - Lots and lots of code clean up.
+;;
+
+;;; History:
+;;
+;;  Go look at the ChangeLog, this is just here so `pkg-commentary'
+;;  works.
+
 
 ;;; Code:
-(eval-when-compile
+(eval-and-compile
   (require 'add-log)
   (require 'dired)
   (require 'gpg)
-  (require 'package-get))
+  (require 'package-get)
+  (autoload 'lm-commentary "lisp-mnt")
+  (autoload 'customize-group "cus-edit")
+  (autoload 'with-electric-help "ehelp"))
 
-(defconst pkg-build-version "2.0.6"
+
+(defconst pkg-build-version "3.0.0"
   "The version of pkg-build.")
 
 (defgroup pkg-build nil
@@ -182,18 +194,35 @@ The XEmacs packages need GNU/make to build."
   :group 'pkg-build
   :type '(file :must-match t))
 
-(defcustom pkg-make-targets '((all    . (concat pkg-make-program " all"))
-			      (aload  . (concat pkg-make-program " autoloads"))
-			      (bdist  . (concat pkg-make-program " bindist"))
-			      (clean  . (concat pkg-make-program " clean"))
-			      (dclean . (concat pkg-make-program " distclean"))
-			      (eclean . (concat pkg-make-program " extraclean"))
-			      (html   . (concat pkg-make-program " html"))
-			      (inst   . (concat pkg-make-program " install"))
-			      (insth  . (concat pkg-make-program " install-html")))
+(defcustom pkg-make-targets `((all    . ,(concat pkg-make-program " all"))
+			      (aload  . ,(concat pkg-make-program " autoloads"))
+			      (bdist  . ,(concat pkg-make-program " bindist"))
+			      (clean  . ,(concat pkg-make-program " clean"))
+			      (dclean . ,(concat pkg-make-program " distclean"))
+			      (eclean . ,(concat pkg-make-program " extraclean"))
+			      (html   . ,(concat pkg-make-program " html"))
+			      (inst   . ,(concat pkg-make-program " install"))
+			      (insth  . ,(concat pkg-make-program " install-html"))
+			      (insto  . ,(concat pkg-make-program " install-only")))
   "*An alist of makefile targets used in building packages."
   :group 'pkg-build
   :type 'alist)
+
+;;;###autoload
+(defcustom pkg-packages-to-release-file
+  (expand-file-name ".pkg-todo" (getenv "HOME"))
+  "*A list of package names to be released at a later date."
+  :group 'pkg-build
+  :type 'file)
+
+(defcustom pkg-clear-release-file t
+  "*If non-nil, erase the contents of `pkg-packages-to-release-file'.
+
+The file is cleared after the packages are released.  Defaults to
+non-nil so that the same set of packages aren't released multiple
+times with multiple release runs."
+  :group 'pkg-build
+  :type 'boolean)
 	  
 (defcustom pkg-base-directory
   (file-name-as-directory 
@@ -330,6 +359,23 @@ With prefix arg ARG, insert version string at point."
       (insert (format "Pkg Build v%s" pkg-build-version))
     (message (format "Pkg Build v%s" pkg-build-version))))
 
+;;;###autoload
+(defun pkg-commentary ()
+  "Display the commentary section from pkg-build.el."
+  (interactive)
+  ;; Yeah, yeah, I know there is `finder-commentary', but this is
+  ;; better.
+  (with-electric-help
+   '(lambda ()
+      (insert
+       (with-temp-buffer
+	 (erase-buffer)
+	 (insert (lm-commentary (locate-library "pkg-build.el")))
+	 (goto-char (point-min))
+	 (while (re-search-forward "^;+ ?" nil t)
+	   (replace-match "" nil nil))
+	 (buffer-string (current-buffer)))))))
+
 (defsubst pkg-call-process (command &optional buffer displayp)
   "Call a shell process executing COMMAND with output to BUFFER.
 
@@ -369,7 +415,8 @@ The output from the compilations is appended to `pkg-log-buffer'."
 	    (file-name-as-directory
 	     (expand-file-name pkg pkg-working-mule-directory))))
      (t
-      (error (format "Type: %s is not valid for package: %s" type pkg))))
+      (error 'wrong-type-argument
+	     (format "Type: %s is not valid for package: %s" type pkg))))
     ;; Copy the package to the working directory
     (shell-command
      (concat
@@ -407,7 +454,8 @@ written, this function commits the Makefile & ChangeLog to CVS."
       (setq default-directory 
 	    (file-name-as-directory (expand-file-name pkg pkg-mule-directory))))
      (t
-      (error (format "Type: %s is not valid for package: %s" type pkg))))
+      (error 'wrong-type-argument
+	     (format "Type: %s is not valid for package: %s" type pkg))))
     (pkg-call-process
      (concat cvs-cmd " " pkg-log-entry-inc-ver " " files)
      pkg-log-buffer t)))
@@ -437,7 +485,8 @@ Argument TYPE is a string of either \"standard\" or \"mule\"."
 	    (file-name-as-directory (expand-file-name pkg pkg-mule-directory)))
       (pkg-call-process (concat "cvs tag " tag-name) pkg-log-buffer t))
      (t
-      (error (format "Type: %s is not valid for package: %s" type pkg))))))
+      (error 'wrong-type-argument
+	     (format "Type: %s is not valid for package: %s" type pkg))))))
 
 (defun pkg-upload-packages (pkgs)
   "Upload compiled XEmacs packages to the FTP site.
@@ -483,7 +532,7 @@ Argument PKGS is a list of filenames to upload."
 					 pkg-remote-path))))
 
 ;;;###autoload
-(defun pkg-release-packages (&rest packages)
+(defun pkg-release-packages (packages)
   "Prepare PACKAGES for release.
 
 Argument PACKAGES is a list of one or more XEmacs packages to
@@ -494,17 +543,18 @@ It increments $VERSION in the Makefile and writes a new ChangeLog
 entry, commits those changes to CVS, and start the ball rolling on
 tagging the CVS repository, building the binary distribution, and
 upload them to the FTP site."
-  (interactive)
-  (let* ((changelog (expand-file-name "ChangeLog" pkg-base-directory))
+  (interactive "sWhitespace separated list of 1 or more packages: ")
+  (let* ((pkg-list (with-temp-buffer
+		     (insert packages)
+		     (remove-if (lambda (s) (string= "" s))
+				(split-string 
+				 (buffer-string (current-buffer))))))
+	 (changelog (expand-file-name "ChangeLog" pkg-base-directory))
 	 (log-entry "\"Package release\"")
 	 (ci-top-changelog (concat "cvs commit -m "
 				   log-entry " ChangeLog"))
-	 package packages type tarball-name all-tarballs)
-    ;; Prompt for packages to build.
-    (while (not (string= package ""))
-      (setq package (read-string "Enter package: "))
-      (if (not (string= package ""))
-	  (setq packages (push package packages))))
+	 packages type tarball-name all-tarballs)
+    (setq packages pkg-list)
     (switch-to-buffer (get-buffer-create pkg-log-buffer))
     (insert
      (format "Releasing the following packages:\n\t%s" packages))
@@ -547,7 +597,8 @@ upload them to the FTP site."
 						   pkg-mule-directory)))))
 	(setq type "mule"))
        (t
-	(error (format "%s is not a valid package" (car packages)))))
+	(error 'invalid-argument
+	       (format "%s is not a valid package" (car packages)))))
       (goto-char (point-min))
       (re-search-forward "^VERSION = " nil t)
       (re-search-forward ".*$" (eolp) t)
@@ -588,6 +639,60 @@ upload them to the FTP site."
 	  (cl-prettyprint (symbol-value 'all-tarballs))))))))
   
 ;;;###autoload
+(defun pkg-release-packages-from-file (&optional file arg)
+  "Call `pkg-release-packages' using FILE as input.
+
+Optional Argument FILE is a file to use.  It must contain a single
+line that is a whitespace separated list of package names.
+
+With Prefix Argument ARG, prompt for a file to use.
+
+The default is to use `pkg-packages-to-release-file', but if that
+doesn't exist, prompt for a file to use."
+  (interactive "i\nP")
+  (let* ((list-file (if file
+			file
+		      (if (or arg
+			      (not (file-exists-p pkg-packages-to-release-file)))
+			  (expand-file-name
+			   (read-file-name "Package list file: " nil nil t))
+			pkg-packages-to-release-file)))
+	 (buf (find-file-noselect list-file))
+	 (pkg-list (buffer-string buf)))
+    (when (not (file-readable-p list-file))
+      (error 'file-error 
+	     "Release file not readable or nonexistent"))
+    (pkg-release-packages pkg-list)
+    (save-excursion
+      (switch-to-buffer buf)
+      (when pkg-clear-release-file
+	(erase-buffer buf))
+      (save-buffer)
+      (kill-buffer buf))))
+
+;;;###autoload
+(defun pkg-release-packages-later (packages &optional now)
+  "Create or add to a list of packages to release.
+
+The list is kept in the file, `pkg-packages-to-release-file'.
+
+Argument PACKAGES is a whitespace separated list of package names.
+
+With Optional prefix Argument NOW, release the packages instead
+of keeping a list to do later."
+  (interactive "sWhitespace separated list of packages: \nP")
+  (if now
+      (pkg-release-packages packages)
+    (let ((buf (find-file-noselect pkg-packages-to-release-file)))
+      (save-excursion
+	(switch-to-buffer (get-buffer buf))
+	(when (y-or-n-p "Erase any previous entries first? ")
+	  (erase-buffer buf))
+	(insert (concat packages " "))
+	(save-buffer)
+	(kill-buffer buf)))))
+
+;;;###autoload
 (defun pkg-release-sumo ()
   "Builds the SUMO packages."
   (interactive)
@@ -627,7 +732,8 @@ upload them to the FTP site."
 		   " "
 		   pkg-mule-sumo-build-flags) pkg-log-buffer t))
 	 (t
-	  (error (format "%s is not a valid package" (car sumo-pkgs))))))
+	  (error 'invalid-argument
+		 (format "%s is not a valid package" (car sumo-pkgs))))))
       (setq sumo-pkgs (cdr sumo-pkgs))))
   ;; Add a ChangeLog entry to say that a Sumo package has been released.
   (save-excursion

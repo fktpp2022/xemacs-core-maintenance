@@ -1,3 +1,21 @@
+2003-04-03  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-build-version): Bump.
+	(pkg-make-targets): Use ` and , so we can expand within the
+	alist. 
+	Add an "install-only" target.
+	(pkg-packages-to-release-file): New.
+	(pkg-release-packages-later): New.
+	(pkg-release-packages-from-file): New.
+	(pkg-clear-release-file): New.
+	(pkg-make-bindist): Use `wrong-type-argument' error datum.
+	(pkg-commit-inc-ver): Ditto.
+	(pkg-tag-package): Ditto.
+	(pkg-release-packages): Use `invalid-argument' error datum.
+	Remove unused local variable 'package'.
+	(pkg-release-sumo): Use `invalid-argument' error datum.
+	(pkg-commentary): New.
+
 2003-03-18  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/website/HTMLindex.pl (collect_headlines): Thanks Ville
