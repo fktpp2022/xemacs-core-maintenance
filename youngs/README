@@ -17,4 +17,7 @@ announce-public         Template for making package announcements
 announce-prerelease     Template for making package announcements for
  			packages going into Pre-Release
 
+announce-prerlease-sumo Template for making Sumo announcements for Sumo
+                        packages going into Pre-Release
+
 welcome-new-maintainer  Template for welcoming a new maintainer
