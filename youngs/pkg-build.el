@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2003-03-09 13:59:27 (steve)>
+;; Last-Modified: <2003-03-17 14:56:54 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -86,7 +86,7 @@
   (require 'gpg)
   (require 'package-get))
 
-(defconst pkg-build-version "2.0.5"
+(defconst pkg-build-version "2.0.6"
   "The version of pkg-build.")
 
 (defgroup pkg-build nil
@@ -174,6 +174,26 @@ This is used in conjuction with `pkg-copy-cmd'."
 	  (const :tag "GNU/Linux (\"*\")" "*")
 	  (const :tag "FreeBSD (Nothing)" nil)
 	  (string :tag "Other" "")))
+
+(defcustom pkg-make-program (executable-find "gmake")
+  "*The \"make\" program used to build packages.
+
+The XEmacs packages need GNU/make to build."
+  :group 'pkg-build
+  :type '(file :must-match t))
+
+(defcustom pkg-make-targets '((all    . (concat pkg-make-program " all"))
+			      (aload  . (concat pkg-make-program " autoloads"))
+			      (bdist  . (concat pkg-make-program " bindist"))
+			      (clean  . (concat pkg-make-program " clean"))
+			      (dclean . (concat pkg-make-program " distclean"))
+			      (eclean . (concat pkg-make-program " extraclean"))
+			      (html   . (concat pkg-make-program " html"))
+			      (inst   . (concat pkg-make-program " install"))
+			      (insth  . (concat pkg-make-program " install-html")))
+  "*An alist of makefile targets used in building packages."
+  :group 'pkg-build
+  :type 'alist)
 	  
 (defcustom pkg-base-directory
   (file-name-as-directory 
@@ -357,11 +377,17 @@ The output from the compilations is appended to `pkg-log-buffer'."
     ;; Set the default directory to the working directory
     (setq default-directory copy-dest)
     ;; make distclean.
-    (pkg-call-process "gmake distclean" pkg-log-buffer t)
+    (pkg-call-process 
+     (cdr (assq 'dclean pkg-make-targets)) pkg-log-buffer t)
     ;; make autoloads.
-    (pkg-call-process "gmake autoloads" pkg-log-buffer t)
+    (pkg-call-process 
+     (cdr (assq 'aload pkg-make-targets)) pkg-log-buffer t)
+    ;; make all
+    (pkg-call-process
+     (cdr (assq 'all pkg-make-targets)) pkg-log-buffer t)
     ;; make bindist.
-    (pkg-call-process "gmake bindist" pkg-log-buffer t)))
+    (pkg-call-process
+     (cdr (assq 'bdist pkg-make-targets)) pkg-log-buffer t)))
 
 (defun pkg-commit-inc-ver (pkg type)
   "Commit the ChangeLog & Makefile of package PKG.
@@ -574,7 +600,8 @@ upload them to the FTP site."
       (setq sumo-std (cdr sumo-std)))
     ;; Do a 'make autoloads' just to be on the safe side.
     (setq default-directory pkg-working-base-directory)
-    (pkg-call-process "gmake autoloads" pkg-log-buffer t)
+    (pkg-call-process 
+     (cdr (assq 'aload pkg-make-targets)) pkg-log-buffer t)
     ;; Build each package.
     (while sumo-pkgs
       (unless (member (car sumo-pkgs) pkg-packages-omit-sumo)
@@ -583,18 +610,22 @@ upload them to the FTP site."
 	  (setq default-directory (file-name-as-directory
 				   (expand-file-name (car sumo-pkgs)
 						     pkg-working-std-directory)))
-	  (pkg-call-process (concat "gmake "
-				    pkg-std-sumo-build-flags
-				    " install")
-			    pkg-log-buffer t))
+	  (pkg-call-process 
+	   (cdr (assq 'all pkg-make-targets)) pkg-log-buffer t)
+	  (pkg-call-process 
+	   (concat (cdr (assq 'inst pkg-make-targets))
+		   " "
+		   pkg-std-sumo-build-flags) pkg-log-buffer t))
 	 ((member (car sumo-pkgs) pkg-mule-packages)
 	  (setq default-directory (file-name-as-directory
 				   (expand-file-name (car sumo-pkgs)
 						     pkg-working-mule-directory)))
-	  (pkg-call-process (concat "gmake "
-				    pkg-mule-sumo-build-flags
-				    " install")
-			    pkg-log-buffer t))
+	  (pkg-call-process 
+	   (cdr (assq 'all pkg-make-targets)) pkg-log-buffer t)
+	  (pkg-call-process 
+	   (concat (cdr (assq 'inst pkg-make-targets))
+		   " "
+		   pkg-mule-sumo-build-flags) pkg-log-buffer t))
 	 (t
 	  (error (format "%s is not a valid package" (car sumo-pkgs))))))
       (setq sumo-pkgs (cdr sumo-pkgs))))
@@ -660,56 +691,6 @@ upload them to the FTP site."
       (save-excursion
 	(set-buffer pkg-log-buffer)
 	(insert-string "\n*** OFFLINE *** Upload Sumo tarballs manually.\n")))))
-
-;;;###autoload
-(defun pkg-get-info (package information &optional remote)
-  "Get information about a package.
-
-Argument PACKAGE is the name of an XEmacs package (a symbol).  It
-must be a valid package, ie, a member of either `pkg-std-packages' or
-`pkg-mule-packages'.
-
-Argument INFORMATION is a symbol that can be any one of:
-
-   standards-version     Package system version (not used).
-   version               Version of the XEmacs package.
-   author-version        The upstream version of the package.
-   date                  The date the package was last modified.
-   build-date            The date the package was last built.
-   maintainer            The maintainer of the package.
-   distribution          Will always be \"xemacs\" (not used).
-   priority              \"low\", \"medium\", or \"high\" (not used).
-   category              Either \"standard\" or \"mule\".
-   dump                  Is the package dumped (not used).
-   description           A description of the package.
-   filename              The filename of the binary tarball of the package.
-   md5sum                The md5sum of filename.
-   size                  The size in bytes of filename.
-   provides              A list of symbols that this package provides.
-   requires              A list of packages that this package requires.
-   type                  Can be either \"regular\" or \"single-file\".
-
-If optional argument REMOTE is non-nil use a package list from a
-remote site.  For this to work `package-get-remote' must be non-nil.
-
-If this function is called interactively it will display INFORMATION
-in the minibuffer."
-  (interactive "SPackage: \nSInfo: ")
-    (if remote
-	(package-get-require-base t)
-      (package-get-require-base nil))
-    (let ((all-pkgs package-get-base)
-	  info)
-      (loop until (equal package (caar all-pkgs))
-	do (setq all-pkgs (cdr all-pkgs))
-	do (if (not all-pkgs)
-	       (error (format "%s is not a valid package" package))))
-      (setq info (plist-get (cadar all-pkgs) information))
-      (if (interactive-p)
-	  (if (package-get-key package :version)
-	      (message "%s" info)
-	    (message "%s (%s is not installed)" info package)))))
-
 
 (provide 'pkg-build)
 
