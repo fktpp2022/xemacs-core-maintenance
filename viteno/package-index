@@ -113,19 +113,19 @@
 (package-get-update-base-entry (quote
 (ecb
   (standards-version 1.1
-   version "1.15"
-   author-version "2.20"
-   date "2004-02-09"
-   build-date "2004-02-09"
+   version "1.16"
+   author-version "2.21"
+   date "2004-02-16"
+   build-date "2004-02-16"
    maintainer "Klaus Berndl <klaus.berndl@sdm.de>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs source code browser."
-   filename "ecb-1.15-pkg.tar.gz"
-   md5sum "254c2a3c4bee92276c0a49f34b306355"
-   size 674232
+   filename "ecb-1.16-pkg.tar.gz"
+   md5sum "1e53c5079baa86075ad44b9cb0e79d2d"
+   size 675946
    provides (ecb-buffertab ecb-compilation ecb-create-layout ecb-cycle ecb ecb-eshell ecb-examples ecb-face ecb-file-browser ecb-help ecb-layout ecb-layout-defs ecb-method-browser ecb-mode-line ecb-navigate ecb-speedbar ecb-tod ecb-autogen ecb-jde ecb-upgrade ecb-util ecb-winman-support ecb-semantic-wrapper silentcomp tree-buffer ecb-compatibility)
    requires (xemacs-base semantic eieio fsf-compat edit-utils jde mail-lib eshell ediff xemacs-devel speedbar c-support)
    type regular
@@ -179,18 +179,18 @@
 (package-get-update-base-entry (quote
 (python-modes
   (standards-version 1.1
-   version "1.03"
+   version "1.04"
    author-version "No-Upstream-Ver"
-   date "2003-10-31"
-   build-date "2003-10-31"
-   maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
+   date "2004-02-16"
+   build-date "2004-02-16"
+   maintainer "Skip Montanaro <skip@pobox.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Python support."
-   filename "python-modes-1.03-pkg.tar.gz"
-   md5sum "537b318e5901cfc95ba7dfcce32d24bf"
+   filename "python-modes-1.04-pkg.tar.gz"
+   md5sum "a5a04b4cd7be74fcae5e8e8f86314a86"
    size 82105
    provides (pydoc python-mode)
    requires (xemacs-base mail-lib)
@@ -531,19 +531,19 @@
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "1.84"
+   version "1.85"
    author-version "No-Upstream-Ver"
-   date "2004-01-27"
-   build-date "2004-01-27"
+   date "2004-02-16"
+   build-date "2004-02-16"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-1.84-pkg.tar.gz"
-   md5sum "a8effbd6208dc9886b8b28598160cf63"
-   size 480222
+   filename "xemacs-base-1.85-pkg.tar.gz"
+   md5sum "17c3b1b5b0394c1bd30454bc81296d76"
+   size 480055
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -1676,19 +1676,19 @@
 (package-get-update-base-entry (quote
 (x-symbol
   (standards-version 1.1
-   version "1.09"
+   version "1.10"
    author-version "4.5.1"
-   date "2003-12-09"
-   build-date "2003-12-09"
-   maintainer "Steve Youngs <sryoungs@bigpond.net.au>"
+   date "2004-02-16"
+   build-date "2004-02-16"
+   maintainer "Uwe Brauer <oub@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Semi WYSIWYG for LaTeX, HTML, etc, using additional fonts."
-   filename "x-symbol-1.09-pkg.tar.gz"
-   md5sum "2d6bec6b88938a284748b9cd331d6f90"
-   size 680061
+   filename "x-symbol-1.10-pkg.tar.gz"
+   md5sum "f213f93f156cc9eb511094292caf6f51"
+   size 680100
    provides (x-symbol-bib x-symbol-hooks x-symbol-image x-symbol-macs x-symbol-mule x-symbol-nomule x-symbol-sgml x-symbol-tex x-symbol-texi x-symbol-vars x-symbol-xmacs x-symbol)
    requires (x-symbol xemacs-base auctex mail-lib)
    type regular
