@@ -1,3 +1,10 @@
+2002-07-08  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/typology/improper-an-typo.pl: Check improper use of "a"
+	as well.  Whitespace fix.
+	* adrian/typology/improper-form-typo.pl: Whitespace fix.
+	* adrian/typology/phrase-duplication-typo.pl: Ditto.
+
 2002-07-07  Adrian Aichner  <adrian@xemacs.org>
 
 	* xemacs-release.texi (Overview): Correct xemacs-builds module
