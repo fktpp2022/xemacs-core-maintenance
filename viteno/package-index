@@ -1636,19 +1636,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (viper
   (standards-version 1.1
-   version "1.37"
+   version "1.38"
    author-version "3.09"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2005-02-19"
+   build-date "2005-02-19"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "VI emulation support."
-   filename "viper-1.37-pkg.tar.gz"
-   md5sum "5bd6157ea98d1cc9399e91eb3b684c8c"
-   size 327719
+   filename "viper-1.38-pkg.tar.gz"
+   md5sum "68a848586e6599bbebc7ec5009ab3e70"
+   size 329307
    provides (viper-cmd viper-ex viper-init viper-keym viper-macs viper-mous viper-util viper)
    requires (xemacs-base)
    type regular
