@@ -1,13 +1,13 @@
 : #-*- Perl -*-
 
-### global-modify --- modify the contents of a file by a Perl expression
+### global-replace --- modify the contents of a file by a Perl expression
 
 ## Copyright (C) 1999 Martin Buchholz.
-## Copyright (C) 2001 Ben Wing.
+## Copyright (C) 2001, 2002 Ben Wing.
 
 ## Authors: Martin Buchholz <martin@xemacs.org>, Ben Wing <ben@xemacs.org>
 ## Maintainer: Ben Wing <ben@xemacs.org>
-## Current Version: 1.0, May 5, 2001
+## Current Version: 1.2, March 12, 2002
 
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -58,8 +58,8 @@ text, including the terminating newline if there is one.  It should
 destructively modify the value there, storing the changed result in \$_.
 
 Files in which any modifications are made are backed up to the directory
-specified using --backup-dir, or to `backup' by default.  To disable this,
-use --backup-dir= with no argument.
+specified using --backup-dir, or to `backup.orig' by default.  To disable
+this, use --backup-dir= with no argument.
 
 Hunk mode is the default because it is MUCH MUCH faster than line-by-line.
 Use line-by-line only when it matters, e.g. you want to do a replacement
@@ -129,7 +129,7 @@ foreach my $file (@ARGV) {
 
   if ($changed_p) {
     my $backdir = $options{"backup-dir"};
-    $backdir = "backup" if !defined ($backdir);
+    $backdir = "backup.orig" if !defined ($backdir);
     if ($backdir) {
       my ($name, $path, $suffix) = fileparse ($file, "");
       my $backfulldir = $path . $backdir;
