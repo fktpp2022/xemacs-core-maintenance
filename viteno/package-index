@@ -1918,19 +1918,19 @@
 (package-get-update-base-entry (quote
 (misc-games
   (standards-version 1.1
-   version "1.16"
+   version "1.17"
    author-version "21.4"
-   date "2002-12-06"
-   build-date "2002-12-06"
+   date "2003-09-20"
+   build-date "2003-09-20"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Other amusements and diversions."
-   filename "misc-games-1.16-pkg.tar.gz"
-   md5sum "2aaccb449220bcd0388165e07592764e"
-   size 166197
+   filename "misc-games-1.17-pkg.tar.gz"
+   md5sum "e83bdd055536be05966a4e3505358f70"
+   size 166549
    provides (decipher gomoku hanoi life morse rot13)
    requires (xemacs-base)
    type single
