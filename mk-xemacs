@@ -1,0 +1,30 @@
+: #-*- Perl -*-
+eval 'exec perl -w -S $0 ${1+"$@"}' # Portability kludge
+    if 0; # Author: Martin Buchholz
+
+BEGIN { do (substr($0,0,rindex($0,"/")) . "/XEmacs.pm") }
+use strict;
+use vars qw($XEmacsHome $myName);
+
+my $usage="
+Usage: $myName [make-args]
+
+A front end for GNU make that runs with a parallelization factor of 2
+if `appropriate'.";
+
+# At etl, we only use parallelization factor of 1
+# $parallelization = 2;
+my $parallelization = 1;
+
+die $usage if grep (/^-h/, @ARGV);
+
+my $gnumake = 'make';
+
+my @mk = ($gnumake,
+	  (-d 'lib-src' ? ("MAKE=$myName") : ("MAKE=$gnumake")),
+	  (`pwd` =~ m@/(?:src|lwlib|lib-src)$@ ?
+	   ('-j', $parallelization) :
+	   ()),
+	  @ARGV);
+print "==> @mk\n";
+exec @mk or die "Can't exec @mk: $!\n";
