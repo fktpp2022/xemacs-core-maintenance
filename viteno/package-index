@@ -620,19 +620,19 @@
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.04"
+   version "2.05"
    author-version "21.4"
-   date "2003-08-08"
-   build-date "2003-08-08"
+   date "2003-08-14"
+   build-date "2003-08-14"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.04-pkg.tar.gz"
-   md5sum "a1d398e586c8a3d46195db472339e9d0"
-   size 858066
+   filename "edit-utils-2.05-pkg.tar.gz"
+   md5sum "5132c48c0d67f880862b7b7650f1ac04"
+   size 904575
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
@@ -1500,19 +1500,19 @@
 (package-get-update-base-entry (quote
 (reftex
   (standards-version 1.1
-   version "1.29"
-   author-version "4.19"
-   date "2003-08-11"
-   build-date "2003-08-11"
+   version "1.30"
+   author-version "4.21"
+   date "2003-08-14"
+   build-date "2003-08-14"
    maintainer "Carsten Dominik <dominik@science.uva.nl>"
    distribution xemacs
    priority medium
    category "wp"
    dump nil
    description "Emacs support for LaTeX cross-references, citations.."
-   filename "reftex-1.29-pkg.tar.gz"
-   md5sum "3a0861721730c4c47888c6796ffa7a0c"
-   size 351592
+   filename "reftex-1.30-pkg.tar.gz"
+   md5sum "3a8ee666a66c4c01d4eedc51e51c8d64"
+   size 351689
    provides (reftex-auc reftex-cite reftex-dcr reftex-vcr reftex-global reftex-index reftex-parse reftex-ref reftex-sel reftex-toc reftex-vars reftex)
    requires (fsf-compat xemacs-base)
    type regular
