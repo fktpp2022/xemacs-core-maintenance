@@ -3,19 +3,19 @@
 (package-get-update-base-entry (quote
 (oo-browser
   (standards-version 1.1
-   version "1.02"
+   version "1.03"
    author-version "4.08"
-   date "2003-07-30"
-   build-date "2003-07-30"
+   date "2003-08-08"
+   build-date "2003-08-08"
    maintainer "Jake Colman <jake.colman@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "OO-Browser: The Multi-Language Object-Oriented Code Browser"
-   filename "oo-browser-1.02-pkg.tar.gz"
-   md5sum "bb97a3f9b86e07981f9ab6d6e115d21d"
-   size 515456
+   filename "oo-browser-1.03-pkg.tar.gz"
+   md5sum "832da1c1c99033dd4a3e82f8362e7aaf"
+   size 515548
    provides (c++-browse clos-browse eif-browse hasht hmouse-br info-browse java-brows objc-brows pyth-brows smt-browse)
    requires (xemacs-base hyperbole)
    type regular
@@ -355,19 +355,19 @@
 (package-get-update-base-entry (quote
 (xslide
   (standards-version 1.1
-   version "1.07"
-   author-version "0.2.1"
-   date "2003-06-28"
-   build-date "2003-06-28"
+   version "1.08"
+   author-version "0.2.2"
+   date "2003-08-08"
+   build-date "2003-08-08"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "XSL editing support."
-   filename "xslide-1.07-pkg.tar.gz"
-   md5sum "1e07a704f0aba2774feb20ee36065c36"
-   size 37872
+   filename "xslide-1.08-pkg.tar.gz"
+   md5sum "32c53ca7e310f3c47e66e333a6fc3170"
+   size 39128
    provides (xslide-abbrev xslide-data xslide-font xslide-process xslide)
    requires (ispell mail-lib xemacs-base)
    type regular
@@ -620,20 +620,20 @@
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.02"
+   version "2.04"
    author-version "21.4"
-   date "2003-06-20"
-   build-date "2003-06-20"
+   date "2003-08-08"
+   build-date "2003-08-08"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.02-pkg.tar.gz"
-   md5sum "9155b838e5c09dd07dcefc926f5433e4"
-   size 720244
-   provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring)
+   filename "edit-utils-2.04-pkg.tar.gz"
+   md5sum "a1d398e586c8a3d46195db472339e9d0"
+   size 858066
+   provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
 ))
@@ -1500,19 +1500,19 @@
 (package-get-update-base-entry (quote
 (reftex
   (standards-version 1.1
-   version "1.28"
+   version "1.29"
    author-version "4.19"
-   date "2002-08-29"
-   build-date "2002-08-29"
+   date "2003-08-11"
+   build-date "2003-08-11"
    maintainer "Carsten Dominik <dominik@science.uva.nl>"
    distribution xemacs
    priority medium
    category "wp"
    dump nil
    description "Emacs support for LaTeX cross-references, citations.."
-   filename "reftex-1.28-pkg.tar.gz"
-   md5sum "8bf789e67715eb6eb77bec7cc25e37ed"
-   size 340634
+   filename "reftex-1.29-pkg.tar.gz"
+   md5sum "3a0861721730c4c47888c6796ffa7a0c"
+   size 351592
    provides (reftex-auc reftex-cite reftex-dcr reftex-vcr reftex-global reftex-index reftex-parse reftex-ref reftex-sel reftex-toc reftex-vars reftex)
    requires (fsf-compat xemacs-base)
    type regular
@@ -2380,19 +2380,19 @@
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.56"
+   version "1.57"
    author-version "21.4"
-   date "2003-07-30"
-   build-date "2003-07-30"
+   date "2003-08-06"
+   build-date "2003-08-06"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.56-pkg.tar.gz"
-   md5sum "038d3b3f0cc2e37d59116523c6eac6e8"
-   size 231327
+   filename "xemacs-devel-1.57-pkg.tar.gz"
+   md5sum "25eaf8b1762c128b0178f63a88ab4a4f"
+   size 231178
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm)
    type single
