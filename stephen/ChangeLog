@@ -1,0 +1,86 @@
+2004-03-22  Stephen J. Turnbull  <turnbull@sk.tsukuba.ac.jp>
+
+	* xre.py (Release): "Declare" member showstoppers.
+	(Release.__init__): Initialize it.
+	(Release.parseChangesFile): Set it.
+	(Release.doit): Check it.
+
+	* xre_data.py (xemacs): Update sourceSize.
+	(steve) Update my comment.
+
+2003-09-05  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* xre.py:  Many small fixes.
+
+	xre_data.py:  Use None, not "TRUNK", to indicate head.
+
+	xre.texi:  Flesh out description of release procedure.
+
+	xemacs-release.info:  New.  Compiled version of xre.texi.
+
+2003-08-19  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* msgid-to-url.el: New file, more or less working condition.
+
+2002-12-06  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* xre.py (Release.__init__):
+	(Release.doit):
+	(Release.tag):
+	Add tagTail handling for tags like r21-4-11rc1.
+	(Release.makeTarball): Add additionalConfigureFlags handling.
+	(Release.tag): Don't use rtag (symlinked Root bug).
+
+2002-12-05  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* .cvsignore: New.
+
+2002-12-05  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* xre.py, xre_data.py:
+	53. Fix dict arg not converted to Flags bug.
+	49. Fix the flags argument not used in body bug.
+	48. Fix some cvs method bugs, including deepcopy bug in xre_data.tester
+	46. Exclude Emacs backup files.
+	45. Quote --exclude globs in makepatch and tar commands.
+	41. Fix HTML escape utility.
+	40. Completely rewrite parseChangesFile.
+	39. Generalize getCodenameFromFile.
+	38. Break out makeUploadList method.
+	37. Set up uploads for FTP READMEs.
+	34. Create Flags class to handle global verbosity and dryRun, etc.
+	35. Improve class Access.
+	36. Implement Release.abstract (and immediately obsolete?)
+	33. Implement announcement generators for mail and HTML.
+	31. Lots of small fixes.
+	32. Move upload of READMEs from Release.upload to Release.makePublic.
+	30. Add Access for up/download of READMEs.
+	29. Unify tarball and patchkit exclude generation.
+
+2002-08-23  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* .cvsignore: New file.  Ignore compiled Python.
+
+2002-07-25  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* xre.py (Release.prepare): Use checkout -P.  Thx, Steve Y.
+	(Release.makeTarball): --exclude .cvsignore.
+	(Release.package): Ditto.  Thx, Steve Y.
+
+2002-07-23  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* xre.py:
+	* xre_data.py:
+	* xre.texi:
+	New files.  Implementation and documentation of my procedures.
+
+2002-07-23  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* xre-old.py: Update to latest used version
+
+2002-07-23  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* ChangeLog: Created.
+
+	* xre-old.py: Moved from ../xre.py.
+
