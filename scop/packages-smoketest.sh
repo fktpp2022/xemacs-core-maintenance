@@ -24,6 +24,10 @@
 
 ## TODO: build only if no changes in CVS since last build
 
+######## W a r n i n g ! ########
+
+## This script will possibly delete files and directories in BUILD_DIR, make
+## sure you're using a dir dedicated to this script there.
 
 
 # The dir where we're doing the testing.  Will be created if it doesn't exist.
@@ -60,6 +64,9 @@ PACKAGE_TARGETS="$TOPLEVEL_TARGETS"
 
 # Keep logs from successful build phases?  Non-empty means yes.
 KEEP_SUCCESSFUL_LOGS=
+
+# Always checkout instead of updating and distcleaning?  Non-empty means yes.
+ALWAYS_CHECKOUT=
 
 # -----------------------------------------------------------------------------
 
@@ -137,6 +144,11 @@ echo "XEmacs packages smoketest started ($DATE)."
 
 [ ! -d "$BUILD_DIR" ] && mkdir -p "$BUILD_DIR"
 cd "$BUILD_DIR"
+
+if [ -n "$ALWAYS_CHECKOUT" -a -d packages ]; then
+    echo "  Removing existing packages dir..."
+    rm -rf packages
+fi
 
 if [ ! -d packages ]; then
     echo "  Checking out a fresh packages tree into $BUILD_DIR/packages..."

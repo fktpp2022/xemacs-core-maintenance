@@ -1,3 +1,8 @@
+2002-10-13  Ville Skyttä  <ville.skytta@xemacs.org>
+
+	* packages-smoketest.sh (ALWAYS_CHECKOUT): New, thanks to Vin
+	Shelton for the suggestion.
+
 2002-10-11  Ville Skyttä  <ville.skytta@xemacs.org>
 
 	* packages-smoketest.sh: New.
