@@ -3,20 +3,20 @@
 (package-get-update-base-entry (quote
 (ecb
   (standards-version 1.1
-   version "1.06"
-   author-version "1.93"
-   date "2002-12-06"
-   build-date "2002-12-06"
+   version "1.08"
+   author-version "1.94"
+   date "2003-06-27"
+   build-date "2003-06-27"
    maintainer "Klaus Berndl <klaus.berndl@sdm.de>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs source code browser."
-   filename "ecb-1.06-pkg.tar.gz"
-   md5sum "dcb59b7b57b89bfc151bd03c7839f2b6"
-   size 438192
-   provides (ecb-buffertab ecb-compilation ecb-cycle ecb ecb-eshell ecb-face ecb-help ecb-layout ecb-mode-line ecb-navigate ecb-speedbar ecb-upgrade ecb-util tree-buffer)
+   filename "ecb-1.08-pkg.tar.gz"
+   md5sum "840dabab1055bd61a3c2ecd5d1b5a7a0"
+   size 463303
+   provides (ecb-buffertab ecb-compilation ecb-create-layout ecb-cycle ecb ecb-eshell ecb-examples ecb-face ecb-help ecb-layout ecb-layout-defs ecb-mode-line ecb-navigate ecb-speedbar ecb-tod ecb-autogen ecb-jde ecb-upgrade ecb-util silentcomp tree-buffer)
    requires (xemacs-base semantic eieio fsf-compat edit-utils jde mail-lib eshell ediff xemacs-devel speedbar)
    type regular
 ))
