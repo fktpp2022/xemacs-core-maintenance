@@ -79,6 +79,8 @@ getInfo ()
     makeinfo --version | head -1
     tex --version | head -1
     dvips --version | head -1
+    # msgfmt (from GNU gettext) is required to build liece
+    msgfmt --version | head -1
 }
 
 # -----------------------------------------------------------------------------

@@ -2,6 +2,7 @@
 
 	* packages-smoketest.sh (ALWAYS_CHECKOUT): New, thanks to Vin
 	Shelton for the suggestion.
+	(getInfo): Output msgfmt (needed to build liece) version.
 
 2002-10-11  Ville Skyttä  <ville.skytta@xemacs.org>
 
