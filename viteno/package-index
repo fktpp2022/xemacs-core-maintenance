@@ -101,19 +101,19 @@
 (package-get-update-base-entry (quote
 (general-docs
   (standards-version 1.1
-   version "1.02"
+   version "1.03"
    author-version "No-Upstream-Ver"
-   date "2004-12-14"
-   build-date "2004-12-14"
+   date "2004-12-22"
+   build-date "2004-12-22"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "General XEmacs documentation."
-   filename "general-docs-1.02-pkg.tar.gz"
-   md5sum "29734593158a333359cb61eb188f1fb1"
-   size 42718
+   filename "general-docs-1.03-pkg.tar.gz"
+   md5sum "5002c546d278ac77e40a4dae347b32e4"
+   size 42898
    provides ()
    requires ()
    type regular
@@ -189,19 +189,19 @@
 (package-get-update-base-entry (quote
 (ecb
   (standards-version 1.1
-   version "1.21"
+   version "1.22"
    author-version "2.31"
-   date "2004-12-12"
-   build-date "2004-12-12"
+   date "2004-12-22"
+   build-date "2004-12-22"
    maintainer "Klaus Berndl <klaus.berndl@sdm.de>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs source code browser."
-   filename "ecb-1.21-pkg.tar.gz"
-   md5sum "3db876d8e5593cf7f6d34b954a1ef128"
-   size 887133
+   filename "ecb-1.22-pkg.tar.gz"
+   md5sum "ebce6137e59c2792b3960bce293f0ec1"
+   size 887270
    provides (ecb-buffertab ecb-compilation ecb-create-layout ecb-cycle ecb ecb-eshell ecb-examples ecb-face ecb-file-browser ecb-help ecb-layout ecb-layout-defs ecb-method-browser ecb-mode-line ecb-navigate ecb-speedbar ecb-tod ecb-autogen ecb-jde ecb-upgrade ecb-util ecb-winman-support ecb-semantic-wrapper silentcomp tree-buffer ecb-compatibility ecb-common-browser)
    requires (xemacs-base semantic eieio fsf-compat edit-utils jde mail-lib eshell ediff xemacs-devel speedbar c-support)
    type regular
@@ -663,19 +663,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "1.93"
+   version "1.94"
    author-version "No-Upstream-Ver"
-   date "2004-12-07"
-   build-date "2004-12-07"
+   date "2004-12-22"
+   build-date "2004-12-22"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-1.93-pkg.tar.gz"
-   md5sum "eb204fc022804ef019979678d892d8d5"
-   size 512546
+   filename "xemacs-base-1.94-pkg.tar.gz"
+   md5sum "2df69c6b18293bca312434d884ea0553"
+   size 512986
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -818,19 +818,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.18"
+   version "2.19"
    author-version "No-Upstream-Ver"
-   date "2004-11-09"
-   build-date "2004-11-09"
+   date "2004-12-22"
+   build-date "2004-12-22"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.18-pkg.tar.gz"
-   md5sum "cbb8dde5091e89b8eb3f0755f9eda577"
-   size 929953
+   filename "edit-utils-2.19-pkg.tar.gz"
+   md5sum "b60cca6429a1548d738d0b6c086842c9"
+   size 929971
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack highline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
@@ -1676,19 +1676,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (texinfo
   (standards-version 1.1
-   version "1.27"
+   version "1.28"
    author-version "No-Upstream-Ver"
-   date "2004-12-08"
-   build-date "2004-12-08"
+   date "2004-12-22"
+   build-date "2004-12-22"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "XEmacs TeXinfo support."
-   filename "texinfo-1.27-pkg.tar.gz"
-   md5sum "bdf7cbf3e59c28b03d53c484c7d2474d"
-   size 144947
+   filename "texinfo-1.28-pkg.tar.gz"
+   md5sum "e73eabd3a7a011725a3fec1af080f8a1"
+   size 144956
    provides (makeinfo tex-mode texinfmt texinfo texnfo-tex texnfo-upd)
    requires (text-modes xemacs-base)
    type regular
@@ -1830,19 +1830,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (vc
   (standards-version 1.1
-   version "1.39"
+   version "1.40"
    author-version "No-Upstream-Ver"
-   date "2004-11-22"
-   build-date "2004-11-22"
+   date "2004-12-22"
+   build-date "2004-12-22"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Version Control for Free systems."
-   filename "vc-1.39-pkg.tar.gz"
-   md5sum "034c4294fc7487d9226c7a121be0df6d"
-   size 94288
+   filename "vc-1.40-pkg.tar.gz"
+   md5sum "4ddbf2faa52c8a9f46b2e9f93df246b2"
+   size 94317
    provides (vc vc-hooks)
    requires (dired xemacs-base vc mail-lib ediff)
    type regular
