@@ -19,13 +19,20 @@ use strict;
 # Compilation finished at Fri Jul 05 16:19:37
 
 my $improper_an_typo_regex = qr{
-                        \ban\s(\@[a-z]+\{|`+|")?[b-dghjkp-qtvwyz0-79]
-                     }xi;
+                                \ban\s+(\@[a-z]+\{|\`+|\")?[b-dghjkp-qtvwyz0-79]
+                                |
+                                # be conservative in error detection
+                                # until we upgrade to vowel sound regex.
+                                # Hmmh, u... often sounds like yu
+                                # (user), o... like w (one) requiring
+                                # "a".
+                                \ba\s+(\@[a-z]+\{|\`+|\")?[aei8]
+                               }xi;
 
 while (<>) {
     if (m|$improper_an_typo_regex|) {
         printf "%s:%d:%s", $ARGV, $., $_;
     }
 } continue {
-    close ARGV  if eof;         # Not eof()!
+    close ARGV if eof;         # Not eof()!
 }

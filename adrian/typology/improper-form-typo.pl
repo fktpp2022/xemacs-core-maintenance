@@ -15,5 +15,5 @@ while (<>) {
         printf "%s:%d:%s", $ARGV, $., $_;
     }
 } continue {
-    close ARGV  if eof;         # Not eof()!
+    close ARGV if eof;         # Not eof()!
 }
