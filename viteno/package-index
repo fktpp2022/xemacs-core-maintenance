@@ -3,7 +3,7 @@
 (package-get-update-base-entry (quote
 (xwem
   (standards-version 1.1
-   version "1.11"
+   version "1.12"
    author-version "0.2"
    date "2004-05-14"
    build-date "2004-05-14"
@@ -13,9 +13,9 @@
    category "standard"
    dump nil
    description "X Emacs Window Manager."
-   filename "xwem-1.11-pkg.tar.gz"
-   md5sum "54e1d7cbd19a732a3ac5a4930186d1dd"
-   size 479113
+   filename "xwem-1.12-pkg.tar.gz"
+   md5sum "9343f497d4c58922d55185fd7a5a972e"
+   size 479167
    provides (xwem-clients xwem-compat xwem-events xwem-faces
 	     xwem-focus xwem-frame xwem-help xwem-icons
 	     xwem-interactive xwem-keyboard xwem-keydefs
