@@ -57,19 +57,19 @@
 (package-get-update-base-entry (quote
 (xlib
   (standards-version 1.1
-   version "1.06"
+   version "1.07"
    author-version "0.1"
-   date "2004-03-22"
-   build-date "2004-03-23"
+   date "2004-03-25"
+   build-date "2004-03-25"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs interface to X server."
-   filename "xlib-1.06-pkg.tar.gz"
-   md5sum "a3a8ade9172003aed6d03d9e07de44dd"
-   size 335675
+   filename "xlib-1.07-pkg.tar.gz"
+   md5sum "a25674dcdd4f6e0363b80f0580f61ec0"
+   size 335860
    provides (xlib-const xlib-math xlib-xc xlib-xr xlib-xwin xlib-xlib xlib-img xlib-xpm xlib-tray xlib-hello)
    requires (xlib)
    type regular
