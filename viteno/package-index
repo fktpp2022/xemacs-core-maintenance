@@ -1,6 +1,28 @@
 ;; Package Index file -- Do not edit manually.
 ;;;@@@
 (package-get-update-base-entry (quote
+(erc
+  (standards-version 1.0
+   version "0.02"
+   author-version "Version 4.0 Revision: 1.584"
+   date "2003-11-26"
+   build-date "2003-11-26"
+   maintainer "Adrian Aichner <adrian@xemacs.org>"
+   distribution stable
+   priority low
+   category "standard"
+   dump nil
+   description "ERC is an Emacs InternetRelayChat client."
+   filename "erc-0.02-pkg.tar.gz"
+   md5sum "b1d2e3a4c4058bad4a2260c4d4bde139"
+   size 341373
+   provides (erc)
+   requires (edit-utils fsf-compat gnus pcomplete xemacs-base)
+   type regular
+))
+))
+;;;@@@
+(package-get-update-base-entry (quote
 (general-docs
   (standards-version 1.1
    version "1.01"
