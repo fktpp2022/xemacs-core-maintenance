@@ -708,19 +708,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.78"
+   version "1.79"
    author-version "No-Upstream-Ver"
-   date "2004-05-19"
-   build-date "2004-05-19"
+   date "2004-09-13"
+   build-date "2004-09-13"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.78-pkg.tar.gz"
-   md5sum "bf2b0c44fd0451196de192b8d065d123"
-   size 381237
+   filename "text-modes-1.79-pkg.tar.gz"
+   md5sum "826be2e24a0b7a58114255d319cdf327"
+   size 381777
    provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
