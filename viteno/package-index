@@ -1,6 +1,38 @@
 ;; Package Index file -- Do not edit manually.
 ;;;@@@
 (package-get-update-base-entry (quote
+(xwem
+  (standards-version 1.1
+   version "1.07"
+   author-version "0.1"
+   date "2004-03-23"
+   build-date "2004-03-23"
+   maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
+   distribution xemacs
+   priority low
+   category "standard"
+   dump nil
+   description "X Emacs Window Manager."
+   filename "xwem-1.07-pkg.tar.gz"
+   md5sum "43cd52fb4e9e377199e560ae8041e743"
+   size 418251
+   provides (xwem-clients xwem-compat xwem-events xwem-faces
+	     xwem-focus xwem-frame xwem-help xwem-icons
+	     xwem-interactive xwem-keyboard xwem-keydefs
+	     xwem-keymacro xwem-launcher xwem-load xwem-macros
+	     xwem-main xwem-manage xwem-minibuffer xwem-misc
+	     xwem-mouse xwem-root xwem-sound xwem-special
+	     xwem-strokes xwem-tabbing xwem-tray xwem-win
+	     xwem-clswi xwem-diagram xwem-edmacro xwem-framei
+	     xwem-gamma xwem-holer xwem-osd xwem-register
+	     xwem-rooter xwem-smartmods xwem-time xwem-worklog
+	     xwem-xfig xwem-keytt)
+   requires (xwem xemacs-base xlib strokes edit-utils text-modes time slider)
+   type regular
+))
+))
+;;;@@@
+(package-get-update-base-entry (quote
 (escreen
   (standards-version 1.1
    version "1.01"
@@ -27,8 +59,8 @@
   (standards-version 1.1
    version "1.06"
    author-version "0.1"
-   date "2004-03-17"
-   build-date "2004-03-17"
+   date "2004-03-22"
+   build-date "2004-03-23"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
@@ -36,10 +68,10 @@
    dump nil
    description "Emacs interface to X server."
    filename "xlib-1.06-pkg.tar.gz"
-   md5sum "147a01ed8a0adb53dbd297a467fe5881"
-   size 258224
+   md5sum "a3a8ade9172003aed6d03d9e07de44dd"
+   size 335675
    provides (xlib-const xlib-math xlib-xc xlib-xr xlib-xwin xlib-xlib xlib-img xlib-xpm xlib-tray xlib-hello)
-   requires ()
+   requires (xlib)
    type regular
 ))
 ))
@@ -47,19 +79,19 @@
 (package-get-update-base-entry (quote
 (erc
   (standards-version 1.0
-   version "0.07"
-   author-version "Version 4.0 Revision: 1.637"
-   date "2004-03-19"
-   build-date "2004-03-19"
+   version "0.08"
+   author-version "Version 4.0 Revision: 1.640"
+   date "2004-03-23"
+   build-date "2004-03-23"
    maintainer "Adrian Aichner <adrian@xemacs.org>"
    distribution stable
    priority low
    category "standard"
    dump nil
    description "ERC is an Emacs InternetRelayChat client."
-   filename "erc-0.07-pkg.tar.gz"
-   md5sum "0ffc8792ac63c8cc427335dee37aedfc"
-   size 373998
+   filename "erc-0.08-pkg.tar.gz"
+   md5sum "7b596eca02c8e528ae53e5bc07f8d05f"
+   size 374227
    provides (erc)
    requires (edit-utils fsf-compat gnus pcomplete xemacs-base)
    type regular
