@@ -12,10 +12,10 @@ sub main {
     my(@index, $list_index);
     $list_index = 1;
     my($modifiers) = "(not?|m?any|all|much|little)";
-    my($word_ends) = "(ed|ings?|sions?|tions?|ould|ates?|izes?|ances?|ents?)";
+    my($word_ends) = "(able[rs]?|are|ed|ings?|ite|sions?|tions?|ould|ates?|izes?|ences?|ances?|ents?)";
     my($words) = "(after|are|on|from|have|under|will|with|we)";
     my($data_pat) = 
-	".*?((\\b$modifiers\\s+)?\\b[-\\w]+$word_ends|$words)\\b.*";
+	".*?\\b(($modifiers\\s+)?\\b[-\\w]+$word_ends|$words)\\b.*";
     my($heading, $name, $data, $hstart, $hend);
     while (<>) {
 	#
