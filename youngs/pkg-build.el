@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2002-09-26 18:54:57 (steve)>
+;; Last-Modified: <2003-02-05 10:35:32 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -86,7 +86,7 @@
   (require 'gpg)
   (require 'package-get))
 
-(defconst pkg-build-version "2.0.3"
+(defconst pkg-build-version "2.0.4"
   "The version of pkg-build.")
 
 (defgroup pkg-build nil
@@ -112,18 +112,20 @@
 (defcustom pkg-std-packages
   '("Sun" "ada" "apel" "auctex" "bbdb" "build" "c-support" "calc"
     "calendar" "cc-mode" "clearcase" "cookie" "crisp" "debug" "dictionary"
-    "dired" "docbookide" "ecrypto" "edebug" "ediff" "edit-utils" "edt" "efs"
-    "eieio" "elib" "emerge" "eshell" "ess" "eterm" "eudc" "footnote" "forms"
-    "fortran-modes" "frame-icon" "fsf-compat" "games" "general-docs" "gnats"
-    "gnus" "haskell-mode" "hm--html-menus" "ibuffer" "idlwave" "igrep" "ilisp"
-    "ispell" "jde" "liece" "mail-lib" "mailcrypt" "mew" "mh-e" "mine" 
-    "misc-games" "mmm-mode" "net-utils" "ocaml" "os-utils" "pc" "pcl-cvs"
-    "pcomplete" "perl-modes" "prog-modes" "ps-print" "psgml" "psgml-dtds"
-    "python-modes" "reftex" "rmail" "ruby-modes" "sasl" "scheme" "semantic"
-    "sgml" "sh-script" "sieve" "slider" "sml-mode" "sounds-au" "sounds-wav"
-    "speedbar" "strokes" "supercite" "texinfo" "text-modes" "textools" "time"
-    "tm" "tooltalk" "tpu" "tramp" "vc" "vc-cc" "vhdl" "view-process" "viper"
-    "vm" "w3" "xemacs-base" "xemacs-devel" "xslide" "xslt-process" "zenirc")
+    "dired" "docbookide" "ecb" "ecrypto" "edebug" "ediff" "edit-utils"
+    "edt" "efs" "eieio" "elib" "emerge" "eshell" "ess" "eterm" "eudc"
+    "footnote" "forms" "fortran-modes" "frame-icon" "fsf-compat" "games"
+    "general-docs" "gnats" "gnus" "haskell-mode" "hm--html-menus"
+    "ibuffer" "idlwave" "igrep" "ilisp" "ispell" "jde" "liece" "mail-lib"
+    "mailcrypt" "mew" "mh-e" "mine" "misc-games" "mmm-mode" "net-utils"
+    "ocaml" "os-utils" "pc" "pcl-cvs" "pcomplete" "perl-modes" "pgg"
+    "prog-modes" "ps-print" "psgml" "psgml-dtds" "python-modes" "reftex"
+    "rmail" "ruby-modes" "sasl" "scheme" "semantic" "sgml" "sh-script"
+    "sieve" "slider" "sml-mode" "sounds-au" "sounds-wav" "speedbar"
+    "strokes" "supercite" "texinfo" "text-modes" "textools" "time" "tm"
+    "tooltalk" "tpu" "tramp" "vc" "vc-cc" "vhdl" "view-process" "viper"
+    "vm" "w3" "x-symbol" "xemacs-base" "xemacs-devel" "xslide"
+    "xslt-process" "zenirc")
   "*A list of all standard (non-Mule) packages."
   :group 'pkg-build
   :type '(repeat string)
@@ -245,13 +247,13 @@ it for any other purpose.  You have been warned!!"
   :type '(repeat string))
 
 (defcustom pkg-std-sumo-build-flags
-  "XEMACS=xemacs STAGING=../../../Sumo/xemacs-packages"
+  "NONMULE_INSTALLED_PACKAGES_ROOT=../../../Sumo/xemacs-packages"
   "*Args to pass to make when building the standard Sumo."
   :group 'pkg-sumo
   :type 'string)
 
 (defcustom pkg-mule-sumo-build-flags
-  "XEMACS=xemacs STAGING=../../../Sumo/mule-packages"
+  "MULE_INSTALLED_PACKAGES_ROOT=../../../Sumo/mule-packages"
   "*Args to pass to make when building the Mule Sumo."
   :group 'pkg-sumo
   :type 'string)

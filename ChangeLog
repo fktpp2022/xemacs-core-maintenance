@@ -1,3 +1,11 @@
+2003-02-05  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-build-version): Increment.
+	(pkg-std-packages): Add some new packages.
+	(pkg-std-sumo-build-flags): Update to reflect Ben's variable name
+	changes. 
+	(pkg-mule-sumo-build-flags): Ditto.
+
 2003-01-13  Ville Skyttä  <scop@xemacs.org>
 
 	* xre (announce_web_release): Remove redundant use of
