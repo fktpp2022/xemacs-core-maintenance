@@ -1,3 +1,10 @@
+2002-04-04  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo (TAR_BZIP): New.
+	(TAR_BZIP): New.
+	Use $SUMO_DATE in building Sumo tarballs and use those 2 new vars
+	to set user and group to root/root.
+
 2002-03-25  Steve Youngs  <youngs@xemacs.org>
 
 	* BuildSumo: Add liece, xslide, and latin-unity. 

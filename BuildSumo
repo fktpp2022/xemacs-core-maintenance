@@ -175,14 +175,17 @@ done
 
 # Build the tarballs
 cd $STAGING_ROOT
-tar czf xemacs-sumo-`date +%Y-%m-%d`.tar.gz ./xemacs-packages/
-tar cyf xemacs-sumo-`date +%Y-%m-%d`.tar.bz2 ./xemacs-packages/
-tar czf xemacs-mule-sumo-`date +%Y-%m-%d`.tar.gz ./mule-packages/
-tar cyf xemacs-mule-sumo-`date +%Y-%m-%d`.tar.bz2 ./mule-packages/
+TAR_GZIP="--create --owner=0 --group=0 --gzip --file"
+TAR_BZIP="--create --owner=0 --group=0 --bzip2 --file"
+SUMO_DATE=`date +%Y-%m-%d`
+
+tar $TAR_GZIP xemacs-sumo-$SUMO_DATE.tar.gz ./xemacs-packages/
+tar $TAR_BZIP xemacs-sumo-$SUMO_DATE.tar.bz2 ./xemacs-packages/
+tar $TAR_GZIP xemacs-mule-sumo-$SUMO_DATE.tar.gz ./mule-packages/
+tar $TAR_BZIP xemacs-mule-sumo-$SUMO_DATE.tar.bz2 ./mule-packages/
 
 # Tag the package tree.
 cd $LOCAL_CVS_PACKAGE_ROOT
-SUMO_DATE=`date +%Y-%m-%d`
 cvs tag sumo-${SUMO_DATE} 
 cvs tag -F sumo-current
 
