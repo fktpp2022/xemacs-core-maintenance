@@ -57,7 +57,7 @@ CHECKOUT_OPTS="-P"
 UPDATE_OPTS="-dAP"
 
 # Top level build targets.
-TOPLEVEL_TARGETS="autoloads bindist"
+TOPLEVEL_TARGETS="autoloads install"
 
 # Per-package build targets.
 PACKAGE_TARGETS="$TOPLEVEL_TARGETS"
@@ -129,14 +129,27 @@ cleanUp ()
 
 # -----------------------------------------------------------------------------
 
-# Show result of a build.
+# Show result of a build.  Return 0 if all looks ok, 1 otherwise.
 showResult ()
 {
-    if [ "$1" = "0" ]; then
-        echo "    Looks good."
+    RETVAL=$1
+    LOGFILE=$2
+
+    if [ "$RETVAL" = "0" ]; then
+        # Catch "** function-name called with n arguments, but accepts only m"
+        if grep -q ' but accepts only ' "$LOGFILE"; then
+            echo "    Warning: possible arg count error(s), see $LOGFILE"
+            RETVAL=1
+        else
+            echo "    Looks good."
+            RETVAL=0
+        fi
     else
-        echo "    Warning: possible error(s), see $2 for details."
+        echo "    Warning: possible error(s), see $LOGFILE"
+        RETVAL=1
     fi
+
+    return $RETVAL
 }
 
 # -----------------------------------------------------------------------------
@@ -174,8 +187,8 @@ for XEMACS in $XEMACSEN; do
     LOGFILE="$LOG_DIR/$DATE/build-all-$N.log"
     echo "  Building all packages from top level..."
     time buildAll $XEMACS > $LOGFILE 2>&1
+    showResult $? $LOGFILE
     RETVAL=$?
-    showResult $RETVAL $LOGFILE
     if [ "$RETVAL" = "0" -a -z "$KEEP_SUCCESSFUL_LOGS" ]; then
         rm -f $LOGFILE
     else
@@ -190,8 +203,8 @@ for XEMACS in $XEMACSEN; do
         echo "  Building package mule-packages/$PACKAGE..."
         cd "mule-packages/$PACKAGE"
         time buildOne $XEMACS "mule-packages/$PACKAGE" > $LOGFILE 2>&1
+        showResult $? $LOGFILE
         RETVAL=$?
-        showResult $RETVAL $LOGFILE
         cleanUp 1 ".."
         cd ../..
         if [ "$RETVAL" = "0" -a -z "$KEEP_SUCCESSFUL_LOGS" ]; then
@@ -208,8 +221,8 @@ for XEMACS in $XEMACSEN; do
         echo "  Building package xemacs-packages/$PACKAGE"
         cd "xemacs-packages/$PACKAGE"
         time buildOne $XEMACS "xemacs-packages/$PACKAGE" > $LOGFILE 2>&1
+        showResult $? $LOGFILE
         RETVAL=$?
-        showResult $RETVAL $LOGFILE
         cleanUp 1 ".."
         cd ../..
         if [ "$RETVAL" = "0" -a -z "$KEEP_SUCCESSFUL_LOGS" ]; then
