@@ -3,19 +3,19 @@
 (package-get-update-base-entry (quote
 (xwem
   (standards-version 1.1
-   version "1.07"
+   version "1.08"
    author-version "0.1"
-   date "2004-03-23"
-   build-date "2004-03-23"
+   date "2004-03-29"
+   build-date "2004-03-29"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "X Emacs Window Manager."
-   filename "xwem-1.07-pkg.tar.gz"
-   md5sum "43cd52fb4e9e377199e560ae8041e743"
-   size 418251
+   filename "xwem-1.08-pkg.tar.gz"
+   md5sum "6d80420303ef03149f9f367d81dc9bc8"
+   size 424875
    provides (xwem-clients xwem-compat xwem-events xwem-faces
 	     xwem-focus xwem-frame xwem-help xwem-icons
 	     xwem-interactive xwem-keyboard xwem-keydefs
@@ -57,19 +57,19 @@
 (package-get-update-base-entry (quote
 (xlib
   (standards-version 1.1
-   version "1.07"
+   version "1.08"
    author-version "0.1"
-   date "2004-03-25"
-   build-date "2004-03-25"
+   date "2004-03-29"
+   build-date "2004-03-29"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs interface to X server."
-   filename "xlib-1.07-pkg.tar.gz"
-   md5sum "a25674dcdd4f6e0363b80f0580f61ec0"
-   size 335860
+   filename "xlib-1.08-pkg.tar.gz"
+   md5sum "358b215923b63b12c52e44c314695b09"
+   size 337259
    provides (xlib-const xlib-math xlib-xc xlib-xr xlib-xwin xlib-xlib xlib-img xlib-xpm xlib-tray xlib-hello)
    requires (xlib)
    type regular
@@ -607,19 +607,19 @@
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "1.85"
+   version "1.86"
    author-version "No-Upstream-Ver"
-   date "2004-02-16"
-   build-date "2004-02-16"
+   date "2004-03-29"
+   build-date "2004-03-29"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-1.85-pkg.tar.gz"
-   md5sum "17c3b1b5b0394c1bd30454bc81296d76"
-   size 480055
+   filename "xemacs-base-1.86-pkg.tar.gz"
+   md5sum "ab5151789560a085f901dea51f22fbfd"
+   size 480008
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
