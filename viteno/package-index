@@ -950,19 +950,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (dictionary
   (standards-version 1.1
-   version "1.14"
+   version "1.15"
    author-version "1.8"
-   date "2004-10-01"
-   build-date "2004-10-01"
+   date "2004-10-04"
+   build-date "2004-10-04"
    maintainer "Torsten Hilbrich <dictionary@myrkr.in-berlin.de>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Interface to RFC2229 dictionary servers."
-   filename "dictionary-1.14-pkg.tar.gz"
-   md5sum "f73b724979dd78459e3a715526bfc9f5"
-   size 39978
+   filename "dictionary-1.15-pkg.tar.gz"
+   md5sum "e446c7f4825ce8e0fd1bc974b17111a5"
+   size 40098
    provides (dictionary connection link)
    requires (xemacs-base)
    type regular
@@ -2710,19 +2710,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (efs
   (standards-version 1.0
-   version "1.32"
-   author-version "1.22"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   version "1.33"
+   author-version "1.23"
+   date "2004-10-04"
+   build-date "2004-10-04"
    maintainer "Mike Sperber <sperber@informatik.uni-tuebingen.de>"
    distribution stable
    priority medium
    category "standard"
    dump nil
    description "Treat files on remote systems the same as local files."
-   filename "efs-1.32-pkg.tar.gz"
-   md5sum "6123c11bc7a9c993429e9976f7bf42c4"
-   size 375800
+   filename "efs-1.33-pkg.tar.gz"
+   md5sum "d0e7badb65439e1ac144aa4588be4db1"
+   size 375842
    provides (efs)
    requires (xemacs-base dired)
    type regular
@@ -2732,19 +2732,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (dired
   (standards-version 1.0
-   version "1.15"
-   author-version "7.11"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   version "1.16"
+   author-version "7.12"
+   date "2004-10-04"
+   build-date "2004-10-04"
    maintainer "Mike Sperber <sperber@informatik.uni-tuebingen.de>"
    distribution stable
    priority medium
    category "standard"
    dump nil
    description "Manage file systems."
-   filename "dired-1.15-pkg.tar.gz"
-   md5sum "3bd864d76ba88c2a8a42772222a2743f"
-   size 198282
+   filename "dired-1.16-pkg.tar.gz"
+   md5sum "200ea30795e447f2af1205aa59f1aa92"
+   size 198496
    provides (diff dired)
    requires (xemacs-base prog-modes)
    type regular
