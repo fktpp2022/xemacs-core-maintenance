@@ -1,0 +1,90 @@
+: #-*- Perl -*-
+
+### cvs-commit --- front end to `cvs commit'
+
+## Copyright (C) 2001, 2002, 2004 Ben Wing.
+
+## Author: Ben Wing <ben@xemacs.org>
+## Maintainer: Ben Wing <ben@xemacs.org>
+## Current Version: $Revision$
+
+## This file is part of XEmacs.
+
+## XEmacs is free software; you can redistribute it and/or modify it
+## under the terms of the GNU General Public License as published by
+## the Free Software Foundation; either version 2, or (at your option)
+## any later version.
+
+## XEmacs is distributed in the hope that it will be useful, but
+## WITHOUT ANY WARRANTY; without even the implied warranty of
+## MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+## General Public License for more details.
+
+## You should have received a copy of the GNU General Public License
+## along with XEmacs; see the file COPYING.  If not, write to the Free
+## Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+## 02111-1307, USA.
+
+eval 'exec perl -w -S $0 ${1+"$@"}' # Portability kludge
+    if 0;
+
+use strict;
+use Cwd;
+use File::Basename;
+use Getopt::Long;
+
+my ($myName, $myPath) = fileparse ($0);
+
+my $usage="
+Usage: $myName ...
+
+Front end to \`crw commit'.
+
+Works around the buggy CVS server we have that will not process top-level
+files in some circumstances.
+
+If no files are specified, runs the commit command twice, the second time
+forcibly picking up the top-level files omitted the first time, due to a
+nasty CVS bug.
+
+NOTE: There may still be problems when you explicitly specify files both on
+the top level and down below; this isn't handled right yet.
+";
+
+my $debug = defined $ENV{VERBOSE} || defined $ENV{DEBUG};
+
+my @SAVE_ARGV = @ARGV;
+my %options;
+
+# Extract out all commit options so that we can reliably get
+# the actual files to `cvs commit'.
+
+$Getopt::Long::ignorecase = 0;
+&GetOptions (\%options,
+	     'F=s', 'f', 'l', 'm=s', 'n', 'R', 'r=s',
+	     'help',
+	      );
+
+die $usage if $options{"help"};
+
+# print "ARGV: @ARGV\n";
+# print "SAVE_ARGV: @SAVE_ARGV\n";
+# print "OPTIONS: @OPTIONS\n";
+
+select(STDOUT); $| = 1;
+
+if (@ARGV)
+  {
+    system 'crw', 'commit', @SAVE_ARGV;
+  }
+else
+  {
+    chomp (my @fuckyou = `cvs-mods --no-recurse`);
+    system 'crw', 'commit', @SAVE_ARGV;
+    if (@fuckyou)
+      {
+	print "Now forcibly handling files that this fucked-up CVS won't do itself.\n";
+	system 'crw', 'commit', @SAVE_ARGV, @fuckyou;
+      }
+  }
+

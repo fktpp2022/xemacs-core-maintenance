@@ -1,0 +1,321 @@
+: #-*- Perl -*-
+
+### runcc --- filter out compiler warning messages and output at end
+
+## Copyright (C) 2001, 2002, 2003, 2004 Ben Wing.
+
+## Author: Ben Wing <ben@xemacs.org>
+## Maintainer: Ben Wing <ben@xemacs.org>
+## Current Version: 1.0, June 24, 2001
+
+## This file is part of XEmacs.
+
+## XEmacs is free software; you can redistribute it and/or modify it
+## under the terms of the GNU General Public License as published by
+## the Free Software Foundation; either version 2, or (at your option)
+## any later version.
+
+## XEmacs is distributed in the hope that it will be useful, but
+## WITHOUT ANY WARRANTY; without even the implied warranty of
+## MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+## General Public License for more details.
+
+## You should have received a copy of the GNU General Public License
+## along with XEmacs; see the file COPYING.  If not, write to the Free
+## Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+## 02111-1307, USA.
+
+eval 'exec perl -w -S $0 ${1+"$@"}'
+    if 0;
+
+use strict;
+use File::Basename;
+use Getopt::Long;
+
+my ($myName, $myPath) = fileparse ($0);
+
+my $usage="
+Usage: $myName [--filter] [--append] [--output FILE] [--note-warnings] [--help] [args ...]
+
+Run the command specified as arguments.  Optionally filter out normal
+output, or note any warnings at end.
+
+If --filter is given, expected output is filtered or converted into
+nicer-looking output (e.g. \"Linking...\" in place of a link line).
+Unexpected output (e.g. warnings and errors) remains.
+
+--output is useful in conjunction with --filter, and saves the normal
+output in FILE.  Output overwrites FILE unless --append is given.
+
+If --note-warnings is given, the program attempts to extract warnings
+out of the output, and displays them separately at the end.  This is
+the logical inverse, so to speak, of --filter.  It's also inherently
+more dangerous; --filter should generally be used instead and this
+option may in fact disappear at some point.
+
+Edit the source code of this file to change the regexps used for
+filtering or warning extraction.
+";
+
+######################################################################
+#                Regexps controlling program operation               #
+######################################################################
+
+# hash table of regexps matching output to be converted into a nicer
+# format: takes precedence over filtering regexps below
+
+my %filter_replace =
+  ("^checking whether ln -s works\\.\\.\\." => "Configuring...\n",
+   "^gcc .* -o [tx]emacs " => "Linking...\n",
+   "^\\./[tx]emacs -nd -no-packages -batch -l .*/loadup.el dump" => "Dumping...\n",
+   "^\\./[tx]emacs -nd -no-packages -batch -l .*/update-elc.el" =>
+   "Updating elcs before dumping...\n",
+   "^Updating autoloads for directory .*" => "Updating autoloads...\n",
+   "^Recompiling updated \\.els in directory tree `.*'..." =>
+   "Updating elcs after dumping...\n",
+   "^(XEmacs: (fatal error: )?)?Static heap size adjusted, don't panic!  I will restart the `make'"
+   => "Adjusting static heap...\n",
+   "^cd .*/man && make -k info\$" => "Building info files...\n",
+  );
+
+# regexps matching "normal output" to be filtered with --filter
+
+my @filter =
+  ("^ *\$", "^gcc ", "^g\\+\\+ ", "^ *Loading ", "^ *Requiring", "^checking ",
+   "^ +Setting ", "^ +Compiling in", "^ +Using ", "^Processing ",
+   "^ +Defining ", "^ +Prepending ", "^ +Appending ",
+   "^ +xemacs will be linked with ", "^rm -f ", "^Compiling ", "^[Dd]one\$",
+   "^Making symbolic link to ", "^lwlib/config.h is unchanged\$",
+   "^make[[](1|2)]: (Entering|Leaving) directory ",
+   "^creating ", "^No autoloads found in ", "^Wrote ",
+   "^cd ./(.*) && make -k all\$",
+   # possibly dangerous?  Filter out config assignment outputs
+   "^[A-Za-z_]+ = '.*'\$",
+   # misc lines to handle one by one
+   # IMPORTANT: Make sure every regexp is anchored at beginning of line!
+   # That makes it much less likely you will filter a legitimate problem.
+   # Also make your regexps as specific as possible.
+   "^Running configure with options",
+   "^You appear to be using GCC version 3 or above",
+   "^Compilation Environment and Installation Defaults:",
+   "^ *Compiler version:",
+   "^ *- GCC specs file:",
+   "^ *- Compiler command:",
+   "^ *Compiler version for lib-src:",
+   "^ *- Compiler command for lib-src:",
+   "^ *libc version:",
+   "^for d in lib-src ",
+   "^for f in gnudoit gnuattach rcs-checkin ",
+   'if test ! -r \$f; then ln -s .*/lib-src/\$f \$f;',
+   'if test ! -f ../lib-src/DOC ; then',
+   '^[ \t]+; fi$',
+   "^ +core temacs.exe sheap-adjust.h",
+   "^ *temacs puremacs quantmacs covmacs",
+   "^ *sheap-adjust.h dump-id.c ./NEEDTODUMP SATISFIED",
+   "^ *../lib-src/\\*.po ../lib-src/\\*.mo",
+   "^ */[^ ]+/auto-autoloads.el\\* /[^ ]+/custom-load.el\\*",
+   "^ *GNUmakefile Makefile Makefile.in TAGS xemacs",
+   "^ *xemacs.def xemacs.def.in",
+   "^Extracting information from the machine- and system-dependent headers...",
+   "^X11 compilation variables:",
+   "^ +Using X11\\.", "^ +- Using raw Xlib to provide XIM support",
+   "^ +No module support\\.",
+   "^XEmacs .* configured for .*",
+   "^ +(Source code location|Installation prefix|Additional header files|Additional libraries|Operating system description file|Machine description file|Compiler|Relocating allocator for buffers|GNU version of malloc):",
+   "^(Compilation / Installation|Window System):\$",
+   "^ +- (X Windows (headers|libraries) location|Athena headers location|Athena library to link):",
+   "^ +-  Drag'n'Drop prototype:",
+   "^ +Inhibiting IPv6 canonicalization at startup",
+   "^ +- Handling WM_COMMAND properly\\.\$",
+   "^(TTY|Images|Sound|Databases|Internationalization|Mail|Other Features):\$",
+   "^ +- Using PostgreSQL",
+   "^ +- User chose not to use GNU allocators",
+   # be very careful suppressing lines that explicitly say "warning" or "error"
+   "^ +WARNING: -+\$",
+   "^ +WARNING: Compiling in support for runtime error checking.\$",
+   "^ +WARNING: XEmacs will run noticeably more slowly as a result.\$",
+   "^ +WARNING: Error checking is on by default for XEmacs beta releases.\$",
+   "^ +WARNING: This tends to trigger compiler bugs, especially when\$",
+   "^ +WARNING: combined with MULE and ERROR_CHECKING.  Crashes have\$",
+   "^ +WARNING: been seen with various versions of GCC.*\$",
+   "^ +WARNING: .*with Visual C\\+\\+ as well.*\$",
+   "^ +WARNING: More recent versions may be safer, or not.\$",
+   "^ +WARNING: Use of the union type may cause crashes due to compiler bugs.\$",
+   "^ +WARNING: Compiling without XPM image support.\$",
+   "^ +WARNING: You should strongly consider installing XPM.\$",
+   "^ +WARNING: Otherwise toolbars and other graphics will look suboptimal.\$",
+   "^ +WARNING: Compiling without PNG image support.\$",
+   "^ +WARNING: You should strongly consider installing the PNG libraries.\$",
+   "^ +WARNING: Otherwise certain images and glyphs may not display.\$",
+   "^ +WARNING: \\(a copy may be found in ftp://ftp.xemacs.org/pub/xemacs/aux\\)\$",
+   "^configure: warning: Cannot currently build modules under Cygwin.\$",
+   "^Producing `.*' from `.*'\\.\$",
+   "^Resetting `.*'\\.\$",
+   "^Using (module)?-load-path",
+   "^found (bss|data)", "^writing .* header",
+   "^(padding|dumping) (\\.data|\\.bss|following)",
+   "^copying executable", "^writing rest of file",
+   "^-DINHIBIT_STRING_HEADER .*?/src/regex\\.c\$",
+   "^getopt.o getopt1.o  regex.o",
+   "^ar cq liblw.a lwlib.o lwlib-utils.o",
+   "^mv EmacsShell-sub.o ",
+   "^windres --include-dir ",
+   "^Spawning make-docfile ...",
+   "^[ \t]+abbrev.c alloc.c ",
+   "^Using (module-)?load-path ",
+   "^Finding pointers to doc strings",
+   "^Dumping under the name xemacs",
+   "^found (bss|data)", "^writing .* header",
+   "^(padding|dumping) (\\.data|\\.bss|following)",
+   "^copying executable", "^writing rest of file",
+   "^\\.data and \\.bss reversed",
+   "^new data size is [0-9a-f]+, >= [0-9a-f]+\$", # a normal message!
+   "^warning: new data size is < approx", # #### should we fix the problem?
+   "^Testing for Lisp shadows ",
+   "^Building finder database ",
+   "^Removing old or spurious .elcs in directory tree `.*'",
+   "^\\(No files need saving\\)",
+   "^\\(No changes need to be written\\)",
+   "^ *\\./[tx]emacs -nd -no-packages -batch -l .*/make-docfile.el",
+   "^ *\\./[tx]emacs -no-packages -batch -no-autoloads -l update-elc-2.el",
+   "^ *\\./[tx]emacs -no-packages -batch -eval '\\(setq finder-compile-keywords-quiet t\\)'",
+   "^[ \t]+-l finder -f finder-compile-keywords",
+   "^[ \t]+-o ../lib-src/DOC",
+   "^[ \t]+-l update-elc-2.el -f batch-update-elc-2 lisp",
+   "^\\.\\./lib-src/make-dump-id\$",
+#   "^\\.\\./\\.\\./lib-src/ellcc ",
+   "^eldap.o eldap_i.o ../../src/xemacs-import.a ",
+   "^ellcc driver version .* for EMODULES version .*",
+   "^ELLMAKEDOC=.* \\.\\./\\.\\./lib-src/ellcc ",
+   "^--mod-name=",
+   "^--mod-title=",
+   "^dlltool -D",
+   "^.*/src/xemacs -no-packages -batch \\\\\$",
+   "^Static heap usage:",
+   "^make\\[1]: \\[xemacs\\] Error 1 \\(ignored\\)\$",
+   "^Generating custom-load.el",
+   "^Generating autoloads for",
+   "^Computing custom-loads for",
+   "^No custom-loads for",
+   "^make\\[1]: Nothing to be done for `.*'",
+   "^DOC file is up to date",
+   "^touch NEEDTODUMP\$",
+   "^Saving file .*/auto-autoloads.el...\$",
+   "^Info: resolving .* by linking to .*",
+  );
+
+# regexps matching warnings to be ignored by --note-warnings:
+# Normally, all lines with the string "warning" in them are considered
+# to be warnings
+
+my @suppress_warnings =
+  ("/usr/(local/)?include/.*: warning: declaration of `.*' shadows global declaration",
+   "new data size is < approx",
+   "Compiling in support for runtime error checking",
+  );
+
+# regexps matching errors to be ignored by --note-warnings:
+# Normally, all lines with the string "error" in them are considered
+# to be errors
+
+my @suppress_errors =
+  ("checking for perror",
+   "checking for strerror",
+   "Compiling in support for runtime error checking",
+  );
+
+######################################################################
+#                         Main part of program                       #
+######################################################################
+
+# ------------------ process command-line options ------------------
+
+my %options;
+
+$Getopt::Long::ignorecase = 0;
+&GetOptions (
+	     \%options,
+	     'filter',
+	     'append',
+	     'note-warnings',
+	     'output=s',
+	     'help',
+	    );
+
+die $usage if $options{"help"};
+
+# ------------------ open full output file ------------------
+
+if ($options{"output"}) {
+  my $outfile = $options{"output"};
+  open OUTPUT, ($options{"append"} ? ">>$outfile" : ">$outfile") or
+    die "Can't open $outfile for output: $!\n";
+}
+
+# ------------------ spawn the program ------------------
+
+# this construct forks a subprocess, with the parent reading the
+# child's output and the child executing the code within braces.
+
+if (!open (PROG, "-|"))
+  {
+    open STDERR, ">&STDOUT";
+    die "Can't exec @_: $!\n" if system (@ARGV) < 0;
+    exit 0;
+  }
+
+# ------------------ process its output ------------------
+
+select(STDOUT); $| = 1;
+
+my @warnings = ();
+my @errors = ();
+
+while (<PROG>) {
+  my $line = $_;
+  my @replace;
+  if ($options{"output"}) {
+    print OUTPUT $line;
+  }
+
+  if ($options{"filter"}) {
+    @replace = grep ($line =~m!$_!, keys %filter_replace);
+    if (@replace) {
+      print $filter_replace{$replace[0]};
+    } elsif (!grep ($line =~ m!$_!, @filter)) {
+      print $line;
+    }
+  } else {
+    print;
+    chomp;
+  }
+
+  if ($options{"note-warnings"}) {
+    $line = $_;
+    if (/warning/i) {
+      if (!grep ($line =~ m!$_!, @suppress_warnings)) {
+	push @warnings, $line;
+      }
+    }
+    if (/error/i) {
+      push @errors, $_;
+    }
+  }
+}
+
+# ------------------ note any warnings/errors ------------------
+
+if ($options{"note-warnings"}) {
+  print "\n";
+
+  if (@warnings) {
+    print "\nThe following warnings were issued:\n\n";
+    print (join "\n", @warnings);
+    print "\n\n";
+  }
+  if (@errors) {
+    print "\nThe following errors were issued:\n\n";
+    print (join "\n", @errors);
+    print "\n\n";
+  }
+}

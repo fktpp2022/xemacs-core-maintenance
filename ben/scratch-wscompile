@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# Reconfigure and build $1/ from scratch
+
+. config-inc
+
+dir=`generate-build-values $@`
+makeopts=`generate-build-values --mflags $@` 
+echo "Building in $conf_outtop/$dir"
+(cd $conf_outtop/$dir && test -f Makefile && make extraclean)
+wsconfig $@
+cd $conf_outtop/$dir
+if make $makeopts MAKE="make $makeopts"; then
+echo "SUCCESS:"
+echo "SUCCESS: Done building in $conf_outtop/$dir"
+echo "SUCCESS:"
+else
+echo "FAILURE:"
+echo "FAILURE: Done building in $conf_outtop/$dir"
+echo "FAILURE:"
+fi

@@ -1,0 +1,31 @@
+#!/bin/bash
+
+# Configure a workspace
+
+. config-inc
+
+cd $conf_outtop
+srcdir=$conf_wstop/$1
+blddir=`generate-build-values $@`
+opts="`generate-build-values --opts $@`"
+cflags="`generate-build-values --cflags $@`"
+
+[ -d ./$blddir ] || mkdir $blddir
+
+cd $blddir
+#### #### with-modules=no is temporary!
+echo Running configure with options --verbose --extra-verbose \
+  --with-modules=no \
+  --srcdir=$srcdir --quick-build \
+  --site-includes="'$conf_site_includes'" \
+  --site-libraries="'$conf_site_libraries'" \
+  --cflags="'$cflags'" $opts \
+  --package-path="$conf_package_path"
+
+$srcdir/configure --verbose --extra-verbose \
+  --with-modules=no \
+  --srcdir=$srcdir --quick-build \
+  --site-includes="$conf_site_includes" \
+  --site-libraries="$conf_site_libraries" \
+  --package-path="$conf_package_path" \
+  --cflags="$cflags" $opts

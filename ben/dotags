@@ -1,0 +1,22 @@
+#!/bin/sh
+
+# First do the C flags.
+rm TAGS
+/xemacs/working/lib-src/etags -a -r "/[ \t]*DEF\(VAR\|INE\)_[A-Z_]+[ \t]*([ \t]*\"\([^\"]+\)\"/\2/" src/*.c lwlib/*.c lib-src/*.c -l c src/config.h.in
+/xemacs/working/lib-src/etags -a -r "/[ \t]*DEF\(VAR\|INE\)_[A-Z_]+[ \t]*([ \t]*\"\([^\"]+\)\"/\2/" -m '/DECLARE_INLINE_HEADER[ \t\n]*([^(]*?\([A-Za-z0-9_]+\)[ \t\n]*(/\1/' src/*.h src/s/*.h src/m/*.h lwlib/*.h lib-src/*.h
+# #### The following regexp is more correct when handling inline headers,
+# #### but it's not handled correctly!  In particular, the *? is treated as
+# #### *.  Bad bad bad.
+# /xemacs/mule/lib-src/etags -a -r "/[ \t]*DEF\(VAR\|INE\)_[A-Z_]+[ \t]*([ \t]*\"\([^\"]+\)\"/\2/" -m '/DECLARE_INLINE_HEADER[ \t\n]*(\(.\|\n\)*?\([A-Za-z0-9_]+\)[ \t\n]*(/\2/' src/*.h lwlib/*.h lib-src/*.h
+# -r '/^[A-Za-z0-9_]+ (.*)$/' -r '/^[A-Za-z0-9_]+ (.*,$/'
+
+# Then do the Lisp flags.
+# There may be lots of subdirectories (particularly for GNU Emacs, where the packages are in the core).
+
+files=""
+
+for x in `find lisp -name CVS -prune -o -name backup.orig -o -name backup -o -type d -print` ; do
+  files="$files $x/*.el"
+done
+echo "Generated Lisp directories: $files"
+/xemacs/working/lib-src/etags -a -l none -r "/^(def\(var\|un\|alias\|const\|macro\|subst\|struct\|face\|group\|custom\|ine-\(function\|compiler-macro\|[a-z-]+alias\)\)[ \t]+'?\([^ \t]+\)/\3/" $files

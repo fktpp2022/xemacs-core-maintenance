@@ -1,0 +1,285 @@
+: #-*- Perl -*-
+
+### cvs-update --- front end to `cvs update'
+
+## Copyright (C) 2001, 2002, 2003, 2004 Ben Wing.
+
+## Author: Ben Wing <ben@xemacs.org>
+## Based on: Earlier version by Martin Buchholz <martin@xemacs.org>
+## Maintainer: Ben Wing <ben@xemacs.org>
+
+## This file is part of XEmacs.
+
+## XEmacs is free software; you can redistribute it and/or modify it
+## under the terms of the GNU General Public License as published by
+## the Free Software Foundation; either version 2, or (at your option)
+## any later version.
+
+## XEmacs is distributed in the hope that it will be useful, but
+## WITHOUT ANY WARRANTY; without even the implied warranty of
+## MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+## General Public License for more details.
+
+## You should have received a copy of the GNU General Public License
+## along with XEmacs; see the file COPYING.  If not, write to the Free
+## Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+## 02111-1307, USA.
+
+eval 'exec perl -w -S $0 ${1+"$@"}'
+    if 0;
+
+use strict;
+use File::stat;
+
+(my $myName = $0) =~ s@.*/@@; my $usage="
+Usage: $myName [--help] [--cvs-command COMMAND] [CVS-UPDATE-ARGS ...]
+
+Front end to \`cvs update'.
+
+Does the following in addition to a simple \`cvs update':
+
+-- if the tree was checked out R/W using \`checkout -w', keep it that way.
+-- if configure or configure.in are checked out, rerun autoconf (and
+   lib-src/config.values.sh).
+-- when updating ChangeLogs, automatically resolve conflicts.
+-- output a summary of the update results at the end.  Lists (in the
+   following order, with the most important info last) the files that were
+   locally modified, updated, added, deleted, merged without conflicts,
+   and merged with conflicts, followed by any additional CVS warnings.
+-- \`--cvs-command' specifies the command to use in place of just \"cvs\".
+";
+
+my %options;
+my $debug;
+
+while (@ARGV) {
+  if ($ARGV[0] eq "--help") { $options{"help"} = "t"; shift; }
+  elsif ($ARGV[0] eq "--cvs-command") {$options{"cvs-command"} = $ARGV[1];
+				       shift; shift; }
+  elsif ($ARGV[0] eq "--debug") { $debug = 1; shift; }
+  else { last; }
+}
+
+die $usage if $options{"help"};
+$options{"cvs-command"} = "cvs" unless $options{"cvs-command"};
+
+$debug = $debug || defined $ENV{VERBOSE} || defined $ENV{DEBUG};
+
+die "Not a CVS directory tree.\n" unless -d "CVS";
+
+# Check the read/writeness of the first plain file in the current directory.
+opendir (DOT, ".") or die "opendir: $!";
+my $rw;
+while (my $file = readdir (DOT)) {
+  if (-f $file) {
+    $rw = -w $file ? "-w" : "-r";
+    print "Using r/w flag $rw\n" if $debug;
+    last;
+  }
+}
+$rw = "-w" if !defined $rw;
+
+# this construct forks a subprocess, with the parent reading the
+# child's output and the child executing the code within braces.
+
+if (!open (CVS, "-|"))
+  {
+    open STDERR, ">&STDOUT";
+    my $command = $options{"cvs-command"};
+    print "Executing $command $rw -q update @ARGV\n" if $debug;
+    exec $command, $rw, '-q', 'update', @ARGV;
+  }
+
+my @conflicts = ();
+my @added = ();
+my @deleted = ();
+my @merged = ();
+my @warnings = ();
+my @updated = ();
+my @locally_modified = ();
+my $print = grep (/^-p$/, @ARGV);
+my $current_merge;
+
+sub UpdateMergedFile
+  {
+    my $i;
+    for ($i = $#merged; $i >= 0; $i--)
+      {
+	my $m = $merged[$i];
+	if (substr ($_[0], -length ($m)) eq $m)
+	  {
+	    $merged[$i] = $_[0];
+	    return;
+	  }
+      }
+  }
+
+while (<CVS>)
+  {
+    print;
+    chomp;
+    if (/^cvs server: warning: (.*) is not \(any longer\) pertinent$/)
+      {
+	push @deleted, $1;
+      }
+    elsif (/^cvs server: conflicts found in .*$/)
+      {
+      }
+    elsif (/^(cvs .*)$/)
+      {
+	# such as:
+	# cvs server: conflict: removed ... was modified by second party
+	# cvs [update aborted]: cannot rename file ... to ...: ...
+	push @warnings, $1;
+      }
+    if (/^Merging differences between .* and .* into (.*)$/)
+      {
+	# We don't know the full path so remember the file for later, when
+	# we see the M line.
+	$current_merge = $1;
+      }
+    if (/^(.*) already contains the differences between .* and .*$/)
+      {
+	push @merged, $1;
+	$current_merge = 0;
+      }
+    next if ($print);
+    if (/^A (.*)$/)
+      {
+	push @added, $1;
+      }
+    my ($code, $file) = split(' ');
+    next unless defined ($code) and grep ($code eq $_, qw(U P M C));
+    next unless defined ($file) and -r $file;
+    my ($dirname, $basename) = &ParsePath ($file);
+
+    if ($basename eq 'ChangeLog' && $code eq 'C')
+      {
+	print "Automatically resolving conflict in $file\n";
+	my $contents = &FileContents ($file);
+	# Resolve conflicts in the obvious way...
+	if ($contents =~
+	    s/^<{7} \S+\n((?:.*\n)*?)={7}\n((?:.*\n)*?)>{7} \S+\n/$1$2/mg)
+	  {
+	    open (FILE, "> $file") or die "$file: $!\n";
+	    # the following was `sleep 1', but i still occasionally saw
+	    # spurious "cvs server: file `lisp/ChangeLog' had a conflict and
+	    # has not been modified" errors
+	    sleep 2; # CVS will get confused if we resolve the conflict too `quickly'.
+	    print FILE $contents or die  "$file: $!\n";
+	    close FILE or die "$file: $!\n";
+	    push @merged, $file;
+	    $current_merge = 0;
+	    next;
+	  }
+	else
+	  {
+	    print "WARNING: Unexpected resolution error in $file\n";
+	  }
+      }
+
+    if ($code eq 'M')
+      {
+	if ($current_merge)
+	  {
+	    if ($current_merge eq $basename)
+	      {
+		push @merged, $file;
+	      }
+	    else
+	      {
+		print "WARNING: Unexpected output after merge message for file $current_merge\n";
+	      }
+	    
+	    $current_merge = 0;
+	  }
+	else
+	  {
+	    push @locally_modified, $file;
+	  }
+      }
+	
+    if ($code eq 'C')
+      {
+	push @conflicts, $file;
+	$current_merge = 0;
+      }
+
+    if ($code eq 'P' || $code eq 'U')
+      {
+	if ($current_merge)
+	  {
+	    print "WARNING: Unexpected output after merge message for file $current_merge\n";
+	    push @merged, $file;
+	    $current_merge = 0;
+	  }
+	push @updated, $file;
+      }
+
+    if ($rw eq '-w' && ($basename eq 'configure' ||
+			$basename eq 'configure.in'))
+      {
+	print "Automatically rerunning autoconf and config.values.sh\n";
+	system "set +x; cd $dirname && autoconf && sh -c lib-src/config.values.sh";
+      }
+  }
+
+print "\n";
+
+if (@locally_modified) {
+  print "\nThe following files have been locally modified:\n\n  ";
+  print (join "\n  ", @locally_modified);
+  print "\n\n";
+}
+
+if (@updated) {
+  print "\nThe following files were updated:\n\n  ";
+  print (join "\n  ", @updated);
+  print "\n\n";
+}
+
+if (@added) {
+  print "\nThe following files were added:\n\n  ";
+  print (join "\n  ", @added);
+  print "\n\n";
+}
+
+if (@deleted) {
+  print "\nThe following files were deleted:\n\n  ";
+  print (join "\n  ", @deleted);
+  print "\n\n";
+}
+
+if (@merged) {
+  print "\nThe following files were merged without conflicts:\n\n  ";
+  print (join "\n  ", @merged);
+  print "\n\n";
+}
+
+if (@conflicts) {
+  print "\nThe following files had merge conflicts:\n\n  ";
+  print (join "\n  ", @conflicts);
+  print "\n\n";
+}
+
+if (@warnings) {
+  print "\nThe following additional warnings were issued:\n\n";
+  print (join "\n", @warnings);
+  print "\n\n";
+}
+
+sub ParsePath {
+  my $pos = rindex ($_[0], "/");
+  return ($pos > 0 ? (substr ($_[0], 0, $pos), substr ($_[0], $pos+1)) :
+          $pos == -1 ? ('.', $_[0]) :
+          ("/", substr ($_[0], 1)));
+}
+
+sub FileContents {
+  local $/ = undef;
+  open (FILE, "< $_[0]") or die "$_[0]: $!";
+  my $retval = scalar <FILE>;
+  # must hack away CRLF junk.
+  $retval =~ s/\r\n/\n/g;
+  return $retval;
+}

@@ -1,0 +1,120 @@
+#!/bin/bash
+
+# This file gives specifics about the layout of the workspaces that
+# are to be compiled.  The file is included in each of the other scripts.
+
+# Parent of workspaces.  All workspaces are assumed to be subdirectories.
+conf_wstop=/xemacs
+
+# Parent of build output trees.  When a workspace is built, it is
+# built with the --srcdir option so that all output goes into a
+# parallel directory structure; this allows the workspace to be built
+# and tested with multiple different options simultaneously.  The
+# output trees are given long names under the specified parent,
+# consisting of the workspace name combined with the various options
+# used to build it.
+conf_outtop=${conf_wstop}/cygbuild
+
+# Name of file containing the full output of a workspace build.
+# Stored in the top level directory of the workspace build tree.
+conf_fullout=makeout-full.txt
+
+# Name of file containing the filtered output of a workspace build.
+# Stored in the top level directory of the workspace build tree.
+
+conf_filteredout=makeout-filtered.txt
+
+# (Note also that the full and filtered output of the most recent
+# build of a workspace is stored in $conf_outtop/WORKSPACE-full.txt
+# and $conf_outtop/WORKSPACE-filtered.txt.  This may not be the same
+# as the output stored in any particular build tree, in particular
+# when a single command is issued to build a workspace in two or more
+# configurations.  In this case, the file in a workspace build tree
+# pertains only to that particular build, but the file in $conf_outtop
+# named after the workspace will have the concatenation of all builds
+# on that workspace.)
+
+
+# Package path to be configured into the builds, using the
+# --package-path option to `configure'.
+conf_package_path="~/.xemacs::${conf_wstop}/site-packages:${conf_wstop}/xemacs-packages:${conf_wstop}/mule-packages"
+
+# Site includes to be configured into the builds, using the
+# --site-include option to `configure'.
+# conf_site_includes="/usr/local/include"
+conf_site_includes=""
+
+# Site libraries to be configured into the builds, using the
+# --site-libraries option to `configure'.
+# conf_site_libraries="/usr/local/lib"
+conf_site_libraries=""
+
+# Map from configuration name to its options
+
+# Eight different configurations total.  All combinations of (mule, union,
+# noerror) are represented because these seem the most likely cases where
+# both possibilities can lead to compile errors.  Usually pdump and cpp
+# will catch problems that aren't caught without them, but not so much the
+# other way around.
+
+# First configuration should catch as many errors as possible, so we can
+# test just with it and get pretty good results.  Second configuration
+# should be as different as possible with as much stuff as possible still
+# enabled, to catch most remaining errors.
+
+function config_options()
+{
+  if [ "$2" = "t" ] ; then
+    mule="mule nowin"
+  else
+    mule="mule"
+  fi
+
+  case $1 in
+    # The most basic build
+    b ) args="$mule" ;;
+    bp ) args="$mule pdump" ;;
+    # Maximal error catching, with KKCC
+    0 | 0p ) args="$mule union cpp pdump kkcc optimized" ;;
+    # Maximal error catching, sans union, which tends to screw things up
+    0a ) args="$mule cpp pdump kkcc optimized" ;;
+    # Maximal error catching, sans union and pdump (recent pdump crashes
+    # observed)
+    0b ) args="$mule cpp kkcc optimized" ;;
+    # Maximal difference with stuff still enabled
+    1 ) args="optimized noerror nodebug sysmalloc" ;;
+    1p ) args="optimized noerror nodebug sysmalloc pdump" ;;
+    1n ) args="noerror nodebug sysmalloc" ;;
+    # All window systems, Mule, turn off all graphical features
+    2 ) args="$mule nodebug nomenubars noscrollbars notoolbars nodialogs nowidgets nogif nojpeg nopng notiff noxface noxpm cpp" ;;
+    2p ) args="$mule nodebug nomenubars noscrollbars notoolbars nodialogs nowidgets nogif nojpeg nopng notiff noxface noxpm cpp pdump" ;;
+    # No window systems, no Mule, all graphical features
+    3 | 3p ) args="union pdump cpp noclash" ;;
+    # Build a nicely optimized one
+    4 | 4p ) args="$mule noerror optimized pdump" ;;
+    # Turn off half of the graphical features, some window systems
+    5 ) args="nox notty nomenubars notoolbars nowidgets nojpeg notiff noxpm" ;;
+    5p ) args="nox notty nomenubars notoolbars nowidgets nojpeg notiff noxpm pdump" ;;
+    # Turn off the other half, other window systems
+    6 | 6p ) args="$mule union noerror nodebug cpp pdump nowin noscrollbars nodialogs nogif nopng noxface" ;;
+    # Everything off
+    7 ) args="union noerror nodebug optimized nowin nox notty noclash nomenubars noscrollbars notoolbars nodialogs nowidgets nogif nojpeg nopng notiff noxface noxpm cpp" ;;
+    7p ) args="union noerror nodebug optimized nowin nox notty noclash nomenubars noscrollbars notoolbars nodialogs nowidgets nogif nojpeg nopng notiff noxface noxpm cpp pdump" ;;
+    * ) args="$1" ;;
+  esac
+
+  echo $args;
+}
+
+# The name of the default configuration, when no configuration is
+# specified to `build'
+conf_default_config=0
+
+# The configurations to be built when `all' is given.
+conf_all_steps="0 1 2 3 0a b 4 5 6 7"
+
+# All valid configuration names.
+conf_all_config_names="b bp 0 0p 0a 0b 1 1p 1n 2 2p 3 3p 4 4p 5 5p 6 6p 7 7p"
+
+# The most useful configurations for testing quickly.
+conf_some_steps="0 1 2 3"

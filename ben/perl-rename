@@ -1,0 +1,20 @@
+#!/usr/bin/perl -w
+
+# Usage is something like
+#   perl-rename 's/\.c$/-old.c/' *.c
+# or optionally using find:
+#   find . -name '*.c' -print0 | xargs -0 perl-rename 's/\.c$/-old.c/'
+# in general,
+#   perl-rename EXPR FILES ...
+# where EXPR is evaluated (with $_ set to the file) and should change it
+# to a new name.
+
+my $code = shift;
+
+# #### WARNING: Currently untested
+
+while ($_ = shift) {
+  my $old = $_;
+  eval $code;
+  rename $old, $_ unless $old eq $_;
+}

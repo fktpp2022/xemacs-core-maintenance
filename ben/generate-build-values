@@ -1,0 +1,115 @@
+#!/bin/bash
+
+# Generate various values used for building (the name of the output
+# directory, the options to be passed to configure, the flags to the C
+# compiler) given the workspace name and the specified configuration
+# characteristics.
+
+. config-inc
+
+if [ "$1" = "--opts" ]; then
+  doopts=t
+  shift
+elif [ "$1" = "--cflags" ]; then
+  docflags=t
+  shift
+elif [ "$1" = "--mflags" ]; then
+  domflags=t
+  shift
+fi
+
+dir=$1
+opts=
+cflags="-g"
+cpp=
+optimized=
+mflags=
+
+shift
+
+badoption=
+
+if [ "$1" = "--keep-going" ] || [ "$1" = "-k" ] ; then
+  mflags="-k"
+  shift
+fi
+
+while [ "$1" != "" ] && [ "$badoption" = "" ] ; do
+  if [ "$1" = "mule" ] ; then
+    opts="$opts --with-mule=yes"
+  elif [ "$1" = "cpp" ] ; then
+    # Database code includes incomplete prototypes with no args; this
+    # screws to all hell with C++
+    opts="$opts --compiler=gcc --xemacs-compiler=g++ --with-database=no"
+    cpp=t
+  elif [ "$1" = "union" ] ; then
+    opts="$opts --use-union-type=yes"
+  elif [ "$1" = "nodebug" ] ; then
+    opts="$opts --debug=no"
+  elif [ "$1" = "optimized" ] ; then
+    optimized=t
+  elif [ "$1" = "noerror" ] ; then
+    opts="$opts --error-checking=none"
+  elif [ "$1" = "pdump" ] ; then
+    opts="$opts --pdump=yes"
+  elif [ "$1" = "kkcc" ] ; then
+    opts="$opts --use-kkcc"
+  elif [ "$1" = "rel-alloc" ] ; then
+    opts="$opts --rel-alloc=yes"
+  elif [ "$1" = "nowin" ] ; then
+    opts="$opts --with-msw=no"
+  elif [ "$1" = "notty" ] ; then
+    opts="$opts --with-tty=no"
+  elif [ "$1" = "nox" ] ; then
+    opts="$opts --with-x=no"
+  elif [ "$1" = "noclash" ] ; then
+    opts="$opts --with-clash-detection=no"
+  elif [ "$1" = "sysmalloc" ] ; then
+    opts="$opts --with-system-malloc"
+  elif [ "$1" = "nomenubars" ] ; then
+    opts="$opts --with-menubars=no"
+  elif [ "$1" = "noscrollbars" ] ; then
+    opts="$opts --with-scrollbars=no"
+  elif [ "$1" = "notoolbars" ] ; then
+    opts="$opts --with-toolbars=no"
+  elif [ "$1" = "nodialogs" ] ; then
+    opts="$opts --with-dialogs=no"
+  elif [ "$1" = "nowidgets" ] ; then
+    opts="$opts --with-widgets=no"
+  elif [ "$1" = "nogif" ] ; then
+    opts="$opts --with-gif=no"
+  elif [ "$1" = "nojpeg" ] ; then
+    opts="$opts --with-jpeg=no"
+  elif [ "$1" = "nopng" ] ; then
+    opts="$opts --with-png=no"
+  elif [ "$1" = "notiff" ] ; then
+    opts="$opts --with-tiff=no"
+  elif [ "$1" = "noxface" ] ; then
+    opts="$opts --with-xface=no"
+  elif [ "$1" = "noxpm" ] ; then
+    opts="$opts --with-xpm=no"
+  else
+    badoption=t
+    echo "Unknown option: $1"
+  fi
+  if [ "$badoption" = "" ] ; then
+    dir="${dir}-$1"
+    shift
+  fi
+done
+
+if [ "$optimized" != "" ] ; then
+  cflags="$cflags -O3"
+fi
+
+if [ "$doopts" != "" ] ; then
+  echo $opts
+elif [ "$docflags" != "" ] ; then
+  echo $cflags
+elif [ "$domflags" != "" ] ; then
+  echo $mflags
+else
+  [ -d "$conf_outtop/$dir" ] || mkdir $conf_outtop/$dir
+  echo $dir
+fi
+
