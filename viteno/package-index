@@ -237,19 +237,19 @@
 (package-get-update-base-entry (quote
 (perl-modes
   (standards-version 1.1
-   version "1.06"
+   version "1.07"
    author-version "No-Upstream-Ver"
-   date "2004-08-13"
-   build-date "2004-08-13"
+   date "2005-02-10"
+   build-date "2005-02-10"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Perl support."
-   filename "perl-modes-1.06-pkg.tar.gz"
-   md5sum "75651f6590cef4d11217f5ea0edf41a4"
-   size 162251
+   filename "perl-modes-1.07-pkg.tar.gz"
+   md5sum "7771acd6a18576d006d19b2df098fbdf"
+   size 162570
    provides (cperl-mode perl-mode)
    requires (xemacs-base ispell ps-print edit-utils fsf-compat)
    type regular
@@ -712,19 +712,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.82"
+   version "1.83"
    author-version "No-Upstream-Ver"
-   date "2005-01-13"
-   build-date "2005-01-13"
+   date "2005-02-10"
+   build-date "2005-02-10"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.82-pkg.tar.gz"
-   md5sum "fbfd6227a09a517d83674686e5e64401"
-   size 396333
+   filename "text-modes-1.83-pkg.tar.gz"
+   md5sum "f0da5b1948ea00b6ceba79483f179ace"
+   size 395653
    provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
@@ -822,19 +822,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.21"
+   version "2.22"
    author-version "No-Upstream-Ver"
-   date "2005-02-03"
-   build-date "2005-02-03"
+   date "2005-02-10"
+   build-date "2005-02-10"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.21-pkg.tar.gz"
-   md5sum "7551248ab3cb6d4e5baad7f0864036be"
-   size 930131
+   filename "edit-utils-2.22-pkg.tar.gz"
+   md5sum "8b2efe1465636ed5ba1f77babc3f8d32"
+   size 930144
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack highline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
@@ -1768,19 +1768,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (auctex
   (standards-version 1.1
-   version "1.44"
+   version "1.45"
    author-version "11.54"
-   date "2005-01-19"
-   build-date "2005-01-19"
+   date "2005-02-10"
+   build-date "2005-02-10"
    maintainer "Uwe Brauer <oub@mat.ucm.es>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Basic TeX/LaTeX support."
-   filename "auctex-1.44-pkg.tar.gz"
-   md5sum "ae2dcc1fc35e11cef5c1c1f1512ce129"
-   size 711405
+   filename "auctex-1.45-pkg.tar.gz"
+   md5sum "821ead0edece5e3a9feaf2dde3c2bbed"
+   size 711011
    provides (auc-old auc-tex bib-cite font-latex latex multi-prompt tex-buf tex-info tex-jp tex-mik tex-site tex texmathp hilit-LaTeX tex-font tex-fptex)
    requires (xemacs-base)
    type regular
