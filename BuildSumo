@@ -14,7 +14,7 @@ mkdir $STAGING $MULE_STAGING
 
 for package in comm/bbdb comm/eudc comm/footnote comm/gnats comm/gnus \
 	comm/mailcrypt comm/mew comm/mh-e comm/net-utils comm/rmail \
-	comm/supercite comm/tm comm/vm comm/w3 comm/zenirc; do
+	comm/supercite comm/tm comm/vm comm/w3 comm/zenirc comm/eicq; do
 
 	(cd $package
 	 make XEMACS=$XEMACS STAGING=$STAGING install)
@@ -44,7 +44,7 @@ for package in oa/calc oa/calendar oa/edit-utils oa/forms oa/frame-icon \
 done
 
 for package in prog/ada prog/c-support prog/cc-mode prog/debug prog/ediff \
-	prog/emerge prog/idlwave prog/jde prog/pcl-cvs prog/prog-modes prog/scheme \
+	prog/emerge prog/idlwave prog/semantic prog/jde prog/pcl-cvs prog/prog-modes prog/scheme \
 	prog/sh-script prog/vc prog/vhdl; do
 
 	(cd $package
