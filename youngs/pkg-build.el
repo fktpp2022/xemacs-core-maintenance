@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2003-02-05 10:35:32 (steve)>
+;; Last-Modified: <2003-03-02 18:03:55 (nk)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -231,6 +231,13 @@ just in case something goes wrong."
   :group 'pkg-directory
   :type 'directory)
 
+(defcustom pkg-staging-directory 
+  (file-name-as-directory
+   (expand-file-name "staging" (getenv "HOME")))
+  "*This is the directory whereto make bindist puts its products."
+  :group 'pkg-directory
+  :type 'directory)
+
 (defcustom pkg-upload-directory 
   (file-name-as-directory
    (expand-file-name "upload" (getenv "HOME")))
@@ -410,9 +417,7 @@ Argument TYPE is a string of either \"standard\" or \"mule\"."
   "Upload compiled XEmacs packages to the FTP site.
 
 Argument PKGS is a list of filenames to upload."
-  (let* ((staging (file-name-as-directory
-		   (expand-file-name "../xemacs-packages"
-				     pkg-working-base-directory)))
+  (let* ((staging (file-name-as-directory pkg-staging-directory))
 	 (oldfilelist (directory-files pkg-upload-directory nil nil nil t)))
     (setq default-directory staging)
     (loop for each in '("package-index"
