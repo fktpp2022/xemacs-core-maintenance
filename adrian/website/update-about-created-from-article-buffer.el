@@ -39,4 +39,9 @@
       ;; Genpage keywords) without using region!
       (mark-whole-buffer)
       (search-forward-regexp "\n\n")
-      (indent-region-or-balanced-expression))))
+      ;; APA: indent-region-or-balanced-expression is new in 21.5,
+      ;; expand its definition for compatibility with 21.4.
+      ;; (indent-region-or-balanced-expression)
+      (if (region-active-p)
+          (indent-region (region-beginning) (region-end) nil)
+        (indent-balanced-expression)))))
