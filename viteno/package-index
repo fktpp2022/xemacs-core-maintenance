@@ -1148,19 +1148,19 @@
 (package-get-update-base-entry (quote
 (ispell
   (standards-version 1.1
-   version "1.25"
-   author-version "3.2"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   version "1.26"
+   author-version "3.3"
+   date "2003-11-02"
+   build-date "2003-11-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Spell-checking with GNU ispell."
-   filename "ispell-1.25-pkg.tar.gz"
-   md5sum "6510eba6037f556690e326b3aa6c92ef"
-   size 72856
+   filename "ispell-1.26-pkg.tar.gz"
+   md5sum "85a9da0fe8ed41199388b5f41a0f7769"
+   size 72869
    provides (ispell)
    requires ()
    type regular
