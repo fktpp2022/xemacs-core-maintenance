@@ -18,6 +18,44 @@ use CGI;
 	    "where=s" => "REGEXP specifying where to insert index.",
 	   );
 
+my(@word_ends) =
+  (
+   "[ae]nts?",
+   "[bnrv]als?",
+   "[cd]es?",
+   "[dlrw]ays?",
+   "[glm]e[rs]?",
+   "[lmn]ess",
+   "[lmn]it(y|ies)",
+   "[lmr]ows?",
+   "ails?",
+   "an",
+   "ances?",
+   "are",
+   "ates?",
+   "burg",
+   "e[lmr]s?",
+   "ed",
+   "ell",
+   "erp",
+   "ests?",
+   "ich",
+   "ings?",
+   "is",
+   "ite",
+   "izes?",
+   "o[br]es?",
+   "olm",
+   "ould",
+   "outs?",
+   "oven",
+   "sions?",
+   "sis",
+   "tal",
+   "tions?",
+   "ups?",
+  );
+
 main();
 
 sub main {
@@ -26,10 +64,10 @@ sub main {
     my(@index, $list_index);
     $list_index = 1;
     my($modifiers) = "(not?|m?any|all|much|little)";
-    my($word_ends) = "([glm]e[rs]?|are|ed|ings?|ite|sions?|tions?|ould|ates?|izes?|[cd]es?|ances?|[ae]nts?|e[lmr]s?|ups?|ores?|sis|ails?|ell|ich|erp|tal|is|burg|ore|an|olm|oven|[lmn]it(y|ies)|outs?)";
+    my($word_ends) = join "|", @word_ends;
     my($words) = "(after|are|on|from|have|here|under|we|will|with)";
     my($data_pat) = 
-	".*?\\b(($modifiers\\s+)?\\b[-\\w]+$word_ends|$words)\\b.*";
+	".*?\\b(($modifiers\\s+)?\\b[-\\w]+($word_ends)|$words)\\b.*";
     my($heading, $name, $data, $hstart, $hend);
     my($index_done) = 0;
     if (! GetOptions(keys(%options)) || $opt_help) {
@@ -55,25 +93,35 @@ sub main {
 	    $hstart = $1;
 	    $heading = $2;
 	    $hend = $3;
-	    # Remove HTML-markup (needs more work to handle HTML ATTRIBUTES).
+	    # Remove HTML-markup (needs more work to handle HTML
+	    # ATTRIBUTES).
 	    $_ = $heading;
 	    $_ =~ s/<[^>]+>//g;
-	    # Match a work in Heading somewhat meaningful as a hyper-link.
+	    # Match a word in Heading somewhat meaningful as a
+	    # hyper-link.
 	    m|$data_pat|i;
-	    $data = $1;
-	    # Build unique link-target by using first letter of each word in HEADING.
+	    if ($1) {
+		$data = $1;
+	    }
+	    else {
+		$data = $_;
+	    }
+	    # Build unique link-target by using first letter of each
+	    # word in HEADING.
 	    $name = $_;
 	    $name =~ s/(\w)\w*/$1/g;
 	    $name =~ s/\W+//g;
-	    # Incorporate the link-target into the current line, which is a HEADING.
-	    # Create an index-line, containing a hyper-link to this HEADING.
+	    # Incorporate the link-target into the current line, which
+	    # is a HEADING.  Create an index-line, containing a
+	    # hyper-link to this HEADING.
 	    $index = $_;
 	    $index =~ s|$data\b|<A HREF="#$name">$data</A>|;
 	    # push the index-line onto the index-stack to be dumped
 	    # before $opt_where.
 	    push @index, $index;
 	    # Re-assemble HEADING.
-	    $heading =~ s|<A NAME=".*">$data</A>|$data|;
+	    $heading = $_;
+	    # $heading =~ s|<A NAME=".*">$data</A>|$data|;
 	    $_ = $opt_prefix . $hstart . $heading . $hend;
 	    $_ .= "\n$opt_prefix<P><A HREF=\"\#index\">Goto</A> Index</P>\n";
 	    s|$data\b|<A NAME="$name">$data</A>|;
