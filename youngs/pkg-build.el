@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2002-05-22 02:33:09 (steve)>
+;; Last-Modified: <2002-05-22 03:38:03 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -539,10 +539,10 @@ upload them to the FTP site."
 	 (tar-gzip (setq tar-gzip
 			 "tar --create --owner=0 --group=0 --gzip --file "))
 	 (tar-bzip (setq tar-bzip
-			 "tar --create --owner=0 --group=0 --bzip2 --file "))
+			 "tar --create --owner=0 --group=0 -y --file "))
 	 (sumo-build-directory
 	  (setq sumo-build-directory (concat pkg-working-base-directory
-					     "../../Sumo/"))))
+					     "../Sumo/"))))
     ;; Commit the ChangeLog.
     (setq default-directory pkg-base-directory)
     (pkg-call-process (concat "cvs commit -m "
@@ -571,7 +571,7 @@ upload them to the FTP site."
 		      pkg-log-buffer)
     (pkg-call-process (concat tar-bzip
 			      (format-time-string
-			       "./xemacs-mule-sumo-%Y-%m-%d.tar.gz")
+			       "./xemacs-mule-sumo-%Y-%m-%d.tar.bz2")
 			       " ./mule-packages/")
 		      pkg-log-buffer)
     ;; Upload them if we're online.

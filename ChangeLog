@@ -2,6 +2,8 @@
 
 	* youngs/pkg-build.el (pkg-release-sumo): Fix a wrongly placed ')'
 	which threw the logic off.
+	(pkg-release-sumo): Fix the path where the Sumo tarballs are built
+	from, typo in a filename, change tar flags.
 
 2002-05-21  Steve Youngs  <youngs@xemacs.org>
 
