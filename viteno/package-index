@@ -1768,19 +1768,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (auctex
   (standards-version 1.1
-   version "1.42"
-   author-version "11.53"
-   date "2004-10-01"
-   build-date "2004-10-01"
+   version "1.44"
+   author-version "11.54"
+   date "2005-01-19"
+   build-date "2005-01-19"
    maintainer "Uwe Brauer <oub@mat.ucm.es>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Basic TeX/LaTeX support."
-   filename "auctex-1.42-pkg.tar.gz"
-   md5sum "59541ca1b99b603a8d016acbe25b8641"
-   size 603099
+   filename "auctex-1.44-pkg.tar.gz"
+   md5sum "ae2dcc1fc35e11cef5c1c1f1512ce129"
+   size 711405
    provides (auc-old auc-tex bib-cite font-latex latex multi-prompt tex-buf tex-info tex-jp tex-mik tex-site tex texmathp hilit-LaTeX tex-font tex-fptex)
    requires (xemacs-base)
    type regular
