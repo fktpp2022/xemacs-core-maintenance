@@ -1,3 +1,12 @@
+2004-06-19  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/typology/improper-form-typo.pl: Add support for -convert,
+	-help, -quiet.
+	* adrian/typology/improper-form-typo.pl (main): Ditto.  Improve
+	help message.
+	* adrian/typology/improper-form-typo.pl (handle_all_files):
+	Support -convert.
+
 2004-06-18  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/typology/phrase-duplication-typo.pl: Add support for
