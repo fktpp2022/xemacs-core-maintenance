@@ -1,3 +1,9 @@
+2002-10-17  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/update-about-created-from-article-buffer.el
+	(update-about-created-from-article-buffer): Expand definition of
+	`indent-region-or-balanced-expression' which is not in 21.4.
+
 2002-09-26  Steve Youngs  <youngs@xemacs.org>
 
 	* youngs/pkg-build.el (pkg-std-packages): Update.
