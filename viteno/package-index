@@ -689,19 +689,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (tramp
   (standards-version 1.1
-   version "1.21"
-   author-version "2.0.46"
-   date "2004-12-24"
-   build-date "2004-12-24"
+   version "1.22"
+   author-version "2.0.47"
+   date "2005-01-17"
+   build-date "2005-01-17"
    maintainer "Kai Groﬂjohann <kai.grossjohann@gmx.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Remote shell-based file editing."
-   filename "tramp-1.21-pkg.tar.gz"
-   md5sum "36810d2222a08e03adf60ff2638424c4"
-   size 284656
+   filename "tramp-1.22-pkg.tar.gz"
+   md5sum "ac4d1335e8bc981011c3e1eed68d3a11"
+   size 287589
    provides (tramp tramp-efs tramp-ftp tramp-smb tramp-util tramp-uu
              tramp-vc trampcache)
    requires (tramp xemacs-base vc fsf-compat efs dired mail-lib gnus ediff)
@@ -1482,19 +1482,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (eshell
   (standards-version 1.1
-   version "1.07"
+   version "1.08"
    author-version "2.4.1"
-   date "2004-06-29"
-   build-date "2004-06-29"
+   date "2005-01-17"
+   build-date "2005-01-17"
    maintainer "John Wiegley <johnw@gnu.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Command shell implemented entirely in Emacs Lisp"
-   filename "eshell-1.07-pkg.tar.gz"
-   md5sum "641b780a95d44419a1b6233acc65caef"
-   size 232411
+   filename "eshell-1.08-pkg.tar.gz"
+   md5sum "183d3138768cbf19b082972c97f47454"
+   size 232530
    provides (em-alias em-banner em-basic em-cmpl em-dirs em-glob em-hist em-ls em-pred em-prompt em-rebind em-script em-smart em-term em-unix em-xtra esh-arg esh-cmd esh-ext esh-io esh-maint esh-mode esh-module esh-opt esh-proc esh-test esh-toggle esh-util esh-var eshell)
    requires (xemacs-base eterm)
    type regular
