@@ -1,3 +1,12 @@
+2003-12-04  Steve Youngs  <sryoungs@bigpond.net.au>
+
+	* youngs/pkg-build.el (pkg-build-version): Bump.
+	Require pgg instead of gpg.
+	(pkg-upload-packages): Use pgg instead of gpg.
+	(pkg-pgp-default-comment): Removed.  Set your GnuPG comment in
+	`~/.gnupg/gpg.conf' instead.  Add a note about this in the
+	commentary. 
+
 2003-12-02  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/documentation/texi-structure.pl: Add supporting regexps.
