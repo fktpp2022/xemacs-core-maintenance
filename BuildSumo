@@ -1,77 +1,127 @@
 #! /bin/sh
+## BuildSumo   -*-Shell-script-*-
 
-cd xemacs-packages
+## Copyright (C) 2001 Steve Youngs
 
-STAGING=`pwd`/../Sumo/xemacs-packages; export STAGING
-MULE_STAGING=`pwd`/../Sumo/mule-packages; export MULE_STAGING
+
+## This program is free software; you can redistribute it and/or modify
+## it under the terms of the GNU General Public License as published by
+## the Free Software Foundation; either version 2 of the License, or
+## (at your option) any later version.
+
+## This program is distributed in the hope that it will be useful,
+## but WITHOUT ANY WARRANTY; without even the implied warranty of
+## MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+## GNU General Public License for more details.
+
+## You should have received a copy of the GNU General Public License
+## along with this program; if not, write to the Free Software
+## Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA
+
+
+# Commentary:
+
+#     This script automates building and uploading Sumo packages.  It won't
+#     run out of the box (you'll need to tweak one or two things).  If you
+#     don't have write access to the entire XEmacs packages CVS repository
+#     you won't be able to use this script.  If you don't have an account on
+#     ftp.xemacs.org, you won't be able to use this script.
+
+#     Probably the only one to get any use out of this script will be me,
+#     or anyone who looks after the Packages in the future.
+
+# Usage:
+    
+# 1) BuildSumo RET
+# 2) Order pizza, get beer.
+# 3) Make yourself comfortable, this is gonna take a while.
+
+# On with the show.
+
+# Set this to where you check out the XEmacs packages CVS module.
+# It's the directory that has the file 'XEmacs.rules' in it.
+LOCAL_CVS_PACKAGE_ROOT=
+
+# This is where the packages will get installed to,
+STAGING_ROOT=${LOCAL_CVS_PACKAGE_ROOT}/../Sumo; export STAGING_ROOT
+STAGING=${STAGING_ROOT}/xemacs-packages; export STAGING
+MULE_STAGING=${STAGING_ROOT}/mule-packages; export MULE_STAGING
+
+# Make sure we're using the one true XEmacs.
 XEMACS=xemacs; export XEMACS
 
+# So you can run this script from anywhere.
+cd $LOCAL_CVS_PACKAGE_ROOT
+
+# Clean up any previous BuildSumo runs.
 rm -rf $STAGING $MULE_STAGING
 if [ ! -d ../Sumo ]; then
 	mkdir ../Sumo
 fi
 mkdir $STAGING $MULE_STAGING
 
+# Probably not necessary, but it's better to be safe than sorry.
 make autoloads
 
-for package in libs/xemacs-base libs/fsf-compat libs/mail-lib libs/dired \
-	libs/efs libs/apel libs/edebug libs/elib libs/tooltalk \
-	libs/xemacs-devel libs/sounds-au libs/sounds-wav libs/eieio; do
+# The standard packages.  Currently, we don't include the Sun, eicq
+# or JDE packages in Sumos.
+for package in 	xemacs-packages/ada xemacs-packages/apel xemacs-packages/auctex \
+	xemacs-packages/bbdb xemacs-packages/build xemacs-packages/c-support \
+	xemacs-packages/calc xemacs-packages/calendar xemacs-packages/cc-mode \
+	xemacs-packages/cookie xemacs-packages/crisp xemacs-packages/debug \
+	xemacs-packages/dired xemacs-packages/edebug xemacs-packages/ediff \
+	xemacs-packages/edit-utils xemacs-packages/edt xemacs-packages/efs \
+	xemacs-packages/eieio xemacs-packages/elib xemacs-packages/emerge \
+	xemacs-packages/eshell xemacs-packages/eterm xemacs-packages/eudc \
+	xemacs-packages/footnote xemacs-packages/forms xemacs-packages/frame-icon \
+	xemacs-packages/fsf-compat xemacs-packages/games xemacs-packages/gnats \
+	xemacs-packages/gnus xemacs-packages/hm--html-menus \
+	xemacs-packages/idlwave xemacs-packages/igrep xemacs-packages/ilisp \
+	xemacs-packages/ispell xemacs-packages/mail-lib xemacs-packages/mailcrypt \
+	xemacs-packages/mew xemacs-packages/mh-e xemacs-packages/mine \
+	xemacs-packages/misc-games xemacs-packages/net-utils 
+	xemacs-packages/os-utils xemacs-packages/pc xemacs-packages/pcl-cvs \
+	xemacs-packages/pcomplete xemacs-packages/prog-modes 
+	xemacs-packages/ps-print-nomule xemacs-packages/psgml 
+	xemacs-packages/reftex xemacs-packages/rmail xemacs-packages/scheme \
+	xemacs-packages/semantic xemacs-packages/sgml xemacs-packages/sh-script \
+	xemacs-packages/slider xemacs-packages/sounds-au \
+	xemacs-packages/sounds-wav xemacs-packages/speedbar \
+	xemacs-packages/strokes xemacs-packages/supercite xemacs-packages/texinfo \
+	xemacs-packages/text-modes xemacs-packages/textools \
+	xemacs-packages/time xemacs-packages/tm xemacs-packages/tooltalk \
+	xemacs-packages/tpu xemacs-packages/vc 	xemacs-packages/vc-cc \
+	xemacs-packages/vhdl xemacs-packages/view-process \
+	xemacs-packages/viper xemacs-packages/vm xemacs-packages/w3 \
+	xemacs-packages/xemacs-base xemacs-packages/xemacs-devel \
+	xemacs-packages/xslt-process xemacs-packages/zenirc; do
 
 	(cd $package
 	 make XEMACS=$XEMACS STAGING=$STAGING install)
 done
 
-for package in comm/vm comm/w3 comm/net-utils comm/eudc comm/footnote \
-	comm/gnats comm/mh-e comm/supercite comm/mailcrypt comm/rmail \
-	comm/gnus comm/tm comm/mew comm/zenirc comm/bbdb; do
-
-	(cd $package
-	 make XEMACS=$XEMACS STAGING=$STAGING install)
-done
-
-for package in games/cookie games/games games/mine games/misc-games; do
-
-	(cd $package
-	 make XEMACS=$XEMACS STAGING=$STAGING install)
-done
-
-for package in prog/cc-mode prog/pcl-cvs prog/ada prog/c-support prog/debug \
-	prog/ediff prog/emerge prog/idlwave prog/prog-modes prog/scheme \
-	prog/sh-script prog/vc prog/vhdl prog/semantic prog/xslt-process; do
-
-	(cd $package
-	 make XEMACS=$XEMACS STAGING=$STAGING install)
-done
-
-for package in wp/auctex wp/crisp wp/edt wp/reftex wp/texinfo wp/textools \
-	wp/tpu wp/viper; do
-
-	(cd $package
-	 make XEMACS=$XEMACS STAGING=$STAGING install)
-done
-
-for package in os/eterm os/igrep os/ilisp os/os-utils os/ps-print-nomule \
-	os/view-process os/eshell os/pcomplete; do
-
-	(cd $package
-	 make XEMACS=$XEMACS STAGING=$STAGING install)
-done
-
-for package in oa/edit-utils oa/speedbar oa/calc oa/calendar oa/forms \
-	oa/frame-icon oa/hm--html-menus oa/ispell oa/pc oa/psgml oa/sgml \
-	oa/slider oa/text-modes oa/time oa/strokes; do
-
-	(cd $package
-	 make XEMACS=$XEMACS STAGING=$STAGING install)
-done
-
-
-for package in mule/mule-base mule/locale mule/leim mule/lookup mule/edict \
-	mule/egg-its mule/skk; do
+# The Mule packages.
+for package in mule-packages/edict mule-packages/egg-its mule-packages/leim \
+	mule-packages/locale mule-packages/lookup mule-packages/mule-base \
+	mule-packages/skk; do
 
 	(cd $package
 	 make XEMACS=$XEMACS STAGING=$MULE_STAGING install)
 done
+
+# Build the tarballs
+cd $STAGING_ROOT
+tar czf xemacs-sumo-`date +%Y-%m-%d`.tar.gz ./xemacs-packages/
+tar cyf xemacs-sumo-`date +%Y-%m-%d`.tar.bz2 ./xemacs-packages/
+tar czf xemacs-mule-sumo-`date +%Y-%m-%d`.tar.gz ./mule-packages/
+tar cyf xemacs-mule-sumo-`date +%Y-%m-%d`.tar.bz2 ./mule-packages/
+
+# Tag the package tree.
+cd $LOCAL_CVS_PACKAGE_ROOT
+cvs-rw tag sumo-`date +%Y-%m-%d`
+
+# Finally, upload the new Sumos to ftp.xemacs.org
+scp ${STAGING_ROOT}/*.gz youngs@ftp.xemacs.org:pkgtmp/
+scp ${STAGING_ROOT}/*.bz2 youngs@ftp.xemacs.org:pkgtmp/
 
 exit 0

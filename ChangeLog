@@ -1,3 +1,8 @@
+2001-08-16  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Re-write for new package tree.
+	Also tag the tree, make the tarballs and upload them.
+
 2001-04-20  Steve Youngs  <youngs@xemacs.org>
 
 	* BuildSumo: Don't include Sun, Eicq, JDE, VC-CC in SUMOs.
