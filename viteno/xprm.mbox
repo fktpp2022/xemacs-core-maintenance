@@ -754,3 +754,315 @@ S4YAnj86hZTG/TbkTR/BEJBYdb/g29Ez
 --=-=-=--
 
 
+X-From-Line: rendhalver@xemacs.org  Sun Feb 20 13:16:53 2003
+Return-Path: <rendhalver@xemacs.org>
+Received: from mail025.syd.optusnet.com.au ([210.49.20.147]) by mailin00.aul.t-online.de
+	with esmtp id 18lhCT-149dVAC; Thu, 20 Feb 2003 04:16:41 +0100
+Received: from 192.168.0.101 (c18767.kelvn1.qld.optusnet.com.au [211.28.220.109])
+	by mail025.syd.optusnet.com.au (8.11.6/8.11.6) with ESMTP id h1K3Gcl31725
+	for <viteno@t-online.de>; Thu, 20 Feb 2003 14:16:38 +1100
+Subject: XEmacs package releasing
+From: Rendhalver <rendhalver@xemacs.org>
+To: Norbert Koch <viteno@t-online.de>
+Content-Type: text/plain
+Organization: 
+X-Gnus-Mail-Source: pop:viteno@t-online.de@pop.t-online.de
+Message-Id: <1045711012.27295.11.camel@sarcophagus>
+Mime-Version: 1.0
+X-Mailer: Ximian Evolution 1.2.1- 
+Date: 20 Feb 2003 13:16:53 +1000
+Content-Transfer-Encoding: 7bit
+X-Content-Length: 8045
+Lines: 255
+Xref: viteno.dyns.net xemacs:66
+
+hey Norbert
+
+here is the stuff steve youngs sent to me when i took over as packages
+guy
+
+i basically followed these instructions and worked out how to fix the
+bits that broke along the way
+
+i have icq and msn and yahoo and aim accounts if you want some real time
+help with packages releasing
+
+i find it helps to be subscribed to -paches and -cvs and maintain a
+to-do list of packages that need releasing
+
+ville is a cool guy and will prolly help out where he can
+
+he is in charge of applying and approving patches to the packages tree
+
+co-ordinating with ville about release times is a good idea too
+
+good luck and thanks dude
+
+
+
+package release instructions as written by steve young's
+---------------------------------------------------------
+As promised, although later than expected, here are the steps that I
+take to release packages.
+
+Patches:
+=======
+
+There are a number of different situations concerning patches to the
+packages... 
+
+        (a) Patches from package maintainers (those listed in
+            $MAINTAINER in the Makefile).
+
+        (b) Patches from other people (including the core developers)
+            to packages that have a listed maintainer.
+
+        (c) Same as (b) except to packages that don't have a listed
+            maintainer (those that have "XEmacs Dev Team" in
+            $MAINTAINER). 
+
+Taking each of those in turn, with (a) there are some maintainers who
+will commit their own patches (the majority).  There are a couple that
+either can't or don't commit their own patches.  You'll soon get to
+know which maintainers fall into this category, basically, if the
+patch doesn't get committed in a few days from when the patch arrived
+on -patches, the maintainer probably can't or won't commit it.  Of
+course, a quick polite email to the maintainer can confirm this.
+
+Patches in this category are pre-approved because they have come from
+the maintainer.  This doesn't mean that you shouldn't give the patch a
+quick look just to satisfy yourself that things won't break.
+
+With (b) the stance that I took was that if someone submits a patch to
+a package that has an active maintainer, then that patch *DOESN'T* get
+committed without the *EXPLICIT APPROVAL* of the maintainer.  Ben Wing
+didn't think that I meant *EVERYBODY* until I reverted a couple of his
+patches that he had committed without maintainer approval. :-)
+
+It's up to you guys how you want to handle it, but I always felt that
+an active maintainer has more say in what goes into their package than
+anyone else (including core developers or Review Board members).
+
+Patches in this category aren't approved until the maintainer says
+they are.
+
+With (c) I usually committed those patches because it saves time.
+
+Patches in this category aren't approved until you or another Review
+Board member approves it.  Review Board members have the privilege of
+"self-approval".  And I'd imagine that you guys would too.
+
+Like most things, strict rules can't always be applied to every
+situation so just use a bit of common sense and you'll know when to
+bend/break those rules.  If you're ever in doubt, just ask me.
+
+
+Testing:
+=======
+
+It's up to you how much testing you want to do.  This is what the
+"Pre-Release" is for anyway.  Quite often my testing was "does the
+dang thing build... yep, cool, upload it". :-)
+
+Building & Uploading:
+====================
+
+With a properly configured and byte-compiled pkg-build.el...
+
+M-x pkg-release-packages RET pkg1 RET [pkg2 RET ... pkgn RET]
+
+churn churn churn...
+
+at prompt for passphrase: enter your GnuPG passphrase
+
+XEmacs returns control over to you again because the packages are
+being uploaded to the FTP site in the background.
+
+On The FTP Site: [1]
+===============
+
+For this step I use a combination of Tramp, Eshell, and an Xterm so
+I'll give you the "what" but I'll leave the "how" up to you.
+
+ssh to ftp.xemacs.org
+
+everything that you have just uploaded is in ~youngs/pkgtmp/
+
+move 'setup-packages.ini' to ~youngs/windoze-crap/
+
+rename [2]
+
+  package-index to (format-time-string "package-index.%Y-%m-%d")
+  package-index.gpg to (format-time-string "package-index.%Y-%m-%d.gpg)
+
+ln -s package-index.9999-99-99 package-index.LATEST.pgp
+ln -s package-index.9999-99-99.gpg package-index.LATEST.gpg
+
+move everything in ~youngs/pkgtmp/ to
+
+  /ftp/pub/xemacs/beta/experimental/packages/
+
+change to that directory and delete any old package-index files and
+any old packages.  For example, say you put prog-modes-1.99-pkg.tar.gz
+into /ftp/pub/xemacs/beta/experimental/packages/ and there is already
+a prog-modes-1.98-pkg.tar.gz... delete the old one.
+
+
+Announcement (Pre-Release):
+==========================
+
+Send email to xemacs-beta@xemacs.org.  You've seen how I do it, you're
+welcome to continue the same (the template is in CVS) or come up with
+your own layout.
+
+I generally GnuPG signed my announcements to make them look a little
+more official.
+
+
+Making Public Releases:
+======================
+
+Public releases are when you move the packages out of the
+"Pre-Release" directory and into the normal directory.
+
+Again, I'll give you the "what" and not the "how".
+
+ssh to ftp.xemacs.org
+
+move setup-packages.ini from ~youngs/windoze-crap/ to
+/ftp/pub/xemacs/windows/ 
+
+change to that directory and do 'sh ./makeini.sh RET'
+
+That sets up Andy's netinstaller.
+
+cd to /ftp/pub/xemacs/beta/experimental/packages/
+
+move everything there to /ftp/pub/xemacs/packages/
+
+cd to /ftp/pub/xemacs/packages/
+
+move all the old packages and index-files to
+/ftp/pub/xemacs/Attic/packages/oldpkgs/ 
+
+do 'md5sum * > README.MD5 RET'
+
+
+Announcement (Public):
+=====================
+
+The same as the Pre-Release announcement except you use the "Public"
+format and send it to xemacs-announce@xemacs.org.
+
+
+Sumo Packages:
+=============
+
+If you want to put the Sumo packages into the Pre-Release directory
+initially, that's fine.  But usually by the time you are releasing a
+Sumo all the packages in it have already been tested.  I'll leave it
+to you to decide.
+
+M-x pkg-release-sumo RET
+
+Order pizza, drink beer, this is gonna take a while.
+
+The Sumo packages get uploaded to the same directory as the individual
+packages.  Once it's done... 
+
+ssh to ftp.xemacs.org
+
+ln -s xemacs-sumo-9999-99-99.tar.gz xemacs-sumo.tar.gz
+ln -s xemacs-sumo-9999-99-99.tar.bz2 xemacs-sumo.tar.bz2
+ln -s xemacs-mule-sumo-9999-99-99.tar.gz xemacs-mule-sumo.tar.gz
+ln -s xemacs-mule-sumo-9999-99-99.tar.bz2 xemacs-mule-sumo.tar.bz2
+
+move them to /ftp/pub/xemacs/packages/
+
+cd to that directory
+
+move any old Sumo packages to /ftp/pub/xemacs/Attic/packages/oldsumos/
+
+do 'md5sum * > README.MD5 RET'
+
+make a public announcement to xemacs-announce@xemacs.org
+
+
+Timing of Releases:
+==================
+
+This one's totally up to you.  I tried to release packages in batches
+to Pre-Release whenever packages were updated.  And I tried to make
+public releases of individual packages on a weekly or fortnightly
+basis, and Sumo releases on a monthly basis.
+
+I probably don't have to tell you that it wasn't often that I was able
+to deliver on these grand ambitions. :-)
+
+
+
+New Maintainers & Packages:
+==========================
+
+I'll be continuing as "CVS Admin" as well as "XEmacs Beta Release
+Manager" so when you need to give new people access, just send them my
+way.  One less thing you need to worry about. :-)
+
+-----------------------------------------------------------
+
+OK, I think that covers most things.  You've probably got heaps of
+questions, that's cool.  I'll do my best to answer them.
+
+My plan is to make one more Sumo release and then officially hand it
+over to you guys.  That will hopefully be in about a fortnight.
+
+Footnotes: 
+[1]  I'm not sure yet whether you guys will have your own accounts on
+     ftp.xemacs.org or whether you'll be using my account.  I haven't
+     yet heard back from the Tux admins.
+
+[2]  The format you want is `date +%Y-%m-%d`
+
+
+-- 
+XEmacs Developer <GnuPG KeyID: AE51D190>
+There are only two things that are infinite, 
+the universe and human stupidity, and i am not certain about the former 
+- Albert Einstein
+
+
+
+To: nk
+Subject: HOWTO add a new package to the tree
+From: Norbert Koch <nk@viteno.net>
+X-Face:  9,{UOz`879Gt1t?~vOo"iN!BBRwO<t[L3HO!M@<pekF,!8m&1UuUTYeb44x!$5jghAECeE<
+ I\~$c?.4Ti'Ls^!*r]7j&_e<0/.}xmzj/kiN\]|*^n&FX)`A`YD~z!ob;QshZi.*A2GX~kq8c?"r<(
+ @YnvNer}=kY
+Date: Mon, 09 Feb 2004 07:50:27 +0100
+Message-ID: <vz7jywoifg.fsf@redqueen.bytechase.cx>
+User-Agent: Gnus/5.110002 (No Gnus v0.2) XEmacs/21.4 (Security Through
+ Obscurity, berkeley-unix)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Lines: 18
+Xref: redqueen.bytechase.cx viteno:648
+
+nk@viteno.net, Tue Jul 22 08:00:22 CEST 2003
+- new package
+  - import the sources
+  - prefix is XEmacs/packages/(xemacs|mule)-packages
+  - add the module to the modules file
+  - give the maintainer commit access (avail file, account)
+  - enter into (xemacs|mule)-packages Makefile
+  - enter the package into package-compile.el
+  - build it
+  - customise the pkg-(standard|mule)-packages variable, send a patch
+    to syoungs
+  - release it
+  - announce on web-page, in 21.5, patch against 21.4
+
+nk@viteno.net, Wed Jul 23 06:47:09 CEST 2003
+- welcome text is 
+  xemacs-builds/scop/welcome-new-maintainer
+
+
