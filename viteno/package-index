@@ -510,19 +510,19 @@
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.64"
+   version "1.65"
    author-version "21.4"
-   date "2003-09-15"
-   build-date "2003-09-15"
+   date "2003-09-30"
+   build-date "2003-09-30"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.64-pkg.tar.gz"
-   md5sum "5839d9acfe7d90b4762a2e40e58008ec"
-   size 360296
+   filename "text-modes-1.65-pkg.tar.gz"
+   md5sum "cd353b1a593477d5f260d1a13dc79eb4"
+   size 360660
    provides (ansi-color autoinsert crontab-edit filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
@@ -1720,19 +1720,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "1.88"
+   version "1.89"
    author-version "21.4"
-   date "2003-09-25"
-   build-date "2003-09-25"
+   date "2003-09-30"
+   build-date "2003-09-30"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-1.88-pkg.tar.gz"
-   md5sum "62ce1d4cee3779e15b5fe3130d6eda45"
-   size 715904
+   filename "prog-modes-1.89-pkg.tar.gz"
+   md5sum "75c9eed87d813a3fefba47db37d3c9b9"
+   size 714874
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
