@@ -81,9 +81,11 @@ PURPOSE.
 
 @menu
 * Overview::             The why and how of release engineering.
+* Specification::        What needs to be done.
 @end menu
 
-@node Overview, , Top, Top
+@node Overview, Specification, Top, Top
+@chapter Overview of Release Engineering
 
 Why do releases need to be ``engineered''?
 
@@ -121,6 +123,12 @@ than ChangeLog entries.
 Create a complete source tree, free of cruft.
 
 @item
+Update certain generated files that are part of the distribution.  Some
+because they depend on tools that traditionally were available only on
+some systems, and not necessarily to the average sysadmin.  Others for
+convenience of users.
+
+@item
 Bundle it up in various ways.
 
 @item
@@ -136,11 +144,164 @@ Announce the release.
 
 Most of these tasks can fairly well be automated.
 
-For more details, see Martin Buchholz's Perl script @file{xre} and
-Stephen Turnbull's Python script @file{xre.py}.  Martin's script is the
-original, but Steve's script has more comments.  There are also older
-scripts used by Steve Baur, which I don't know about.  All of these
-scripts are available from the XEmacs CVS repository in the module
-@samp{xemacs-build}.  See http://cvs.xemacs.org/ for more information
-about checking out modules from CVS.
+For more details of current practice, see Martin Buchholz's Perl script
+@file{xre} and Stephen Turnbull's Python script @file{xre.py}.  Martin
+is the more experienced engineer; where semantics differ rely more on
+his practices unless the difference is documented to stem from a
+deliberate policy change.
+
+Martin's script is the original, but Steve's script has more comments.
+There are also older scripts used by Steve Baur, which I don't know
+about.  All of these scripts are available from the XEmacs CVS
+repository in the module @samp{xemacs-build}.  See
+@url{http://cvs.xemacs.org/} for more information about checking out
+modules from CVS.
+
+
+@node Specification, , Overview, Top
+@chapter Specification of the Release Product
+
+This section is preliminary, and reflects the author's (stephen's)
+practices and opinions, not a defined process for XEmacs.  It's probably
+a reasonable place to start, though.  Also, it contains descriptions of
+implementation, and these probably should be moved to a separate node.
+
+@section Freezing the Workspace
+
+When the release engineer decides to make a release, he must freeze a
+CVS workspace including committing any remaining changes.  Since CVS
+operates on the basis of the revisions recorded in the workspace, other
+development can continue.  Assuming that the release engineer is
+perfect, of course; if he discovers a problem and changes a file, there
+is a possibility that someone else will check in a change to the same
+file, creating a conflict.  The release engineer needs to be aware of
+this possibility, and implement practices to avoid it or deal with it.
+
+@section Updating Distribution Files
+
+Once the workspace is frozen, there are still some changes that need to
+be made to certain files.  If in fact regenerating the file results in a
+file identical to the repository version of that revision, CVS will
+update the workspace information, but not commit an identical file.  So
+there is no harm in regenerating and attempting to commit files.
+
+@table @file
+@item ChangeLog
+The ChangeLog in @emph{each} subdirectory has a herald added to
+it to mark patches that were committed before and after the release.
+Dates on ChangeLog entries reflect the submission, not the application,
+of a patch, and may lag many weeks.
+
+@item NEWS
+For a major release (which actually corresponds to a change in the minor
+version number), the @file{NEWS} file has already been updated
+as part of the preparation.  This is not part of the release engineer's
+responsibility @emph{ex oficio}.
+
+@item CHANGES-release
+@itemx CHANGES-beta
+For patch or beta releases, the release engineer updates the
+appropriate @file{CHANGES} file.  The @file{CHANGES} file notes
+semantic aspects of the changes, rather than be a list of textual
+edits.  (That's what @file{ChangeLogs} are for.)  It is
+especially careful to give prominent notice of user interface changes,
+including unobvious changes to command semantics.  Every contributor
+with a @file{ChangeLog} entry should be mentioned here.
+
+@item configure
+The configure script is updated by running @file{autoconf}.  Note
+that as of January 2003, XEmacs @emph{requires} autoconf 2.13; later
+versions @emph{will not produce a correct configure script}.
+
+@item src/depends
+The dependency graph for the src subdirectory is updated by using the
+script @file{src/make-src-depend}.  The Make target @samp{depend} runs
+this script along with a few preparation and cleanup commands.
+@end table
+
+@section Updating the Repository
+
+The CVS repository is updated to reflect the release versions of all
+source files.  All of the changes described in the previous section
+should be committed to the repository.
+
+The repository is tagged.  All releases have a corresponding tag of the
+form @samp{r@var{major}-@var{minor}-@var{patch}}.  Use the CVS
+@samp{tag} command to ensure that the workspace revisions are assigned
+to the tag.  General releases also have a branch tag of the form
+@samp{release-@var{major}-@var{minor}}.  The development ``branch''
+has no branch tag because of the peculiarity that the CVS trunk has no
+branch tag.  For convenience of testers who would like to always check
+out the most recent tagged version, a ``moving'' tag named
+@samp{r@var{major}-@var{minor}-latest-beta} is updated to correspond
+to the release tag using the @samp{-r
+@samp{r@var{major}-@var{minor}-@var{patch}} option to @samp{cvs tag}
+in this case.
+
+In general, it's probably a good idea to do tagging at the very end,
+when all of the release products have been successfully generated.
+
+@section Generating the Libraries and Info Documentation
+
+For general releases, we provide pre-compiled Lisp libraries and Info
+files.  These are built in the usual way.  Note that the Lisp libraries
+are built with a Mule-enabled XEmacs.
+
+@section Generating the Tarballs
+
+XEmacs is normally distributed as a gzipped tar archive.  Both a
+comprehensive tarball and a suite of component tarballs are provided for
+download.  The tarball named @file{xemacs-@var{version}.tar.gz} contains
+all sources, including the generated @file{configure} and
+@file{src/depends} files.  CVS administrative files and directories are
+omitted.  The architecture- and configuration-independent parts of the
+build are included.  These are the compiled Lisp libraries and the
+generated Info files.
+
+The component suite consists of the tarballs
+@file{xemacs-@var{version}-src.tar.gz}
+@file{xemacs-@var{version}-elc.tar.gz}
+@file{xemacs-@var{version}-info.tar.gz}, with the obvious contents.
+These are not generated for beta test releases.
+
+@section Generating the Patch
+
+For the bandwidth-limited, each release provides a patch to upgrade from
+the previous patch release.  The patch file is named
+@file{xemacs-@var{previous}-@var{version}.patch.gz}.  ``Multimedia''
+files, CVS administrative files, and the generated compiled Lisp and
+Info files are excluded from the patch.
+
+The utility @file{makepatch} is very useful.
+
+@section Signing the Distribution
+
+Although there is debate about the usefulness of cryptographic
+signatures for verifying the authenticity of the tarballs, PGP/GPG
+signatures also serve as a checksum.  Alternatively, MD5 checksums could
+be used, but using PGP allows a direct path to careful authentication in
+the future if that is desirable.  The tarballs and the patchfile should
+be signed.
+
+@section Uploading the Distribution
+
+The distribution tarballs are placed in minor-version-specific
+directories @file{/pub/xemacs/xemacs-@var{major}.@var{minor}} on the
+primary distribution host ftp.xemacs.org.  The directory entries
+@file{LATEST-IS-@var{major}.@var{minor}.@var{patch}} and
+@file{LATEST.IS.@var{major}.@var{minor}.@var{patch}} are created and any
+earlier such markers removed.  The files @file{.message} and
+@file{README} in @file{/pub/xemacs} are updated to reflect the released
+version.
+
+@section Announcements
+
+Announcements are posted to the @email{xemacs-announce@@xemacs.org}
+mailing list which then forwards to the main channels.  A copy of the
+announcement, suitably edited to @file{.content} format, in placed in
+the @file{Releases/@var{major}.@var{minor}.@var{patch}.content}.  The
+index files @file{index.content} and @file{Releases/index.content} are
+updated to reflect the current version number for the appropriate
+release series.  By committing these changes, the announcement will be
+propagated to the primary web mirrors.  The Freshmeat entry is updated.
 

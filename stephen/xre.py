@@ -88,10 +88,13 @@
 #     default, use that; else use per-routine hard-coded default.
 # 51. For uploads, verbose=1 should get a ls -l.
 # 52. Many utilities don't use flags intead of separate args yet.
-# 54.
+# 56. There are still dict arguments not converted to Flags.
+# 57.
 
 ### DONE
 #
+# 55. Deal with the src/depends file per Martin.
+# 54. Get rid of unnecessary shape attribute in HTML href tags.
 # 53. Fix dict arg not converted to Flags bug.
 # 49. Fix the flags argument not used in body bug.
 # 48. Fix some cvs method bugs, including deepcopy bug in xre_data.tester.
@@ -1040,8 +1043,8 @@ End:
         if dryRun:                           # not ready for prime time
             print "Dry run, not executing commit and tag operations."
             self.warnings.append("""\
-Commit changed files (should only be ChangeLogs and version.sh, maybe
-CHANGES-beta or CHANGES-release, maybe configure) and tag Repository:
+Commit changed files (ChangeLogs and version.sh, maybe CHANGES-beta or
+CHANGES-release, configure, or src/depend) and tag Repository:
 1. mv configure configure.save; autoconf; if diff configure configure.save;
    then rm configure.save; cvs commit configure; else mv configure.save
    configure; fi (FIXME: unimplemented
@@ -1061,7 +1064,7 @@ Run the beta version of this function with `release.tag(flags={'dryRun':0})'.
 
         os.chdir(e.stage + "/" + self.stem)
         
-        changedFiles = [ "version.sh", "configure" ]
+        changedFiles = [ "version.sh", "configure", "src/depend" ]
         changedFiles += self.findChangeLogs(".")
         # FIXME the interface here should be
         # execAndFilter(commit.cvs(),commitCarefullyFilter)
@@ -1325,12 +1328,11 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
 
         Always make the full source + compiled Lisp + Info tarball.
         If fullOnly is false, also make the disaggregated source-only,
-        elc, and info tarballs.
+        elc, and info tarballs."""
 
-        Assumes cwd is the staging directory."""
-
-        if not isdir(dir):
-            raise TypeError, dir + " is not a directory."
+        # prep
+        e = self.engineer
+        p = self.project
 
         def makeTarball (tarball, arguments, verbose = 1):
             if os.access(tarball,os.F_OK):
@@ -1342,12 +1344,16 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
             execAndTrace("gzip --best --force " + tarball)
 
         excludeAlways  = ""
-        for glob in self.project.excludeFiles['always'] \
-                    + self.project.excludeFiles['tarball']:
+        for glob in p.excludeFiles['always'] + p.excludeFiles['tarball']:
             excludeAlways += " --exclude '%s'" % glob
         excludeGenerated = ""
-        for glob in self.project.excludeFiles['generated']:
+        for glob in p.excludeFiles['generated']:
             excludeGenerated += " --exclude '%s'" % glob
+
+        # sanity check
+        os.chdir (e.stage)
+        if not isdir(dir):
+            raise TypeError, dir + " is not a directory."
 
         if not fullOnly:
             # make src tarball first
@@ -1370,12 +1376,22 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
                            + " --with-athena=xaw" \
                            + " --pdump" \
                            + additionalConfigureFlags \
+                           + " && make depend" \
                            + " && make" \
                            + testXEmacsAuto \
                            + testXEmacsOnX \
                            + " && make distclean")
         # FIXME: a broken make doesn't seem to return true
         self.warnings.append("Error return (%s) from build!" % (ret.code))
+
+        if verbose:
+            print "Updating configure:  ",
+        # NB: cvs will not commit unless it's different (according to diff)
+        os.chdir(e.stage + "/" + self.stem)
+	execAndTrace(self.engineer.autoconf)
+        if verbose:
+            print "done."
+        os.chdir(e.stage)
 
         # make full tarball
         tarball = dir + ".tar"
@@ -1791,9 +1807,9 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
         by a single developer."""
 
         html = """\
-        <h1><a name="summary" shape="rect">Changes</a> in XEmacs %s "%s"</h1>
-          <p>goto <a href="#announcement" shape="rect">announcement</a>, summary,
-            <a href="#changes" shape="rect">changes</a></p>
+        <h1><a name="summary">Changes</a> in XEmacs %s "%s"</h1>
+          <p>goto <a href="#announcement">announcement</a>, summary,
+            <a href="#changes">changes</a></p>
           <ul>
 """            % (self.versionString, self.codename)
 
@@ -2002,10 +2018,10 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
         contents = self.abstractChangeLog (changelog)
 
         template = """\
-          <h2>ChangeLog Entries from <a name="%s" shape="rect">%s</a></h2>
-          <p>goto <a href="#announcement" shape="rect">announcement</a>,
-            <a href="#summary" shape="rect">summary</a>,
-            <a href="#changes" shape="rect">changes</a></p>
+          <h2>ChangeLog Entries from <a name="%s">%s</a></h2>
+          <p>goto <a href="#announcement">announcement</a>,
+            <a href="#summary">summary</a>,
+            <a href="#changes">changes</a></p>
           <pre xml:space="preserve">
 
 """
@@ -2040,10 +2056,10 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
 %%author%%
 automatically generated (with release announcement) by xre.py
 %%main%%
-          <h1><a name="announcement" shape="rect">XEmacs</a> %s</h1>
+          <h1><a name="announcement">XEmacs</a> %s</h1>
           <p>goto announcement,
-            <a href="#summary" shape="rect">summary</a>,
-            <a href="#changes" shape="rect">changes</a></p>
+            <a href="#summary">summary</a>,
+            <a href="#changes">changes</a></p>
           <pre xml:space="preserve">
 To: xemacs-announce@xemacs.org
 From: "Stephen J. Turnbull, XEmacs 21.4 Release Manager" &lt;stephen@xemacs.org&gt;
@@ -2169,28 +2185,28 @@ See Andy Piper's announcements and release notes for details.</pre>\n\n"""
         # FIXME: this header should be generated
         # FIXME: ChangeLogs should be sorted
         html += """\
-          <h1><a name="changes" shape="rect">ChangeLogs</a> for XEmacs %s "%s"</h1>
-          <p>goto <a href="#announcement" shape="rect">announcement</a>,
-            <a href="#summary" shape="rect">summary</a>,
+          <h1><a name="changes">ChangeLogs</a> for XEmacs %s "%s"</h1>
+          <p>goto <a href="#announcement">announcement</a>,
+            <a href="#summary">summary</a>,
             changes</p>
           <ul>
-            <li>ChangeLog Entries from <a href="#ChangeLog" shape="rect">ChangeLog</a></li>
-            <li>ChangeLog Entries from <a href="#lib-src:ChangeLog" shape="rect">lib-src/ChangeLog</a></li>
-            <li>ChangeLog Entries from <a href="#lisp:ChangeLog" shape="rect">lisp/ChangeLog</a></li>
-            <li>ChangeLog Entries from <a href="#lwlib:ChangeLog" shape="rect">lwlib/ChangeLog</a></li>
-            <li>ChangeLog Entries from <a href="#man:ChangeLog" shape="rect">man/ChangeLog</a></li>
-            <li>ChangeLog Entries from <a href="#netinstall:ChangeLog" shape="rect">netinstall/ChangeLog</a></li>
-            <li>ChangeLog Entries from <a href="#nt:ChangeLog" shape="rect">nt/ChangeLog</a></li>
-            <li>ChangeLog Entries from <a href="#src:ChangeLog" shape="rect">src/ChangeLog</a></li>
-            <li>ChangeLog Entries from <a href="#tests:ChangeLog" shape="rect">tests/ChangeLog</a></li>
+            <li>ChangeLog Entries from <a href="#ChangeLog">ChangeLog</a></li>
+            <li>ChangeLog Entries from <a href="#lib-src:ChangeLog">lib-src/ChangeLog</a></li>
+            <li>ChangeLog Entries from <a href="#lisp:ChangeLog">lisp/ChangeLog</a></li>
+            <li>ChangeLog Entries from <a href="#lwlib:ChangeLog">lwlib/ChangeLog</a></li>
+            <li>ChangeLog Entries from <a href="#man:ChangeLog">man/ChangeLog</a></li>
+            <li>ChangeLog Entries from <a href="#netinstall:ChangeLog">netinstall/ChangeLog</a></li>
+            <li>ChangeLog Entries from <a href="#nt:ChangeLog">nt/ChangeLog</a></li>
+            <li>ChangeLog Entries from <a href="#src:ChangeLog">src/ChangeLog</a></li>
+            <li>ChangeLog Entries from <a href="#tests:ChangeLog">tests/ChangeLog</a></li>
           </ul>\n\n""" % (self.versionString, self.codename)
         for log in self.findChangeLogs ("."):
             html += self.changeLogToHTML (log)
 
         html += """\
-          <p>goto <a href="#announcement" shape="rect">announcement</a>,
-            <a href="#summary" shape="rect">summary</a>,
-            <a href="#changes" shape="rect">changes</a></p>
+          <p>goto <a href="#announcement">announcement</a>,
+            <a href="#summary">summary</a>,
+            <a href="#changes">changes</a></p>
 
 <!-- Keep this comment at the end of the file
 Local variables:

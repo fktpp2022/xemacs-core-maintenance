@@ -1,3 +1,11 @@
+2003-09-05  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* xre.py:  Many small fixes.
+
+	xre_data.py:  Use None, not "TRUNK", to indicate head.
+
+	xre.texi:  Flesh out description of release procedure.
+
 2003-08-19  Stephen J. Turnbull  <stephen@xemacs.org>
 
 	* msgid-to-url.el: New file, more or less working condition.

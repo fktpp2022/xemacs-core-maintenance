@@ -125,7 +125,7 @@ beta = Release(
     codenameFile = "etc/VEGETABLES",
     project = xemacs,
     engineer = steve,
-    cvsTag = "TRUNK",
+    cvsTag = None,
 #    copySource = "/home/steve/Projects/XEmacs/xemacs-21.5",
     # the order of the first few fields is built into M-x build-report
     versionStandardFields = (
