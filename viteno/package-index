@@ -1862,19 +1862,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "1.97"
+   version "1.98"
    author-version "No-Upstream-Ver"
-   date "2004-06-06"
-   build-date "2004-06-06"
+   date "2004-06-08"
+   build-date "2004-06-08"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-1.97-pkg.tar.gz"
-   md5sum "35be4ef719b1c92bea6e4b01f30fd451"
-   size 716825
+   filename "prog-modes-1.98-pkg.tar.gz"
+   md5sum "e8a1bcd6892b2588f15223fc6975bfc3"
+   size 716844
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
