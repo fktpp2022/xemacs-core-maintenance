@@ -223,19 +223,19 @@
 (package-get-update-base-entry (quote
 (docbookide
   (standards-version 1.1
-   version "0.06"
+   version "0.07"
    author-version "0.1"
-   date "2003-01-13"
-   build-date "2003-01-13"
+   date "2003-10-28"
+   build-date "2003-10-28"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "DocBook editing support."
-   filename "docbookide-0.06-pkg.tar.gz"
-   md5sum "625c9ef5bb10c655b6f6dcba1b42ba2a"
-   size 31968
+   filename "docbookide-0.07-pkg.tar.gz"
+   md5sum "2e83cb54d4c0d9fd4b22a81d8792e9e6"
+   size 32091
    provides (dbide-abbrev dbide-data dbide-font dbide-process docbookide)
    requires (xemacs-base ispell mail-lib)
    type regular
@@ -377,19 +377,19 @@
 (package-get-update-base-entry (quote
 (xslide
   (standards-version 1.1
-   version "1.08"
+   version "1.09"
    author-version "0.2.2"
-   date "2003-08-08"
-   build-date "2003-08-08"
+   date "2003-10-28"
+   build-date "2003-10-28"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "XSL editing support."
-   filename "xslide-1.08-pkg.tar.gz"
-   md5sum "32c53ca7e310f3c47e66e333a6fc3170"
-   size 39128
+   filename "xslide-1.09-pkg.tar.gz"
+   md5sum "998f787ea80d98cdd7ca06c25ae96647"
+   size 39199
    provides (xslide-abbrev xslide-data xslide-font xslide-process xslide)
    requires (ispell mail-lib xemacs-base)
    type regular
@@ -1654,19 +1654,19 @@
 (package-get-update-base-entry (quote
 (vc
   (standards-version 1.1
-   version "1.37"
-   author-version "21.4"
-   date "2003-01-18"
-   build-date "2003-01-18"
+   version "1.38"
+   author-version "No-Upstream-Ver"
+   date "2003-10-27"
+   build-date "2003-10-27"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Version Control for Free systems."
-   filename "vc-1.37-pkg.tar.gz"
-   md5sum "a80fd60632202fd0fe566215e8c89451"
-   size 93512
+   filename "vc-1.38-pkg.tar.gz"
+   md5sum "b19fa9b253ec9335829c3289ea1b046b"
+   size 93835
    provides (vc vc-hooks)
    requires (dired xemacs-base vc mail-lib ediff)
    type regular
@@ -1720,19 +1720,19 @@
 (package-get-update-base-entry (quote
 (scheme
   (standards-version 1.1
-   version "1.13"
-   author-version "21.4"
-   date "2003-01-13"
-   build-date "2003-01-13"
+   version "1.14"
+   author-version "No-Upstream-Ver"
+   date "2003-10-28"
+   build-date "2003-10-28"
    maintainer "Karl M. Hegbloom <karlheg@bittersweet.inetarena.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Front-end support for Inferior Scheme."
-   filename "scheme-1.13-pkg.tar.gz"
-   md5sum "570e81d6079fb548b0b52d0e1f68aae2"
-   size 37048
+   filename "scheme-1.14-pkg.tar.gz"
+   md5sum "0d64efd541819d9ba12cdafa9036edc7"
+   size 37770
    provides (scheme xscheme cmuscheme cmuscheme48)
    requires (xemacs-base)
    type regular
