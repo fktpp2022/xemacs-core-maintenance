@@ -12,7 +12,7 @@ sub main {
     my(@index, $list_index);
     $list_index = 1;
     my($modifiers) = "(not?|m?any|all|much|little)";
-    my($word_ends) = "(le[rs]?|are|ed|ings?|ite|sions?|tions?|ould|ates?|izes?|[cd]es?|ances?|[ae]nts?|ers?|ups?|ores?)";
+    my($word_ends) = "(le[rs]?|are|ed|ings?|ite|sions?|tions?|ould|ates?|izes?|[cd]es?|ances?|[ae]nts?|e[lr]s?|ups?|ores?)";
     my($words) = "(after|are|on|from|have|under|will|with|we)";
     my($data_pat) = 
 	".*?\\b(($modifiers\\s+)?\\b[-\\w]+$word_ends|$words)\\b.*";
@@ -57,7 +57,8 @@ sub main {
 	    # push the index-line onto the index-stack to be dumped before </BODY>.
 	    push @index, $index;
 	    # Re-assemble HEADING.
-	    $_ = $hstart . $_ . $hend;
+	    $heading =~ s|<A NAME=".*">$data</A>|$data|;
+	    $_ = $hstart . $heading . $hend;
 	    $_ .= "\n<P><A HREF=\"\#index\">Goto</A> Index</P>\n";
 	    s|$data\b|<A NAME="$name">$data</A>|;
 	}
