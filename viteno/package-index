@@ -47,19 +47,19 @@
 (package-get-update-base-entry (quote
 (erc
   (standards-version 1.0
-   version "0.06"
+   version "0.07"
    author-version "Version 4.0 Revision: 1.637"
-   date "2004-03-11"
-   build-date "2004-03-11"
+   date "2004-03-19"
+   build-date "2004-03-19"
    maintainer "Adrian Aichner <adrian@xemacs.org>"
    distribution stable
    priority low
    category "standard"
    dump nil
    description "ERC is an Emacs InternetRelayChat client."
-   filename "erc-0.06-pkg.tar.gz"
-   md5sum "6c16ecf102b6cf845d19abc6456ff721"
-   size 372853
+   filename "erc-0.07-pkg.tar.gz"
+   md5sum "0ffc8792ac63c8cc427335dee37aedfc"
+   size 373998
    provides (erc)
    requires (edit-utils fsf-compat gnus pcomplete xemacs-base)
    type regular
@@ -2380,19 +2380,19 @@
 (package-get-update-base-entry (quote
 (net-utils
   (standards-version 1.1
-   version "1.38"
+   version "1.39"
    author-version "N/A"
-   date "2004-01-12"
-   build-date "2004-01-12"
+   date "2004-03-19"
+   build-date "2004-03-19"
    maintainer "Steve Youngs <sryoungs@bigpond.net.au>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Miscellaneous Networking Utilities."
-   filename "net-utils-1.38-pkg.tar.gz"
-   md5sum "66c92da866a27ebfcfb4c1b432bcd463"
-   size 147913
+   filename "net-utils-1.39-pkg.tar.gz"
+   md5sum "7f4ff62afe730f0aecf6bd8a0d9b4764"
+   size 148807
    provides (ilisp-browse-cltl2 xemacsbug feedmail metamail net-utils rcompile shadowfile webjump webster-www dig dns xml google-query mozmail)
    requires (bbdb w3 efs mail-lib xemacs-base eterm sh-script gnus rmail tm apel vm fsf-compat)
    type single
