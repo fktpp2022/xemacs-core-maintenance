@@ -1067,3 +1067,95 @@ nk@viteno.net, Wed Jul 23 06:47:09 CEST 2003
   xemacs-builds/scop/welcome-new-maintainer
 
 
+X-From-Line: stephen@xemacs.org  Tue Jun 01 13:08:13 2004
+Return-path: <turnbull@sk.tsukuba.ac.jp>
+Envelope-to: nk@viteno.net
+Delivery-date: Tue, 01 Jun 2004 06:08:22 +0200
+Received: from exim by mail.LF.net with spam-scanned (Exim 4.22)
+	id 1BV0ZY-000AlF-Kf
+	for nk@viteno.net; Tue, 01 Jun 2004 06:08:21 +0200
+Received: from gwyn.tux.org ([199.184.165.135])
+	by mail.LF.net with esmtp (Exim 4.22)
+	id 1BV0ZY-000Al8-5o
+	for nk@viteno.net; Tue, 01 Jun 2004 06:08:20 +0200
+Received: from tleepslib.sk.tsukuba.ac.jp (tleepslib.sk.tsukuba.ac.jp [130.158.98.109])
+	by gwyn.tux.org (8.11.6p2/8.9.1) with ESMTP id i5148Fo18798
+	for <viteno@xemacs.org>; Tue, 1 Jun 2004 00:08:16 -0400
+Received: from steve by tleepslib.sk.tsukuba.ac.jp with local (Exim 3.36 #1 (Debian))
+	id 1BV0ZS-00073v-00
+	for <viteno@xemacs.org>; Tue, 01 Jun 2004 13:08:14 +0900
+To: Norbert Koch <viteno@xemacs.org>
+Subject: Re: [QR xemacs-base] comint-line-beginning-position
+References: <pspt8x78wo.fsf@diannao.ittc.ku.edu>
+	<87wu35817q.fsf@tleepslib.sk.tsukuba.ac.jp>
+	<microsoft-free.87oeohj888.fsf@youngs.au.com>
+	<1085231597.3919.197.camel@bobcat.mine.nu>
+	<vzwu2stsjs.fsf@redqueen.ath.cx> <zn7ov5ii.fsf@smtpmail.t-online.de>
+	<87aczowfun.fsf@tleepslib.sk.tsukuba.ac.jp>
+	<vzoeo4wbqv.fsf@redqueen.ath.cx>
+Organization: The XEmacs Project
+From: "Stephen J. Turnbull" <stephen@xemacs.org>
+Date: Tue, 01 Jun 2004 13:08:13 +0900
+In-Reply-To: <vzoeo4wbqv.fsf@redqueen.ath.cx> (Norbert Koch's message of
+ "Mon, 31 May 2004 23:03:04 +0200")
+X-Gnus-Mail-Source: pop:nk+viteno.net@mail.lf.net
+Message-ID: <87u0xvvs2a.fsf@tleepslib.sk.tsukuba.ac.jp>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) XEmacs/21.5 (chayote, linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Sender: "Stephen J. Turnbull" <turnbull@sk.tsukuba.ac.jp>
+X-Spam-Checker-Version: SpamAssassin 2.60 (1.212-2003-09-23-exp) on isc.lf.net
+X-Spam-Status: No, hits=-4.9 required=5.0 tests=BAYES_00 autolearn=ham 
+	version=2.60
+X-Spam-Level: 
+X-UIDL: pn("!*"R!!)]D"!`^3"!
+X-Content-Length: 2222
+Lines: 46
+Xref: redqueen.ath.cx xemacs:1151
+
+>>>>> "viteno" == Norbert Koch <viteno@xemacs.org> writes:
+
+    viteno> "Stephen J. Turnbull" <stephen@xemacs.org> writes:
+
+    >> Norbert, I don't see any reason that you would regret this, but
+    >> if you do, I think everybody would agree that you should speak
+    >> up and say "hey, wait a sec, this is not working the way I
+    >> expected it to."
+
+    viteno> No, I don't have any objections against this.
+
+The point is that at some future date you _may_.  For example, I don't
+think you've been active in development at a time when Ben Wing was
+active.  Ben can be extremely pushy, and he and Steve Youngs were
+fairly often at odds over whether something that Ben committed to the
+packages, especially to the packaging infrastructure, really was so
+urgent that the review process needed to be short-circuited.  It
+wasn't just out of respect for Steve's job as XPRM that I made a point
+of asking him about this!  If anybody was going to worry about hasty
+self-approvals, it would be him---he's been there.
+
+To give you an idea---Ben occasionally submits patches that contain as
+many lines as the files he is patching.  Would you be comfortable with
+a patch that changed half the lines in comint.el, shell.el, imenu.el,
+easy-mmode.el, and compile.el to support some enhanced menu facility
+Ben came up with?  How many times a month do you reply to c.e.x
+newbies (and some not-so-newbies) having problems with those
+libraries?  Ben is both technically and by personality capable of
+committing such a patch _without warning_.
+
+My point is that just because you've signed on _today_ doesn't mean
+that you can't change your mind _later_ if you feel it's making it
+hard for you to do a good job.  People like Ben (he's most extreme,
+but he's not the only one) will interpret any rules to favor what they
+want to do at the moment.  I just want you to know that you haven't
+said "yes" to that, and you don't have to.  :-)
+
+Cheers
+
+-- 
+Institute of Policy and Planning Sciences     http://turnbull.sk.tsukuba.ac.jp
+University of Tsukuba                    Tennodai 1-1-1 Tsukuba 305-8573 JAPAN
+               Ask not how you can "do" free software business;
+              ask what your business can "do for" free software.
+
+
