@@ -453,19 +453,19 @@
 (package-get-update-base-entry (quote
 (ess
   (standards-version 1.1
-   version "1.11"
+   version "1.12"
    author-version "5.2.3"
-   date "2004-09-29"
-   build-date "2004-09-29"
+   date "2004-10-01"
+   build-date "2004-10-01"
    maintainer "Rodney Sparapani <rodney.sparapani@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "ESS: Emacs Speaks Statistics."
-   filename "ess-1.11-pkg.tar.gz"
-   md5sum "c450bb16a01c66261b92d43789bbfe1b"
-   size 513157
+   filename "ess-1.12-pkg.tar.gz"
+   md5sum "4463990948f8472a39633eedece223ae"
+   size 512827
    provides (essa-r
 essa-sas
 ess-comp
@@ -685,19 +685,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (tramp
   (standards-version 1.1
-   version "1.18"
+   version "1.19"
    author-version "2.0.44"
-   date "2004-09-29"
-   build-date "2004-09-29"
+   date "2004-10-01"
+   build-date "2004-10-01"
    maintainer "Kai Groﬂjohann <kai.grossjohann@gmx.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Remote shell-based file editing."
-   filename "tramp-1.18-pkg.tar.gz"
-   md5sum "b30a7d7fc14711e3fc151a285e7a5952"
-   size 282203
+   filename "tramp-1.19-pkg.tar.gz"
+   md5sum "5fd6ba9e2cd72e73c62327a63daec2c0"
+   size 281482
    provides (tramp tramp-efs tramp-ftp tramp-smb tramp-util tramp-uu
              tramp-vc trampcache)
    requires (tramp xemacs-base vc fsf-compat efs dired mail-lib gnus ediff)
@@ -818,19 +818,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.15"
+   version "2.16"
    author-version "No-Upstream-Ver"
-   date "2004-09-29"
-   build-date "2004-09-29"
+   date "2004-10-01"
+   build-date "2004-10-01"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.15-pkg.tar.gz"
-   md5sum "71541e46e82846dd5e81ae18a5f31857"
-   size 927861
+   filename "edit-utils-2.16-pkg.tar.gz"
+   md5sum "244eba0c23e062202a10ea53037563a7"
+   size 927263
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack highline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
@@ -950,19 +950,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (dictionary
   (standards-version 1.1
-   version "1.13"
+   version "1.14"
    author-version "1.8"
-   date "2004-09-29"
-   build-date "2004-09-29"
+   date "2004-10-01"
+   build-date "2004-10-01"
    maintainer "Torsten Hilbrich <dictionary@myrkr.in-berlin.de>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Interface to RFC2229 dictionary servers."
-   filename "dictionary-1.13-pkg.tar.gz"
-   md5sum "344b84a107a3f9285f1f358fc2bc1a95"
-   size 40315
+   filename "dictionary-1.14-pkg.tar.gz"
+   md5sum "f73b724979dd78459e3a715526bfc9f5"
+   size 39978
    provides (dictionary connection link)
    requires (xemacs-base)
    type regular
@@ -1764,19 +1764,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (auctex
   (standards-version 1.1
-   version "1.41"
+   version "1.42"
    author-version "11.53"
-   date "2004-09-29"
-   build-date "2004-09-29"
+   date "2004-10-01"
+   build-date "2004-10-01"
    maintainer "Uwe Brauer <oub@mat.ucm.es>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Basic TeX/LaTeX support."
-   filename "auctex-1.41-pkg.tar.gz"
-   md5sum "d2fb6e06e9bee931c169cc379ce223a1"
-   size 604265
+   filename "auctex-1.42-pkg.tar.gz"
+   md5sum "59541ca1b99b603a8d016acbe25b8641"
+   size 603099
    provides (auc-old auc-tex bib-cite font-latex latex multi-prompt tex-buf tex-info tex-jp tex-mik tex-site tex texmathp hilit-LaTeX tex-font tex-fptex)
    requires (xemacs-base)
    type regular
@@ -2292,19 +2292,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (gnus
   (standards-version 1.1
-   version "1.81"
+   version "1.82"
    author-version "5.10.6"
-   date "2004-09-29"
-   build-date "2004-09-29"
+   date "2004-10-01"
+   build-date "2004-10-01"
    maintainer "Steve Youngs <steve@youngs.au.com>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "The Gnus Newsreader and Mailreader."
-   filename "gnus-1.81-pkg.tar.gz"
-   md5sum "a6f8203c78ec7fdd96e0b44a283b2a18"
-   size 3342776
+   filename "gnus-1.82-pkg.tar.gz"
+   md5sum "c460ac2562e2bcfd535ed4f70fae3097"
+   size 3342369
    provides (binhex canlock compface deuglify earcon flow-fill format-spec gnus-agent gnus-art gnus-async gnus-audio gnus-bcklg gnus-cache gnus-cite gnus-cus gnus-delay gnus-demon gnus-diary gnus-dired gnus-draft gnus-dup gnus-eform gnus-ems gnus-fun gnus-gl gnus-group gnus-int gnus-kill gnus-logic gnus-mh gnus-ml gnus-mlspl gnus-move gnus-msg gnus-nocem gnus-picon gnus-range gnus-registry gnus-salt gnus-score gnus-setup gnus-sieve gnus-soup gnus-spec gnus-srvr gnus-start gnus-sum gnus-topic gnus-undo gnus-util gnus-uu gnus-vm gnus-win gnus-xmas gnus ietf-drums imap mail-parse mail-prsvr mail-source mailcap message messagexmas messcompat mm-bodies mm-decode mm-encode mm-extern mm-partial mm-url mm-util mm-uu mm-view mml-sec mml-smime mml mml1991 mml2015 nnagent nnbabyl nndb nndiary nndir nndoc nndraft nneething nnfolder nngateway nnheader nnheaderxm nnimap nnkiboze nnlistserv nnmail nnmaildir nnmbox nnmh nnml nnnil nnoo nnrss nnslashdot nnsoup nnspool nntp nnultimate nnvirtual nnwarchive nnweb nnwfm parse-time qp rfc1843 rfc2045 rfc2047 rfc2231 score-mode smiley smime spam-report spam-stat spam time-date utf7 uudecode webmail yenc gnus-idna gpg-ring gpg hashcash vcard)
    requires (gnus mail-lib xemacs-base eterm sh-script net-utils os-utils dired mh-e sieve ps-print w3 pgg mailcrypt ecrypto sasl)
    type regular
