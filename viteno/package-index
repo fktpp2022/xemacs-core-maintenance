@@ -2094,19 +2094,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (semantic
   (standards-version 1.1
-   version "1.18"
+   version "1.19"
    author-version "1.4.2"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2004-10-31"
+   build-date "2004-10-31"
    maintainer "Eric M. Ludlam <zappo@gnu.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Semantic bovinator (Yacc/Lex for XEmacs). Includes Senator."
-   filename "semantic-1.18-pkg.tar.gz"
-   md5sum "bb333c47f371748a1e923893c98d7b3f"
-   size 443092
+   filename "semantic-1.19-pkg.tar.gz"
+   md5sum "b7fdaa9ad2d2e9d9aaba5c88df8f2fd0"
+   size 446114
    provides (document-vars document semantic-analyze semantic-bnf semantic-c semantic-cb semantic-chart semantic-ctxt semantic-el semantic-example semantic-ia-sb semantic-ia semantic-imenu semantic-java semantic-load semantic-make semantic-sb semantic-scm semantic-skel semantic-texi semantic-util-modes semantic-util semantic semanticdb senator sformat working)
    requires (eieio xemacs-base xemacs-devel edit-utils speedbar texinfo fsf-compat cc-mode edebug)
    type regular
