@@ -189,19 +189,19 @@
 (package-get-update-base-entry (quote
 (ecb
   (standards-version 1.1
-   version "1.20"
-   author-version "2.30.1"
-   date "2004-12-01"
-   build-date "2004-12-01"
+   version "1.21"
+   author-version "2.31"
+   date "2004-12-12"
+   build-date "2004-12-12"
    maintainer "Klaus Berndl <klaus.berndl@sdm.de>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs source code browser."
-   filename "ecb-1.20-pkg.tar.gz"
-   md5sum "085b585a6ac422e0cb887e401bd73a60"
-   size 881155
+   filename "ecb-1.21-pkg.tar.gz"
+   md5sum "3db876d8e5593cf7f6d34b954a1ef128"
+   size 887133
    provides (ecb-buffertab ecb-compilation ecb-create-layout ecb-cycle ecb ecb-eshell ecb-examples ecb-face ecb-file-browser ecb-help ecb-layout ecb-layout-defs ecb-method-browser ecb-mode-line ecb-navigate ecb-speedbar ecb-tod ecb-autogen ecb-jde ecb-upgrade ecb-util ecb-winman-support ecb-semantic-wrapper silentcomp tree-buffer ecb-compatibility ecb-common-browser)
    requires (xemacs-base semantic eieio fsf-compat edit-utils jde mail-lib eshell ediff xemacs-devel speedbar c-support)
    type regular
