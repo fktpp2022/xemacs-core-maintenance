@@ -1,3 +1,14 @@
+2001-12-27  Adrian Aichner  <adrian@xemacs.org>
+
+	* ben\crw: Convert to repository at SunSITE.dk.
+
+2001-12-27  Adrian Aichner  <adrian@xemacs.org>
+
+	* BuildXEmacs.zsh: Convert to repository at SunSITE.dk.
+	* upload-package.pl: Ditto.
+	* xre: Ditto.
+	* xre.py (xemacs): Ditto.
+
 2001-12-11  Steve Youngs  <youngs@xemacs.org>
 
 	* BuildSumo: Add ClearCase, Tramp & JDE packages.

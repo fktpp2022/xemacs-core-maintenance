@@ -11,7 +11,7 @@ set -e
 # Where is CVS?
 # export CVSROOT=/usr/local/xemacs # Change to /usr/CVSroot
 #export CVSROOT=/usr/CVSroot
-export CVSROOT=:ext:steveb@cvs.xemacs.org:/usr/CVSroot
+export CVSROOT=:ext:xemacs@cvs.xemacs.org:/pack/xemacscvs
 # Where is a functional mailer?
 #export smtpserver=fs.m17n.org
 export smtpserver=localhost

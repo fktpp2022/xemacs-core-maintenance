@@ -1383,9 +1383,9 @@ xemacs = Project(fullName      = "XEmacs",
                  uploadHost    = "ftp.xemacs.org",
                  uploadRoot    = "/ftp/pub/xemacs",
                  cvsHost       = "cvs.xemacs.org",
-                 cvsAnonUser   = "xemacs",
-                 cvsAnonPasswd = "zawinski",
-                 cvsRoot       = "/usr/CVSroot",
+                 cvsAnonUser   = "cvs",
+                 cvsAnonPasswd = "cvs",
+                 cvsRoot       = "/pack/xemacscvs",
                  cvsModule     = "xemacs",
                  sourceSize    = 0,     # FIXME: should be 40!!
                  buildSize     = 0,     # FIXME: should be 35!!

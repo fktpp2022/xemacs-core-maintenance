@@ -96,8 +96,8 @@ die "CVS_RSH environment variable unset!\n" if ! exists $ENV{CVS_RSH};
 # a separate config file to allow this to be a generic tool.
 use constant DEFAULT_MAJOR_VERSION => 21;
 use constant DEFAULT_MINOR_VERSION =>  2;
-use constant CVSROOT_CODE_READ  => ':pserver:xemacs@cvs.xemacs.org:/usr/CVSroot';
-use constant CVSROOT_CODE_WRITE => ':ext:martinb@cvs.xemacs.org:/usr/CVSroot';
+use constant CVSROOT_CODE_READ  => ':pserver:xemacs@cvs.xemacs.org:/pack/xemacscvs';
+use constant CVSROOT_CODE_WRITE => ':ext:xemacs@cvs.xemacs.org:/pack/xemacscvs';
 sub CVS_CODE_READ  { ('cvs', '-d', CVSROOT_CODE_READ)  }
 sub CVS_CODE_WRITE { ('cvs', '-d', CVSROOT_CODE_WRITE) }
 

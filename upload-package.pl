@@ -14,7 +14,7 @@ use vars qw($config_suse $upload_package_index);
 # Start of configuration:
 $upload_package_index = 1;
 $config_suse = 0;
-$cvs_command = 'cvs -d :ext:andreasj@cvs.xemacs.org:/usr/CVSroot';
+$cvs_command = 'cvs -d :ext:xemacs@cvs.xemacs.org:/pack/xemacscvs';
 if ($config_suse) {
   $package_path = "/usr/local/aj/staging/";
 } else {
