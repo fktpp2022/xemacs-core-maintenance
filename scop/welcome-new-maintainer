@@ -16,6 +16,7 @@ To use:
 ----------------------------------------------------------------------
 To: newguy@emailaddress.com
 Cc: xemacs-review@xemacs.org,
+rendhalver@xemacs.org,
 newguy@xemacs.org,
 newguy.2nd@xemacs.org
 Subject: Welcome to The XEmacs Development Team.
@@ -130,7 +131,7 @@ Here's a brief rundown of how a package gets released:
 -----------------------------------------------------
 You
         - hack hack hack 
-        - cvs diff > cool-new-patch.diff
+        - cvs diff -u > cool-new-patch.diff
         - submit to xemacs-patches
         - unless there are objections, or if it's "obviously correct",
           commit to CVS
