@@ -1,3 +1,11 @@
+2001-09-26  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* xre.py: New file.  Release engineering script (Python port of xre).
+
+	* xemacs-release.texi: New file.  Documentation for this module.
+
+	* README: Request documentation.
+
 2001-08-16  Steve Youngs  <youngs@xemacs.org>
 
 	* BuildSumo: Re-write for new package tree.

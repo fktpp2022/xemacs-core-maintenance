@@ -1,1 +1,5 @@
-This directory contains files that support maintaining XEmacs.
+This directory contains tools that support maintenance of XEmacs.
+
+If you know anything about any of them, please document them in
+xemacs-release.texi.
+
