@@ -146,7 +146,9 @@ sub main {
 	    # is a HEADING.  Create an index-line, containing a
 	    # hyper-link to this HEADING.
 	    $index = "$_";
-	    $index =~ s|$data\b|<A HREF="#$name">$data</A>|;
+	    # Quote regular expression meta characters in headlines!
+	    $quoted_data = quotemeta $data;
+	    $index =~ s|$quoted_data|<A HREF="#$name">$data</A>|;
 	    # Push the index-line onto the index-stack to be dumped
 	    # before $opt_where.
 	    push @index, $index;
@@ -154,7 +156,7 @@ sub main {
 	    $heading = $_;
 	    $_ = "$opt_prefix$lws$hstart$heading$hend";
 	    $_ .= "\n$opt_prefix$lws<P><A HREF=\"\#index\">Goto</A> Index</P>\n";
-	    s|$data\b|<A NAME="$name">$data</A>|;
+	    s|$quoted_data|<A NAME="$name">$data</A>|;
 	}
 	if ($opt_list && /(<(D|O|U)L>)/i) {
 	    my($list_tag) = $1;
