@@ -70,19 +70,19 @@
 (package-get-update-base-entry (quote
 (xwem
   (standards-version 1.1
-   version "1.19"
-   author-version "lg@xwem.org--2004/xwem--main--2.0--version-0"
-   date "2005-01-04"
-   build-date "2005-01-04"
+   version "1.20"
+   author-version "lg@xwem.org--2005/xwem--main--2.1--version-0"
+   date "2005-04-05"
+   build-date "2005-04-05"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "X Emacs Window Manager."
-   filename "xwem-1.19-pkg.tar.gz"
-   md5sum "1ca186106f422489a427926d1b726b48"
-   size 615167
+   filename "xwem-1.20-pkg.tar.gz"
+   md5sum "85a9ca21f5d19372d90a8a36df93c554"
+   size 672624
    provides (ixwem xwem-appcollect xwem-battery xwem-clgen 
              xwem-clients xwem-clswi xwem-compat xwem-desktop 
              xwem-diagram xwem-edmacro xwem-edprops xwem-events 
@@ -128,19 +128,19 @@
 (package-get-update-base-entry (quote
 (xlib
   (standards-version 1.1
-   version "1.13"
-   author-version "lg@xwem.org--2004/xlib--main--2.0--version-0"
-   date "2005-01-04"
-   build-date "2005-01-04"
+   version "1.14"
+   author-version "lg@xwem.org--2005/xlib--main--2.1--version-0"
+   date "2005-04-05"
+   build-date "2005-04-05"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs interface to X server."
-   filename "xlib-1.13-pkg.tar.gz"
-   md5sum "4cc490f543e8379b5cd7c35a8cfe9a73"
-   size 200470
+   filename "xlib-1.14-pkg.tar.gz"
+   md5sum "0d3adfa462bebb9009d20b0623d23664"
+   size 205806
    provides (xlib-composer xlib-const xlib-hello xlib-img xlib-keysymdb xlib-math xlib-testing xlib-tray xlib-version xlib-vidmode xlib-xc xlib-xdpms xlib-xinerama xlib-xlib xlib-xpm xlib-xr xlib-xrecord xlib-xshape xlib-xtest xlib-xwin)
    requires (xlib xemacs-base)
    type regular
@@ -734,19 +734,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "1.96"
+   version "1.97"
    author-version "No-Upstream-Ver"
-   date "2005-03-05"
-   build-date "2005-03-05"
+   date "2005-04-05"
+   build-date "2005-04-05"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-1.96-pkg.tar.gz"
-   md5sum "e6abbd4e2a18006e23d830b404e8e93e"
-   size 513170
+   filename "xemacs-base-1.97-pkg.tar.gz"
+   md5sum "d51d8afe507a0bb17f08ef211f9f6f5a"
+   size 513045
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -1329,19 +1329,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (psgml
   (standards-version 1.1
-   version "1.43"
+   version "1.44"
    author-version "1.3.1"
-   date "2004-06-21"
-   build-date "2004-06-21"
+   date "2005-04-05"
+   build-date "2005-04-05"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Validated HTML/SGML editing."
-   filename "psgml-1.43-pkg.tar.gz"
-   md5sum "f4da8050a82128b875615c4de1ce071c"
-   size 301335
+   filename "psgml-1.44-pkg.tar.gz"
+   md5sum "9edbc1b72754f45d23cf73b287b6a2aa"
+   size 302065
    provides (iso-sgml psgml-api psgml-charent psgml-debug psgml-dtd psgml-edit psgml-fs psgml-html psgml-info psgml-parse psgml-sysdep psgml-xemacs psgml sgml-mode)
    requires (xemacs-base edit-utils edebug xemacs-devel mail-lib fsf-compat eterm sh-script ps-print)
    type regular
