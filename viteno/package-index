@@ -685,19 +685,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (tramp
   (standards-version 1.1
-   version "1.20"
-   author-version "2.0.45"
-   date "2004-10-18"
-   build-date "2004-10-18"
+   version "1.21"
+   author-version "2.0.46"
+   date "2004-12-24"
+   build-date "2004-12-24"
    maintainer "Kai Groﬂjohann <kai.grossjohann@gmx.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Remote shell-based file editing."
-   filename "tramp-1.20-pkg.tar.gz"
-   md5sum "350be321c65780ac49fd904448f49b10"
-   size 282432
+   filename "tramp-1.21-pkg.tar.gz"
+   md5sum "36810d2222a08e03adf60ff2638424c4"
+   size 284656
    provides (tramp tramp-efs tramp-ftp tramp-smb tramp-util tramp-uu
              tramp-vc trampcache)
    requires (tramp xemacs-base vc fsf-compat efs dired mail-lib gnus ediff)
