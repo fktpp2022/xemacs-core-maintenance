@@ -1,6 +1,28 @@
 ;; Package Index file -- Do not edit manually.
 ;;;@@@
 (package-get-update-base-entry (quote
+(re-builder
+  (standards-version 1.1
+   version "1.01"
+   author-version "1.20"
+   date "2005-03-09"
+   build-date "2005-03-09"
+   maintainer "Aidan Kehoe <aidan@xemacs.org>"
+   distribution xemacs
+   priority medium
+   category "standard"
+   dump nil
+   description "Interactive development tool for regular expressions."
+   filename "re-builder-1.01-pkg.tar.gz"
+   md5sum "5f54b344bc3a87cdcc2392fc6ef2816a"
+   size 16802
+   provides (re-builder)
+   requires (fsf-compat)
+   type regular
+))
+))
+;;;@@@
+(package-get-update-base-entry (quote
 (latin-euro-standards
   (standards-version 1.1
    version "1.03"
@@ -778,19 +800,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (mail-lib
   (standards-version 1.1
-   version "1.71"
+   version "1.72"
    author-version "No-Upstream-Ver"
-   date "2005-02-28"
-   build-date "2005-02-28"
+   date "2005-03-09"
+   build-date "2005-03-09"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Fundamental lisp files for providing email support."
-   filename "mail-lib-1.71-pkg.tar.gz"
-   md5sum "3f60b444abbc63dfbe7e74d34cee12f2"
-   size 204321
+   filename "mail-lib-1.72-pkg.tar.gz"
+   md5sum "1b832c99d65a2b28e4cb49aa3282d98f"
+   size 210347
    provides (base64 browse-url-xemacs browse-url highlight-headers mail-abbrevs mail-extr mail-utils mailheader netrc pop3 reporter rfc2104 rfc822 rmail rmail-mini rmailout sendmail smtpmail starttls tls)
    requires (eterm xemacs-base fsf-compat sh-script ecrypto)
    type regular
