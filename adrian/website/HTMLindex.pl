@@ -31,6 +31,11 @@ use vars qw(
             $opt_where
            );
 
+my $dtd_regex = qr{
+                   # 
+                   \s*<!DOCTYPE\s+(\w+)\s+PUBLIC\s+"-//(\w+)//DTD\s+(\w+)\s+1.0\s+Transitional//EN"
+}x;
+
 # Words modifying the sense of following words.
 my(@modifiers) =
   (
