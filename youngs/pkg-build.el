@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2002-08-01 15:39:05 (steve)>
+;; Last-Modified: <2002-08-02 01:07:24 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -85,7 +85,7 @@
   (require 'gpg)
   (require 'package-get))
 
-(defconst pkg-build-version "2.0.0"
+(defconst pkg-build-version "2.0.1"
   "The version of pkg-build.")
 
 (defgroup pkg-build nil
@@ -226,13 +226,13 @@ it for any other purpose.  You have been warned!!"
   :group 'pkg-sumo
   :type 'string)
 
-(defcustom pkg-sumo-tar-gzip 
+(defcustom pkg-sumo-tar-gzip
   "tar --create --owner=0 --group=0 --gzip --file"
   "*The program and flags used to build the tar.gz Sumo tarballs."
   :group 'pkg-sumo
   :type 'string)
 
-(defcustom pkg-sumo-tar-bzip 
+(defcustom pkg-sumo-tar-bzip
   "tar --create --owner=0 --group=0 -y --file"
   "*The program and flags used to build the tar.bz2 Sumo tarballs."
   :group 'pkg-sumo
@@ -268,11 +268,11 @@ variable's value."
   (interactive)
   (customize-group 'pkg-build))
 
-(defun pkg-version (arg)
+(defun pkg-version (&optional arg)
   "Print the current version of pkg-build.
 
 With prefix arg ARG, insert version string at point."
-  (interactive)
+  (interactive "P")
   (if arg
       (insert (format "Pkg Build v%s" pkg-build-version))
     (message (format "Pkg Build v%s" pkg-build-version))))
@@ -571,8 +571,8 @@ upload them to the FTP site."
       (save-excursion
 	(set-buffer pkg-log-buffer)
 	(insert
-	 (format 
-	  "\n*** OFFLINE *** Manually commit ChangeLog and tag tree as: %s.\n" 
+	 (format
+	  "\n*** OFFLINE *** Manually commit ChangeLog and tag tree as: %s.\n"
 	  tag))))
     ;; Build the tarballs.
     (setq default-directory sumo-build-directory)
@@ -609,7 +609,7 @@ upload them to the FTP site."
 	(insert-string "\n*** OFFLINE *** Upload Sumo tarballs manually.\n")))))
 
 (defun pkg-get-info (package information &optional remote)
-  "Get INFORMATION about PACKAGE.
+  "Get information about a package.
 
 Argument PACKAGE is the name of an XEmacs package (a symbol).  It
 must be a valid package, ie, a member of either `pkg-std-packages' or

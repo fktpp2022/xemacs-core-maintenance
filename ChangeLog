@@ -1,3 +1,10 @@
+2002-08-02  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el: Checkdoc fixes.
+	(pkg-version): Forgot to make the arg optional and the "P"
+	interactive spec.
+	(pkg-build-version): Bump.
+
 2002-08-01  Steve Youngs  <youngs@xemacs.org>
 
 	* youngs/pkg-build.el (pkg-commit-inc-ver): Add a "/" to the
