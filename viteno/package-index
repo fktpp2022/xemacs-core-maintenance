@@ -2578,19 +2578,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.68"
+   version "1.69"
    author-version "No-Upstream-Ver"
-   date "2004-11-23"
-   build-date "2004-11-23"
+   date "2004-11-28"
+   build-date "2004-11-28"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.68-pkg.tar.gz"
-   md5sum "52123cd43392cd58d18243de4119716a"
-   size 236122
+   filename "xemacs-devel-1.69-pkg.tar.gz"
+   md5sum "67aa96231c94718b3fdbb14dda826db2"
+   size 236812
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm ecrypto)
    type single
