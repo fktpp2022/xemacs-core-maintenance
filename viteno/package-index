@@ -663,19 +663,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "1.91"
+   version "1.92"
    author-version "No-Upstream-Ver"
-   date "2004-11-23"
-   build-date "2004-11-23"
+   date "2004-11-26"
+   build-date "2004-11-26"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-1.91-pkg.tar.gz"
-   md5sum "0d5569d1fb67cce5d116fe4b1f8f1db6"
-   size 512081
+   filename "xemacs-base-1.92-pkg.tar.gz"
+   md5sum "62c717959daee9de69ba41616703f102"
+   size 512321
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -708,19 +708,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.80"
+   version "1.81"
    author-version "No-Upstream-Ver"
-   date "2004-11-08"
-   build-date "2004-11-08"
+   date "2004-11-26"
+   build-date "2004-11-26"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.80-pkg.tar.gz"
-   md5sum "d40532e5967c9e9d72f1e73b1d158be9"
-   size 395966
+   filename "text-modes-1.81-pkg.tar.gz"
+   md5sum "70044616c6d3f02cdd828d168b083c22"
+   size 396161
    provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
