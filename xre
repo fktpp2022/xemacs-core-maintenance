@@ -618,8 +618,7 @@ sub prepare_release {
 # When you want to cut a release, do
 # upload-release
 # tag-release
-# TODO: add automatic mail message, automated updating of Web site,
-# freshmeat announcement, etc...
+# TODO: add automatic mail message, freshmeat announcement, etc...
 
 sub FTP_EXECUTE { ('ssh', $login) }
 sub FTP_SITE_SYS { SYS FTP_EXECUTE, @_; }
@@ -629,6 +628,16 @@ sub ftp_dir_p {
     eq "hallole\n";
 }
 
+sub ftp_update_version_in_file {
+  my ($filename) = @_;
+  SYS ("scp", "-q", $filename, "ftp-tmpfile");
+  my $contents = FileContents "ftp-tmpfile";
+  $contents =~ s/\b$major\.$minor\.[0-9]+\b/$newver/;
+  WriteStringToFile ("ftp-tmpfile", $contents);
+  SYS ("scp", "-q", "ftp-tmpfile", $filename);
+  unlink "ftp-tmpfile";
+}
+
 sub upload_release {
   InitProjectInfo @_;
 
@@ -636,8 +645,9 @@ sub upload_release {
   push @uploads, (my @pgp_files = map { "$_.sig" } @uploads);
   die "Release not ready" if grep (! -s, @uploads);
 
-  my $tmpdir = "/ftp/pub/xemacs/beta/tmp";
-  my $ftpdir = "/ftp/pub/xemacs/beta/$cvsws";
+  my $ftproot = "/ftp/pub/xemacs";
+  my $tmpdir = "$ftproot/beta/experimental";
+  my $ftpdir = "$ftproot/beta/$cvsws";
 
   # Maybe it's not a beta version anymore.
   $ftpdir =~ s@/beta/@/@ if not ftp_dir_p $ftpdir;
@@ -665,6 +675,9 @@ sub upload_release {
   # These are now official; we don't ever want to modify them again.
   # So make them read-only.
   chmod 0444, @uploads;
+
+  ftp_update_version_in_file "$login:$ftproot/.message";
+  ftp_update_version_in_file "$login:$ftproot/README";
 }
 
 # Return a list of all modified CVS files in DIR
@@ -749,7 +762,7 @@ sub announce_web_release {
   SYS ('xemacs', '-batch', '-l', $elisp,
        '-eval', "
 	(progn
-	 (find-file \"$annfn\")
+         (find-file \"$annfn\")
 	 (release-mail-to-html (current-buffer))
 	 (set-buffer \"$newver.content\")
 	 (write-file \"$announce_web\"))"
@@ -768,8 +781,8 @@ sub announce_web_release {
 	s@<strong>Developmental branch:</strong> <a href=\"Releases/[0-9]+.[0-9]+.[0-9]+.html\" shape=\"rect\">[0-9]+.[0-9]+.[0-9]+</a>@<strong>Developmental branch:</strong> <a href=\"Releases/$newver.html\" shape=\"rect\">$newver</a>@) {
       WriteStringToFile "index.content", $contents;
       SYS CVS_WEB_WRITE, 'commit', '-m', herald, "index.content";
-      exit 0;
     }
+    exit 0;
   } else { # Parent
     waitpid ($pid,0);
     exit 1 if $?;
