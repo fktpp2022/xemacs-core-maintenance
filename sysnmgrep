@@ -1,0 +1,36 @@
+: # -*-Perl-*-
+eval 'exec perl -w -S $0 ${1+"$@"}' # Portability kludge
+    if 0;
+# Author: Martin Buchholz
+
+use strict;
+
+(my $myName = $0) =~ s@.*/@@; my $usage="
+ Usage: $myName pattern
+
+ Searches for symbols matching <pattern> in all system libraries,
+ i.e. all .a or .so files.\n";
+
+die $usage unless @ARGV;
+#$pattern = shift;
+#die $usage if $pattern =~ /^-/;
+
+my @grep_argv = @ARGV;
+
+my @libs = ();
+my @libdirs = qw(/lib /usr/lib /usr/ccs/lib /usr/openwin/lib /usr/dt/lib);
+@libdirs = grep (-d && ! -l, @libdirs);
+foreach my $dir (@libdirs) {
+  opendir(D, $dir); my @f = readdir(D); closedir(D);
+  @f = grep (/\.(a|so)$/, @f);
+  @f = grep ($_ ne 'ld.so', @f);
+  for (@f) { s:^:$dir/: ; }
+  push(@libs, @f);
+}
+
+foreach my $lib (@libs) {
+  my $nm = `nm $lib  2>/dev/null| grep @grep_argv`;
+  next unless $nm;
+  $nm =~ s/^/"$lib: "/emg;
+  print $nm;
+}

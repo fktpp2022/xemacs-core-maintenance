@@ -1,0 +1,842 @@
+: #-*- Perl -*-
+eval 'exec perl -w -S $0 ${1+"$@"}' # Portability kludge
+    if 0; # Author: Martin Buchholz
+
+BEGIN { do (substr($0,0,rindex($0,"/")) . "/XEmacs.pm") }
+use File::stat;
+use File::Compare;
+use File::Copy;
+use strict;
+use vars qw($XEmacsHome $XEmacsWSDir $myName);
+$ENV{LANG} = "C";
+$ENV{LC_ALL} = "C";
+my $usage="
+Usage: $myName [attributes...]  [configure-flag ...]
+
+Build attributes (nicknames for collections of configure flags):
+
+Compiler choice:
+compiler=COMPILER
+cc    - same as compiler=cc
+gcc   - same as compiler=gcc
+gcc27 - same as compiler=gcc27
+gcc28 - same as compiler=gcc28
+gcc29 - same as compiler=gcc29
+snap     - use latest egcs snapshot
+cyg      - use Cygnus CodeFusion
+suncc	 - use Sun's cc instead of gcc
+\(no)cxx - use C++ compiler for building xemacs binary
+
+Build options:
+\(no)debug   - include debugging support, no optimization
+\(no)purify  - include Purify support, no optimization
+\(no)quantify- include Quantify support
+\(no)opt     - build an optimized XEmacs (opposite of debug)
+\(no)fast    - build quickly, no debugging, no optimization
+\(no)warn    - Generate full warnings
+\(no)tcov    - Add tcov style profiling support.
+\(no)gprof   - Add gprof style profiling support.
+\(no)wprof   - Add WorkShop style Collector/Analyzer profiling support.
+\(no)beta    - Run with reasonable error-checking enabled, but optimized.
+\(no)mtb     - use-minimal-tagbits
+\(no)ili     - use-indexed-lrecord-implmentation
+\(no)kyle    - equivalent to mtb plus ili
+\(no)union   - use union type for Lisp Objects
+\(no)pdump   - --pdump
+\(no)aux     - --site-prefixes=\$XEMACS_AUX
+\(no)64      - build 64-bit executables on default-32-bit systems.
+
+Features:
+us	     - --without-mule --without-file-coding
+\(no)eol     - --with-file-coding
+\(no)mule    - --with-mule
+\(no)xaw     - use athena widgets
+\(no)xaw3d   - use athena 3d widgets
+\(no)pop     - --with-pop
+\(no)x11     - --with-x11
+\(no)dnd     - --with-dragndrop (default to NO)
+\(no)berkdb2 - --with-berkdb2
+\(no)modules - --with-modules
+\(no)clash   - --with-clash-detection
+\(no)widgets - --with-widgets
+\(no)x11r6_4 - use X11R6.4 from x.org
+\(no)xfree86 - use X11R6.4 from xfree86.org
+\(no)lesstif - use (don't use) lesstif with XEmacs
+\(no)omotif  - use OpenMotif
+
+Source directory:
+lat	- use the latest Net distribution
+cur	- use the unmodified Net distribution
+cvs     - use the CVS workspace
+dev*	- use Martin's development workspace
+alt     - use Martin's ALTernate dev workspace
+old     - use Martin's OLD dev workspace
+src=dir - use dir (relative) to \$cdws
+
+blddir=DIR  - build in DIR
+pkgdir=DIR  - mule-packages and xemacs-packages are subdirs of DIR
+prefix=DIR  - install in DIR
+exec-prefix=DIR - install arch-dep in DIR
+usrlocal    - build and install and use packages from default dirs
+
+install - Install after building
+
+\(`*' indicates default values)
+
+Builds XEmacs for various source trees and distributions;
+a wrapper around configure and make.
+";
+
+sub T {1} sub F {0}
+{
+  my $boolVal;
+  sub B {
+    $boolVal = shift if @_;
+    $boolVal;
+  }
+}
+my $usrlocal = F;
+my $blddir;
+my $pkgdir;
+my $prefix;
+my $exec_prefix;
+my $src     = 'dev';
+my $install = F;
+my $bldlog;
+
+my $coding  = 'mule';
+
+my $debug   = F;
+my $opt     = T;
+my $warn    = T;
+my $purify  = F;
+my $quantify= F;
+my $tcov    = F;
+my $gprof   = F;
+my $wprof   = F;
+my $cxx     = F;
+my $beta    = F;
+my $pdump   = F;
+my $_64     = F;
+my $aux     = T;
+
+my $xaw     = F;
+my $xaw3d   = F;
+my $mtb     = undef;
+my $ili     = undef;
+my $union   = undef;
+my $pop     = T;
+my $x11     = T;
+my $dnd     = F;
+my $berkdb2 = F;
+my $modules = T;
+my $clash   = F;
+my $x11r6_4 = F;
+my $xfree86 = F;
+my $lesstif = F;
+my $omotif  = F;
+my $widgets = F;
+
+#my $serial_make   = "make";
+#my $parallelism   = 1 + CPUcount;
+#my $parallel_make = "$serial_make -j $parallelism";
+#$serial_make = $parallel_make = "mk";
+
+my $variant = Variant();
+my $sunP    = ($variant eq 'solaris');
+my $sunosP  = ($variant eq 'sunos');
+my $decP    = ($variant =~ /dec/);
+my $aixP    = ($variant =~ /aix/);
+my $sgiP    = ($variant =~ /irix/);
+my $hpuxP   = ($variant =~ /hpux/);
+my $scoP    = ($variant =~ /unixware|sco|svr4/);
+my $linuxP  = ($variant =~ /linux/);
+
+my $compiler; # Executable
+
+my (@configure, @cflags, @cppflags, @user_configure);
+
+sub UserConfig { push (@user_configure, @_); }
+sub Config     { push (@configure, @_); }
+sub Cflags     { push (@cflags,    @_); }
+sub Cppflags   { push (@cppflags,  @_); }
+
+my @site_prefixes = ("/usr/local");
+my @run_path = ();
+
+Config "--extra-verbose", "--with-gnu-make";
+
+my %opts =
+  (us	   => sub { $coding  = 'none' },
+   latin1  => sub { $coding  = 'none' },
+   eol     => sub { $coding  = 'eol'  },
+   mule	   => sub { $coding  = 'mule' },
+   xaw	   => sub { $xaw     =  B },
+   xaw3d   => sub { $xaw3d   =  B },
+   'pop'   => sub { $pop     =  B },
+   x11     => sub { $x11     =  B },
+   dnd     => sub { $dnd     =  B },
+   berkdb2 => sub { $berkdb2 =  B },
+   modules => sub { $modules =  B },
+   clash   => sub { $clash   =  B },
+   widgets => sub { $widgets =  B },
+   x11r6_4 => sub { $x11r6_4 =  B },
+   xfree86 => sub { $xfree86 =  B },
+   lesstif => sub { $lesstif =  B },
+   omotif  => sub { $omotif  =  B },
+   widgets => sub { $widgets =  B },
+
+   debug   => sub { $debug  =  B, $opt = !B },
+   opt	   => sub { $debug  = !B, $opt =  B },
+   fast	   => sub { $debug  = !B, $opt = !B, $warn = !B },
+   prod	   => sub { $debug  =  B, $opt =  B, $warn =  B, $cxx = B },
+   #beta    => sub { $debug  =  B, $opt =  B, $beta =  B, $union = F },
+   beta    => sub { $debug  =  B, $opt =  B, $beta =  B },
+
+   purify  => sub { $debug  =  B, $opt = !B, $purify   = B },
+   quantify=> sub { $debug  = !B, $opt =  B, $quantify = B },
+   tcov	   => sub { $debug  = !B, $opt =  B, $tcov     = B },
+   gprof   => sub { $gprof  =  B, $opt =  B },
+   wprof   => sub { $wprof  =  B, $opt =  B, $compiler = "cc" },
+
+   'warn'  => sub { $warn  = B },
+   pdump   => sub { $pdump = B },
+   '64'    => sub { $_64   = B },
+   aux     => sub { $aux   = B },
+   kyle	   => sub { $mtb   = $ili = B },
+   mtb	   => sub { $mtb   = B },
+   ili	   => sub { $ili   = B },
+   union   => sub { $union = B },
+
+   cxx	   => sub { $cxx = B },
+
+   install => sub { $install  = B },
+   usrlocal=> sub { $usrlocal = B },
+
+   );
+
+# A list of common shortcuts for compiler=FOO
+for my $prog ('gcc29', 'gcc28', 'gcc27', 'gcc', 'cc') {
+  $opts{$prog} = sub { $compiler = $prog; }
+}
+
+# A list of common shortcuts for src=FOO
+for my $ws ('dev', 'lat') {
+  $opts{$ws} = sub { $src = $ws; }
+}
+
+for (@ARGV) {
+  local $_ = $_; # Prevent destructive modification of @ARGV
+  B T; s/^no// and B F;
+  /^-h/                and die $usage;
+  /^-/                 and UserConfig ($_), next;
+  /^src=(.*)$/         and $src = $1      , next;
+  /^blddir=(.*)$/      and $blddir = $1   , next;
+  /^pkgdir=(.*)$/      and $pkgdir = $1   , next;
+  /^prefix=(.*)$/      and $prefix = $1   , next;
+  /^exec-prefix=(.*)$/ and $exec_prefix=$1, next;
+  /^compiler=(.*)$/    and $compiler=$1   , next;
+  exists $opts{lc $_}  and &{$opts{lc $_}}, next;
+  /^\//                and $src = $_      , next;
+  -d "$XEmacsWSDir/$_" and $src = $_      , next;
+  die "Unknown option $_\n\n$usage";
+}
+
+my $srcdir = ($src =~ m:/: ? $src : "$XEmacsWSDir/$src");
+
+unless ($usrlocal) {
+  if (! defined $pkgdir) {
+    # We use packages in /usr/local for speed, or in canonical location
+    for my $dir ("/usr/local/lib/xemacs", "$XEmacsHome/packages") {
+      if (-d "$dir/xemacs-packages" && -d "$dir/mule-packages") {
+	$pkgdir = $dir;
+	last;
+      }
+    }
+  }
+  die "Where are the packages?\n" unless defined $pkgdir;
+
+  my @package_path = ("~/.xemacs", "$pkgdir/xemacs-packages");
+  push (@package_path, "$pkgdir/mule-packages") if $coding eq 'mule';
+  Config ("--package-path=" . join (":", @package_path));
+}
+
+$tcov = F unless $sunP;
+if ($tcov && defined $compiler && $compiler !~ /\bcc$/) {
+  die "tcov requires the Sun compiler\n";
+}
+
+$union = $debug unless defined $union;
+$mtb   = $debug unless defined $mtb;
+$ili   = $debug unless defined $ili;
+
+if ($lesstif) {
+  push (@site_prefixes, my $LESSTIF_HOME = "/usr/local/lesstif");
+  push (@run_path, "$LESSTIF_HOME/lib");
+}
+
+if ($omotif) {
+  push (@site_prefixes, my $MOTIF_HOME = "/usr/local/dt");
+  push (@run_path, "$MOTIF_HOME/lib");
+}
+
+unshift (@site_prefixes, $ENV{XEMACS_AUX})
+  if $aux && -d "$ENV{XEMACS_AUX}/lib" && -d "$ENV{XEMACS_AUX}/include";
+push (@site_prefixes, ImportDir . "/db-2.4.14/inst") if $berkdb2;
+
+Config "--with-clash-detection" if $clash;
+
+my $configure_usage = `cat $srcdir/configure.usage`;
+if ($configure_usage =~ /with.widgets/) {
+  Config "--with-widgets=" . ($widgets ? ($x11r6_4 ? "athena" : "yes") : "no");
+} else {
+  $widgets = F;
+}
+
+# My hp-ux system has no native X11 headers
+if (0 && $hpuxP
+    && -r "/usr/local/X11R6.5/include/X11/Intrinsic.h") {
+  my $x11_root = "/usr/local/X11R6.5";
+  Config ("--x-includes=$x11_root/include",
+	  "--x-libraries=$x11_root/lib",
+	  "--site-runtime-libraries=$x11_root/lib");
+  $ENV{PATH} = "$x11_root/bin:$ENV{PATH}";
+}
+
+if ($xfree86) {
+  my $x11_root = "/usr/local/X11R6";
+  die unless -x "$x11_root/bin/XFree86";
+  Config ("--x-includes=$x11_root/include",
+	  "--x-libraries=$x11_root/lib",
+	  "--site-runtime-libraries=$x11_root/lib",
+	  # X11R6.4 XIM is broken, eg _XimMakeImName
+	  '--with-xim=no',
+	  # Don't use Motif with X11R6.4
+	  '--with-dialogs=athena');
+  $ENV{PATH} = "$x11_root/bin:$ENV{PATH}";
+}
+
+if (@run_path) {
+  Config "--site-runtime-libraries=" .
+    join(':', @run_path, "/usr/local/lib", "/usr/X11/lib", "/lib");
+}
+Config "--site-prefixes=" . join(':', @site_prefixes);
+
+# If caller specified 'gcc29' we fall back to gcc.
+if (defined $compiler && !ExecutableP ($compiler) && $compiler =~ /gcc/) {
+  $compiler = "gcc";
+}
+
+# Find compiler program.  Note that the following is a preference list.
+if (! defined $compiler) {
+  if ($sunP && ExecutableP ("cc")) {
+    $compiler = "cc";
+  } elsif ($decP && ExecutableP ("cc")) {
+    $compiler = "cc";
+  } elsif ($scoP && ExecutableP ("cc")) {
+    $compiler = "cc";
+  } elsif ($aixP && ExecutableP ("cc")) {
+    $compiler = "cc";
+  } elsif ($sgiP && ExecutableP ("cc")) {
+    $compiler = "cc";
+  } elsif ($hpuxP && ExecutableP ("cc")) {
+    $compiler = "cc";
+  } elsif (ExecutableP ("gcc29")) {
+    $compiler = "gcc29";
+  } elsif (ExecutableP ("gcc28")) {
+    $compiler = "gcc28";
+  } elsif (ExecutableP ("gcc27")) {
+    $compiler = "gcc27";
+  } elsif (ExecutableP ("gcc")) {
+    $compiler = "gcc";
+  }
+}
+
+die "Can't find a compiler\n" unless defined $compiler;
+
+my $compiler_code;
+my $compiler_version;
+my $compiler_usage;
+
+$compiler_version = `$compiler -v 2>&1`;
+if ($sunP) {
+  $compiler_version .= `$compiler -V 2>&1`;
+}
+if ($decP | $scoP | $aixP) {
+  $compiler_version .= `$compiler -V 2>/dev/null | head -2 2>/dev/null`;
+}
+if ($sgiP) {
+  $compiler_version .= `$compiler -version 2>&1 | head -1`;
+}
+my $gccP   = ($compiler_version =~ /gcc/);
+my $sunccP = ($compiler_version =~ /WorkShop/);
+my $decccP = ($compiler_version =~ /DEC/);
+my $sgiccP = ($compiler_version =~ /MIPSpro Compilers/);
+my $aixccP = ($compiler_version =~ /C for AIX/);
+my $hpccP  = ($hpuxP && !$gccP);
+my $scoccP = ($compiler_version =~ /UX:cc/i);
+
+
+if ($gccP) {
+  $compiler_usage = `$compiler -v --help 2>&1`;
+} elsif ($sunccP) {
+  $compiler_usage = `$compiler -flags`;
+} elsif ($aixccP) {
+  $compiler_usage = `$compiler -V 2>/dev/null`;
+} elsif ($decccP) {
+  $compiler_usage = 'we dont really care';
+} elsif ($scoccP) {
+  $compiler_usage = 'we dont really care';
+}
+
+if ($cxx) {
+  if ($gccP) {
+    ($ENV{"XEMACS_CC"} = $compiler) =~ s/\bgcc$/g++/;
+  } elsif ($sunccP) {
+    ($ENV{"XEMACS_CC"} = $compiler) =~ s/\bcc$/CC/;
+    $ENV{"XEMACS_CC"} .= " -compat=4";
+  } elsif ($decccP) {
+    die "No DEC C++ compiler\n";
+  } elsif ($aixccP) {
+    die "No AIX C++ compiler\n";
+  } elsif ($scoccP) {
+    ($ENV{"XEMACS_CC"} = $compiler) =~ s/\bcc$/CC/;
+  }
+}
+
+# print "compiler_version = $compiler_version\n";
+
+my $gcc3P;
+if ($gccP) {
+  if ($compiler_version =~ /gcc version (3\.[0-9]|2.9[789])/) {
+    $compiler_code = '3';
+  } elsif ($compiler_version =~ /gcc version 2\.([0-9])/) {
+    $compiler_code = $1;
+  } else { # Unknown flavor of gcc
+    $compiler_code = 'g';
+  }
+} else {
+  $compiler_code = 'v'; # Vendor
+}
+
+Config "--compiler=$compiler";
+
+if ($purify) {
+  Config '--with-system-malloc';
+  Cppflags '-DXLIB_ILLEGAL_ACCESS';
+  Cppflags '-DALLOC_NO_POOLS';
+  # $opt = $sunccP ? F : T;
+  Config '--with-purify';
+}
+
+if ($quantify) {
+  Cflags '-g' if $sunccP;
+  Config '--with-quantify';
+}
+
+# Debug flags
+if ($debug) {
+  Cflags '-g';
+
+
+  # Random crash generator - Variety is the spice of life!
+  # Don't do this when optimizing for benchmarking consistency.
+  #Cflags (rand() > .5 ? '-fsigned-char' : '-funsigned-char')
+  #  if $compiler_usage =~ /-fsigned-char/;
+}
+
+# Optimizer flags
+if ($opt) {
+  if ($gccP) {
+    if ($compiler_usage =~ /-march/ && -e "/proc/cpuinfo") {
+      my $cpuinfo = `cat /proc/cpuinfo`;
+      if    ($cpuinfo =~ /Pentium Pro/) { Cflags '-march=pentiumpro'; }
+      elsif ($cpuinfo =~ /AMD-K6/)      { Cflags '-march=k6'; }
+    }
+    #    Cflags ($sunP ?
+    #	    # gcc 2.95 screws up -mcpu=ultrasparc
+    #	    ($CC eq 'gcc29' ? () : qw (-mcpu=ultrasparc)) :
+    #	    qw (-mcpu=pentiumpro -march=pentiumpro))
+    #      # if $compiler ne 'gcc27';
+    #      if $compiler_usage =~ /-mcpu/;
+    # Cflags '-fno-strength-reduce' if $CC eq 'cyg';
+    Cflags '-fstrict-aliasing' if $compiler_usage =~ /-fstrict-aliasing/;
+    ####### Cflags '-fomit-frame-pointer'; # Crashes xemacs!!
+    Cflags '-fno-exceptions' if $cxx && $compiler_usage =~ /-f(no-)?exceptions/;
+    #Cflags $CC eq 'pgcc' ? qw (-O3 -fno-risc -fno-peep-spills) : qw (-O3);
+    Cflags qw (-O3);
+    Cflags '-fno-caller-saves' if $compiler_code eq '7';
+  } elsif ($sunccP) {
+    Cflags '-fast', '-xO5';
+    # fpversion hack - not needed?
+    #my ($options) = `fpversion` =~ m/Use \"(.*)\" code-generation option/m;
+    #Cflags split(' ', $options) if defined $options;
+  } elsif ($decccP) {
+    Cflags '-fast';
+    Cflags '-arch', 'host';
+    # Cflags '-O3'; # -O4 gives internal compiler error; -fast ==> -O3
+  } elsif ($aixccP) {
+    if ($_64) {
+      Cflags '-O2';
+    } else {
+      Cflags '-O3', '-qansialias', '-qaggrcopy=nooverlap', '-qmaxmem=40000';
+    }
+  } else {
+    Cflags '-O';
+  }
+}
+
+# Warning flags
+if ($sunccP) {
+  # Can't put these in CFLAGS because C and C++ options conflict
+  $compiler .= " -errtags";
+  $compiler .= " -erroff" if ! $warn;
+  $ENV{XEMACS_CC} .= $warn ? " +w" : " -w" if $cxx;
+}
+
+if ($gccP) {
+  Cflags qw(-pipe) if $linuxP;
+
+  Cflags qw(-fmessage-length=0) if $compiler_usage =~ /-fmessage-length/;
+
+  # -Wno-unused
+  if ($warn) {
+    Cflags qw(-Wall -Winline
+	      -Wmissing-prototypes -Wmissing-declarations -Wno-switch);
+    Cflags qw(-Wno-missing-prototypes -Wno-missing-declarations) if $sunosP;
+
+    # glibc is intentionally not -Wpointer-arith-clean
+    Cflags qw(-Wpointer-arith) unless $linuxP;
+
+    # -Wstrict-prototypes
+    # -Wunused -Wformat (default with -Wall)
+    Cflags qw(-Wno-sign-compare)  if $compiler_usage =~ /-Wsign-compare/;
+    # Cflags qw(-Wmissing-noreturn) if $compiler_usage =~ /missing-noreturn/;
+    Cflags qw(-Wno-uninitialized) if $opt;
+
+    if ($sunP or $scoP or $hpuxP or $sunosP) {
+      # No return types in X headers
+      Cflags qw(-Wno-implicit-int);
+      Cflags qw(-fpermissive) if $cxx;
+    }
+
+    if ($sunosP) {
+      # Broken system headers
+      Cflags qw(-Wno-implicit-function-declaration)
+    } else {
+      Cflags qw(-Wimplicit-function-declaration)
+    }
+
+    Cflags qw(-fstrict-prototype)
+      if $cxx && $compiler_usage =~ /-f(no-)?strict-prototype/;
+    Cflags qw(-fno-exceptions)
+      if $cxx && $compiler_version =~ /gcc [3-9]\./;
+    Cflags qw(-Wshadow) unless $cxx;
+    Cflags qw(-Wno-comment) if $scoP;
+  } else {
+    Cflags '-w';
+  }
+  #if (! $sunP) {
+  #  Cflags qw(-fno-strength-reduce
+  #	      -malign-loops=2 -malign-jumps=2 -malign-functions=2);
+  #}
+}
+
+if ($decccP) {
+  if ($warn) {
+    Cflags '-check', '-portable';
+    Cflags '-msg_enable', 'c_to_cxx';
+    Cflags '-msg_disable', 'ignorecallval,strctpadding,unknownmacro,uncalled,falloffend,exprnotused,cxxkeyword,nestedtype,bitnotint,inlinestoclsmod,enumcalc,subscrbounds1,valuepres,nonewtype,embedcomment,noparmlist,switchlong,conststocls,knrfunc';
+  }
+  Cflags '-std1';
+  Cflags '-assume', 'aligned_objects';
+  Cflags '-assume', 'trusted_short_alignment';
+}
+
+if ($aixccP) {
+  if ($debug) {
+    # Config '--with-system-malloc'; Cflags '-qheapdebug'; # Very slow.
+    Cflags '-qdbxextra';
+  }
+  Cflags '-qro', '-qroconst';
+  if ($warn) {
+    Cflags '-qinfo=all',
+      '-qflag=W:W',
+	'-qsuppress=1506-434:1500-036:1500-010:1506-293:1506-290:1506-289:1506-304';
+    # Cflags '-qextchk';
+  }
+}
+
+if ($scoccP) {
+  if ($warn) {
+    # Cflags '-v';
+  }
+}
+
+if ($_64) {
+  if ($sgiP) {
+    if    ($sgiccP) { Cflags '-64'; }
+    elsif ($gccP)   { Cflags '-mabi=64'; }
+  } elsif ($sunP) {
+    if    ($sunccP) { Cflags '-xtarget=ultra', '-xarch=v9'; }
+    elsif ($gccP)   { Cflags '-mcpu=ultrasparc', '-m64'; }
+  } elsif ($aixP) {
+    $ENV{OBJECT_MODE} = '32_64';
+    if    ($aixccP) { Cflags '-q64'; }
+    elsif ($gccP)   { Cflags '-mpowerpc64'; }
+  }
+}
+
+# tcov profiling flags
+if ($tcov) {
+  Cflags '-xprofile=tcov';
+}
+
+# gprof profiling flags
+if ($gprof) {
+  Cflags ($sunccP && !$cxx ? '-xpg' : '-pg');
+  Config '--with-gprof-profiling';
+  Config '--without-modules';
+  Config '--ldflags=-pg' if !$sunP;
+  # Config '--libs=-lc_p' if $linuxP;
+  Cppflags '-DORDINARY_LINK' if $linuxP;
+}
+
+# Sun Workshop profiling flags
+if ($wprof) {
+  Cflags ('-xF', '-g', '-xO3');
+}
+
+$ENV{LC_ALL} = $ENV{LANG} = 'C';
+
+Config '--with-wnn=no' if $decP && $gccP;  # Bug in gcc fix-includes
+Config '--with-wnn=no', '--with-canna=no' if $cxx; # Crufty old code
+Config '--with-ldap=no' if $cxx;
+Cflags '-U_POWER' if $cxx && $aixP; # doesn't work.
+
+Config '--error-checking=' .
+  ($beta ? 'none,malloc,gc,typecheck' : $debug ? 'all' : 'none');
+Config '--debug='              . ($debug ? 'yes' : 'no');
+Config '--memory-usage-stats=' . ($debug ? 'yes' : 'no');
+Config '--use-union-type='     . ($union ? 'yes' : 'no');
+
+Config '--with-scrollbars=athena',   '--with-dialogs=athena'   if $xaw;
+Config '--with-scrollbars=athena3d', '--with-dialogs=athena3d' if $xaw3d;
+
+if    ($coding eq 'mule') { Config '--with-mule'; }
+elsif ($coding eq 'eol')  { Config '--with-file-coding'; }
+
+Config '--with-pop'        if $pop; # && !$sunP;
+Config "--with-modules=no" if ! $modules;
+Config '--with-x11=no'     if ! $x11;
+Config '--with-dragndrop=' . ($dnd ? 'yes' : 'no');
+
+Config '--use-minimal-tagbits='                . ($mtb ? 'yes' : 'no');
+Config '--use-indexed-lrecord-implementation=' . ($ili ? 'yes' : 'no');
+#if (`cat $srcdir/configure.usage` =~ /--use-/) {
+#  Config "--gung-ho=" . ($kyle ? "yes" : "no");
+#} elsif ($kyle) {
+#  $ENV{CPPFLAGS} = '-DUSE_MINIMAL_TAGBITS -DUSE_INDEXED_LRECORD_IMPLEMENTATION';
+#  #Cppflags ('-DUSE_MINIMAL_TAGBITS', '-DUSE_INDEXED_LRECORD_IMPLEMENTATION');
+#}
+
+#Config "--ldflags=-L/ -L/";
+#Config "--libs=-lc -lc";
+#Config "--cpp=/usr/bin/cc -E";
+
+Config "--pdump" if $pdump;
+
+Config "--cflags=@cflags";
+Config "--cppflags=@cppflags" if @cppflags;
+
+my $nick =
+  ($coding eq 'mule' ? 'm' :
+   $coding eq 'eol'  ? 'e' : 'u') .
+  ($purify   ? 'y' :
+   $quantify ? 'q' :
+   $beta     ? 'b' :
+   $debug    ? 'd' :
+   $opt      ? 'o' : 'f') .
+  ($_64    ? '64': '' ) .
+  ($pdump  ? 'p' : '' ) .
+  ($tcov   ? 'T' : '' ) .
+  ($gprof  ? 'P' : '' ) .
+  ($wprof  ? 'W' : '' ) .
+  (( $mtb &&  $ili) ? ($debug ? ''  : 'k') : # k == `Kyle'
+   (!$mtb && !$ili) ? ($debug ? 'K' : '' ) : # K == `NOT Kyle'
+   (($mtb ? 'm' : '') . ($ili ? 'i' : ''))) .
+  ($union && !$debug  ? 'u' : (!$union && $debug ? 'U' : '')) .
+  $compiler_code .
+  ($cxx     ? '+' : '' ) .
+  ($widgets ? 'w' : '' ) .
+  ($x11     ? ''  : 'X') .
+  ($x11r6_4 ? '6' : '' ) .
+  ($xfree86 ? '86': '' ) .
+  ($lesstif ? 'l' : '' ) .
+  ($omotif  ? 'OM': '' ) .
+  ($xaw     ? 'a' : '' ) .
+  ($xaw3d   ? '3' : '' );
+
+(my $src_tail = $src) =~ s@.*/@@;
+if ($src_tail =~ /xemacs/) {
+  (my $VER = $src_tail) =~ s/xemacs//;
+  $nick .= $VER;
+} elsif ($src_tail ne 'dev') {
+  $nick .= "-$src_tail";
+}
+
+die "Environment variable XEMACS_BUILD not defined\n"
+  if not defined $ENV{XEMACS_BUILD};
+
+$blddir  = "$ENV{XEMACS_BUILD}/$nick"        unless defined $blddir;
+$bldlog  = "$blddir/beta.err"                unless defined $bldlog;
+
+if ($usrlocal) {
+  $prefix = $exec_prefix = "/usr/local";
+  $pkgdir = "/usr/local/lib/xemacs";
+}
+
+$prefix = "$XEmacsInstDir"                   unless defined $prefix;
+$exec_prefix = "$prefix"                     unless defined $exec_prefix;
+Config "--prefix=$prefix";
+Config "--exec-prefix=$exec_prefix" if $prefix ne $exec_prefix;
+
+# print "srcdir=$srcdir blddir=$blddir prefix=$prefix\n";
+
+use Cwd 'chdir';
+
+if (-d $blddir) {
+  SYS('rm', '-rf', $blddir);
+  if (-d $blddir)
+    {
+      for (my $j = 0; $j < 10; $j++)
+	{
+	  sleep 10;
+	  last unless -d $blddir;
+	}
+    }
+  die if -d $blddir;
+  #if ($decP || $sunosP || $scoP) {
+  #  do { sleep 10; } until ! -d $blddir;
+  #}
+  #sleep 60 if $decP || $sunosP;
+}
+mkdir ($blddir, 0755) or die "$blddir: $!";
+chdir $blddir or die "$blddir: $!";
+
+# Regenerate generated files always, but don't touch timestamps unless necessary.
+if (ExecutableP ("autoconf")) {
+  die "Can't fork" unless defined (my $pid = fork());
+  if ($pid == 0) {
+    my $tmpdir = "tt.$$";
+    mkdir $tmpdir, 0700 or die "$tmpdir: $!";
+    chdir $tmpdir or die "$tmpdir: $!";
+    for ("configure.in", "aclocal.m4") { copy "$srcdir/$_", "$_"; }
+    system "autoconf";
+    die "autoconf failed: " .($?<256 ? "signal $?" : "rc=".($?>>8)) if $?;
+    die "autoconf failed" unless -r "configure";
+    if (compare ("configure", "$srcdir/configure") == 0) {
+      utime time(), "$srcdir/configure"
+	if (stat ("$srcdir/configure")->mtime <
+	    stat ("$srcdir/configure.in")->mtime);
+    } else {
+      unlink "$srcdir/configure";
+      my $mode = stat ("configure")->mode or die "stat: $!";
+      move "configure", "$srcdir/configure" or die "move: $!";
+      chmod $mode, "$srcdir/configure" or die "chmod $srcdir/configure: $!";
+    }
+    chdir '..' or die "..: $!";
+    system "rm -rf $tmpdir";
+
+    chdir "$srcdir/lib-src" or die "$srcdir/lib-src: $!";
+    system "./config.values.sh";
+    die "config.values.sh failed: ".($?<256 ? "signal $?" : "rc=".($?>>8)) if $?;
+    die "config.values.sh failed" unless -r "config.values.in";
+    exit 0;
+  }
+  waitpid($pid,0); exit $? if $?;
+}
+
+open(STDOUT, ">$bldlog") or die $!;
+open(STDERR, ">&STDOUT") or die $!;
+select(STDERR); $| = 1;
+select(STDOUT); $| = 1;
+
+{
+  my @readable_ARGV = @ARGV;
+  @readable_ARGV = grep ($_ ne 'install', @readable_ARGV);
+  for (@readable_ARGV) {
+    if (/^[A-Za-z0-9_-]+$/) {
+      next;
+    } elsif (/\'/) {
+      $_ = "\"$_\"";
+    } else {
+      $_ = "'$_'";
+    }
+  }
+  print "==> $0 @readable_ARGV\n";
+}
+
+SYS("$srcdir/configure", @configure, @user_configure);
+
+#my @headers = qw(src/paths.h src/Emacs.ad.h src/puresize-adjust.h src/config.h);
+#SYS("$serial_make @headers");
+
+# C always
+#foreach my $dir ('lib-src', 'dynodump') {
+#  SYS ("if test -r ./$dir/Makefile; then cd ./$dir && $parallel_make; fi");
+#}
+
+# C++ perhaps
+#{
+#  local $ENV{USE_CCC} = 'true' if $cxx;
+#  foreach my $dir ('src', 'lwlib') {
+#    SYS("if test -r ./$dir/Makefile; then cd ./$dir && $parallel_make; fi");
+#  }
+#}
+
+#SYS("$serial_make");
+
+SYS("mk");
+die "src/xemacs: $!" unless -x "src/xemacs";
+
+SYS("mk", "depend");
+SYS("mk", "TAGS");
+
+SYS ("sh", "-c", 'mk check >make-check.log.tmp 2>&1; rc=$?; mv make-check.log.tmp make-check.log; exit $rc;');
+
+# {
+#   local $/ = undef;
+#   open (TEST, "-|") or exec 'mk', 'check';
+#   my $test_results = <TEST>;
+#   #for ($test_results =~ /(\d+)%/g) {
+#   #  die "Testing failed!\n$test_results" if $_ != 100;
+#   #}
+#   WriteStringToFile "make-check.log", $test_results;
+# }
+
+SYS ("mk", "install") if $install;
+
+sub ExecutableP {
+  my $prog = $_[0];
+  if ($prog =~ m@/@) {
+    return -x $prog;
+  } else {
+    for my $dir (split (':', $ENV{PATH})) {
+      return 1 if -x "$dir/$prog";
+    }
+    return 0;
+  }
+}
+
+
+sub SYS {
+  die "Can't fork: $!\n" unless defined (my $pid = fork());
+  # Be nice, but not nice enough to let stupid Worley chess programs
+  # get any CPU time!
+  if ($pid == 0) { exec 'nice', @_ or die "Can't exec @_: $!\n"; }
+  for my $x (my @args = @_) { $x = "'$x'" if $x =~ /[\"\' ]/; }
+  print "==> @_\n";
+  waitpid($pid,0);
+  die "Command \"@_\" failed: ".($?<256 ? "signal $?" : "rc=".($?>>8))."\n" if $?;
+}

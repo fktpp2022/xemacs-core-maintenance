@@ -1,0 +1,21 @@
+#!/bin/sh
+dirs=
+for dir in \
+ /usr/include \
+ /usr/local/include \
+ ${OPENWINHOME:-/usr/openwin}/include \
+ /usr/include/Motif1.2 \
+ /usr/dt/include \
+ $HOME/dist/include \
+ /usr/demo/SOUND/include \
+ /usr/contrib/X11R5/include \
+ /usr/X11/include \
+ /usr/local/X11R6.5/include \
+ 
+do
+    if test -d $dir/.; then
+	unset CDPATH
+	dir=`cd $dir/. && pwd`;
+	find $dir -follow -name '*.h' | xargs g ${1+"$@"}
+    fi
+done
