@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2002-08-11 00:35:16 (steve)>
+;; Last-Modified: <2002-08-12 16:44:55 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -86,7 +86,7 @@
   (require 'gpg)
   (require 'package-get))
 
-(defconst pkg-build-version "2.0.2"
+(defconst pkg-build-version "2.0.3"
   "The version of pkg-build.")
 
 (defgroup pkg-build nil
@@ -434,9 +434,10 @@ Argument PKGS is a list of filenames to upload."
     ;; DANGER Will Robinson! Delete anything that is in
     ;; `pkg-upload-directory'.
     (if (yes-or-no-p "DELETE upload/* BEFORE we copy files into it? ")
-	(while oldfilelist
-	  (delete-file (car oldfilelist))
-	  (setq oldfilelist (cdr oldfilelist))))
+	(let* ((default-directory pkg-upload-directory))
+	  (while oldfilelist
+	    (delete-file (car oldfilelist))
+	    (setq oldfilelist (cdr oldfilelist)))))
     (while pkgs
       (copy-file (expand-file-name (car pkgs) staging) pkg-upload-directory)
       (setq pkgs (cdr pkgs)))
