@@ -663,19 +663,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "1.90"
+   version "1.91"
    author-version "No-Upstream-Ver"
-   date "2004-11-08"
-   build-date "2004-11-08"
+   date "2004-11-23"
+   build-date "2004-11-23"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-1.90-pkg.tar.gz"
-   md5sum "0cbf78500efcff12c1404c718ba7b742"
-   size 511832
+   filename "xemacs-base-1.91-pkg.tar.gz"
+   md5sum "0d5569d1fb67cce5d116fe4b1f8f1db6"
+   size 512081
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -2578,19 +2578,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.67"
+   version "1.68"
    author-version "No-Upstream-Ver"
-   date "2004-11-22"
-   build-date "2004-11-22"
+   date "2004-11-23"
+   build-date "2004-11-23"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.67-pkg.tar.gz"
-   md5sum "2bb26b26b3687903bf3f01b534ac86c4"
-   size 235733
+   filename "xemacs-devel-1.68-pkg.tar.gz"
+   md5sum "52123cd43392cd58d18243de4119716a"
+   size 236122
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm ecrypto)
    type single
