@@ -1356,19 +1356,19 @@
 (package-get-update-base-entry (quote
 (calc
   (standards-version 1.1
-   version "1.24"
+   version "1.25"
    author-version "2.02fX3"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2004-06-06"
+   build-date "2004-06-06"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs calculator"
-   filename "calc-1.24-pkg.tar.gz"
-   md5sum "61fa56abe04492e448a8549b5978ca3a"
-   size 1600141
+   filename "calc-1.25-pkg.tar.gz"
+   md5sum "3566b0cad03ee951e56fb449e634b3a7"
+   size 1600004
    provides (calc-ext calc-macs calc)
    requires (xemacs-base)
    type regular
@@ -1708,19 +1708,19 @@
 (package-get-update-base-entry (quote
 (auctex
   (standards-version 1.1
-   version "1.36"
+   version "1.37"
    author-version "11.13"
-   date "2003-12-01"
-   build-date "2003-12-01"
+   date "2004-06-06"
+   build-date "2004-06-06"
    maintainer "Uwe Brauer <oub@eucmos.sim.ucm.es>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Basic TeX/LaTeX support."
-   filename "auctex-1.36-pkg.tar.gz"
-   md5sum "52440a1f751a7bad6fb2d55956d9109c"
-   size 407705
+   filename "auctex-1.37-pkg.tar.gz"
+   md5sum "237dc997b366e07da600e4e58c0a0cba"
+   size 407849
    provides (auc-old auc-tex bib-cite font-latex latex multi-prompt tex-buf tex-info tex-jp tex-mik tex-site tex texmathp hilit-LaTeX tex-font tex-fptex)
    requires (xemacs-base)
    type regular
