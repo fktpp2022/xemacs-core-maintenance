@@ -112,8 +112,8 @@ foreach my $File (@PkgsDirList) {
 #tar -cvIf xemacs-mule-sumo-`date +%Y-%m-%d`.tar.bz2 mule-packages/
 # make sumo tar files
 my $TarCommand;
-my $gzipCommand = "tar -cz --owner=0 --group=0 f ";
-my $bzipCommand = "tar -cI --owner=0 --group=0 f ";
+my $gzipCommand = "tar -cz --owner=0 --group=0 -f ";
+my $bzipCommand = "tar -cI --owner=0 --group=0 -f ";
 my $DateCommand = `date +%Y-%m-%d`;
 chomp $DateCommand;
 # standard packages
