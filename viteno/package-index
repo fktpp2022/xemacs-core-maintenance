@@ -1742,21 +1742,21 @@
 (package-get-update-base-entry (quote
 (idlwave
   (standards-version 1.1
-   version "1.28"
-   author-version "4.15"
-   date "2003-01-13"
-   build-date "2003-01-13"
+   version "1.30"
+   author-version "5.1"
+   date "2003-08-17"
+   build-date "2003-08-17"
    maintainer "Carsten Dominik <dominik@astro.uva.nl>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Editing and Shell mode for the Interactive Data Language"
-   filename "idlwave-1.28-pkg.tar.gz"
-   md5sum "1e970d93e177fbdd3dff8d941bcc2dd0"
-   size 404471
+   filename "idlwave-1.30-pkg.tar.gz"
+   md5sum "057e7ba83b5300a5b370363d1524d331"
+   size 520601
    provides (idlw-rinfo idlwave-rinfo idlw-shell idlwave-shell idlw-toolbar idlwave-toolbar idlwave)
-   requires (fsf-compat xemacs-base)
+   requires (fsf-compat xemacs-base mail-lib)
    type regular
 ))
 ))
