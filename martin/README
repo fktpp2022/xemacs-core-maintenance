@@ -1,5 +1,0 @@
-This directory contains scripts written by Martin to simplify using CVS
-when developing XEmacs, as well as a few more random scripts.
-
-These scripts are not currently maintained.  Newer, currently maintained
-versions of the CVS scripts exist in the ben/ directory.
