@@ -712,20 +712,20 @@ semantic-sas
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.83"
+   version "1.84"
    author-version "No-Upstream-Ver"
-   date "2005-02-10"
-   build-date "2005-02-10"
+   date "2005-02-14"
+   build-date "2005-02-14"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.83-pkg.tar.gz"
-   md5sum "f0da5b1948ea00b6ceba79483f179ace"
-   size 395653
-   provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
+   filename "text-modes-1.84-pkg.tar.gz"
+   md5sum "51e7b1d612516d305e2ad73f7b3011cb"
+   size 395728
+   provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode whitespace-visual-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
 ))
@@ -1790,19 +1790,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (vhdl
   (standards-version 1.1
-   version "1.19"
-   author-version "3.32.20"
-   date "2004-03-18"
-   build-date "2004-03-18"
+   version "1.20"
+   author-version "3.33.2"
+   date "2005-02-14"
+   build-date "2005-02-14"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Support for VHDL."
-   filename "vhdl-1.19-pkg.tar.gz"
-   md5sum "2d97483e5af1f070dfe1d0b59b3e062d"
-   size 296356
+   filename "vhdl-1.20-pkg.tar.gz"
+   md5sum "f4f9381623e0c14957f2ea064e5044d5"
+   size 300258
    provides (vhdl-mode)
    requires (xemacs-base edit-utils c-support speedbar ps-print os-utils)
    type regular
