@@ -972,19 +972,19 @@
 (package-get-update-base-entry (quote
 (strokes
   (standards-version 1.1
-   version "1.08"
-   author-version "21.1"
-   date "2000-10-05"
-   build-date "2001-01-15"
+   version "1.09"
+   author-version "21.4"
+   date "2003-09-15"
+   build-date "2003-09-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
-   category "oa"
+   category "standard"
    dump nil
    description "Mouse enhancement utility."
-   filename "strokes-1.08-pkg.tar.gz"
-   md5sum "c5ab0860ceb23b40798b11a1fa4c0240"
-   size 43486
+   filename "strokes-1.09-pkg.tar.gz"
+   md5sum "e0b025bc211a8818f75a654b67b3c6eb"
+   size 43658
    provides (strokes)
    requires (text-modes edit-utils mail-lib xemacs-base)
    type regular
@@ -1016,19 +1016,19 @@
 (package-get-update-base-entry (quote
 (slider
   (standards-version 1.1
-   version "1.13"
+   version "1.14"
    author-version "0.3x1"
-   date "2000-10-05"
-   build-date "2001-01-15"
+   date "2003-09-15"
+   build-date "2003-09-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
-   category "oa"
+   category "standard"
    dump nil
    description "User interface tool."
-   filename "slider-1.13-pkg.tar.gz"
-   md5sum "3fbc16b2caeef30e87969e19efa40f32"
-   size 12021
+   filename "slider-1.14-pkg.tar.gz"
+   md5sum "fe9e6e1a2ae3b9dc1515f0edb25e2a71"
+   size 12441
    provides (slider color-selector)
    requires ()
    type regular
@@ -1038,19 +1038,19 @@
 (package-get-update-base-entry (quote
 (sgml
   (standards-version 1.1
-   version "1.08"
-   author-version "21.1"
-   date "2000-10-05"
-   build-date "2001-01-15"
+   version "1.09"
+   author-version "21.4"
+   date "2003-09-15"
+   build-date "2003-09-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
-   category "oa"
+   category "standard"
    dump nil
    description "SGML/Linuxdoc-SGML editing."
-   filename "sgml-1.08-pkg.tar.gz"
-   md5sum "bdadf462489fa1540cc56d1c561aaa54"
-   size 26964
+   filename "sgml-1.09-pkg.tar.gz"
+   md5sum "aeaa194c53479810d22634be99aa5dbb"
+   size 27368
    provides (sgml linuxdoc-sgml)
    requires (xemacs-base)
    type regular
@@ -1148,19 +1148,19 @@
 (package-get-update-base-entry (quote
 (frame-icon
   (standards-version 1.1
-   version "1.09"
-   author-version "21.1"
-   date "1998-07-14"
-   build-date "2001-01-15"
+   version "1.10"
+   author-version "21.4"
+   date "2003-09-15"
+   build-date "2003-09-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
-   category "oa"
+   category "standard"
    dump nil
    description "Set up mode-specific icons for each frame under XEmacs"
-   filename "frame-icon-1.09-pkg.tar.gz"
-   md5sum "91922e43447422f175065428367fb00b"
-   size 33436
+   filename "frame-icon-1.10-pkg.tar.gz"
+   md5sum "622c57559d1281a81f0f0a2ab2c1e75d"
+   size 33795
    provides (forms forms-mode)
    requires ()
    type regular
@@ -1390,19 +1390,19 @@
 (package-get-update-base-entry (quote
 (eterm
   (standards-version 1.1
-   version "1.13"
-   author-version "21.1"
-   date "2000-10-05"
-   build-date "2001-01-15"
+   version "1.14"
+   author-version "21.4"
+   date "2003-09-15"
+   build-date "2003-09-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
-   category "os"
+   category "standard"
    dump nil
    description "Terminal emulation."
-   filename "eterm-1.13-pkg.tar.gz"
-   md5sum "ebd64834d12a2a3fc04bbb6f4dd836fa"
-   size 109184
+   filename "eterm-1.14-pkg.tar.gz"
+   md5sum "772130a06e869439209e795a3f9d642f"
+   size 108934
    provides (eterm)
    requires (xemacs-base)
    type regular
@@ -1434,19 +1434,19 @@
 (package-get-update-base-entry (quote
 (tpu
   (standards-version 1.1
-   version "1.12"
+   version "1.13"
    author-version "4.2X"
-   date "2000-10-05"
-   build-date "2001-01-15"
+   date "2003-09-15"
+   build-date "2003-09-15"
    maintainer "Kevin Oberman <oberman@es.net>"
    distribution xemacs
    priority medium
-   category "wp"
+   category "standard"
    dump nil
    description "DEC EDIT/TPU support."
-   filename "tpu-1.12-pkg.tar.gz"
-   md5sum "8ee6ca98afc9c18a1df013065c430f5e"
-   size 58850
+   filename "tpu-1.13-pkg.tar.gz"
+   md5sum "2eb9c84e18ed85deef32da6d7d0c0725"
+   size 59321
    provides (tpu)
    requires ()
    type regular
@@ -1500,19 +1500,19 @@
 (package-get-update-base-entry (quote
 (reftex
   (standards-version 1.1
-   version "1.30"
+   version "1.32"
    author-version "4.21"
-   date "2003-08-14"
-   build-date "2003-08-14"
+   date "2003-09-15"
+   build-date "2003-09-15"
    maintainer "Carsten Dominik <dominik@science.uva.nl>"
    distribution xemacs
    priority medium
-   category "wp"
+   category "standard"
    dump nil
    description "Emacs support for LaTeX cross-references, citations.."
-   filename "reftex-1.30-pkg.tar.gz"
-   md5sum "3a8ee666a66c4c01d4eedc51e51c8d64"
-   size 351689
+   filename "reftex-1.32-pkg.tar.gz"
+   md5sum "ae61baa31b230af2be01fe605b0eb1ab"
+   size 351770
    provides (reftex-auc reftex-cite reftex-dcr reftex-vcr reftex-global reftex-index reftex-parse reftex-ref reftex-sel reftex-toc reftex-vars reftex)
    requires (fsf-compat xemacs-base)
    type regular
@@ -1544,19 +1544,19 @@
 (package-get-update-base-entry (quote
 (crisp
   (standards-version 1.1
-   version "1.12"
+   version "1.13"
    author-version "1.34"
-   date "1998-08-18"
-   build-date "2001-01-15"
+   date "2003-09-15"
+   build-date "2003-09-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
-   category "wp"
+   category "standard"
    dump nil
    description "Crisp/Brief emulation."
-   filename "crisp-1.12-pkg.tar.gz"
-   md5sum "30308c6e5fb14f621d53046894c8c180"
-   size 10075
+   filename "crisp-1.13-pkg.tar.gz"
+   md5sum "565c2cf745b65d149bff1c9353520680"
+   size 10298
    provides (crisp scroll-lock)
    requires ()
    type regular
@@ -1764,19 +1764,19 @@
 (package-get-update-base-entry (quote
 (emerge
   (standards-version 1.1
-   version "1.09"
-   author-version "21.1"
-   date "2000-10-05"
-   build-date "2001-01-15"
+   version "1.10"
+   author-version "21.4"
+   date "2003-09-15"
+   build-date "2003-09-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
-   category "prog"
+   category "standard"
    dump nil
    description "Another interface over GNU patch."
-   filename "emerge-1.09-pkg.tar.gz"
-   md5sum "231c8120d60da2c9ddd856510da2491c"
-   size 61043
+   filename "emerge-1.10-pkg.tar.gz"
+   md5sum "250e6d451edd00b6b2872e1bc3710b7a"
+   size 61305
    provides (emerge)
    requires ()
    type regular
@@ -1830,19 +1830,19 @@
 (package-get-update-base-entry (quote
 (c-support
   (standards-version 1.1
-   version "1.16"
-   author-version "21.1"
-   date "2000-10-05"
-   build-date "2001-01-15"
+   version "1.17"
+   author-version "21.4"
+   date "2003-09-15"
+   build-date "2003-09-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
-   category "prog"
+   category "standard"
    dump nil
    description "Basic single-file add-ons for editing C code."
-   filename "c-support-1.16-pkg.tar.gz"
-   md5sum "047accf51457a041bf920c9563de1bf6"
-   size 70393
+   filename "c-support-1.17-pkg.tar.gz"
+   md5sum "5bdc5c3ce671c801495f222656441a96"
+   size 70616
    provides (c-comment-edit cmacexp ctypes hideif hideshow)
    requires (cc-mode xemacs-base)
    type regular
@@ -1940,19 +1940,19 @@
 (package-get-update-base-entry (quote
 (mine
   (standards-version 1.1
-   version "1.14"
+   version "1.15"
    author-version "1.9"
-   date "2000-10-05"
-   build-date "2001-01-15"
+   date "2003-09-15"
+   build-date "2003-09-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
-   category "games"
+   category "standard"
    dump nil
    description "Minehunt Game."
-   filename "mine-1.14-pkg.tar.gz"
-   md5sum "ebe471b68642906786db139d402002c7"
-   size 66727
+   filename "mine-1.15-pkg.tar.gz"
+   md5sum "70a04d1548cf8f7b0fb7b9c4feba0aaa"
+   size 67056
    provides (xmine)
    requires (xemacs-base)
    type regular
@@ -2336,19 +2336,19 @@
 (package-get-update-base-entry (quote
 (sounds-wav
   (standards-version 1.1
-   version "1.10"
-   author-version "21.1"
-   date "2000-05-23"
-   build-date "2001-01-15"
+   version "1.11"
+   author-version "21.4"
+   date "2003-09-15"
+   build-date "2003-09-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
-   category "libs"
+   category "standard"
    dump nil
    description "XEmacs Microsoft sound files."
-   filename "sounds-wav-1.10-pkg.tar.gz"
-   md5sum "89dff9f3b8e1aaaa19f000035e3aa199"
-   size 149162
+   filename "sounds-wav-1.11-pkg.tar.gz"
+   md5sum "b491290d2d67fad1717ed81ae9cb7431"
+   size 149599
    provides ()
    requires ()
    type regular
@@ -2358,19 +2358,19 @@
 (package-get-update-base-entry (quote
 (sounds-au
   (standards-version 1.1
-   version "1.10"
-   author-version "21.1"
-   date "2000-05-23"
-   build-date "2001-01-15"
+   version "1.11"
+   author-version "21.4"
+   date "2003-09-15"
+   build-date "2003-09-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
-   category "libs"
+   category "standard"
    dump nil
    description "XEmacs Sun sound files."
-   filename "sounds-au-1.10-pkg.tar.gz"
-   md5sum "256e09c0570a19ae545350681bacaf3e"
-   size 126306
+   filename "sounds-au-1.11-pkg.tar.gz"
+   md5sum "fc9112b1f4ffe66568a059eb91caee09"
+   size 126784
    provides ()
    requires ()
    type regular
@@ -2402,19 +2402,19 @@
 (package-get-update-base-entry (quote
 (tooltalk
   (standards-version 1.1
-   version "1.13"
-   author-version "21.1"
-   date "2000-10-05"
-   build-date "2001-01-15"
+   version "1.14"
+   author-version "21.4"
+   date "2003-09-15"
+   build-date "2003-09-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
-   category "libs"
+   category "standard"
    dump nil
    description "Support for building with Tooltalk."
-   filename "tooltalk-1.13-pkg.tar.gz"
-   md5sum "3f01dab216a3bc318d11f362d22ea89c"
-   size 9301
+   filename "tooltalk-1.14-pkg.tar.gz"
+   md5sum "f467664e44deeffc3a4f12b4965c8575"
+   size 9663
    provides ()
    requires ()
    type regular
@@ -2468,19 +2468,19 @@
 (package-get-update-base-entry (quote
 (Sun
   (standards-version 1.1
-   version "1.13"
-   author-version "21.1"
-   date "1998-07-25"
-   build-date "2001-01-15"
+   version "1.14"
+   author-version "21.4"
+   date "2003-09-15"
+   build-date "2003-09-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
-   category "libs"
+   category "standard"
    dump nil
    description "Support for Sparcworks."
-   filename "Sun-1.13-pkg.tar.gz"
-   md5sum "455b7e1c3564563687e36ab53352ba76"
-   size 63836
+   filename "Sun-1.14-pkg.tar.gz"
+   md5sum "9dacae033096f9fd8b4bed06c612c0ae"
+   size 64329
    provides (sccs eos-browser eos-common eos-debugger eos-debugger eos-editor eos-init eos-load eos-menubar eos-toolbar sunpro)
    requires (cc-mode xemacs-base)
    type regular
