@@ -862,19 +862,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (ps-print
   (standards-version 1.1
-   version "1.10"
+   version "1.11"
    author-version "6.5.6"
-   date "2004-03-08"
-   build-date "2004-03-08"
+   date "2004-08-10"
+   build-date "2004-08-10"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Printing functions and utilities"
-   filename "ps-print-1.10-pkg.tar.gz"
-   md5sum "b80edd40c0dc6fdce972d00d50a8c92d"
-   size 156159
+   filename "ps-print-1.11-pkg.tar.gz"
+   md5sum "a9460da8906bbbcbec37f28625b2bbad"
+   size 156222
    provides (lpr ps-bdf ps-mule ps-print)
    requires (text-modes)
    type regular
@@ -1764,19 +1764,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (auctex
   (standards-version 1.1
-   version "1.37"
-   author-version "11.13"
-   date "2004-06-06"
-   build-date "2004-06-06"
-   maintainer "Uwe Brauer <oub@eucmos.sim.ucm.es>"
+   version "1.38"
+   author-version "11.14"
+   date "2004-08-10"
+   build-date "2004-08-10"
+   maintainer "Uwe Brauer <oub@mat.ucm.es>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Basic TeX/LaTeX support."
-   filename "auctex-1.37-pkg.tar.gz"
-   md5sum "237dc997b366e07da600e4e58c0a0cba"
-   size 407849
+   filename "auctex-1.38-pkg.tar.gz"
+   md5sum "5b1a9b7f416fafafc2006e3df2598df4"
+   size 409555
    provides (auc-old auc-tex bib-cite font-latex latex multi-prompt tex-buf tex-info tex-jp tex-mik tex-site tex texmathp hilit-LaTeX tex-font tex-fptex)
    requires (xemacs-base)
    type regular
