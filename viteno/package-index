@@ -1,6 +1,28 @@
 ;; Package Index file -- Do not edit manually.
 ;;;@@@
 (package-get-update-base-entry (quote
+(riece
+  (standards-version 1.1
+   version "1.11"
+   author-version "0.1.5"
+   date "2003-10-25"
+   build-date "2003-10-25"
+   maintainer "Daiki Ueno <ueno@unixuser.org>"
+   distribution xemacs
+   priority high
+   category "standard"
+   dump nil
+   description "IRC (Internet Relay Chat) client for Emacs."
+   filename "riece-1.11-pkg.tar.gz"
+   md5sum "7c9e9ca9ff20f1cd444b8e1a89e1bc82"
+   size 105981
+   provides (riece-compat riece-xemacs riece-globals riece-options riece-version riece-coding riece-complete riece-identity riece-channel riece-user riece-misc riece-layout riece-display riece-server riece-naming riece-message riece-filter riece-handle riece-000 riece-200 riece-300 riece-400 riece-500 riece-commands riece riece-ctcp riece-highlight riece-log riece-mini riece-rdcc riece-url riece-unread riece-doctor riece-alias riece-guess riece-history riece-button riece-keyword riece-menu riece-icon)
+   requires (xemacs-base mail-lib skk)
+   type regular
+))
+))
+;;;@@@
+(package-get-update-base-entry (quote
 (oo-browser
   (standards-version 1.1
    version "1.03"
