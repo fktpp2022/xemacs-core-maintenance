@@ -16,7 +16,7 @@ make autoloads
 
 for package in libs/xemacs-base libs/fsf-compat libs/mail-lib libs/dired \
 	libs/efs libs/apel libs/Sun libs/edebug libs/elib libs/tooltalk \
-	libs/xemacs-devel libs/sounds-au libs/sounds-wav; do
+	libs/xemacs-devel libs/sounds-au libs/sounds-wav libs/eieio; do
 
 	(cd $package
 	 make XEMACS=$XEMACS STAGING=$STAGING install)
@@ -39,7 +39,7 @@ done
 for package in prog/cc-mode prog/pcl-cvs prog/ada prog/c-support prog/debug \
 	prog/ediff prog/emerge prog/idlwave prog/jde prog/prog-modes \
 	prog/scheme prog/sh-script prog/vc prog/vhdl \
-	prog/semantic; do
+	prog/semantic prog/xslt-process; do
 
 	(cd $package
 	 make XEMACS=$XEMACS STAGING=$STAGING install)
