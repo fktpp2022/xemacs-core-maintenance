@@ -1632,19 +1632,19 @@
 (package-get-update-base-entry (quote
 (x-symbol
   (standards-version 1.1
-   version "1.06"
+   version "1.07"
    author-version "4.5.1"
-   date "2003-10-10"
-   build-date "2003-10-10"
+   date "2003-10-26"
+   build-date "2003-10-26"
    maintainer "Steve Youngs <sryoungs@bigpond.net.au>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Semi WYSIWYG for LaTeX, HTML, etc, using additional fonts."
-   filename "x-symbol-1.06-pkg.tar.gz"
-   md5sum "1adc5da0e7743828acb891b6249241b9"
-   size 679715
+   filename "x-symbol-1.07-pkg.tar.gz"
+   md5sum "c4a1cfc1318d5eb87eb186f0972abad6"
+   size 679781
    provides (x-symbol-bib x-symbol-hooks x-symbol-image x-symbol-macs x-symbol-mule x-symbol-nomule x-symbol-sgml x-symbol-tex x-symbol-texi x-symbol-vars x-symbol-xmacs x-symbol)
    requires (x-symbol xemacs-base auctex mail-lib)
    type regular
