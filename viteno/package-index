@@ -91,19 +91,19 @@
 (package-get-update-base-entry (quote
 (hyperbole
   (standards-version 1.0
-   version "1.14"
+   version "1.15"
    author-version "4.18"
-   date "2003-11-18"
-   build-date "2003-11-18"
+   date "2004-01-12"
+   build-date "2004-01-12"
    maintainer "Mats Lidell <matsl@xemacs.org>"
    distribution stable
    priority high
    category "standard"
    dump nil
    description "Hyperbole: The Everyday Info Manager"
-   filename "hyperbole-1.14-pkg.tar.gz"
-   md5sum "3836014e1a0a84e1f4094d74ba7463a0"
-   size 634199
+   filename "hyperbole-1.15-pkg.tar.gz"
+   md5sum "9b10782a6b3d63e64b60de87c0f2a707"
+   size 634400
    provides (hact hactypes hargs hbdata hbmap hbut hgnus hhist hib-doc-id hib-kbd hibtypes hinit hlvar hmail hmh hmoccur hmous-info hmouse-drv hmouse-key hmouse-mod hmouse-tag hpath hrmail hsite hsmail hsys-w3 hsys-wais htz hui-menu hui-mini hui-mouse hui-window hui-xe-but hui hvar hversion hvm hypb hyperbole set wconfig wrolo-logic wrolo-menu wrolo)
    requires (xemacs-base mail-lib calendar vm text-modes gnus mh-e rmail apel tm sh-script net-utils)
    type regular
@@ -2160,19 +2160,19 @@
 (package-get-update-base-entry (quote
 (gnus
   (standards-version 1.1
-   version "1.76"
+   version "1.77"
    author-version "5.10.6"
-   date "2004-01-05"
-   build-date "2004-01-05"
+   date "2004-01-12"
+   build-date "2004-01-12"
    maintainer "Steve Youngs <sryoungs@bigpond.net.au>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "The Gnus Newsreader and Mailreader."
-   filename "gnus-1.76-pkg.tar.gz"
-   md5sum "66ea725aebc2267d021ac6d2a1ff6dd0"
-   size 3309788
+   filename "gnus-1.77-pkg.tar.gz"
+   md5sum "2bd77ba5d46b1e1349bcf721c3f3cad4"
+   size 3300264
    provides (binhex canlock compface deuglify earcon flow-fill format-spec gnus-agent gnus-art gnus-async gnus-audio gnus-bcklg gnus-cache gnus-cite gnus-cus gnus-delay gnus-demon gnus-diary gnus-dired gnus-draft gnus-dup gnus-eform gnus-ems gnus-fun gnus-gl gnus-group gnus-int gnus-kill gnus-logic gnus-mh gnus-ml gnus-mlspl gnus-move gnus-msg gnus-nocem gnus-picon gnus-range gnus-registry gnus-salt gnus-score gnus-setup gnus-sieve gnus-soup gnus-spec gnus-srvr gnus-start gnus-sum gnus-topic gnus-undo gnus-util gnus-uu gnus-vm gnus-win gnus-xmas gnus ietf-drums imap mail-parse mail-prsvr mail-source mailcap message messagexmas messcompat mm-bodies mm-decode mm-encode mm-extern mm-partial mm-url mm-util mm-uu mm-view mml-sec mml-smime mml mml1991 mml2015 nnagent nnbabyl nndb nndiary nndir nndoc nndraft nneething nnfolder nngateway nnheader nnheaderxm nnimap nnkiboze nnlistserv nnmail nnmaildir nnmbox nnmh nnml nnnil nnoo nnrss nnslashdot nnsoup nnspool nntp nnultimate nnvirtual nnwarchive nnweb nnwfm parse-time qp rfc1843 rfc2045 rfc2047 rfc2231 score-mode smiley smime spam-report spam-stat spam time-date utf7 uudecode webmail yenc gnus-idna gpg-ring gpg hashcash vcard)
    requires (gnus mail-lib xemacs-base eterm sh-script net-utils os-utils dired mh-e sieve ps-print w3 pgg mailcrypt ecrypto sasl)
    type regular
@@ -2336,21 +2336,21 @@
 (package-get-update-base-entry (quote
 (net-utils
   (standards-version 1.1
-   version "1.37"
+   version "1.38"
    author-version "N/A"
-   date "2004-01-07"
-   build-date "2004-01-07"
+   date "2004-01-12"
+   build-date "2004-01-12"
    maintainer "Steve Youngs <sryoungs@bigpond.net.au>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Miscellaneous Networking Utilities."
-   filename "net-utils-1.37-pkg.tar.gz"
-   md5sum "b2b04728adc115c32b9ce492b235f88d"
-   size 148242
+   filename "net-utils-1.38-pkg.tar.gz"
+   md5sum "66c92da866a27ebfcfb4c1b432bcd463"
+   size 147913
    provides (ilisp-browse-cltl2 xemacsbug feedmail metamail net-utils rcompile shadowfile webjump webster-www dig dns xml google-query mozmail)
-   requires (bbdb w3 efs mail-lib xemacs-base eterm sh-script gnus rmail tm apel vm)
+   requires (bbdb w3 efs mail-lib xemacs-base eterm sh-script gnus rmail tm apel vm fsf-compat)
    type single
 ))
 ))
