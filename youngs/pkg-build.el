@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2002-06-30 10:12:14 (steve)>
+;; Last-Modified: <2002-08-01 15:39:05 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -84,6 +84,9 @@
   (require 'dired)
   (require 'gpg)
   (require 'package-get))
+
+(defconst pkg-build-version "2.0.0"
+  "The version of pkg-build.")
 
 (defgroup pkg-build nil
   "Preparing XEmacs packages for release."
@@ -199,7 +202,10 @@ just in case something goes wrong."
   :type 'directory)
 
 (defcustom pkg-upload-directory (concat (getenv "HOME") "/upload/")
-  "*This is the directory from where the packages get uploaded from."
+  "*This is the directory from where the packages get uploaded from.
+
+WARNING! DANGER! *EVERYTHING* in this directory may deleted!  DON'T use
+it for any other purpose.  You have been warned!!"
   :group 'pkg-directory
   :type 'directory)
 
@@ -217,6 +223,18 @@ just in case something goes wrong."
 (defcustom pkg-mule-sumo-build-flags
   "XEMACS=xemacs STAGING=../../../Sumo/mule-packages"
   "*Args to pass to make when building the Mule Sumo."
+  :group 'pkg-sumo
+  :type 'string)
+
+(defcustom pkg-sumo-tar-gzip 
+  "tar --create --owner=0 --group=0 --gzip --file"
+  "*The program and flags used to build the tar.gz Sumo tarballs."
+  :group 'pkg-sumo
+  :type 'string)
+
+(defcustom pkg-sumo-tar-bzip 
+  "tar --create --owner=0 --group=0 -y --file"
+  "*The program and flags used to build the tar.bz2 Sumo tarballs."
   :group 'pkg-sumo
   :type 'string)
 
@@ -249,6 +267,15 @@ variable's value."
   "Convenience function to customise pkg-build."
   (interactive)
   (customize-group 'pkg-build))
+
+(defun pkg-version (arg)
+  "Print the current version of pkg-build.
+
+With prefix arg ARG, insert version string at point."
+  (interactive)
+  (if arg
+      (insert (format "Pkg Build v%s" pkg-build-version))
+    (message (format "Pkg Build v%s" pkg-build-version))))
 
 (defsubst pkg-call-process (command &optional buffer displayp)
   "Call a shell process executing COMMAND with output to BUFFER.
@@ -308,9 +335,9 @@ written, this function commits the Makefile & ChangeLog to CVS."
     ;; Mule or Standard.
     (cond
      ((string= type "standard")
-      (setq default-directory (concat pkg-std-directory pkg)))
+      (setq default-directory (concat pkg-std-directory pkg "/")))
      ((string= type "mule")
-      (setq default-directory (concat pkg-mule-directory pkg)))
+      (setq default-directory (concat pkg-mule-directory pkg "/")))
      (t
       (error (format "Type: %s is not valid for package: %s" type pkg))))
     (pkg-call-process
@@ -326,7 +353,7 @@ Argument TYPE is a string of either \"standard\" or \"mule\"."
   (let ((tag-name))
     (with-temp-buffer
       (erase-buffer)
-      (insert (concat pkg "-" (number-to-string version)))
+      (insert (concat pkg "-" (format "%.2f" version)))
       (while (re-search-backward "\\." nil t)
 	(replace-match "_" nil nil))
       (goto-char (point-min))
@@ -334,10 +361,10 @@ Argument TYPE is a string of either \"standard\" or \"mule\"."
       (setq tag-name (match-string 0)))
     (cond
      ((string= type "standard")
-      (setq default-directory (concat pkg-std-directory pkg))
+      (setq default-directory (concat pkg-std-directory pkg "/"))
       (pkg-call-process (concat "cvs tag " tag-name) pkg-log-buffer t))
      ((string= type "mule")
-      (setq default-directory (concat pkg-mule-directory pkg))
+      (setq default-directory (concat pkg-mule-directory pkg "/"))
       (pkg-call-process (concat "cvs tag " tag-name) pkg-log-buffer t))
      (t
       (error (format "Type: %s is not valid for package: %s" type pkg))))))
@@ -347,11 +374,13 @@ Argument TYPE is a string of either \"standard\" or \"mule\"."
 
 Argument PKGS is a list of filenames to upload."
   (let* ((staging (concat pkg-working-base-directory
-			  "../xemacs-packages/")))
+			  "../xemacs-packages/"))
+	 (oldfilelist (directory-files pkg-upload-directory nil nil nil t)))
     (setq default-directory staging)
     (loop for each in '("package-index"
 			"package-index.gpg")
       do (find-file-noselect each))
+    (erase-buffer "package-index.gpg")
     (setq gpg-command-all-arglist
 	  (nreverse (push pkg-pgp-default-comment
 			  gpg-command-all-arglist)))
@@ -366,6 +395,12 @@ Argument PKGS is a list of filenames to upload."
 			"package-index.gpg"
 			"setup-packages.ini")
       do (setq pkgs (push each pkgs)))
+    ;; DANGER Will Robinson! Delete anything that is in
+    ;; `pkg-upload-directory'.
+    (if (yes-or-no-p "DELETE upload/* BEFORE we copy files into it? ")
+	(while oldfilelist
+	  (delete-file (car oldfilelist))
+	  (setq oldfilelist (cdr oldfilelist))))
     (while pkgs
       (copy-file (concat staging (car pkgs)) pkg-upload-directory)
       (setq pkgs (cdr pkgs)))
@@ -452,7 +487,7 @@ upload them to the FTP site."
 	(kill-buffer (current-buffer))
 	(pkg-make-bindist (car packages) type)
 	(setq tarball-name (concat (car packages) "-"
-				   (number-to-string incver)
+				   (format "%.2f" incver)
 				   "-pkg.tar.gz"))
 	(setq all-tarballs (push tarball-name all-tarballs))
 	;; If online, commit the Makefile & ChangeLog, and tag CVS.
@@ -496,14 +531,14 @@ upload them to the FTP site."
 	(cond
 	 ((member (car sumo-pkgs) pkg-std-packages)
 	  (setq default-directory (concat pkg-working-std-directory
-					  (car sumo-pkgs)))
+					  (car sumo-pkgs) "/"))
 	  (pkg-call-process (concat "gmake "
 				    pkg-std-sumo-build-flags
 				    " install")
 			    pkg-log-buffer t))
 	 ((member (car sumo-pkgs) pkg-mule-packages)
 	  (setq default-directory (concat pkg-working-mule-directory
-					  (car sumo-pkgs)))
+					  (car sumo-pkgs) "/"))
 	  (pkg-call-process (concat "gmake "
 				    pkg-mule-sumo-build-flags
 				    " install")
@@ -520,8 +555,6 @@ upload them to the FTP site."
   (let* ((log-msg "\"Sumo packages released\"")
 	 (tag-date (format-time-string "%Y-%m-%d"))
 	 (tag (concat "sumo-" tag-date))
-	 (tar-gzip "tar --create --owner=0 --group=0 --gzip --file ")
-	 (tar-bzip "tar --create --owner=0 --group=0 -y --file ")
 	 (sumo-build-directory (concat pkg-working-base-directory
 				       "../Sumo/")))
     (if (file-readable-p pkg-online-status-file)
@@ -543,22 +576,22 @@ upload them to the FTP site."
 	  tag))))
     ;; Build the tarballs.
     (setq default-directory sumo-build-directory)
-    (pkg-call-process (concat tar-gzip
+    (pkg-call-process (concat pkg-sumo-tar-gzip " "
 			      (format-time-string
 			       "./xemacs-sumo-%Y-%m-%d.tar.gz")
 			       " ./xemacs-packages/")
 		      pkg-log-buffer t)
-    (pkg-call-process (concat tar-gzip
+    (pkg-call-process (concat pkg-sumo-tar-gzip " "
 			      (format-time-string
 			       "./xemacs-mule-sumo-%Y-%m-%d.tar.gz")
 			       " ./mule-packages/")
 		      pkg-log-buffer t)
-    (pkg-call-process (concat tar-bzip
+    (pkg-call-process (concat pkg-sumo-tar-bzip " "
 			      (format-time-string
 			       "./xemacs-sumo-%Y-%m-%d.tar.bz2")
 			       " ./xemacs-packages/")
 		      pkg-log-buffer t)
-    (pkg-call-process (concat tar-bzip
+    (pkg-call-process (concat pkg-sumo-tar-bzip " "
 			      (format-time-string
 			       "./xemacs-mule-sumo-%Y-%m-%d.tar.bz2")
 			       " ./mule-packages/")
