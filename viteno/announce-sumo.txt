@@ -1,0 +1,34 @@
+Hello!
+
+I have just released new SUMOs in the XEmacs packages directory
+ftp://ftp.xemacs.org/xemacs/packages/.
+
+Updated or New Packages Since the Last Sumo:
+===========================================
+
+
+
+Detailed Changes:
+================
+
+
+
+Installing Sumo Packages:
+========================
+
+1) Download the SUMO packages from ftp://ftp.xemacs.org/xemacs/packages/
+   or any of its mirrors.
+
+2) Unpack to <emacs-roots>/lib/xemacs/ [1]
+   e.g - cd /usr/local/lib/xemacs RET
+       - tar zxvf /path/to/xemacs-sumo.tar.gz RET
+
+3) Restart XEmacs.
+
+Norbert Koch,
+XEmacs Package Release Manager.
+
+
+Footnotes: 
+[1]  'emacs-roots' defaults to '/usr/local/'. C-h v emacs-roots RET to
+     check.
