@@ -1,3 +1,14 @@
+2002-06-04  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-upload-directory): New.
+	(pkg-make-bindist): Fix up let form.
+	(pkg-commit-inc-ver): Ditto.
+	(pkg-release-packages): Ditto.
+	(pkg-release-sumo): Ditto.
+	(pkg-upload-packages): Ditto.  Also copy files to be uploaded to
+	'pkg-upload-directory'. 
+	(pkg-get-info): Fix infinite loop.
+
 2002-06-02  Steve Youngs  <youngs@xemacs.org>
 
 	* youngs/pkg-build.el (pkg-call-process): New arg "displayp" if

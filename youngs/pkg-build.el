@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2002-06-02 06:43:57 (steve)>
+;; Last-Modified: <2002-06-04 09:18:04 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -47,8 +47,6 @@
 ;;; Todo:
 ;;
 ;;     - Automated release announcements.
-;;     - Fix problem with `pkg-get-info' doing the wrong thing if the
-;;       package you want info on isn't installed.
 ;;     - Lots and lots of code clean up.
 
 ;;##################### W A R N I N G ################################
@@ -136,7 +134,7 @@
   :group 'pkg-build
   :type 'string)
 
-(defcustom pkg-log-entry-inc-ver "\"Increment VERSION in Makefile \""
+(defcustom pkg-log-entry-inc-ver "\"Increment VERSION in Makefile\""
   "*CVS commit log entry.
 
 It is used when committing a package's Makefile & ChangeLog after
@@ -197,8 +195,12 @@ just in case something goes wrong."
   :group 'pkg-directory
   :type 'directory)
 
-(defcustom pkg-packages-omit-sumo
-  '("Sun")
+(defcustom pkg-upload-directory (concat (getenv "HOME") "/upload/")
+  "*This is the directory from where the packages get uploaded from."
+  :group 'pkg-directory
+  :type 'directory)
+
+(defcustom pkg-packages-omit-sumo '("Sun")
   "*A list of packages to NOT include in the SUMO packages."
   :group 'pkg-sumo
   :type '(repeat string))
@@ -220,7 +222,7 @@ just in case something goes wrong."
   :group 'pkg-remote
   :type 'file)
 
-(defcustom pkg-upload-command "scp -qC "
+(defcustom pkg-upload-command "scp -qC"
   "*Program to use for uploading packages & Sumo's to the FTP site."
   :group 'pkg-remote
   :type 'string)
@@ -255,22 +257,6 @@ fly instead of just when command finishes."
   (apply 'call-process shell-file-name nil (or buffer t) displayp
 	 shell-command-switch (list command)))
 
-;; Shush the byte-compiler.
-(eval-when-compile
-  (defvar copy-cmd)
-  (defvar cvs-cmd)
-  (defvar staging)
-  (defvar changelog)
-  (defvar log-entry)
-  (defvar ci-top-changelog)
-  (defvar log-msg)
-  (defvar tag-date)
-  (defvar tag)
-  (defvar tar-gzip)
-  (defvar tar-bzip)
-  (defvar sumo-build-directory)
-  (defvar files))
-
 (defun pkg-make-bindist (pkg type)
   "Build a binary distribution for package PKG.
 
@@ -282,8 +268,8 @@ directory.  And then does a \"make distclean\", \"make autoloads\",
 and a \"make bindist\".
 
 The output from the compilations is appended to `pkg-log-buffer'."
-  (let ((copy-to)
-	(copy-cmd (setq copy-cmd "cp -a ")))
+  (let ((copy-cmd "cp -a")
+	(copy-to))
     ;; Mule or Standard.
     (cond
      ((string= type "standard")
@@ -297,7 +283,7 @@ The output from the compilations is appended to `pkg-log-buffer'."
     ;; Copy the package to the working directory
     (shell-command
      (concat
-      copy-cmd default-directory "* " copy-to))
+      copy-cmd " " default-directory "* " copy-to))
     ;; Set the default directory to the working directory
     (setq default-directory copy-to)
     ;; make distclean.
@@ -314,8 +300,8 @@ Argument TYPE is a string of either \"standard\" or \"mule\".
 
 Once $VERSION in Makefile has been incremented and a ChangeLog entry
 written, this function commits the Makefile & ChangeLog to CVS."
-  (let ((files (setq files "ChangeLog Makefile"))
-	(cvs-cmd (setq cvs-cmd "cvs commit -m ")))
+  (let ((files "ChangeLog Makefile")
+	(cvs-cmd "cvs commit -m"))
     ;; Mule or Standard.
     (cond
      ((string= type "standard")
@@ -325,7 +311,7 @@ written, this function commits the Makefile & ChangeLog to CVS."
      (t
       (error (format "Type: %s is not valid for package: %s" type pkg))))
     (pkg-call-process
-     (concat cvs-cmd pkg-log-entry-inc-ver files)
+     (concat cvs-cmd " " pkg-log-entry-inc-ver " " files)
      pkg-log-buffer t)))
 
 (defun pkg-tag-package (pkg version type)
@@ -377,10 +363,14 @@ Argument PKGS is a list of filenames to upload."
 			"package-index.gpg"
 			"setup-packages.ini")
       do (setq pkgs (push each pkgs)))
+    (while pkgs
+      (copy-file (concat staging (car pkgs)) pkg-upload-directory)
+      (setq pkgs (cdr pkgs)))
     (start-process-shell-command "Package Upload"
 				 pkg-log-buffer
-				 (concat pkg-upload-command
-					 pkgs " "
+				 (concat pkg-upload-command " "
+					 (concat pkg-upload-directory "*")
+					 " "
 					 pkg-ftp-username
 					 pkg-remote-path))))
 
@@ -397,17 +387,11 @@ tagging the CVS repository, building the binary distribution, and
 upload them to the FTP site."
   (interactive)
   (switch-to-buffer (get-buffer-create pkg-log-buffer))
-  (let* ((package)
-	 (packages)
-	 (type)
-	 (tarball-name)
-	 (all-tarballs)
-	 (changelog (setq changelog (concat pkg-base-directory "ChangeLog")))
-	 (log-entry (setq log-entry "\"Package release\""))
-	 (ci-top-changelog (setq ci-top-changelog
-				 (concat
-				  "cvs commit -m "
-				  log-entry " ChangeLog"))))
+  (let* ((changelog (concat pkg-base-directory "ChangeLog"))
+	 (log-entry "\"Package release\"")
+	 (ci-top-changelog (concat "cvs commit -m "
+				   log-entry " ChangeLog"))
+	 package packages type tarball-name all-tarballs)
     ;; Prompt for packages to build.
     (while (not (string= package ""))
       (setq package (read-string "Enter package: "))
@@ -529,16 +513,13 @@ upload them to the FTP site."
     (add-change-log-entry nil nil nil t)
     (insert-string "Sumo packages released.")
     (change-log-exit))
-  (let* ((log-msg (setq log-msg "\"Sumo packages released\""))
-	 (tag-date (setq tag-date (format-time-string "%Y-%m-%d")))
-	 (tag (setq tag (concat "sumo-" tag-date)))
-	 (tar-gzip (setq tar-gzip
-			 "tar --create --owner=0 --group=0 --gzip --file "))
-	 (tar-bzip (setq tar-bzip
-			 "tar --create --owner=0 --group=0 -y --file "))
-	 (sumo-build-directory
-	  (setq sumo-build-directory (concat pkg-working-base-directory
-					     "../Sumo/"))))
+  (let* ((log-msg "\"Sumo packages released\"")
+	 (tag-date (format-time-string "%Y-%m-%d"))
+	 (tag (concat "sumo-" tag-date))
+	 (tar-gzip "tar --create --owner=0 --group=0 --gzip --file ")
+	 (tar-bzip "tar --create --owner=0 --group=0 -y --file ")
+	 (sumo-build-directory (concat pkg-working-base-directory
+				       "../Sumo/")))
     (if (file-readable-p pkg-online-status-file)
 	(progn
 	  ;; Commit the ChangeLog.
@@ -582,7 +563,7 @@ upload them to the FTP site."
     (if (file-readable-p pkg-online-status-file)
 	(start-process-shell-command "Sumo Upload"
 				     pkg-log-buffer
-				     (concat pkg-upload-command
+				     (concat pkg-upload-command " "
 					     "*-sumo-*.tar.* "
 					     pkg-ftp-username
 					     pkg-remote-path))
@@ -590,7 +571,6 @@ upload them to the FTP site."
 	(set-buffer pkg-log-buffer)
 	(insert-string "\n*** OFFLINE *** Upload Sumo tarballs manually.\n")))))
 
-;;;FIXME: This doesn't work if PACKAGE isn't installed.
 (defun pkg-get-info (package information &optional remote)
   "Get INFORMATION about PACKAGE.
 
@@ -624,22 +604,21 @@ remote site.  For this to work `package-get-remote' must be non-nil.
 If this function is called interactively it will display INFORMATION
 in the minibuffer."
   (interactive "SPackage: \nSInfo: ")
-  (let ((remote-site package-get-remote))
-    (unless remote
-      (setq package-get-remote nil))
-    (package-get-require-base t)
+    (if remote
+	(package-get-require-base t)
+      (package-get-require-base nil))
     (let ((all-pkgs package-get-base)
 	  info)
-      (if (package-get-key package :version)
-	  (progn
-	    (loop until (equal package (caar all-pkgs))
-	      do (setq all-pkgs (cdr all-pkgs)))
-	    (setq info (plist-get (cadar all-pkgs) information))
-	    (if (interactive-p)
-		(message "%s" info)))
-	(setq package-get-remote remote-site)
-	(error (format "%s is not a valid package" package))))
-    (setq package-get-remote remote-site)))
+      (loop until (equal package (caar all-pkgs))
+	do (setq all-pkgs (cdr all-pkgs))
+	do (if (not all-pkgs)
+	       (error (format "%s is not a valid package" package))))
+      (setq info (plist-get (cadar all-pkgs) information))
+      (if (interactive-p)
+	  (if (package-get-key package :version)
+	      (message "%s" info)
+	    (message "%s (%s is not installed)" info package)))))
+
 
 (provide 'pkg-build)
 
