@@ -3,6 +3,11 @@ Hello!
 I have just released new SUMOs in the XEmacs packages directory
 ftp://ftp.xemacs.org/xemacs/packages/.
 
+SUMO MD5:
+========
+
+
+
 Updated or New Packages Since the Last Sumo:
 ===========================================
 
