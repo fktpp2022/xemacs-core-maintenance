@@ -377,19 +377,19 @@
 (package-get-update-base-entry (quote
 (ess
   (standards-version 1.1
-   version "1.06"
+   version "1.07"
    author-version "5.1.21"
-   date "2003-11-10"
-   build-date "2003-11-10"
+   date "2004-01-30"
+   build-date "2004-01-30"
    maintainer "A.J. Rossini <rossini@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "ESS: Emacs Speaks Statistics."
-   filename "ess-1.06-pkg.tar.gz"
-   md5sum "46e105b2fd715790f6358d9f637cdf32"
-   size 445788
+   filename "ess-1.07-pkg.tar.gz"
+   md5sum "5ce5dc370ad14be16911cd2bba2a48a4"
+   size 445772
    provides (ess-batch ess-comp ess-cust ess-dump ess-emcs ess-font-lock ess-help ess-inf ess-iw32 ess-latex-mode ess-menu ess-mode ess-mous ess-noweb ess-site ess-sysdp ess-utils ess-vars ess essa-r essa-sas essd-arc essd-els essd-r essd-omg essd-r essd-s3 essd-s4 essd-sas essd-sp3 essd-sp4 essd-sp5 essd-sp6 essd-sta essd-vst essd-xls essddr essdsp6w essl-bug essl-lsp essl-omg essl-py essl-s essl-sas essl-sta make-regexp mouseme msdos noweb-font-lock-mode noweb-mode)
    requires (xemacs-base mail-lib fsf-compat edit-utils speedbar sh-script eterm)
    type regular
