@@ -1,7 +1,7 @@
 ## global data initialization
 
 from xre import Access, Developer, Project, Release
-from copy import copy
+from copy import copy, deepcopy
 
 
 xemacs = Project (
@@ -9,10 +9,24 @@ xemacs = Project (
     alias         = "xemacs",
     mailDomain    = "xemacs.org",
     homePage      = "http://www.xemacs.org/",
-    sourceSize    = 30,     # from 21.4.5
-    buildSize     = 80,
-    uploadSize    = 20,
+    sourceSize    = 45,     # 21.5.8 is 65
+    buildSize     = 40,     # guesstimate from 21.4.9
+    uploadSize    = 20,     # 21.5.8 is 15
     versionFile   = "version.sh",
+    # Always exclude Emacs backup files, the CVS, xemacs-packages, and mule-
+    # packages subdirectories and files named ".precious", "TAGS", or
+    # "MANIFEST". ("MANIFEST" is produced as a byproduct of makepatch.)
+    excludeFiles  = { 'always'    : [ '*~', '.cvsignore', 'CVS', 'MANIFEST',
+                                      '.precious', 'TAGS', 'xemacs-packages',
+                                      'mule-packages' ],
+                      # "display" is excluded as an artifact (space in file
+                      # name in Wise) "TUTORIAL.*" are excluded because they
+                      # are "binary"
+                      'patch'     : [ '*.gz', 'display', 'TUTORIAL.ru',
+                                      'TUTORIAL.th', '*.png', '*.bmp',
+                                      '*.ico' ],
+                      'generated' : [ '*.elc', '*.info*' ],
+                      'tarball'   : [ ] },
     # Project resources accessible to developers
     cvsModule     = 'xemacs',
     cvsRW = Access (
@@ -31,18 +45,18 @@ xemacs = Project (
     shell = Access (
         scheme    = "ssh",
         host      = "ftp.xemacs.org",
-        path      = "/ftp/public/xemacs"
+        path      = "/ftp/pub/xemacs"
         ),
     upload = Access (
         scheme    = "scp",
         host      = "ftp.xemacs.org",
-        path      = "/ftp/public/xemacs",
+        path      = "/ftp/pub/xemacs",
         direction = "upload"
         ),
     download = Access (
         scheme    = "scp",
         host      = "ftp.xemacs.org",
-        path      = "/ftp/public/xemacs",
+        path      = "/ftp/pub/xemacs",
         direction = "download"
         )
     )
@@ -62,18 +76,25 @@ steve = Developer (
     comment         = "Release Manager, XEmacs 21.4",
     projectAlias    = "stephen",
     mailingAddress  = "turnbull@sk.tsukuba.ac.jp",
-    stage           = "/var/tmp/XEmacs",
+    stage           = "/playpen/Projects/XEmacs/staging",
     autoconf        = "autoconf2.13",
     # Project resource accesses
     cvsRW           = Access (),        # defaults
-    cvsRO           = Access (),        # defaults
+    #cvsRO           = Access (),        # defaults
+    cvsRO           = Access (          # sunsite pserver seems broken?
+        scheme    = "ext",    # requires ssh-agent
+        host      = "cvs.xemacs.org",
+        path      = "/pack/xemacscvs",
+        user      = "xemacs"
+        ),
     shell           = Access (user = "turnbull"),
     upload          = Access (user = "turnbull", direction = "upload"),
     download        = Access (user = "turnbull", direction = "download")
     )
+steve.validate()
 
 
-tester = copy.copy (steve)
+tester = deepcopy (steve)
 tester.fullName      = "Tester",
 tester.comment       = "Test developer",
 # Project resource accesses
@@ -99,7 +120,7 @@ tester.validate()
 
 
 beta = Release(
-    version = (21,5,4),
+    #version = (21,5,4),
     ancestorVersion = (21,2,47),
     codenameFile = "etc/VEGETABLES",
     project = xemacs,
@@ -121,7 +142,7 @@ beta = Release(
 
 
 gamma = Release(
-    version = (21,4,9),
+    #version = (21,4,10),
     ancestorVersion = (21,2,47),
     codenameFile = "etc/OXYMORONS",
     project = xemacs,
@@ -146,12 +167,10 @@ candidate.isBeta = 1
 # shouldn't need this
 # candidate.changesFile = "CHANGES-release"
 candidate.cvsTag = "candidate-21-4"
-candidate.validate()
 
 
 test = copy(candidate)
 test.engineer = tester
-test.validate()
 
 
 windows = copy(gamma)
@@ -161,4 +180,3 @@ windows.versionRequiredFields = (
     "shebang", "emacs_is_beta", "emacs_major_version", "emacs_minor_version",
     "emacs_beta_version", 'xemacs_codename', "emacs_kit_version"
     )
-windows.validate()

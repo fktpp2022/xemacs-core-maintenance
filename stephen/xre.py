@@ -34,9 +34,10 @@
 # M-x shell mode.  Then I do "from xre import gamma", followed by
 # "gamma.doit()" which does most of what's necessary for a release.
 # Note that by default doit() is pretty conservative about what does.
-# You'll need to create a Developer object for yourself, and possibly
-# one or more Server or Access objects.  The Project, Developer, and
-# Release classes aren't very orthogonal, sorry!
+# You'll need to create a Developer object for yourself (these are in
+# the data module xre_data.py), and possibly one or more Server or
+# Access objects.  The Project, Developer, and Release classes aren't
+# very orthogonal, sorry!
 
 ### Kudos:
 # This program is based on Martin Buchholz's excellent Perl program `xre'.
@@ -75,9 +76,40 @@
 # 26. Use the tuple notation for branches and versions throughout.
 # 27. Should do make check and refuse to do uploads without engineer
 #     intervention if anything less than 100%.
+# 42. Access should have "get" and "put" methods, which can be aliased to
+#     some sensible method.
+# 43. Actually display accumulated warnings at some point!
+# 44. Do more testing and submit build reports.
+# 47. Filter makepatch more carefully.
+# 50. Need to merge flags properly.  If explicit arg, use that; else if this
+#     release defines per-routine default, use that; else if this release
+#     defines global default, use that, else if Release class defines
+#     per-routine default, use that; else if Release class defines global
+#     default, use that; else use per-routine hard-coded default.
+# 51. For uploads, verbose=1 should get a ls -l.
+# 52. Many utilities don't use flags intead of separate args yet.
+# 54.
 
 ### DONE
 #
+# 53. Fix dict arg not converted to Flags bug.
+# 49. Fix the flags argument not used in body bug.
+# 48. Fix some cvs method bugs, including deepcopy bug in xre_data.tester.
+# 46. Exclude Emacs backup files.
+# 45. Quote --exclude globs in makepatch and tar commands.
+# 41. Fix HTML escape utility.
+# 40. Completely rewrite parseChangesFile.
+# 39. Generalize getCodenameFromFile.
+# 38. Break out makeUploadList method.
+# 37. Set up uploads for FTP READMEs.
+# 34. Create Flags class to handle global verbosity and dryRun, etc.
+# 35. Improve class Access.
+# 36. Implement Release.abstract (and immediately obsolete?)
+# 33. Implement announcement generators for mail and HTML.
+# 31. Lots of small fixes.
+# 32. Move upload of READMEs from Release.upload to Release.makePublic.
+# 30. Add Access for up/download of READMEs.
+# 29. Unify tarball and patchkit exclude generation.
 # 9.  Move the object initializations out of this file.
 # 28. Should run xemacs and open an X frame as a quick test.
 # 22. Move the CHANGES-file spec into the Release class.
@@ -102,7 +134,7 @@
 import sys
 import os
 from statvfs import F_FRSIZE, F_BAVAIL
-from string import split, strip
+from string import split, strip, replace
 from time import strftime, gmtime, time
 from re import compile, match, search, IGNORECASE
 from os.path import dirname, isdir, abspath
@@ -194,6 +226,7 @@ class Access:
 
         if stage:            stage  = " -d " + stage
         if self.fragment:    tag    = " -r " + self.fragment
+        else:                tag    = ""
         if module:           module = " " + module
         if target:           target = " " + target
 
@@ -222,6 +255,8 @@ class Access:
 
     def scp (self, source, target):
 
+        if not target:
+            target = ""
         if self.direction == 'upload' and source:
             cmd = "scp -q %s %s@%s:%s/%s" \
                   % (source, self.user, self.host, self.path, target)
@@ -234,8 +269,11 @@ class Access:
 
 
     def run (self, cmd):
-
-        return "ssh %s@%s %s" % (self.user, self.host, cmd)
+        """Generate a shell command.  Any apostrophes in CMD should be
+        escaped with a backslash.  Sets up to a known state.  Currently
+        that means changing the cwd to self.path."""
+        return "ssh %s@%s 'cd %s && %s'" \
+               % (self.user, self.host, self.path, cmd)
 
 
 class Developer:
@@ -306,6 +344,8 @@ class Project:
         buildSize        Approximate disk usage (MB) with generated files.
         uploadSize       Approximate disk usage (MB) of upload files.
         versionFile      Name of file containing version information.
+        excludeFiles     Dictionary of lists of globs to be excluded
+                         Keys are 'always', 'patch', 'tarball', 'generated'
     Attributes:
         valid            Can the object be used?"""
 
@@ -323,7 +363,9 @@ class Project:
                   cvsRO = None,
                   shell = None,
                   upload = None,
-                  download = None):
+                  download = None,
+                  excludeFiles = { 'always' : [], 'patch' :[],
+                                   'tarball' : [], 'generated' : [] } ):
         self.valid = 0
         self.alias = alias
         self.fullName = fullName
@@ -339,6 +381,7 @@ class Project:
         self.uploadSize = uploadSize
         self.buildSize = buildSize
         self.versionFile = versionFile
+        self.excludeFiles = excludeFiles
         self.validate()
 
     def validate (self):
@@ -347,6 +390,49 @@ class Project:
         If verbose, warn about incomplete or invalid entries.
         FIXME: currently does nothing."""
         self.valid = 1
+
+
+class Flags:
+    """Flags to pass to various functions.  Flags are named by strings.
+    Defaults are zero.  Methods are
+
+        val(flag)      returns flag value
+        set(flag,val)  set flag to val
+
+    Globally defined flags include:
+        verbose    message verbosity (nonnegative integer)
+        dryRun     whether to actually execute or not (Boolean)
+        noNet      don't do operations requiring a network connection (Boolean)
+        dontAsk    don't do operations requiring operator response (Boolean)
+
+    Initialize with a Flags object or a dictionary.
+    """
+
+    def __init__ (self, initializer):
+        if isinstance(initializer,DictionaryType):
+            self.data = initializer
+        elif isinstance(initializer,Flags):
+            self.data = initializer.data
+        else:
+            raise TypeError, "invalid Flags initializer: %s" % initializer
+        self.validate()
+
+    def validate (self):
+        self.valid = 1
+
+    def val (self, flag):
+        if not isinstance(flag,StringType):
+            raise TypeError, "invalid Flags flagname: %s" % flag
+        if self.data.has_key(flag):
+            return self.data[flag]
+        else:
+            return 0
+
+    def set (self, flag, val):
+        if not isinstance(flag,StringType):
+            raise TypeError, "invalid Flags flagname: %s" % flag
+        self.data[flag] = val
+
 
 class Release:
     """Represents a release of a software project.
@@ -362,7 +448,7 @@ class Release:
 
     Initializer arguments:
         cvsTag                 CVS branch tag for checkout and update.
-        version                Tuple giving current version.
+        version                Tuple giving current version. #### obsolete
         ancestorVersion        Tuple giving version from which branch forked.
         codenameFile           Path to file containing version/codename pairs.
         project                Project object.
@@ -405,9 +491,9 @@ class Release:
         announce               Post announcements to (eg) xemacs-announce,
                                the home page, and FreshMeat."""
 
+
     def __init__ (self,
                   cvsTag,
-                  version,
                   ancestorVersion,
                   codenameFile,
                   project,
@@ -423,38 +509,57 @@ class Release:
         self.project = project
         self.engineer = engineer
         self.cvsTag = cvsTag
-        self.version = version
+        self.version = None
         self.ancestorVersion = ancestorVersion    # redundant?
+        self.codenameFile = codenameFile
+        if isBeta != None:
+            self.isBeta = isBeta
+        else:
+            self.isBeta = None
+        if changesFile:
+            self.changesFile = changesFile
+        else:
+            self.changesFile = None
+        self.branchPointTag = branchPointTag
+        self.versionStandardFields = versionStandardFields
+        self.versionRequiredFields = versionRequiredFields
+        self.warnings = []
+
+    # need a function to validate version in a tree
+    def setVersion (self, version):
+        """Set version information for a release object.
+
+        self is a Release object.
+        version is a version spec, normally a tuple of integers.
+        Also sets some information derived from version if not specified."""
+
+        self.version = version
+        p = self.project
+
         if version[2]:
             self.previousVersion = version[0:2] + (version[2]-1,)
         else:
             self.previousVersion = ancestorVersion
         self.versionString = "%d.%d.%d" % version
-        self.codenameFile = codenameFile
-        self.stem = "%s-%d.%d.%d" % ((project.alias,) + self.version)
-        self.previousStem = "%s-%d.%d.%d" \
-                            % ((project.alias,) + self.previousVersion)
-        self.versionDir = "%s-%d.%d" % ((project.alias,) + self.version[0:2])
-        if isBeta != None:
-            self.isBeta = isBeta
-        else:
+        self.stem = "%s-%d.%d.%d" % ((p.alias,) + self.version)
+        self.previousStem = "%s-%d.%d.%d" % ((p.alias,) + self.previousVersion)
+        self.versionDir = "%s-%d.%d" % ((p.alias,) + self.version[0:2])
+        if self.isBeta == None:
             self.isBeta = self.version[1] % 2
-        if changesFile:
-            self.changesFile = changesFile
+        if self.changesFile != None:
+            pass
         elif self.version[1] % 2:
             self.changesFile = "CHANGES-beta"
         else:
             self.changesFile = "CHANGES-release"
-        self.branchPointTag = branchPointTag
-        self.versionStandardFields = versionStandardFields
-        self.versionRequiredFields = versionRequiredFields
-        self.warnings = []
-        self.validate()
 
-    def doit (self, reallyCheckout=0, dontSign=0):
+
+    def doit (self, version, reallyCheckout=0, dontSign=0):
         """Automated release procedure.
 
-        release is a Release object.  reallyCheckout is an integer:
+        self is a Release object.
+        version is a version spec, normally a tuple of integers.
+        reallyCheckout is an integer:
         0 -> check out from CVS repository,
         1 -> reuse an existing tree verbatim,
         2 -> copy a local tree.
@@ -466,10 +571,19 @@ class Release:
         # defaults according to stability of implementation.  False (0)
         # means "full steam ahead", execute a standard release.  However,
         # there may be degrees of dry run, see the doc for each function.
-        self.prepare(dryRun=reallyCheckout)
+        defaultFlags = Flags({ 'dryRun'  : reallyCheckout,
+                               'dontAsk' : dontSign,
+                               'noNet'   : 0,
+                               'verbose' : 0 })
+        packageFlags=Flags(defaultFlags)
+        packageFlags.set('verbose',2)
+
+        self.setVersion(version)
+        self.validate()
+        self.prepare(flags=defaultFlags)
         self.finalize()
         self.abstract()
-        self.package(dryRun=dontSign,verbose=2)
+        self.package(flags=packageFlags)
         self.check()
         print "The automated portion is done.  The rest is a dry run."
         self.tag()
@@ -477,10 +591,10 @@ class Release:
         self.makePublic()
         self.announce()
         print """Now apply methods
-        tag(dryRun=0)
-        upload(dryRun=0)
-        makePublic(dryRun=0)
-        announce(dryRun=0)
+        tag (flags={'dryRun':0})
+        upload (flags={'dryRun':0})
+        makePublic (flags={'dryRun':0})
+        announce (flags={'dryRun':0})
 to the Release object in order."""
 
 
@@ -506,35 +620,7 @@ to the Release object in order."""
             print "Error: project of release invalid."
             self.valid = 0
 
-    def checkNoSpace (self, raiseOnInsufficient=0, dryRun=0, verbose=2):
-        """Check whether space available is sufficient for building a release.
-
-        Returns true if space insufficient, otherwise false.
-        `raiseOnInsufficient' if true means raise an error condition rather
-        than return.  If `verbose', print OK status.  `dryRun' is ignored."""
-
-        vfsstat = os.statvfs(self.engineer.stage)
-        avail = vfsstat[F_BAVAIL]/((1024*1024)/vfsstat[F_FRSIZE])
-        # We need space for the full previous source tree, plus the current
-        # source and generated files, plus the tarballs for upload.
-        # Add 20% safety factor.
-        # This is approximately correct for betas, which add 10MB for the
-        # .elc and .info files, but lose 10MB of tarballs, too.
-        # Currently ~156MB.
-        p = self.project
-        needs = 6*(p.sourceSize + p.buildSize + p.uploadSize)/5
-        format = "insufficient staging space (%d) for release (needs %d)."
-        if (needs > avail):
-            print format % (avail,needs)
-            if raiseOnInsufficient:
-                raise ValueError, "Aborting!"
-            else:
-                return 1
-        elif verbose:
-            print "XRE>    ... Space OK (%s/%s)." % (avail,needs)
-        return 0
-
-    def prepare (self, dryRun=0, verbose=1):
+    def prepare (self, flags=Flags({})):
         """Create clean source trees for current and previous release.
 
         Update to current state of relevant CVS branch, and verify
@@ -548,6 +634,8 @@ to the Release object in order."""
         # Initialize locals
         p = self.project
         e = self.engineer
+        dryRun = flags.val('dryRun')
+        verbose = flags.val('verbose')
 
         # CD to an appropriate staging area.  Check space and modes.
         if verbose: print "XRE> Preparing a source tree in " + e.stage
@@ -555,19 +643,26 @@ to the Release object in order."""
 
         # 1. Remove existing trees and GPG signatures
         if verbose: print "XRE> 1. Remove existing trees and check space"
+        # FIXME: should check for tarball if noNet
         execAndTrace("rm -rf " + self.previousStem)
         execAndTrace("rm -f *%d.%d.%d*.asc" % self.version)
         if dryRun == 0:
             execAndTrace("rm -rf " + self.stem)
-            self.checkNoSpace(raiseOnInsufficient=1)
+            execAndTrace ("rm -f *%d.%d.%d*.tar*" % self.version)
+            # .patch immediately follows version
+            execAndTrace ("rm -f *%d.%d.%d.patch*" % self.version)
+            # FIXME: this works here, but it's not the right thing
+            # need merge/override/default operations
+            flags.set('raiseOnInsufficient', 1)
+            self.checkNoSpace(flags=flags)
         else:
-            self.checkNoSpace(raiseOnInsufficient=0)
+            self.checkNoSpace(flags=flags)
 
         # 2. Checkout the current tip of the CVS branch.  (Theoretically
         #    we could reuse a work area, but this is safest.)
         access = copy(p.cvsRO)
         access.merge(e.cvsRO)
-        access.query = "checkout"
+        access.query = "checkout -P"    # Prune empty directories
         access.fragment = self.cvsTag
         
         if dryRun == 0:
@@ -625,11 +720,17 @@ to the Release object in order."""
     # retagged with the release tags.  N.B.  Martin uses a somewhat
     # different strategy here, it seems.
 
-    def finalize (self, dryRun=0, verbose=1):
+    def finalize (self, flags={ 'dryRun' : 0, 'verbose' : 1 }):
         """Update configure, heralds in ChangeLogs, and version in version.sh.
 
+        Generate release announcements.
+
         Do _not_ commit or tag here because that is externally visible."""
-        
+
+        flags = Flags(flags)
+        dryRun = flags.val('dryRun')
+        verbose = flags.val('verbose')
+
         if verbose:
             print "Updating configure:  ",
         # NB: cvs will not commit unless it's different (according to diff)
@@ -640,7 +741,7 @@ to the Release object in order."""
 
         if verbose:
             print "Constructing herald:  ",
-        self.getCodenameFromFile(dryRun, verbose)
+        self.codename = self.getCodenameFromFile(self.version, flags)
         if self.codename:
             self.herald = 'XEmacs %s "%s" is released.' \
                           % (self.versionString, self.codename)
@@ -660,27 +761,167 @@ to the Release object in order."""
         self.validateVersionDictionary()
         self.writeVersionFile()
 
+        if verbose:
+            print "Generating announcements ..."
+        self.writeDotContent()
+        self.writeAnnouncePost()
 
-    def abstract (self, dryRun=0, verbose=2):
+
+    def abstract (self, flags=Flags({})):
         """Create documentation for release announcements.
+        Extract recent logs and other info useful in announcements.
+        Write them to files in the staging directory.
 
-        FIXME unimplemented or obsolete?"""
+        Depends on `finalize' to determine codename."""
 
-        pass
+        dryRun = flags.val('dryRun')
+        noNet = flags.val('noNet')
+        verbose = flags.val('verbose')
+        
+        p = self.project
+        e = self.engineer
+
+        download = copy(p.download)
+        download.merge(e.download)
+
+        os.chdir(e.stage)
+
+        # Down and update FTP READMEs for public releases.
+        for filename in ['.message','README']:
+            localname = self.versionString+"."+filename
+
+            if os.access (localname, os.W_OK) or os.access (".", os.W_OK) \
+               and not os.access (localname, os.F_OK):
+                cmd = download.scp (source=filename, target=localname)
+                execAndTrace (cmd, dryRun + noNet, verbose)
+            else:
+                print "Couldn't update %s: not writable." % filename
+
+            # FIXME: global replace is not what we want here
+            if os.access (localname, os.R_OK):
+                f = open (localname)
+                old = f.read ()
+                f.close ()
+                new = replace (old, "%d.%d.%d" % self.previousVersion,
+                               self.versionString)
+                f = open (localname, "w")
+                f.write (new)
+                f.close ()
+            else:
+                print "Couldn't update %s: not readable." % filename
+
+        re0 = r'XEmacs.* (\d+)\.(\d+)(\.|-beta)(\d+).*is released'
+        re1 = r'^to( XEmacs)? (\d+)\.(\d+)\.(\d+) "(.+)"$'
+        os.chdir(e.stage + "/" + self.stem)
+
+        # handle CHANGES-{beta,release}
+        lines = ['Brief summary of Changes to %s "%s"\n\n' %
+                 (self.versionString,self.codename)]
+        if self.isBeta and os.access ("CHANGES-beta", os.W_OK):
+            changesFile = "CHANGES-beta"
+        else:
+            changesFile = "CHANGES-release"
+        # FIXME: handle missing or empty changesFile
+        f = open (changesFile, "r")
+        line = f.readline()
+        if verbose > 1:
+            print line
+        m = match(re1, line)
+        while line and not m:
+            line = f.readline()
+            if verbose > 1:
+                print line
+            m = match(re1, line)
+        # codename may have a trailing gloss
+        # FIXME: this test is badly broken
+        if (not match(m.group(5),self.codename) or
+            int(m.group(4)) != self.version[2] or
+            int(m.group(3)) != self.version[1] or
+            int(m.group(2)) != self.version[0]):
+            # FIXME: should be able to make this exception a warning
+            if int(m.group(4)) != self.version[2] - 1:
+                raise ValueError, "Incorrect version in " + changesFile
+            else:
+                # FIXME: should collect serious warnings in a list for
+                # regurgitation at end
+                print changesFile + " is incomplete!  Don't upload!!"
+        line = f.readline()
+        while line:
+            if verbose > 1:
+                print line
+            # FIXME: maybe this should be less fuzzy
+            m = match(re1, line)
+            if m:
+                break
+            else:
+                lines.append(line)
+                line = f.readline()
+        f.close()
+
+        # handle ChangeLogs
+        for log in self.findChangeLogs ("."):
+            if verbose > 0:
+                print log
+            # consistent with Martin's format
+            lines.append("-------- ChangeLog entries from %s --------\n\n" \
+                         % log)
+            f = open(log,"r")
+            line = f.readline()
+            while line:
+                if verbose > 1:
+                    print line
+                # FIXME: maybe this should be less fuzzy
+                m = search(re0, line)
+                if (m and
+                    (int(m.group(4)) != self.version[2] or
+                     int(m.group(2)) != self.version[1] or
+                     int(m.group(1)) != self.version[0])):
+                    lines = lines[:-2]
+                    break
+                else:
+                    lines.append(line)
+                    line = f.readline()
+            f.close()
+        f = open ("%s/%d.%d.%d-Abstract" % ((e.stage,) + self.version), "w")
+        for line in lines:
+            f.write(line)
+        f.write("""\
+<!-- Keep this comment at the end of the file
+Local variables:
+mode: xml
+sgml-omittag:nil
+sgml-shorttag:nil
+sgml-namecase-general:nil
+sgml-general-insert-case:lower
+sgml-minimize-attributes:nil
+sgml-always-quote-attributes:t
+sgml-indent-step:2
+sgml-indent-data:t
+sgml-parent-document:("../template.html" "html" "body" "table" "tr" "td")
+sgml-exposed-tags:nil
+sgml-local-catalogs:nil
+sgml-local-ecat-files:nil
+End:
+-->
+""")
+        f.close()
 
 
-    def package (self, dryRun=0, verbose=2):
+    def package (self, flags=Flags({})):
         """Create distribution ready for upload.
 
         Distribution includes patch, tarball(s), and PGP signatures.
 
-        N.B. `dryRun' is _not_ a Boolean:  if > 1, do not make the patch
-        and tarball(s).  If > 0 fake the signature files (to avoid
-        repeated entry of the pass phrase), else sign gzip files with
-        GnuPG (ASCII armored)."""
+        Flags observed are verbose, dontAsk, and dryRun."""
 
-        if dryRun > 1 and verbose:
+        dryRun = flags.val('dryRun')
+        dontAsk = flags.val('dontAsk')
+        verbose = flags.val('verbose')
+        
+        if dryRun and verbose:
             print "Dry run, not making tarballs."
+        elif dontAsk and verbose:
+            print "Dry run, making tarballs but not signing."
         
         # cd to staging directory
         os.chdir(self.engineer.stage)
@@ -705,16 +946,20 @@ to the Release object in order."""
 
         os.chdir("..")
 
-        # FIXME: excludes should be shared between makepatch and tar
-        # "display" is excluded as an artifact (space in file name in Wise)
-        # "TUTORIAL.*" are excluded because they are "binary"
-        cmd = "makepatch --diff 'diff --text -u' --verbose" \
-              + " --exclude '*.gz' --exclude display" \
-              + " --exclude TUTORIAL.ru --exclude TUTORIAL.th" \
-              + " --exclude '*.png' --exclude '*.bmp' --exclude '*.ico'" \
-              + " --exclude '*.elc' --exclude '*.info*'" \
-              + " --exclude MANIFEST --exclude .precious " \
-              + oldspace + " " + newspace + " > " + patchkit
+        cmd = "makepatch --diff 'diff --text -u' --verbose"
+        for glob in self.project.excludeFiles['always'] \
+                    + self.project.excludeFiles['patch'] \
+                    + self.project.excludeFiles['generated']:
+            cmd += " --exclude '%s'" % glob
+        cmd += " %s %s > %s" % (oldspace,newspace,patchkit)
+        # FIXME: makepatch should generate the following output:
+        # Processing the filelists ...
+        # Collecting patches ...
+        #   167 files need to be patched.
+        #   2 files need to be created.
+        #   1 file needs to be removed.
+        #   247 files were excluded.
+        # Cleaning up...
         execAndTrace(cmd, dryRun, verbose)
         execAndTrace("gzip --best --force " + patchkit, dryRun, verbose)
 
@@ -723,16 +968,16 @@ to the Release object in order."""
 
         # 4.  PGP sign tarball(s) and patch.
         # Unfortunately, it doesn't seem possible to batch this.
-        if dryRun == 0:
-            cmd = 'for i in *' + self.versionString + \
-                  '*.gz; do gpg --armor --detach-sign $i; done'
-        else:
+        if dontAsk:
             cmd = 'for i in *' + self.versionString + \
                   '*.gz; do echo "Faked signature" >$i.asc; done'
+        else:
+            cmd = 'for i in *' + self.versionString + \
+                  '*.gz; do gpg --armor --detach-sign $i; done'
         execAndTrace(cmd, dryRun, verbose)
 
 
-    def check (self, dryRun=-1, verbose=-1):
+    def check (self, flags=Flags({})):
         """Test the distribution.
 
         Unpack the tarball(s), apply the patch, recursively diff, build
@@ -761,7 +1006,7 @@ to the Release object in order."""
             print "You need to do release.check() by hand."
 
 
-    def tag (self, dryRun=1, verbose=2):
+    def tag (self, flags={ 'dryRun' : 1, 'verbose' : 2}):
         """Commit and tag the CVS repository.
 
         NB: Expects to find a fresh branch already made for a .0 release.
@@ -771,6 +1016,12 @@ to the Release object in order."""
 
         p = self.project
         e = self.engineer
+        flags = Flags (flags)
+        verbose = flags.val('verbose')
+        dryRun = flags.val('dryRun')
+        if flags.val('noNet'):
+            dryRun = 1
+
         tag = copy(p.cvsRW)
         tag.merge(e.cvsRW)
         tag.query = "tag"
@@ -800,29 +1051,30 @@ CHANGES-beta or CHANGES-release, maybe configure) and tag Repository:
 4. %s
 5. %s
 
-Run the beta version of this function with `release.tag(dryRun=0)'.
+Run the beta version of this function with `release.tag(flags={'dryRun':0})'.
 """ \
             % (commit.cvs(target="file"),
                tag.cvs(target=releaseTag),
                rtag.cvs(target=movingTag,module=p.cvsModule)))
-        else:
-            os.chdir(e.stage + "/" + self.stem)
+
+        os.chdir(e.stage + "/" + self.stem)
         
-            changedFiles = [ "version.sh", "configure" ]
-            changedFiles += self.findChangeLogs(".")
-            # FIXME the interface here should be
-            # execAndFilter(commit.cvs(),commitCarefullyFilter)
-            # similarly for updateCarefully()
-            for file in changeFiles:
-                commitCarefully(commit.cvs(target=file))
+        changedFiles = [ "version.sh", "configure" ]
+        changedFiles += self.findChangeLogs(".")
+        # FIXME the interface here should be
+        # execAndFilter(commit.cvs(),commitCarefullyFilter)
+        # similarly for updateCarefully()
+        for file in changedFiles:
+            commitCarefully(commit.cvs(target=file), dryRun, verbose)
+        execAndTrace(tag.cvs(target=releaseTag), dryRun, verbose)
+        if self.isBeta:
+            execAndTrace(rtag.cvs(target=movingTag,module=p.cvsModule),
+                         dryRun, verbose)
+        if dryRun and verbose:
+            print self.warnings[-1]
 
-            tag = "%s-%d" % (stem,self.version[2])
-            execAndTrace(tag.cvs(target=releaseTag))
-            if self.isBeta:
-                execAndTrace(rtag.cvs(target=movingTag,module=p.cvsModule))
 
-
-    def upload (self, dryRun=1, verbose=2):
+    def upload (self, flags={ 'dryRun' : 1, 'verbose' : 2 }):
         """Upload distribution to primary distribution host.
 
         Distribution includes tarball(s), patch, and PGP signatures.
@@ -830,67 +1082,41 @@ Run the beta version of this function with `release.tag(dryRun=0)'.
         This function normally requires access to the Internet.
         Do not initialize, set, or update any global variables here."""
 
-        if dryRun:                      # not ready for prime time
+        flags = Flags (flags)
+        dryRun = flags.val ('dryRun')
+        verbose = flags.val('verbose')
+        if flags.val('noNet'):
+            dryRun = 1
+
+        if dryRun:
             print """Dry run: not executing uploads.
 
-Run the beta version of this function with `release.upload(dryRun=0)'."""
+Run the beta version of this function with `release.upload(flags={'dryRun':0})'."""
 
-        # Procedure:
-        # 0. generic config
+        # generic config
         e = self.engineer
         os.chdir(e.stage)
 
+        # set up Accesses
         shell = copy(self.project.shell)
         shell.merge(e.shell)
         upload = copy(self.project.upload)
-        shell.merge(e.upload)
+        upload.merge(e.upload)
 
-        # Upload FTP READMEs for public releases.
-        for filename in ['.message','README']:
-            cmd = upload.scp(source=self.versionString+filename,
-                             target=filename)
-            execAndTrace(cmd, dryRun, verbose)
+        # execute commands relative to the distribution directory
+        shell.path += "/" + self.versionDir
+        upload.path += "/" + self.versionDir
 
         # Upload distribution
         if self.isBeta:
-            # Adrian (it looks like) changed this
-            #distdir = "%s/beta/%s" % (upload.path, self.versionDir)
-            distdir = "%s/beta" % upload.path
-            tmpdir = distdir + "/tmp"
+            tmpdir = "tmp"
         else:
-            distdir = "%s/%s" % (upload.path, self.versionDir)
-            tmpdir = distdir + "/pretest"
-        upload.path = tmpdir
+            tmpdir = "pretest"
 
         latest = "LATEST.IS." + self.versionString + " " \
                  + "LATEST-IS-" + self.versionString + " "
-        patchkit = self.previousStem + "-" + self.versionString + ".patch.gz"
 
-        # 1. Construct list of uploads: tarball(s), patch, .sigs.
-        if self.isBeta:
-            uploadlist = [
-                self.stem + ".tar.gz",
-                patchkit
-                ]
-        else:
-            uploadlist = [
-                self.stem + ".tar.gz",
-                self.stem + "-src.tar.gz",
-                self.stem + "-elc.tar.gz",
-                self.stem + "-info.tar.gz",
-                patchkit
-                ]
-        tarballs = ""
-        pgpFiles = ""
-        for f in uploadlist[:]:
-            if not f == patchkit:       # treat specially in timestamping
-                tarballs += " " + f
-            pgpFiles += " " + f + ".asc"
-            uploadlist.append(f + ".asc")
-        tarballs = tarballs[1:]
-        # don't forget patchkit here
-        uploads = tarballs + " " + patchkit + " " + pgpFiles
-        pgpFiles = pgpFiles[1:]
+        uploads, uploadlist = self.makeUploadList()
 
         # paranoia re premature access
         for f in uploadlist:
@@ -898,15 +1124,15 @@ Run the beta version of this function with `release.upload(dryRun=0)'."""
             os.chmod(f,0600)
 
         for cmd in [
-            shell.run("mkdir -p " + tmpdir),
-            shell.run("'cd %s && rm -f %s'" % (tmpdir,uploads)),
-            upload.scp(source=uploads,target=tmpdir),
-            shell.run("'cd %s && rm -f %s'" % (distdir,uploads))
+            shell.run("mkdir -p %s && cd %s && rm -f %s" \
+                      % (tmpdir, tmpdir, uploads)),
+            upload.scp(source=uploads,target=tmpdir+"/"),
+            shell.run("rm -f %s %s" % (uploads, latest))
             ]:
             execAndTrace(cmd, dryRun, verbose)
 
 
-    def makePublic (self, dryRun=2, verbose=2):
+    def makePublic (self, flags=Flags({ 'dryRun' : 2, 'verbose' : 2 })):
         """Maybe move distribution to public directory,and timestamp.
 
         Distribution includes tarball(s), patch, and PGP signatures.
@@ -919,26 +1145,150 @@ Run the beta version of this function with `release.upload(dryRun=0)'."""
 
         FIXME: this overload of dryRun is too tricky."""
 
+        # handle args
+        flags = Flags(flags)
+        verbose = flags.val('verbose')
+        dryRun = flags.val('dryRun')
+        if flags.val('noNet'):
+            dryRun = 1
+
         # abbreviations
         e = self.engineer
-        s = self.project.upload
-        login = e.uploadAuthUser + "@" + s.host
-        patchkit = self.previousStem + "-" + self.versionString + ".patch.gz"
+        p = self.project
+
+        # Accesses
+        upload = copy (p.upload)
+        upload.merge (e.upload)
+        shell = copy (p.shell)
+        shell.merge (e.shell)
+
         # on upload host
+        # Upload FTP READMEs for public releases.
+        # FIXME: this should go below the uploads, which should trap errors
+        for filename in ['.message','README']:
+            localname = self.versionString+"."+filename
+            if os.access (localname, os.R_OK):
+                cmd = upload.scp(source=localname, target=filename)
+                execAndTrace(cmd, dryRun, verbose)
+            else:
+                print "Can't upload %s: not found." % filename
+
         if self.isBeta:
             # Adrian (it looks like) changed this
-            #distdir = "%s/beta/%s/" % (s.basepath,self.versionDir)
-            distdir = "%s/beta/" % (s.basepath)
-            tmpdir = distdir + "tmp/"
+            #distdir = "beta/%s/" % (self.versionDir,)
+            distdir = "beta/"
+            tmpdir = distdir + "tmp"
         else:
-            distdir = "%s/%s/" % (s.basepath,self.versionDir)
-            tmpdir = distdir + "pretest/"
-        latest = "LATEST.IS." + self.versionString + " " \
-                 + "LATEST-IS-" + self.versionString + " "
+            distdir = "%s/" % (self.versionDir,)
+            tmpdir = distdir + "pretest"
+        latest = "LATEST.IS.%s LATEST-IS-%s" \
+                 % (self.versionString,self.versionString)
 
         os.chdir(e.stage)
 
-        # 1. Construct list of uploads: tarball(s), patch, .sigs.
+        uploads, uploadlist = self.makeUploadList()
+
+        # FIXME: use of "../" sucks badly
+        cmd = shell.run("cd %s && chmod 0600 %s && mv %s %s" \
+                        % (tmpdir,uploads,uploads,"../"))
+        execAndTrace(cmd, dryRun, verbose)
+
+        # 7. Timestamps in the right order...
+        remotecmd =   "cd " + distdir \
+                    + " && rm -f LATEST?IS*" \
+                    + " && touch " + latest + " && sleep 1"
+        # Martin's order.  Why is this "right"?
+        #remotecmd +=   " && touch " + pgpFiles + " && sleep 1" \
+        #             + " && touch " + patchkit + " && sleep 1" \
+        #             + " && touch " + tarballs + " && sleep 1" \
+        #             + " && chmod 444 " + uploads
+        remotecmd +=  " && touch " + uploads + " && chmod 444 " + uploads
+
+        execAndTrace (shell.run (remotecmd), dryRun, verbose)
+
+
+    def announce (self, flags={ 'dryRun' : 1 }):
+        """Post announcements.
+
+        Relevant channels include xemacs-announce, the home page, and
+        FreshMeat.
+
+        This function may require access to the Internet.
+        Do not initialize, set, or update any global variables here."""
+
+        flags = Flags(flags)
+        dryRun = flags.val('dryRun')
+        verbose = flags.val('verbose')
+
+        if dryRun:                      # not ready for prime time
+            print """Dry run: not posting announcements.
+You must implement each step of release.announce() by hand.
+Post the announcement to the home pages (Martin has this automated, how?),
+./index.content, ./Releases/index.content, and ./Releases/$VERSION.content.
+Update /pub/xemacs/{.message,README} on FTP site by ssh and sed.  Or see
+updateFtpREADMEs and updateFtpMessage below.
+Post Release Manager Activity Report to xemacs-beta.
+Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
+(for public releases).  Also notify FreshMeat for public releases."""
+        else:
+            os.chdir(self.engineer.stage)
+            print \
+"""You must execute release.announce() by hand.
+Post the announcement to the home pages (Martin has this automated, how?),
+./index.content, ./Releases/index.content, and ./Releases/$VERSION.content.
+Update /pub/xemacs/{.message,README} on FTP site by ssh and sed.  Or see
+updateFtpREADMEs and updateFtpMessage below.
+Post Release Manager Activity Report to xemacs-beta.
+Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
+(for public releases).  Also notify FreshMeat for public releases."""
+
+    ### Internal methods
+
+    def checkNoSpace (self, flags=Flags({'verbose' : 2,
+                                         'raiseOnInsufficient' : 0})):
+        """Check whether space available is sufficient for building a release.
+
+        Returns true if space insufficient, otherwise false.
+        `raiseOnInsufficient' if true means raise an error condition rather
+        than return.  If `verbose', print OK status.  `dryRun' is ignored."""
+
+        flags = Flags(flags)
+        verbose = flags.val('verbose')
+        raiseOnInsufficient = flags.val('raiseOnInsufficient')
+
+        vfsstat = os.statvfs(self.engineer.stage)
+        avail = vfsstat[F_BAVAIL]/((1024*1024)/vfsstat[F_FRSIZE])
+        # We need space for the full previous source tree, plus the current
+        # source and generated files, plus the tarballs for upload.
+        # Add 20% safety factor.
+        # This is approximately correct for betas, which add 10MB for the
+        # .elc and .info files, but lose 10MB of tarballs, too.
+        # Currently ~175MB.
+        p = self.project
+        needs = 6*(2*p.sourceSize + p.buildSize + p.uploadSize)/5
+        format = "insufficient staging space (%d) for release (needs %d)."
+        if (needs > avail):
+            print format % (avail,needs)
+            if raiseOnInsufficient:
+                raise ValueError, "Aborting!"
+            else:
+                return 1
+        elif verbose:
+            print "XRE>    ... Space OK (%s/%s)." % (avail,needs)
+        return 0
+
+    # FIXME: learn to use string ops on the list (join?) so that returning
+    # a redundant tuple is unneccesary.
+    def makeUploadList (self, flags=Flags({ 'dryRun' : 1, 'verbose' : 2 })):
+        """Make list of uploads for use of upload and makePublic.
+        Returns a tuple of a string and a list."""
+
+        flags = Flags(flags)
+        dryRun = flags.val('dryRun')
+        verbose = flags.val('verbose')
+
+        patchkit = self.previousStem + "-" + self.versionString + ".patch.gz"
+
         if self.isBeta:
             uploadlist = [
                 self.stem + ".tar.gz",
@@ -963,74 +1313,14 @@ Run the beta version of this function with `release.upload(dryRun=0)'."""
         pgpFiles = pgpFiles[1:]
 
         # don't forget patchkit here
-        uploads = tarballs + " " + patchkit + " " + pgpFiles
+        return (tarballs + " " + patchkit + " " + pgpFiles, uploadlist)
 
-        cmd = "ssh %s 'cd %s && chmod 0600 %s && mv %s %s'" \
-              % (login,tmpdir,uploads,uploads,distdir)
-        execAndTrace(cmd, dryRun, verbose)
-
-        # 7. Timestamps in the right order...
-        # Um, Martin, why is this right?
-        # build up a remote command
-        if dryRun == 1:
-            remotecmd = "cd " + tmpdir
-        else:
-            remotecmd =   "cd " + distdir \
-                        + " && rm -f LATEST?IS*" \
-                        + " && touch " + latest + " && sleep 1"
-        remotecmd +=   " && touch " + pgpFiles + " && sleep 1" \
-                     + " && touch " + patchkit + " && sleep 1" \
-                     + " && touch " + tarballs + " && sleep 1" \
-                     + " && chmod 444 " + uploads
-        if dryRun != 1:
-            remotecmd += " " + latest
-        # quote for the local shell and execute it
-        if dryRun > 0:
-            dryRun -= 1
-        cmd = "ssh %s '%s'" % (login,remotecmd)
-        execAndTrace(cmd, dryRun, verbose)
-
-
-    def announce (self, dryRun=1, verbose=-1):
-        """Post announcements.
-
-        Relevant channels include xemacs-announce, the home page, and
-        FreshMeat.
-
-        This function may require access to the Internet.
-        Do not initialize, set, or update any global variables here."""
-
-        if dryRun:                      # not ready for prime time
-            print """Dry run: not posting announcements.
-You must implement each step of release.announce() by hand.
-Post the announcement to the home pages (Martin has this automated, how?),
-./index.content, ./Releases/index.content, and ./Releases/$VERSION.content.
-Update /pub/xemacs/{.message,README} on FTP site by ssh and sed.  Or see
-updateFtpREADMEs and updateFtpMessage below.
-Post Release Manager Activity Report to xemacs-beta.
-Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
-(for public releases).  Also notify FreshMeat for public releases."""
-        else:
-            os.chdir(self.e.stage)
-            print \
-"""You must execute release.announce() by hand.
-Post the announcement to the home pages (Martin has this automated, how?),
-./index.content, ./Releases/index.content, and ./Releases/$VERSION.content.
-Update /pub/xemacs/{.message,README} on FTP site by ssh and sed.  Or see
-updateFtpREADMEs and updateFtpMessage below.
-Post Release Manager Activity Report to xemacs-beta.
-Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
-(for public releases).  Also notify FreshMeat for public releases."""
-
-    ### Private methods
 
     # This is very XEmacs-specific and probably should be moved out of here.
+    # FIXME: doesn't respect dryRun
     def makeTarballs (self, dir, fullOnly=0, dryRun=-1, verbose=2):
         """Make distribution tarballs for XEmacs.
 
-        Always exclude the CVS, xemacs-packages, and mule-packages
-        subdirectories and files named ".precious", "TAGS", or "MANIFEST".
-        ("MANIFEST" is produced as a byproduct of makepatch.)
         Always make the full source + compiled Lisp + Info tarball.
         If fullOnly is false, also make the disaggregated source-only,
         elc, and info tarballs.
@@ -1049,10 +1339,13 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
                 os.unlink(tarball+".gz")
             execAndTrace("gzip --best --force " + tarball)
 
-        excludeAlways  = " --exclude CVS --exclude .precious --exclude TAGS" \
-                         + " --exclude MANIFEST --exclude xemacs-packages" \
-                         + " --exclude mule-packages"
-        excludeGenerated = " --exclude '*.info*' --exclude '*.elc'"
+        excludeAlways  = ""
+        for glob in self.project.excludeFiles['always'] \
+                    + self.project.excludeFiles['tarball']:
+            excludeAlways += " --exclude '%s'" % glob
+        excludeGenerated = ""
+        for glob in self.project.excludeFiles['generated']:
+            excludeGenerated += " --exclude '%s'" % glob
 
         if not fullOnly:
             # make src tarball first
@@ -1066,12 +1359,17 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
         testXEmacsOnX = " && LC_ALL=C src/xemacs -vanilla" \
                            + " -eval '(sleep-for 2)' -kill"
         ret = execAndTrace("cd %s" % dir \
-                           + " && ./configure --with-mule && make" \
+                           + " && ./configure --with-mule" \
+                           + " --with-dialogs=athena" \
+                           + " --with-widgets=athena" \
+                           + " --with-athena=xaw" \
+                           + " --pdump"
+                           + " && make" \
                            + testXEmacsAuto \
                            + testXEmacsOnX \
                            + " && make distclean")
-        if ret.code:
-            self.warnings.append("Error return (%d) from build!" % (ret.code))
+        # FIXME: a broken make doesn't seem to return true
+        self.warnings.append("Error return (%s) from build!" % (ret.code))
 
         # make full tarball
         tarball = dir + ".tar"
@@ -1108,8 +1406,9 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
 
         # abbreviations
         e = self.engineer
-        s = self.project.ftpServer.rwBaseURL
-        login = e.uploadAuthUser + "@" + s.host
+        s = self.project.download
+        # FIXME: this needs to be made into an Access
+        login = s.user + "@" + s.host
 
         # define and initialize a Filter
         def filterFunction (line, filter):
@@ -1153,28 +1452,36 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
 
     ## codename handling
 
-    def getCodenameFromFile (self, dryRun=0, verbose=0):
+    def getCodenameFromFile (self, versionTuple, flags = {}):
+
+        # flags not used
+
+        if versionTuple is None:
+            versionTuple = self.version
+        versionString = "%d.%d.%d" % versionTuple
 
         file = open(self.codenameFile,"r")
         if file:
             # Sigh.  Steve is one-based ...
             if self.codenameFile == "../Codenames-21.2":
                 lines = file.readlines()
-                if len(lines) >= self.version[2]:
-                    self.codename = strip(lines[self.version[2]-1])
+                if len(lines) >= versionTuple[2]:
+                    codename = strip(lines[versionTuple[2]-1])
             # ... and Martin is zero-based.
             elif self.codenameFile == "etc/VEGETABLES":
                 lines = file.readlines()
-                if len(lines) >= self.version[2]:
-                    self.codename = strip(lines[self.version[2]])
+                if len(lines) >= versionTuple[2]:
+                    codename = strip(lines[versionTuple[2]])
             else:
                 for line in file.readlines():
-                    m = match(self.versionString + ":\s*(\S.*)$",line)
+                    m = match(versionString + ":\s*(\S.*)$",line)
                     if m:
-                        self.codename = strip(m.group(1))
+                        codename = strip(m.group(1))
             file.close()
         else:
-            self.codename = None
+            codename = None
+
+        return codename
 
 
     ## version.sh handling
@@ -1197,7 +1504,7 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
         file = open("version.sh")
         if not file: raise Error
 
-        self.versionDictionary['shebang'] = file.readline()
+        self.versionDictionary['shebang'] = strip(file.readline())
         for line in file.readlines():
             if match(r"^(\s*|\s*#.*)$", line): continue
             m = match(r"^([^=]+)=(.*)$", line)
@@ -1253,9 +1560,11 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
                 else:
                     raise Error
             elif key == 'xemacs_codename':
-                if not match(self.codename, value):
-                    self.versionDictionary[key] = self.codename
-                    self.warnings.append('codename upated to current')
+                codename_re = "['\"]?%s" % (self.codename, )
+                # FIXME: should this be a re.search, instead?
+                if not match(codename_re, value):
+                    self.versionDictionary[key] = '"%s"' % (self.codename, )
+                    self.warnings.append('codename updated to current')
 
         for field in self.versionStandardFields:
             if self.versionDictionary[field] is None:
@@ -1310,8 +1619,7 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
         The raw CHANGES file basically consists of change items, which are
         full lines matching r'( *)-- (.*) -- (.*)' where the second group
         is the descriptive text, and the third group is the contributor
-        name(s).  Note that the second group should not contain an
-        instance of ' -- ', but this is not enforced.
+        name(s).
 
         The section is parsed from elsewhere.  Typical sections are UI,
         Lisp API, internals, doc, etc.
@@ -1327,17 +1635,17 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
         # #### Maybe these variables should move to a config object?
         kindRE = r'(fix|update|new)'
         sectionRE = r'(UI|Lisp API|internal|doc)'
-        platformRE = r'(Unix|(native )?Windows|Cygwin|GTK|Motif)'
-        itemRE = r'( *)-- (.*) -- (.*)'
-        versionMarkerRE = r'to( XEmacs)? (\d+)\.(\d+)\.(\d+) "(.+)"'
-        entryRE = "^([ \t]*|%s|%s)$" % (itemRE, versionMarkerRE)
+        platformRE = r'(Unix|(native )?Windows|Cygwin|GTK|Motif|Qt)'
+        itemRE = r'^-- '
+        versionMarkerRE = r'to( XEmacs)? (\d+)\.(\d+)\.(\d+) "([^"]+)"'
+        entryRE = "%s|%s" % (itemRE, versionMarkerRE)
 
         self.changesEntries = []
         versionMarkerFound = 0
 
         f = open(self.changesFile,"r")
         if not f:
-            raise Error, "No CHANGES file."
+            raise FileError, "No CHANGES file."
         
         line = f.readline ()
         m = match (entryRE, line)
@@ -1346,41 +1654,88 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
         while line:
             if match (entryRE, line):
                 break
+            if verbose > 1:
+                print strip(line)
             line = f.readline ()
 
+        m = match (versionMarkerRE, line)
+        if m:
+            if verbose:
+                print "Found initial version marker."
+            ver = (int(m.group(2)), int(m.group(3)), int(m.group(4)))
+            codename  = m.group(5)
+            if ver == self.version:
+                if not match(codename, self.codename):
+                    self.warnings.append("codename differs in %s" \
+                                         % self.changesFile)
+            else:
+                raise ValueError, \
+                      "%s not up to date (expected %s, found %s)" \
+                                  % (self.changesFile, self.version, ver)
+        line = f.readline()
+
         while line:
-            m = match (entryRE, line)
-            if m and m.group(3):
-                description = m.group(3)
-                developer = m.group(4)
-                kind = match (kindRE, description)
+            m = match (itemRE, line)
+            if m:
+                line = strip (line)
+                if verbose:
+                    print "Found an item."
+                while 1:
+                    more = f.readline()
+                    if more and match (r"\s+\S", more):
+                        line += " " + strip (more)
+                    else:
+                        break
+                developer = line
+                descriptionEnd = 0
+                while 1:
+                    m = search (" -- ", developer)
+                    if m:
+                        descriptionEnd += m.start(0)
+                        developer = developer[m.end(0):]
+                    else:
+                        break
+                if descriptionEnd:
+                    description = line[3:descriptionEnd]
+                else:
+                    self.warnings.append ("no developer in %s item:\n  %s" \
+                                          % (self.changesFile, line))
+                    developer = ""
+                    description = line[3:]
+                kind = search (kindRE, description)
                 if kind:
                     kind = kind.group(0)
-                section = match (sectionRE, description)
+                else:
+                    kind = ""
+                section = search (sectionRE, description)
                 if section:
                     section = section.group(0)
-                platform = match (platformRE, description)
+                else:
+                    section = ""
+                platform = search (platformRE, description)
                 if platform:
                     platform = platform.group(0)
+                else:
+                    platform = ""
                 self.changesEntries.append((kind, section, platform,
                                             description, developer))
-            elif m and m.group(6):
-                ver = (int(m.group(6)), int(m.group(7)), int(m.group(8)))
-                vcode  = m.group(9)
-                if ver == self.version:
-                    if not match(codename, self.codename):
-                        self.warnings.append("codename differs in %s" \
-                                             % self.changesFile)
-                    versionMarkerFound = 1
-                elif ver == self.previousVersion:
+                line = more
+                continue
+            m = match (versionMarkerRE, line)
+            if m:
+                if verbose:
+                    print "Found terminating version marker."
+                ver = (int(m.group(2)), int(m.group(3)), int(m.group(4)))
+                if ver == self.previousVersion:
                     break
                 else:
-                    raise Error, "%s not up to date, workspace OK?" \
-                                 % self.changesFile
+                    raise ValueError, "incorrect version marker in %s" \
+                                      % self.changesFile
+            elif not match (r"^\s*$", line):
+                self.warnings.append ("unparsable line in %s:\n  %s" \
+                                      % (self.changesFile, line))
             line = f.readline ()
-        if not versionMarkerFound:
-            self.warnings.append("%s missing current version marker" \
-                                 % self.changesFile)
+
 
 
     def sortChanges (self, dryRun=0, verbose=0):
@@ -1429,18 +1784,22 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
         Current implementation does not handle lists of related changes
         by a single developer."""
 
-        html = """
-    <h2>Brief summary of Changes to XEmacs %s "%s"</h2>
-
-    <ul>
+        html = """\
+        <h1><a name="summary" shape="rect">Changes</a> in XEmacs %s "%s"</h1>
+          <p>goto <a href="#announcement" shape="rect">announcement</a>, summary,
+            <a href="#changes" shape="rect">changes</a></p>
+          <ul>
 """            % (self.versionString, self.codename)
 
         for e in self.changesEntries:
-            html += "      <li>\n        %s (<em>%s</em>)\n      </li>\n" \
-                    % (escape(e[3], htmlEscapeDictionary),
-                       escape(e[4], htmlEscapeDictionary))
+            html += """\
+          <li>
+            %s (<em>%s</em>)
+          </li>
+"""            % (escape(e[3], htmlEscapeDictionary),
+                  escape(e[4], htmlEscapeDictionary))
 
-        return html + "    </ul>\n"
+        return html + "    </ul>\n\n"
 
 
     def changesToText (self, dryRun=0, verbose=0):
@@ -1452,15 +1811,13 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
         Current implementation does not handle lists of related changes
         by a single developer."""
 
-        text = """
-* Brief summary of Changes to XEmacs %s "%s"
-
-"""            % (self.versionString, self.codename)
+        text = '* Brief summary of Changes to XEmacs %s "%s"\n\n' \
+               % (self.versionString, self.codename)
 
         for e in self.changesEntries:
             text += "-- %s -- %s\n" % (e[3], e[4])
 
-        return text
+        return text + "\n"
 
 
     ## ChangeLog handling
@@ -1492,9 +1849,12 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
         if not dir: dir = self.engineer.stage + "/" + self.stem
         os.chdir(dir)
 
-        # cheesy way to strip newlines and remove ./ prefix from find
         def clean (string):
-            return string[2:-1]
+            if match ("./", string):
+                string = string[2:]
+            if string[-1] == "\n":
+                string = string[:-1]
+            return string
 
         return map(clean, os.popen("find . -name ChangeLog").readlines())
 
@@ -1560,6 +1920,7 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
                                  engineer.projectAlias,
                                  self.project.mailDomain,
                                  herald))
+                outfile.write(contents)
                 outfile.close()
                 # FIXME: do some verification
                 os.unlink(old)
@@ -1569,7 +1930,7 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
         if verbose:
             print " done."
 
-    
+
     def abstractChangeLog (self, log, dryRun=0, verbose=0):
         """Return recent entries from ChangeLog LOG for announcements."""
 
@@ -1621,7 +1982,7 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
         raise Error, "shouldn't get here"
 
 
-    def changeLogToHTML (changelog, contents):
+    def changeLogToHTML (self, changelog):
         """Format CHANGELOG's CONTENTS as HTML, returning a string.
 
         Suitable for inserting in an HTML <body> element as content.
@@ -1629,14 +1990,25 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
         Current implementation simply adds an identifying header and wraps
         the text in a PRE element."""
 
-        #### FIXME fixup for Adrian's format
-        html = "\    <h3>Entries from %s</h3>\n\n      <pre>" \
-               % escape(changelog, htmlEscapeDictionary)
-        html += escape(contents, htmlEscapeDictionary)
-        return html + "</pre>\n"
+        # HTML anchor name
+        anchor = replace (changelog, "/", ":")
+
+        contents = self.abstractChangeLog (changelog)
+
+        template = """\
+          <h2>ChangeLog Entries from <a name="%s" shape="rect">%s</a></h2>
+          <p>goto <a href="#announcement" shape="rect">announcement</a>,
+            <a href="#summary" shape="rect">summary</a>,
+            <a href="#changes" shape="rect">changes</a></p>
+          <pre xml:space="preserve">
+
+"""
+        html = template % (anchor, changelog)
+        html += strip(escape(contents, htmlEscapeDictionary))
+        return html + "</pre>\n\n"
         
 
-    def changeLogToText (changelog, contents):
+    def changeLogToText (self, changelog):
         """Return the recent CHANGES in text format as a string.
 
         Suitable for inserting in a text announcement such as a mail
@@ -1644,10 +2016,345 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
 
         Current implementation simply adds an identifying header."""
 
-        #### FIXME fixup for Adrian's format
-        return "-------- ChangeLog entries from %s --------\n\n" % changelog \
-               + contents
+        # FIXME: this could be done only once
+        contents = self.abstractChangeLog (changelog)
+
+        return "-------- ChangeLog Entries from %s --------\n\n" % changelog \
+               + strip(contents) + "\n\n"
         
+
+    def writeDotContent (self):
+        """Write an #.#.#.content file in the staging directory.
+
+        Requires codename and herald to be previously generated."""
+
+        header = """\
+%%title%%
+%s
+%%author%%
+automatically generated (with release announcement) by xre.py
+%%main%%
+          <h1><a name="announcement" shape="rect">XEmacs</a> %s</h1>
+          <p>goto announcement,
+            <a href="#summary" shape="rect">summary</a>,
+            <a href="#changes" shape="rect">changes</a></p>
+          <pre xml:space="preserve">
+To: xemacs-announce@xemacs.org
+From: "Stephen J. Turnbull, XEmacs 21.4 Release Manager" &lt;stephen@xemacs.org&gt;
+Subject: %s.
+Organization: The XEmacs Project
+
+
+*          %s.
+      "%s" is the %s in the OXYMORON series.
+
+
+Relative to XEmacs %d.%d.%d "%s", "%s"
+<INSERT NEWS HERE>
+
+The first release in this series, XEmacs 21.4.0 "Solid Vapor",
+contained a large number of improvements and extensions to the current
+stable version, XEmacs 21.1.14.  For more information about the
+OXYMORON series, see etc/NEWS, the initial release announcement
+
+	      http://www.xemacs.org/Releases/21.4.0.html
+
+and the release planning page,
+
+	     http://www.xemacs.org/Releases/Public-21.2/
+
+For general information about XEmacs, the developers, and the user
+community, see our home page,
+
+		       http://www.xemacs.org/
+
+* XEmacs %d.%d.%d is "gamma" software. 
+
+The usual "no warranty" disclaimer (see etc/WARRANTY, sections 10 and
+11) applies.  However, we are now experimenting with a level of
+stability intermediate between "beta" and "stable", dubbed "gamma".
+At this point all the developers and our beta testers trust the 21.4
+code base with all their editing needs.  Many have found it
+sufficiently stable that they've moved on to the development branch
+again in search of some excitement.
+
+After several months of testing, XEmacs %d.%d.%d has been shown
+sufficiently stable to be recommended to all users.  However, there
+still remain a few outstanding problems that must be fixed before we
+retire 21.1.
+
+* Availability
+
+Anonymous ftp:
+
+             ftp://ftp.xemacs.org/pub/xemacs/xemacs-21.4
+
+See http://www.xemacs.org/Install/.  (Note that the tarball breakdown
+is slightly different from that implied for 21.1.  For 21.4, the
+xemacs-%d.%d.%d.tar.gz tarball contains the full contents of the
+xemacs-%d.%d.%d-{src,elc,info}.tar.gz tarballs.)
+
+If you already have a %d.%d.%d source tree, a patchkit is available in
+xemacs-%d.%d.%d-%d.%d.%d.patch.gz.  This does not update .elcs or .infos,
+they will be rebuilt when you make XEmacs.  If you have an earlier
+version, you can repeatedly apply patchkits.
+
+Also, if you don't have the packages yet, see
+
+        http://www.xemacs.org/Documentation/packageGuide.html.
+
+Windows branch and installers:
+
+The Windows branch continues to have a few changes not yet included in
+the mainline.  It is preferred to the mainline for Windows users.
+
+Anonymous (pserver) CVS:
+
+Anonymous CVS is available.  We are very grateful to the staff at our
+host, SunSITE.dk, for a lot of help and quick reponse to all our
+requests.
+
+If you haven't used XEmacs CVS recently, we moved the repository
+before the 21.4.6 release.  The repository structure is the same as
+before, so it should be possible to reuse an existing checked-out CVS
+tree.
+
+Take care that your Root is set correctly to
+
+	 CVSROOT=:pserver:cvs@cvs.xemacs.org:/pack/xemacscvs
+
+On platforms with a Bourne shell and find available, something like
+
+      for r in `find . -name Root`; do echo $CVSROOT &gt; $r; done
+
+will convert your entire tree.
+
+Tags are also the same; to update to release %d.%d.%d, use the release
+tag "r%d-%d-%d".  To set a sticky tag which will always update to the
+current release, use the branch tag "release-21-4".
+
+For more details, see
+
+             http://www.xemacs.org/Develop/cvsaccess.html
+
+Unique branch and release tags are assigned to the Windows branch.
+See Andy Piper's announcements and release notes for details.</pre>\n\n"""
+
+        h = self.herald[:-1]       # strip the period
+        v = self.version
+        pv = self.previousVersion
+        c = self.codename
+        pc = self.getCodenameFromFile (pv)
+        ordinals = [ 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', \
+                     'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', \
+                     'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', \
+                     'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', \
+                     'twentieth' ]
+        o = ordinals[v[2]]
+        parms = (h, h, h, h, c, o) + pv + (pc, c) + v + v + v \
+                + v + pv + pv + v + v + v
+
+        html = header % parms
+
+        self.parseChangesFile()         # FIXME: this should only be done once
+        #self.sortChanges()
+        html += self.changesToHTML()
+
+        # FIXME: this header should be generated
+        # FIXME: ChangeLogs should be sorted
+        html += """\
+          <h1><a name="changes" shape="rect">ChangeLogs</a> for XEmacs %s "%s"</h1>
+          <p>goto <a href="#announcement" shape="rect">announcement</a>,
+            <a href="#summary" shape="rect">summary</a>,
+            changes</p>
+          <ul>
+            <li>ChangeLog Entries from <a href="#ChangeLog" shape="rect">ChangeLog</a></li>
+            <li>ChangeLog Entries from <a href="#lib-src:ChangeLog" shape="rect">lib-src/ChangeLog</a></li>
+            <li>ChangeLog Entries from <a href="#lisp:ChangeLog" shape="rect">lisp/ChangeLog</a></li>
+            <li>ChangeLog Entries from <a href="#lwlib:ChangeLog" shape="rect">lwlib/ChangeLog</a></li>
+            <li>ChangeLog Entries from <a href="#man:ChangeLog" shape="rect">man/ChangeLog</a></li>
+            <li>ChangeLog Entries from <a href="#netinstall:ChangeLog" shape="rect">netinstall/ChangeLog</a></li>
+            <li>ChangeLog Entries from <a href="#nt:ChangeLog" shape="rect">nt/ChangeLog</a></li>
+            <li>ChangeLog Entries from <a href="#src:ChangeLog" shape="rect">src/ChangeLog</a></li>
+            <li>ChangeLog Entries from <a href="#tests:ChangeLog" shape="rect">tests/ChangeLog</a></li>
+          </ul>\n\n""" % (self.versionString, self.codename)
+        for log in self.findChangeLogs ("."):
+            html += self.changeLogToHTML (log)
+
+        html += """\
+          <p>goto <a href="#announcement" shape="rect">announcement</a>,
+            <a href="#summary" shape="rect">summary</a>,
+            <a href="#changes" shape="rect">changes</a></p>
+
+<!-- Keep this comment at the end of the file
+Local variables:
+mode: xml
+sgml-omittag:nil
+sgml-shorttag:nil
+sgml-namecase-general:nil
+sgml-general-insert-case:lower
+sgml-minimize-attributes:nil
+sgml-always-quote-attributes:t
+sgml-indent-step:2
+sgml-indent-data:t
+sgml-parent-document:("../template.html" "html" "body" "table" "tr" "td")
+sgml-exposed-tags:nil
+sgml-local-catalogs:nil
+sgml-local-ecat-files:nil
+End:
+-->
+"""
+
+        stage = self.engineer.stage
+        f = open ("%s/%s.content" % (stage, self.versionString), "w")
+        f.write (html)
+        f.close()
+
+
+    def writeAnnouncePost (self):
+        """Write an #.#.#.announce file in the staging directory.
+
+        Requires codename and herald to be previously generated."""
+
+        header = """\
+To: xemacs-announce@xemacs.org
+From: "Stephen J. Turnbull, XEmacs 21.4 Release Manager" <stephen@xemacs.org>
+Subject: %s.
+Organization: The XEmacs Project
+
+
+*          %s.
+      "%s" is the %s in the OXYMORON series.
+
+
+Relative to XEmacs %d.%d.%d "%s", "%s"
+<INSERT NEWS HERE>
+
+The first release in this series, XEmacs 21.4.0 "Solid Vapor",
+contained a large number of improvements and extensions to the current
+stable version, XEmacs 21.1.14.  For more information about the
+OXYMORON series, see etc/NEWS, the initial release announcement
+
+	      http://www.xemacs.org/Releases/21.4.0.html
+
+and the release planning page,
+
+	     http://www.xemacs.org/Releases/Public-21.2/
+
+For general information about XEmacs, the developers, and the user
+community, see our home page,
+
+		       http://www.xemacs.org/
+
+* XEmacs %d.%d.%d is "gamma" software. 
+
+The usual "no warranty" disclaimer (see etc/WARRANTY, sections 10 and
+11) applies.  However, we are now experimenting with a level of
+stability intermediate between "beta" and "stable", dubbed "gamma".
+At this point all the developers and our beta testers trust the 21.4
+code base with all their editing needs.  Many have found it
+sufficiently stable that they've moved on to the development branch
+again in search of some excitement.
+
+After several months of testing, XEmacs %d.%d.%d has been shown
+sufficiently stable to be recommended to all users.  However, there
+still remain a few outstanding problems that must be fixed before we
+retire 21.1.
+
+* Availability
+
+Anonymous ftp:
+
+             ftp://ftp.xemacs.org/pub/xemacs/xemacs-21.4
+
+See http://www.xemacs.org/Install/.  (Note that the tarball breakdown
+is slightly different from that implied for 21.1.  For 21.4, the
+xemacs-%d.%d.%d.tar.gz tarball contains the full contents of the
+xemacs-%d.%d.%d-{src,elc,info}.tar.gz tarballs.)
+
+If you already have a %d.%d.%d source tree, a patchkit is available in
+xemacs-%d.%d.%d-%d.%d.%d.patch.gz.  This does not update .elcs or .infos,
+they will be rebuilt when you make XEmacs.  If you have an earlier
+version, you can repeatedly apply patchkits.
+
+Also, if you don't have the packages yet, see
+
+        http://www.xemacs.org/Documentation/packageGuide.html.
+
+Windows branch and installers:
+
+The Windows branch continues to have a few changes not yet included in
+the mainline.  It is preferred to the mainline for Windows users.
+
+Anonymous (pserver) CVS:
+
+Anonymous CVS is available.  We are very grateful to the staff at our
+host, SunSITE.dk, for a lot of help and quick reponse to all our
+requests.
+
+If you haven't used XEmacs CVS recently, we moved the repository
+before the 21.4.6 release.  The repository structure is the same as
+before, so it should be possible to reuse an existing checked-out CVS
+tree.
+
+Take care that your Root is set correctly to
+
+	 CVSROOT=:pserver:cvs@cvs.xemacs.org:/pack/xemacscvs
+
+On platforms with a Bourne shell and find available, something like
+
+      for r in `find . -name Root`; do echo $CVSROOT > $r; done
+
+will convert your entire tree.
+
+Tags are also the same; to update to release %d.%d.%d, use the release
+tag "r%d-%d-%d".  To set a sticky tag which will always update to the
+current release, use the branch tag "release-21-4".
+
+For more details, see
+
+             http://www.xemacs.org/Develop/cvsaccess.html
+
+Unique branch and release tags are assigned to the Windows branch.
+See Andy Piper's announcements and release notes for details.\n\n"""
+
+        h = self.herald[:-1]       # strip the period
+        v = self.version
+        pv = self.previousVersion
+        c = self.codename
+        pc = self.getCodenameFromFile (pv)
+        ordinals = [ 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', \
+                     'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', \
+                     'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', \
+                     'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', \
+                     'twentieth' ]
+        o = ordinals[v[2]]
+        parms = (h, h, c, o) + pv + (pc, c) + v + v + v \
+                + v + pv + pv + v + v + v
+
+        post = header % parms
+
+        self.parseChangesFile()         # FIXME: this should only be done once
+        #self.sortChanges()
+        post += self.changesToText()
+
+        # FIXME: this header should be generated
+        # FIXME: ChangeLogs should be sorted
+        for log in self.findChangeLogs ("."):
+            post += self.changeLogToText (log)
+
+        post += """--
+Institute of Policy and Planning Sciences     http://turnbull.sk.tsukuba.ac.jp
+University of Tsukuba                    Tennodai 1-1-1 Tsukuba 305-8573 JAPAN
+               Ask not how you can "do" free software business;
+              ask what your business can "do for" free software.
+"""
+
+        stage = self.engineer.stage
+        f = open ("%s/%s.announce" % (stage, self.versionString), "w")
+        f.write (post)
+        f.close()
+
 
 ### Where to get and update source code
 class ServerURL:
@@ -1970,8 +2677,9 @@ def escape (s, escapeDictionary):
     """Escape characters in S according to ESCAPEDICTIONARY."""
 
     s = list(s)
-    for i in len(s):
-        s[i] = escapeDictionary[s[i]]
+    for i in range(len(s)):
+        if escapeDictionary.has_key(s[i]):
+            s[i] = escapeDictionary[s[i]]
     return ''.join(s)
         
 
