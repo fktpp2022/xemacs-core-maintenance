@@ -1306,19 +1306,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (ispell
   (standards-version 1.1
-   version "1.30"
+   version "1.31"
    author-version "3.6"
-   date "2005-01-23"
-   build-date "2005-01-23"
+   date "2005-02-13"
+   build-date "2005-02-13"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Spell-checking with GNU ispell."
-   filename "ispell-1.30-pkg.tar.gz"
-   md5sum "8740f5a1544b2d64636d06db61eb7b9d"
-   size 83293
+   filename "ispell-1.31-pkg.tar.gz"
+   md5sum "4858772a06211f63152912a110461983"
+   size 83350
    provides (ispell)
    requires ()
    type regular
