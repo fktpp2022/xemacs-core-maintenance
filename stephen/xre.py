@@ -1030,7 +1030,8 @@ End:
 
         rtag = copy(tag)
         rtag.fragment = releaseTag
-        rtag.query = "rtag -F"
+        # cvs rtag is currently broken; doesn't chase symlinks to Root
+        rtag.query = "tag -F"
         movingTag = "r%d-%d-current-beta" % self.version[:2]
 
         commit = copy(tag)
