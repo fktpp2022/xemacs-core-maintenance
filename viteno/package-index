@@ -575,19 +575,19 @@
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.00"
+   version "2.01"
    author-version "21.4"
-   date "2003-01-13"
-   build-date "2003-01-13"
+   date "2003-06-01"
+   build-date "2003-06-01"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.00-pkg.tar.gz"
-   md5sum "c0f7848cb86f2b391b8049f1bb87ed7e"
-   size 719489
+   filename "edit-utils-2.01-pkg.tar.gz"
+   md5sum "b18ae8e430a17d9c64fb22a4179dbefa"
+   size 719829
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
@@ -1279,19 +1279,19 @@
 (package-get-update-base-entry (quote
 (os-utils
   (standards-version 1.1
-   version "1.30"
+   version "1.31"
    author-version "21.4"
-   date "2003-01-13"
-   build-date "2003-01-13"
+   date "2003-06-01"
+   build-date "2003-06-01"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Miscellaneous O/S utilities."
-   filename "os-utils-1.30-pkg.tar.gz"
-   md5sum "f75e440032bdc0f4e09a52dce7296657"
-   size 201293
+   filename "os-utils-1.31-pkg.tar.gz"
+   md5sum "ea1a8bcaa8dde3ab5e617197d7f6d587"
+   size 201059
    provides (archive-mode background crypt++ crypt ftelnet inf-lisp jka-compr mchat rlogin ssh tar-mode telnet terminal uncompress)
    requires (xemacs-base)
    type single
@@ -1565,19 +1565,19 @@
 (package-get-update-base-entry (quote
 (x-symbol
   (standards-version 1.1
-   version "1.04"
-   author-version "4.5"
-   date "2003-04-22"
-   build-date "2003-04-22"
+   version "1.05"
+   author-version "4.5.1"
+   date "2003-06-01"
+   build-date "2003-06-01"
    maintainer "Steve Youngs <youngs@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Semi WYSIWYG for LaTeX, HTML, etc, using additional fonts."
-   filename "x-symbol-1.04-pkg.tar.gz"
-   md5sum "eafad9c20b1327b05e0d5987be665e85"
-   size 687520
+   filename "x-symbol-1.05-pkg.tar.gz"
+   md5sum "cac33616d6c1b40258d7e49cf161c5f6"
+   size 682785
    provides (x-symbol-bib x-symbol-hooks x-symbol-image x-symbol-macs x-symbol-mule x-symbol-nomule x-symbol-sgml x-symbol-tex x-symbol-texi x-symbol-vars x-symbol-xmacs x-symbol)
    requires (x-symbol xemacs-base auctex mail-lib)
    type regular
@@ -1675,19 +1675,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "1.73"
+   version "1.74"
    author-version "21.4"
-   date "2003-04-26"
-   build-date "2003-04-26"
+   date "2003-06-01"
+   build-date "2003-06-01"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-1.73-pkg.tar.gz"
-   md5sum "12a9d668f797d1bcf2acbded8ad5d95d"
-   size 655974
+   filename "prog-modes-1.74-pkg.tar.gz"
+   md5sum "f9f27f00a6997d10e677c5c103e4e0cc"
+   size 656929
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
@@ -2401,19 +2401,19 @@
 (package-get-update-base-entry (quote
 (edebug
   (standards-version 1.1
-   version "1.17"
+   version "1.18"
    author-version "21.4"
-   date "2003-01-03"
-   build-date "2003-01-03"
+   date "2003-06-01"
+   build-date "2003-06-01"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "An Emacs Lisp debugger."
-   filename "edebug-1.17-pkg.tar.gz"
-   md5sum "3d97bf5db0f345a4cc838bd22fa23935"
-   size 113981
+   filename "edebug-1.18-pkg.tar.gz"
+   md5sum "ea33ebf474676aff1a782fa9abc0b958"
+   size 114099
    provides (edebug cl-read cust-print eval-reg cl-specs)
    requires (xemacs-base)
    type regular
