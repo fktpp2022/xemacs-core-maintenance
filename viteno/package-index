@@ -1,21 +1,43 @@
 ;; Package Index file -- Do not edit manually.
 ;;;@@@
 (package-get-update-base-entry (quote
+(xlib
+  (standards-version 1.1
+   version "1.04"
+   author-version "0.1"
+   date "2004-03-12"
+   build-date "2004-03-12"
+   maintainer "Zajcev Evgeny"
+   distribution xemacs
+   priority low
+   category "standard"
+   dump nil
+   description "Emacs interface to X server."
+   filename "xlib-1.04-pkg.tar.gz"
+   md5sum "69987ff784c65e646af76d8831ffe4d8"
+   size 256711
+   provides (xlib-const xlib-math xlib-xc xlib-xr xlib-xwin xlib-xlib xlib-img xlib-xpm xlib-tray xlib-hello)
+   requires ()
+   type regular
+))
+))
+;;;@@@
+(package-get-update-base-entry (quote
 (erc
   (standards-version 1.0
-   version "0.05"
-   author-version "Version 4.0 Revision: 1.608"
-   date "2004-01-20"
-   build-date "2004-01-20"
+   version "0.06"
+   author-version "Version 4.0 Revision: 1.637"
+   date "2004-03-11"
+   build-date "2004-03-11"
    maintainer "Adrian Aichner <adrian@xemacs.org>"
    distribution stable
    priority low
    category "standard"
    dump nil
    description "ERC is an Emacs InternetRelayChat client."
-   filename "erc-0.05-pkg.tar.gz"
-   md5sum "2ba3bde1b4fd36cbe0fb77ce561952d5"
-   size 354537
+   filename "erc-0.06-pkg.tar.gz"
+   md5sum "6c16ecf102b6cf845d19abc6456ff721"
+   size 372853
    provides (erc)
    requires (edit-utils fsf-compat gnus pcomplete xemacs-base)
    type regular
