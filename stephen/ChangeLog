@@ -1,5 +1,12 @@
 2002-07-23  Stephen J. Turnbull  <stephen@xemacs.org>
 
+	* xre.py:
+	* xre_data.py:
+	* xre.texi:
+	New files.  Implementation and documentation of my procedures.
+
+2002-07-23  Stephen J. Turnbull  <stephen@xemacs.org>
+
 	* xre-old.py: Update to latest used version
 
 2002-07-23  Stephen J. Turnbull  <stephen@xemacs.org>
