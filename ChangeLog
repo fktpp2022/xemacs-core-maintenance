@@ -1,3 +1,37 @@
+2002-08-11  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-copy-cmd): New.
+	(pkg-copy-glob): New.
+	(pkg-make-bindist): Use them.
+	Don't use concat to construct any paths.
+
+2002-08-10  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-std-packages): Add docbookide, ecrypto,
+	ocaml, sasl, and sml-mode.
+	(pkg-build-version): Bump.
+	(pkg-base-directory): Use 'file-name-as-directory'.
+	(pkg-std-directory): Ditto.
+	(pkg-mule-directory): Ditto.
+	(pkg-working-base-directory): Ditto.
+	(pkg-working-std-directory): Ditto.
+	(pkg-working-mule-directory): Ditto.
+	(pkg-upload-directory): Ditto.
+	(pkg-sumo-tar-gzip): Use '--use-compress-program'.
+	(pkg-sumo-tar-bzip): Ditto.
+	(pkg-ftp-username): Remove.
+	(pkg-remote-path): Include username.
+	(pkg-customize): Autoload it.
+	(pkg-version): Ditto.
+	(pkg-release-packages): Ditto.
+	(pkg-release-sumo): Ditto.
+	(pkg-get-info): Ditto.
+	(pkg-release-sumo): Don't use concat to construct any paths.
+	(pkg-release-packages): Ditto.
+	(pkg-upload-packages): Ditto.
+	(pkg-tag-package): Ditto.
+	(pkg-commit-inc-ver): Ditto.
+
 2002-08-02  Steve Youngs  <youngs@xemacs.org>
 
 	* youngs/pkg-build.el: Checkdoc fixes.

@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2002-08-02 01:07:24 (steve)>
+;; Last-Modified: <2002-08-11 00:35:16 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -70,7 +70,8 @@
 ;;
 ;;   1) Stick this file somewhere in your load-path and byte-compile
 ;;      it.  And then add: (require 'pkg-build) to ~/.xemacs/init.el
-;;      (or similar).
+;;      (or similar).  A better way to do this is left as an exercise
+;;      for the reader.
 ;;
 ;;   2) Run 'M-x pkg-customize'  (remember those big fat warnings?)
 ;;
@@ -85,7 +86,7 @@
   (require 'gpg)
   (require 'package-get))
 
-(defconst pkg-build-version "2.0.1"
+(defconst pkg-build-version "2.0.2"
   "The version of pkg-build.")
 
 (defgroup pkg-build nil
@@ -111,16 +112,18 @@
 (defcustom pkg-std-packages
   '("Sun" "ada" "apel" "auctex" "bbdb" "build" "c-support" "calc"
     "calendar" "cc-mode" "clearcase" "cookie" "crisp" "debug" "dictionary"
-    "dired" "edebug" "ediff" "edit-utils" "edt" "efs" "eieio" "elib" "emerge"
-    "eshell" "ess" "eterm" "eudc" "footnote" "forms" "frame-icon" "fsf-compat"
-    "games" "gnats" "gnus" "haskell-mode" "hm--html-menus" "ibuffer" "idlwave"
-    "igrep" "ilisp" "ispell" "jde" "liece" "mail-lib" "mailcrypt" "mew" "mh-e"
-    "mine" "misc-games" "mmm-mode" "net-utils" "os-utils" "pc" "pcl-cvs"
-    "pcomplete" "prog-modes" "ps-print" "psgml" "reftex" "rmail" "scheme"
-    "semantic" "sgml" "sh-script" "sieve" "slider" "sounds-au" "sounds-wav"
-    "speedbar" "strokes" "supercite" "texinfo" "text-modes" "textools" "time"
-    "tm" "tooltalk" "tpu" "tramp" "vc" "vc-cc" "vhdl" "view-process" "viper"
-    "vm" "w3" "xemacs-base" "xemacs-devel" "xslide" "xslt-process" "zenirc")
+    "dired" "docbookide" "ecrypto" "edebug" "ediff" "edit-utils" "edt" "efs" 
+    "eieio" "elib" "emerge" "eshell" "ess" "eterm" "eudc" "footnote" "forms" 
+    "frame-icon" "fsf-compat" "games" "gnats" "gnus" "haskell-mode" 
+    "hm--html-menus" "ibuffer" "idlwave" "igrep" "ilisp" "ispell" "jde" 
+    "liece" "mail-lib" "mailcrypt" "mew" "mh-e" "mine" "misc-games" 
+    "mmm-mode" "net-utils" "ocaml" "os-utils" "pc" "pcl-cvs" "pcomplete" 
+    "prog-modes" "ps-print" "psgml" "reftex" "rmail" "sasl" "scheme"
+    "semantic" "sgml" "sh-script" "sieve" "slider" "sml-mode" "sounds-au" 
+    "sounds-wav" "speedbar" "strokes" "supercite" "texinfo" "text-modes" 
+    "textools" "time" "tm" "tooltalk" "tpu" "tramp" "vc" "vc-cc" "vhdl" 
+    "view-process" "viper" "vm" "w3" "xemacs-base" "xemacs-devel" "xslide" 
+    "xslt-process" "zenirc")
   "*A list of all standard (non-Mule) packages."
   :group 'pkg-build
   :type '(repeat string)
@@ -153,26 +156,49 @@ incrementing $VERSION."
   :group 'pkg-build
   :type 'string)
 
+(defcustom pkg-copy-cmd "cp -a"
+  "*The command used to copy a package into the working directory.
+
+This command MUST do a recursive copy."
+  :group 'pkg-build
+  :type 'string)
+
+(defcustom pkg-copy-glob "*"
+  "*A shell wildcard that means \"All files in the directory\".
+
+This is used in conjuction with `pkg-copy-cmd'."
+  :group 'pkg-build
+  :type '(choice 
+	  (const :tag "GNU/Linux (\"*\")" "*")
+	  (const :tag "FreeBSD (Nothing)" nil)
+	  (string :tag "Other" "")))
+	  
 (defcustom pkg-base-directory
-  (expand-file-name "~/programming/XEmacs/packages/")
+  (file-name-as-directory 
+   (expand-file-name "programming/XEmacs/packages"
+		     (getenv "HOME")))
   "*Base directory of the XEmacs packages source."
   :group 'pkg-directory
   :type 'directory)
 
 (defcustom pkg-std-directory
-  (concat pkg-base-directory "xemacs-packages/")
+  (file-name-as-directory
+   (expand-file-name "xemacs-packages" pkg-base-directory))
   "*Parent directory of standard packages."
   :group 'pkg-directory
   :type 'directory)
 
 (defcustom pkg-mule-directory
-  (concat pkg-base-directory "mule-packages/")
+  (file-name-as-directory
+   (expand-file-name "mule-packages" pkg-base-directory))
   "*Parent directory of Mule packages."
   :group 'pkg-directory
   :type 'directory)
 
 (defcustom pkg-working-base-directory
-  (expand-file-name "~/test-it/build/packages/")
+  (file-name-as-directory
+   (expand-file-name "test-it/build/packages"
+		     (getenv "HOME")))
   "*Base directory of the XEmacs packages source.
 
 The `pkg-working-*-directory' are where the packages are actually
@@ -182,7 +208,8 @@ just in case something goes wrong."
   :type 'directory)
 
 (defcustom pkg-working-std-directory
-  (concat pkg-working-base-directory "xemacs-packages/")
+  (file-name-as-directory
+   (expand-file-name "xemacs-packages" pkg-working-base-directory))
   "*Parent directory of standard packages.
 
 The `pkg-working-*-directory' are where the packages are actually
@@ -192,7 +219,8 @@ just in case something goes wrong."
   :type 'directory)
 
 (defcustom pkg-working-mule-directory
-  (concat pkg-working-base-directory "mule-packages/")
+  (file-name-as-directory
+   (expand-file-name "mule-packages" pkg-working-base-directory))
   "*Parent directory of Mule packages.
 
 The `pkg-working-*-directory' are where the packages are actually
@@ -201,7 +229,9 @@ just in case something goes wrong."
   :group 'pkg-directory
   :type 'directory)
 
-(defcustom pkg-upload-directory (concat (getenv "HOME") "/upload/")
+(defcustom pkg-upload-directory 
+  (file-name-as-directory
+   (expand-file-name "upload" (getenv "HOME")))
   "*This is the directory from where the packages get uploaded from.
 
 WARNING! DANGER! *EVERYTHING* in this directory may deleted!  DON'T use
@@ -227,13 +257,13 @@ it for any other purpose.  You have been warned!!"
   :type 'string)
 
 (defcustom pkg-sumo-tar-gzip
-  "tar --create --owner=0 --group=0 --gzip --file"
+  "tar --create --owner=0 --group=0 --use-compress-program=gzip --file"
   "*The program and flags used to build the tar.gz Sumo tarballs."
   :group 'pkg-sumo
   :type 'string)
 
 (defcustom pkg-sumo-tar-bzip
-  "tar --create --owner=0 --group=0 -y --file"
+  "tar --create --owner=0 --group=0 --use-compress-program=bzip2 --file"
   "*The program and flags used to build the tar.bz2 Sumo tarballs."
   :group 'pkg-sumo
   :type 'string)
@@ -248,26 +278,20 @@ it for any other purpose.  You have been warned!!"
   :group 'pkg-remote
   :type 'string)
 
-(defcustom pkg-ftp-username "youngs"
-  "*Username used to log into the FTP site."
-  :group 'pkg-remote
-  :type 'string)
-
-(defcustom pkg-remote-path "@ftp.xemacs.org:pkgtmp/"
+(defcustom pkg-remote-path "youngs@ftp.xemacs.org:pkgtmp/"
   "*Path where packages get uploaded to.
 
-If `pkg-upload-cmd' is set to \"scp\" (the default), this path must
-be compatible with \"scp\".  If the path you need is of the format
-\"<user>@<host>\", be sure to include a '@' at the start of this
-variable's value."
+This path is compatible with \"scp\" and includes a user name."
   :group 'pkg-remote
   :type 'string)
 
+;;;###autoload
 (defun pkg-customize ()
   "Convenience function to customise pkg-build."
   (interactive)
   (customize-group 'pkg-build))
 
+;;;###autoload
 (defun pkg-version (&optional arg)
   "Print the current version of pkg-build.
 
@@ -298,24 +322,31 @@ directory.  And then does a \"make distclean\", \"make autoloads\",
 and a \"make bindist\".
 
 The output from the compilations is appended to `pkg-log-buffer'."
-  (let ((copy-cmd "cp -a")
-	(copy-to))
+  (let (copy-dest)
     ;; Mule or Standard.
     (cond
      ((string= type "standard")
-      (setq default-directory (concat pkg-std-directory pkg "/")
-	    copy-to (concat pkg-working-std-directory pkg "/")))
+      (setq default-directory 
+	    (file-name-as-directory 
+	     (expand-file-name pkg pkg-std-directory))
+	    copy-dest
+	    (file-name-as-directory
+	     (expand-file-name pkg pkg-working-std-directory))))
      ((string= type "mule")
-      (setq default-directory (concat pkg-mule-directory pkg "/")
-	    copy-to (concat pkg-working-mule-directory pkg "/")))
+      (setq default-directory 
+	    (file-name-as-directory 
+	     (expand-file-name pkg pkg-mule-directory))
+	    copy-dest
+	    (file-name-as-directory
+	     (expand-file-name pkg pkg-working-mule-directory))))
      (t
       (error (format "Type: %s is not valid for package: %s" type pkg))))
     ;; Copy the package to the working directory
     (shell-command
      (concat
-      copy-cmd " " default-directory "* " copy-to))
+      pkg-copy-cmd " " default-directory pkg-copy-glob " " copy-dest))
     ;; Set the default directory to the working directory
-    (setq default-directory copy-to)
+    (setq default-directory copy-dest)
     ;; make distclean.
     (pkg-call-process "gmake distclean" pkg-log-buffer t)
     ;; make autoloads.
@@ -335,9 +366,11 @@ written, this function commits the Makefile & ChangeLog to CVS."
     ;; Mule or Standard.
     (cond
      ((string= type "standard")
-      (setq default-directory (concat pkg-std-directory pkg "/")))
+      (setq default-directory 
+	    (file-name-as-directory (expand-file-name pkg pkg-std-directory))))
      ((string= type "mule")
-      (setq default-directory (concat pkg-mule-directory pkg "/")))
+      (setq default-directory 
+	    (file-name-as-directory (expand-file-name pkg pkg-mule-directory))))
      (t
       (error (format "Type: %s is not valid for package: %s" type pkg))))
     (pkg-call-process
@@ -361,10 +394,12 @@ Argument TYPE is a string of either \"standard\" or \"mule\"."
       (setq tag-name (match-string 0)))
     (cond
      ((string= type "standard")
-      (setq default-directory (concat pkg-std-directory pkg "/"))
+      (setq default-directory
+	    (file-name-as-directory (expand-file-name pkg pkg-std-directory)))
       (pkg-call-process (concat "cvs tag " tag-name) pkg-log-buffer t))
      ((string= type "mule")
-      (setq default-directory (concat pkg-mule-directory pkg "/"))
+      (setq default-directory
+	    (file-name-as-directory (expand-file-name pkg pkg-mule-directory)))
       (pkg-call-process (concat "cvs tag " tag-name) pkg-log-buffer t))
      (t
       (error (format "Type: %s is not valid for package: %s" type pkg))))))
@@ -373,8 +408,9 @@ Argument TYPE is a string of either \"standard\" or \"mule\"."
   "Upload compiled XEmacs packages to the FTP site.
 
 Argument PKGS is a list of filenames to upload."
-  (let* ((staging (concat pkg-working-base-directory
-			  "../xemacs-packages/"))
+  (let* ((staging (file-name-as-directory
+		   (expand-file-name "../xemacs-packages"
+				     pkg-working-base-directory)))
 	 (oldfilelist (directory-files pkg-upload-directory nil nil nil t)))
     (setq default-directory staging)
     (loop for each in '("package-index"
@@ -402,16 +438,17 @@ Argument PKGS is a list of filenames to upload."
 	  (delete-file (car oldfilelist))
 	  (setq oldfilelist (cdr oldfilelist))))
     (while pkgs
-      (copy-file (concat staging (car pkgs)) pkg-upload-directory)
+      (copy-file (expand-file-name (car pkgs) staging) pkg-upload-directory)
       (setq pkgs (cdr pkgs)))
     (start-process-shell-command "Package Upload"
 				 pkg-log-buffer
 				 (concat pkg-upload-command " "
-					 (concat pkg-upload-directory "*")
+					 (expand-file-name "*"
+							   pkg-upload-directory)
 					 " "
-					 pkg-ftp-username
 					 pkg-remote-path))))
 
+;;;###autoload
 (defun pkg-release-packages (&rest packages)
   "Prepare PACKAGES for release.
 
@@ -424,7 +461,7 @@ entry, commits those changes to CVS, and start the ball rolling on
 tagging the CVS repository, building the binary distribution, and
 upload them to the FTP site."
   (interactive)
-  (let* ((changelog (concat pkg-base-directory "ChangeLog"))
+  (let* ((changelog (expand-file-name "ChangeLog" pkg-base-directory))
 	 (log-entry "\"Package release\"")
 	 (ci-top-changelog (concat "cvs commit -m "
 				   log-entry " ChangeLog"))
@@ -441,7 +478,7 @@ upload them to the FTP site."
     ;; Add a ChangeLog entry in the top level ChangeLog and commit
     ;; that to CVS if we're online.
     (save-excursion
-      (find-file (expand-file-name changelog))
+      (find-file changelog)
       (add-change-log-entry nil nil nil t)
       (insert
        (format "Packages released: %s." packages))
@@ -462,14 +499,18 @@ upload them to the FTP site."
       ;; Standard or Mule.
       (cond
        ((member (car packages) pkg-std-packages)
-	(set-buffer (find-file (concat pkg-std-directory
-				       (car packages)
-				       "/Makefile")))
+	(set-buffer (find-file (expand-file-name 
+				"Makefile"
+				(file-name-as-directory
+				 (expand-file-name (car packages)
+						   pkg-std-directory)))))
 	(setq type "standard"))
        ((member (car packages) pkg-mule-packages)
-	(set-buffer (find-file (concat pkg-mule-directory
-				       (car packages)
-				       "/Makefile")))
+	(set-buffer (find-file (expand-file-name 
+				"Makefile"
+				(file-name-as-directory
+				 (expand-file-name (car packages)
+						   pkg-mule-directory)))))
 	(setq type "mule"))
        (t
 	(error (format "%s is not a valid package" (car packages)))))
@@ -512,6 +553,7 @@ upload them to the FTP site."
 	  "\n*** OFFLINE *** Upload these packages manually:\n\t%s"
 	  (cl-prettyprint (symbol-value 'all-tarballs))))))))
   
+;;;###autoload
 (defun pkg-release-sumo ()
   "Builds the SUMO packages."
   (interactive)
@@ -530,15 +572,17 @@ upload them to the FTP site."
       (unless (member (car sumo-pkgs) pkg-packages-omit-sumo)
 	(cond
 	 ((member (car sumo-pkgs) pkg-std-packages)
-	  (setq default-directory (concat pkg-working-std-directory
-					  (car sumo-pkgs) "/"))
+	  (setq default-directory (file-name-as-directory
+				   (expand-file-name (car sumo-pkgs)
+						     pkg-working-std-directory)))
 	  (pkg-call-process (concat "gmake "
 				    pkg-std-sumo-build-flags
 				    " install")
 			    pkg-log-buffer t))
 	 ((member (car sumo-pkgs) pkg-mule-packages)
-	  (setq default-directory (concat pkg-working-mule-directory
-					  (car sumo-pkgs) "/"))
+	  (setq default-directory (file-name-as-directory
+				   (expand-file-name (car sumo-pkgs)
+						     pkg-working-mule-directory)))
 	  (pkg-call-process (concat "gmake "
 				    pkg-mule-sumo-build-flags
 				    " install")
@@ -548,15 +592,17 @@ upload them to the FTP site."
       (setq sumo-pkgs (cdr sumo-pkgs))))
   ;; Add a ChangeLog entry to say that a Sumo package has been released.
   (save-excursion
-    (find-file (concat pkg-base-directory "/ChangeLog"))
+    (find-file (expand-file-name "ChangeLog" pkg-base-directory))
     (add-change-log-entry nil nil nil t)
     (insert-string "Sumo packages released.")
     (change-log-exit))
   (let* ((log-msg "\"Sumo packages released\"")
 	 (tag-date (format-time-string "%Y-%m-%d"))
 	 (tag (concat "sumo-" tag-date))
-	 (sumo-build-directory (concat pkg-working-base-directory
-				       "../Sumo/")))
+	 (sumo-build-directory
+	  (file-name-as-directory (expand-file-name 
+				   "../Sumo"
+				   pkg-working-base-directory))))
     (if (file-readable-p pkg-online-status-file)
 	(progn
 	  ;; Commit the ChangeLog.
@@ -602,12 +648,12 @@ upload them to the FTP site."
 				     pkg-log-buffer
 				     (concat pkg-upload-command " "
 					     "*-sumo-*.tar.* "
-					     pkg-ftp-username
 					     pkg-remote-path))
       (save-excursion
 	(set-buffer pkg-log-buffer)
 	(insert-string "\n*** OFFLINE *** Upload Sumo tarballs manually.\n")))))
 
+;;;###autoload
 (defun pkg-get-info (package information &optional remote)
   "Get information about a package.
 
