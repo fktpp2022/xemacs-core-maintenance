@@ -510,19 +510,19 @@
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.68"
+   version "1.69"
    author-version "21.4"
-   date "2003-10-16"
-   build-date "2003-10-16"
+   date "2003-10-19"
+   build-date "2003-10-19"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.68-pkg.tar.gz"
-   md5sum "92e213b4ebe4e2c6e6860a72a908ad9c"
-   size 373725
+   filename "text-modes-1.69-pkg.tar.gz"
+   md5sum "4781d3074a1e1ea43e3f44e483c48548"
+   size 377411
    provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
@@ -730,19 +730,19 @@
 (package-get-update-base-entry (quote
 (clearcase
   (standards-version 1.0
-   version "1.06"
-   author-version "21.5b6"
-   date "2002-06-27"
-   build-date "2002-06-27"
-   maintainer "Michael Diers <mdiers@elego.de>"
+   version "1.07"
+   author-version "21.4"
+   date "2003-10-19"
+   build-date "2003-10-19"
+   maintainer "Michael Diers <mdiers@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "New Clearcase Version Control for XEmacs (UNIX, Windows)."
-   filename "clearcase-1.06-pkg.tar.gz"
-   md5sum "8f9a2485be7371b78b01b68039d91e09"
-   size 89634
+   filename "clearcase-1.07-pkg.tar.gz"
+   md5sum "4f512e6c64734d3e6ece063171f94e27"
+   size 94522
    provides (clearcase)
    requires (dired fsf-compat mail-lib xemacs-base)
    type regular
@@ -774,19 +774,19 @@
 (package-get-update-base-entry (quote
 (build
   (standards-version 1.0
-   version "1.12"
+   version "1.13"
    author-version "2.02"
-   date "2003-10-13"
-   build-date "2003-10-13"
+   date "2003-10-19"
+   build-date "2003-10-19"
    maintainer "Adrian Aichner <adrian@xemacs.org>"
    distribution stable
    priority low
    category "standard"
    dump nil
    description "Build XEmacs from within (UNIX, Windows)."
-   filename "build-1.12-pkg.tar.gz"
-   md5sum "7b27170dd962f8eecb11e5414c5b3603"
-   size 49377
+   filename "build-1.13-pkg.tar.gz"
+   md5sum "03fdc3bd06245b3566dd04987f30eca5"
+   size 49487
    provides (build)
    requires (xemacs-base pcl-cvs dired w3 prog-modes)
    type regular
@@ -2182,19 +2182,19 @@
 (package-get-update-base-entry (quote
 (mh-e
   (standards-version 1.1
-   version "1.25"
+   version "1.26"
    author-version "7.4.2"
-   date "2003-09-16"
-   build-date "2003-09-16"
+   date "2003-10-19"
+   build-date "2003-10-19"
    maintainer "Steve Youngs <mh-e-devel@lists.sf.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Front end support for MH."
-   filename "mh-e-1.25-pkg.tar.gz"
-   md5sum "c971f11d37ef9904b514c7b80f98cf9c"
-   size 573289
+   filename "mh-e-1.26-pkg.tar.gz"
+   md5sum "c62432c5d0d8dd83aba65e75d6d362a0"
+   size 577650
    provides (mh-alias mh-comp mh-customize mh-e mh-funcs mh-gnus mh-identity mh-inc mh-index mh-junk mh-loaddefs mh-mime mh-pick mh-seq mh-speed mh-unit mh-utils mh-xemacs-compat mh-xemacs-icons)
    requires (gnus mail-lib xemacs-base speedbar rmail tm apel sh-script fsf-compat xemacs-devel net-utils eterm os-utils)
    type regular
