@@ -9,7 +9,7 @@ main();
 
 sub main {
     my (@cmd_line) = ($0, @ARGV);
-    my(@index);
+    my(@index, $index_number);
     my($modifiers) = "(not?|m?any|all|much|little)";
     my($word_ends) = "(ed|ing|sion|tion|ould|ate|ize)";
     my($words) = "(are|on|from|with|we)";
@@ -34,13 +34,11 @@ sub main {
 	    # Remove HTML-markup (needs more work to handle HTML ATTRIBUTES).
 	    $_ = $heading;
 	    $_ =~ s/<[^>]+>//g;
-	    # Match a work in Heading somewhat meaningful as a hyper-link.
+	    # Match a word in Heading somewhat meaningful as a link-label.
 	    m|$data_pat|i;
 	    $data = $1;
-	    # Build unique link-target by using first letter of each word in HEADING.
-	    $name = $_;
-	    $name =~ s/(\w)\w*/$1/g;
-	    $name =~ s/\W+//g;
+	    # Build unique link-target by appending the index-number to the link-label.
+	    $name = $data . $index_number++;
 	    # Incorporate the link-target into the current line, which is a HEADING.
 	    # Create an index-line, containing a hyper-link to this HEADING.
 	    $index = $_;
