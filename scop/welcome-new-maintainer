@@ -66,7 +66,10 @@ Getting hold of your code from CVS:
         cvs -z3 -d :ext:xemacs@cvs.xemacs.org:/pack/xemacscvs co xyz
 
 Which will get just the xyz package.  You can get all the packages
-with the module name "packages".
+with the module name "packages".  I'd strongly suggest that you get the
+whole packages tree as usually packages require some functionality from
+other packages.  But be warned, the packages tree is quite big (80+ MB
+as of 11/2002).
 
 Committing patches to CVS:
 -------------------------
@@ -76,6 +79,12 @@ Committing patches to CVS:
 	Also, 'patcher.el' and 'patch-keywords.el' from the xemacs-devel
 	package are both excellent libraries that can make things a lot
 	easier for you when it comes to creating and submitting patches.
+
+Building
+========
+
+For a quick start to building packages, see INSTALL under the packages/
+dir you've checked out from CVS.
 
 Patches
 =======
