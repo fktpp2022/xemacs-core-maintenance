@@ -1720,19 +1720,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "1.83"
+   version "1.84"
    author-version "21.4"
-   date "2003-08-19"
-   build-date "2003-08-19"
+   date "2003-08-31"
+   build-date "2003-08-31"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-1.83-pkg.tar.gz"
-   md5sum "775336971fc22c238e45d93c64fcbf5b"
-   size 658841
+   filename "prog-modes-1.84-pkg.tar.gz"
+   md5sum "dd4186938cf6daa97fa9fa86957819ed"
+   size 660978
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
@@ -2512,19 +2512,19 @@
 (package-get-update-base-entry (quote
 (efs
   (standards-version 1.0
-   version "1.29"
-   author-version "1.20"
-   date "2002-04-24"
-   build-date "2002-04-24"
+   version "1.30"
+   author-version "1.21"
+   date "2003-08-31"
+   build-date "2003-08-31"
    maintainer "Mike Sperber <sperber@informatik.uni-tuebingen.de>"
    distribution stable
    priority medium
    category "standard"
    dump nil
    description "Treat files on remote systems the same as local files."
-   filename "efs-1.29-pkg.tar.gz"
-   md5sum "8c2c6c00cfbdc5f8d64ad54ddfb731df"
-   size 371905
+   filename "efs-1.30-pkg.tar.gz"
+   md5sum "2776a5b665b83564f22e87bfea752ebc"
+   size 375499
    provides (efs)
    requires (xemacs-base dired)
    type regular
@@ -2534,19 +2534,19 @@
 (package-get-update-base-entry (quote
 (dired
   (standards-version 1.0
-   version "1.13"
-   author-version "7.10"
-   date "2003-01-03"
-   build-date "2003-01-03"
+   version "1.14"
+   author-version "7.11"
+   date "2003-08-31"
+   build-date "2003-08-31"
    maintainer "Mike Sperber <sperber@informatik.uni-tuebingen.de>"
    distribution stable
    priority medium
    category "standard"
    dump nil
    description "Manage file systems."
-   filename "dired-1.13-pkg.tar.gz"
-   md5sum "bedcfcb1c8c9829663f0d66d6612154e"
-   size 196323
+   filename "dired-1.14-pkg.tar.gz"
+   md5sum "1d27976ccd14c0ff69c07b76c324b5ba"
+   size 198001
    provides (diff dired)
    requires (xemacs-base prog-modes)
    type regular
