@@ -1,9 +1,10 @@
 # XEmacs Release Engineer module
 
-# Copyright (C) 2001 Free Software Foundation
+# Copyright (C) 2001, 2002 Free Software Foundation
 
 # Author: Stephen J. Turnbull <stephen@xemacs.org>
 # Created: 26 Sep 2001
+# Last-Modified: 12 Jul 2002
 # Keywords: releases, maint
 
 # This program is part of XEmacs, which is free software; you can
@@ -294,10 +295,11 @@ class Release:
         self.branchPointTag = branchPointTag
         self.validate()
 
-    def validate (self, verbose = 1):
+    def validate (self, verbose = 1, raiseOnError = 0):
         """Check whether instance is ready for use.  If so, set valid true.
 
-        If verbose, warn about incomplete or invalid entries.
+        If verbose, warn about incomplete or invalid entries.  If abort,
+        raise an error in those cases, too.
         FIXME: currently does almost nothing."""
 
         self.valid = 1
@@ -315,22 +317,37 @@ class Release:
         if not self.project.valid:
             print "Error: project of release invalid."
             self.valid = 0
-        else:
-            # FIXME: better to use statfs?
-            dfOut = os.popen('df -k ' + self.project.stage).readlines()
-            avail = int(split(dfOut[1])[3])
 
-            p = self.project
-            sNeeds = 18*p.sourceSize/5
-            sbiNeeds = 6*(2*p.sourceSize + p.buildSize + p.installSize)/5
+    def checkNoSpace (self, raiseOnInsufficient=0, verbose=2, dryRun=0):
+        """Check whether space available is sufficient for building a release.
 
-            format = "insufficient staging space (%d) for release (%s = %d)."
-            if (sNeeds > avail/1024):
-                raise ValueError, format % (avail/1024,"sNeeds",sNeeds)
-            if (sbiNeeds > avail/1024):
-                raise ValueError, format % (avail/1024,"sbiNeeds",sbiNeeds)
+        Returns true if space insufficient, otherwise false.
+        `raiseOnInsufficient' if true means raise an error condition rather
+        than return.  `verbose' and `dryRun' are ignored."""
 
-    def doit (self, reallyCheckout=1, dontSign=0):
+        # FIXME: better to use statfs?
+        p = self.project
+        os.chdir(p.stage)
+            
+        dfOut = os.popen('df -k ' + p.stage).readlines()
+        avail = int(split(dfOut[1])[3])
+
+        sNeeds = 18*p.sourceSize/5
+        sbiNeeds = 6*(2*p.sourceSize + p.buildSize + p.installSize)/5
+
+        format = "insufficient staging space (%d) for release (%s = %d)."
+        if sNeeds > avail/1024:
+            print format % (avail/1024,"sNeeds",sNeeds)
+        if sbiNeeds > avail/1024:
+            print format % (avail/1024,"sbiNeeds",sbiNeeds)
+        if sNeeds > avail/1024 or sbiNeeds > avail/1024:
+            if raiseOnInsufficient:
+                raise ValueError, "Aborting!"
+            else:
+                return 1
+        return 0
+
+    def doit (self, reallyCheckout=0, dontSign=0):
         """Automated release procedure.
 
         release is a Release object.  reallyCheckout is an integer:
@@ -348,7 +365,7 @@ class Release:
         self.prepare(reallyCheckout)
         self.finalize()
         self.abstract()
-        self.package(dontSign)
+        self.package(2,dontSign)
         self.check()
         print "The automated portion is done.  The rest is a dry run."
         self.tag()
@@ -356,10 +373,10 @@ class Release:
         self.makePublic()
         self.announce()
         print """Now apply methods
-        tag()
-        upload()
-        makePublic()
-        announce()
+        tag(2,0)
+        upload(2,0)
+        makePublic(2,0)
+        announce(2,0)
 to the Release object in order."""
 
     def prepare (self, reallyCheckout):
@@ -379,31 +396,29 @@ to the Release object in order."""
         print "Prepare a source tree:"
         print "  Change to " + p.stage
         os.chdir(p.stage)
-        # FIXME: better to use statfs?
-        print "  Checking space ...",
-        dfOut = os.popen('df -k ' + p.stage).readlines()
-        avail = int(split(dfOut[1])[3])
-        # FIXME: check math here!!
-        sNeeds = 18*p.sourceSize/5
-        sbiNeeds = 6*(2*p.sourceSize + p.buildSize + p.installSize)/5
-
-        format = "insufficient staging space (%d) for release (%s = %d)."
-        if (sNeeds > avail/1024):
-            raise ValueError, format % (avail/1024,"sNeeds",sNeeds)
-        if (sbiNeeds > avail/1024):
-            raise ValueError, format % (avail/1024,"sbiNeeds",sbiNeeds)
         print " OK."
-        # 2. Checkout the current tip of the CVS branch.  (Theoretically
+
+        # 2. Remove existing trees and annoying generated cruft
+        self.checkNoSpace()
+        #    like GPG signatures
+        execAndTrace("rm -f *%s.%s.%s*.asc" % \
+                     (self.majorVersion,self.minorVersion,self.releaseVersion))
+        execAndTrace("rm -rf " + self.previousStem)
+        if reallyCheckout == 0 or reallyCheckout == 2:
+            execAndTrace("rm -rf " + self.stem)
+            self.checkNoSpace(1)
+
+        # 3. Checkout the current tip of the CVS branch.  (Theoretically
         #    we could reuse a work area, but this is safest.)
         #    FIXME: assumes pserver, and cvs login already done.
         #    FIXME: probably should also clean out previousStem?
-        if reallyCheckout == 0 or reallyCheckout == 2:
-            execAndTrace("rm -rf " + self.stem)
+	#    FIXME: now it assumes ssh/:ext:
+	#    FIXME: the cvsAnonUser below only works by accident!
         if reallyCheckout == 0:
             cmd = "cvs -d :pserver:" + p.cvsAnonUser + "@" + p.cvsHost \
                   + ":" + p.cvsRoot + " checkout -d " \
                   + self.stem
-            if self.cvsTag != "HEAD":
+            if self.cvsTag != "TRUNK":
                 cmd += " -r " + self.cvsTag
             cmd += " " + p.cvsModule
             updateCarefully(cmd)
@@ -427,25 +442,25 @@ to the Release object in order."""
         # make sure that configure is up to date
         # NB: cvs will not commit unless it's different (according to diff)
         os.chdir(self.stem)
-        execAndTrace("autoconf")
+	# FIXME:  need to detect this.
+        execAndTrace("autoconf2.13")
         os.chdir("..")
 
-        # 3. Check that version.sh is consistent with (ie, immediate
+        # 4. Check that version.sh is consistent with (ie, immediate
         #    predecessor of) the release in preparation.
         #    FIXME: omitted.
-        # 4. Prepare the previous release tree.  (#### Not for x.y.0 releases?)
+        # 5. Prepare the previous release tree.  (#### Not for x.y.0 releases?)
         #    Local copy and CVS update in reverse needs care, because of
         #    file add and removal.
 
-        if self.isBeta:
-            # Are we going to need to clean this up to get a sensible patch?
+        previousTarball = self.previousStem + "-src.tar.gz"
+        if not os.access(previousTarball,os.R_OK):
             previousTarball = self.previousStem + ".tar.gz"
-        else:
-            previousTarball = self.previousStem + "-src.tar.gz"
         # FIXME: need to clean up previous workspace
         # FIXME: use the local copy, this should be if not exist tarball
         # FIXME: if exists but not readable and not writable, this is going
         # to fail.
+        execAndTrace("rm -rf " + self.previousStem)
         if not os.access(previousTarball,os.R_OK) and self.releaseVersion:
             # FIXME: this should not refer to xemacs explicitly
             print "Can't find readable " + previousTarball + "."
@@ -455,21 +470,70 @@ to the Release object in order."""
                 cmd += "beta/"
             cmd += "%s-%d.%d/%s" % (p.alias, self.majorVersion,
                                     self.minorVersion, previousTarball)
+            cmd='ls'
             execAndTrace(cmd)
         if os.access(previousTarball,os.R_OK):
-            execAndTrace("rm -rf " + self.previousStem)
             cmd = "tar xzvf " + previousTarball
             execAndTrace(cmd)
         else:
-            raise Error, "Couldn't explode previous tarball: " \
-                  + previousTarball
+            #raise Error, "Couldn't explode previous tarball: " \
+            #      + previousTarball
+            cmd = "cvs -d :pserver:cvs@cvs.xemacs.org:/pack/xemacscvs checkout -d xemacs-21.4.5 -r r21-4-5 xemacs"
+            execAndTrace(cmd)
 
-    def finalize (self, dryRun=0):
+    def parseChangeLog (self, filename, verbose=2, dryRun=0):
+
+        """Parse a ChangeLog and return a status message (None is the normal
+        return), a tuple of the version string from the most recent herald, the
+        codename string (without quotes), the line number (one-based) where
+        found, and a string containing the entire contents of the file.  FIXME:
+        The list of regexps below is the official definition of the herald
+        format.  It needs to be moved to a spec document."""
+
+        # better definitions of names and email addresses would be nice
+        # NB. end-of-file needs to be handled carefully
+        heraldREList = [ r"^\d\d\d\d-\d\d-\d\d  .*  <.*>[ \t]*(\n)?$",
+                         r"^[ \t]*(\n)?$",
+                         r'^\t* XEmacs (.*) "(.*)" is released.[ \t]*(\n)?$',
+                         r"^[ \t]*(\n)?$" ]
+
+        file = open (filename, "r")
+        if not file: raise Error, "Couldn't open file: " + filename
+
+        foundLine = None
+        log = ""
+        regexpNo = 0
+        lineNo = 0
+        line = file.readline()
+        while line and regexpNo < 3:
+            m = match (heraldREList[regexpNo], line)
+            if m:
+                if regexpNo == 2:
+                    if not foundLine:
+                        foundLine = lineNo
+                        version = m.group(1)
+                        codename = m.group(2)
+                    eol = m.group(3)
+                eol = m.group(1)
+                regexpNo += 1
+            else:
+                regexpNo = 0
+            log += line
+            lineNo += 1
+
+        # OK, we've stopped.  Here are the possibilities:
+        #
+        # 1. We've read a herald and it is followed by a newline-terminated
+        #    blank line
+        # 2. We've read a herald and it is not followed by a newline-terminated
+        #    blank line
+        # 3. We've run out of lines
+
+
+    def finalize (self, verbose=2, dryRun=0):
         """Add herald to ChangeLogs and increment version in version.sh.
 
-        We do _not_ commit or tag here because that is externally visible.
-        FIXME: this routine is a good place to make sure that autoconf is
-        run."""
+        We do _not_ commit or tag here because that is externally visible."""
 
         print "Constructing herald:  ",
         self.herald = self.codename = None
@@ -507,6 +571,8 @@ to the Release object in order."""
         self.updateChangeLogs()
         # version file (XEmacs specific)
         lines = []
+        # FIXME: this is youguly
+        offset = 0
         # ensure dirname() returns non-false
         old = "./" + self.project.versionFile
         print "Munge version file " + old + " ..."
@@ -514,23 +580,34 @@ to the Release object in order."""
         if not infile:
             print "\nError: can't open version file."
         else:
-            values = [None, None, None, None, None]
+            values = [None, None, None, None, None, None]
             format = self.project.versionFormat
             lines = infile.readlines()
             infile.close()
-            if len(lines) != len(format):
+            # For XEmacs < 21.4.6, this needs to be len(format) - 1
+            expectedLines = len(format)
+            if len(lines) != expectedLines:
                 print "\nWarning: file has %d lines, expected %d." \
-                      % (len(lines), len(format))
-            for i in range(len(format)):
-                m = match(format[i],strip(lines[i]))
+                      % (len(lines), expectedLines)
+            # FIXME: this is youguly
+            # rewrite to use dictionaries
+            for i in range(len(lines)):
+                m = match(format[i + offset],strip(lines[i]))
                 if not m:
-                    print "\nWarning: unexpected format in line %d."
-                elif 0 < i < 6:
-                    values[i-1] = m.group(1)
+                    offset = 1
+                    m = match(format[i + offset],strip(lines[i]))
+                    if m and not offset:
+                        values[i+offset-1] = ''
+                    else:
+                        print "\nWarning: unexpected format in line %d." % i
+                elif 0 < i < 7:
+                    values[i+offset-1] = m.group(1)
             if self.isBeta and values[0] != "t" \
                or not self.isBeta and values[0] != "":
                 print "\nWarning: unexpected emacs_is_beta value."
             # FIXME: bogus if releaseVersion same but others differ
+            # FIXME: gloss should be used only if already finalized
+            # Probably this file _should_ be finalized by hand.
             if int(values[1]) != self.majorVersion \
                or int(values[2]) != self.minorVersion \
                or int(values[3]) != self.releaseVersion - 1:
@@ -538,21 +615,27 @@ to the Release object in order."""
                     print "\nWarning: version.sh seems to be finalized."
                 else:
                     print "\nWarning: version not consecutive."
+            # In candidates there may be a trailing gloss in the version name.
+            # If so, use it.
+            print self.codename, values
+            if match(self.codename,values[4]):
+                self.codename = values[4]
         new = os.tempnam(dirname(old))
         outfile = open(new,"w")
         if self.isBeta:
             ib = "t"
         else:
             ib = ""
+        ekvline = "emacs_kit_version=%s\n" % (values[5],)
         outfile.write('''#!/bin/sh
 emacs_is_beta=%s
 emacs_major_version=%d
 emacs_minor_version=%d
 emacs_beta_version=%d
 xemacs_codename="%s"
-''' % (ib, self.majorVersion, self.minorVersion, self.releaseVersion,
-       self.codename))
-        for i in range(6,len(lines)):
+%s''' % (ib, self.majorVersion, self.minorVersion, self.releaseVersion,
+       self.codename, ekvline))
+        for i in range(7+offset,len(lines)):
             outfile.write(lines[i])
         outfile.close()
         # FIXME: do some verification
@@ -575,7 +658,7 @@ xemacs_codename="%s"
         # handle CHANGES-{beta,release}
         lines = ['Brief summary of Changes to %s "%s"\n\n' %
                  (self.versionString,self.codename)]
-        if self.isBeta:
+        if self.isBeta and os.access("CHANGES-beta",os.W_OK):
             changesFile = "CHANGES-beta"
         else:
             changesFile = "CHANGES-release"
@@ -590,12 +673,18 @@ xemacs_codename="%s"
             if verbose > 1:
                 print line
             m = match(re1, line)
-        if (m.group(5) != self.codename or
+        # codename may have a trailing gloss
+        if (not match(m.group(5),self.codename) or
             int(m.group(4)) != self.releaseVersion or
             int(m.group(3)) != self.minorVersion or
             int(m.group(2)) != self.majorVersion):
             # FIXME: should be able to make this exception a warning
-            raise ValueError, "Incorrect version in " + changesFile
+            if int(m.group(4)) != self.releaseVersion - 1:
+                raise ValueError, "Incorrect version in " + changesFile
+            else:
+                # FIXME: should collect serious warnings in a list for
+                # regurgitation at end
+                print changesFile + " is incomplete!  Don't upload!!"
         line = f.readline()
         while line:
             if verbose > 1:
@@ -637,6 +726,25 @@ xemacs_codename="%s"
         f = open(self.project.stage + "/Abstract-" + self.stem, "w")
         for line in lines:
             f.write(line)
+        f.write("""\
+<!-- Keep this comment at the end of the file
+Local variables:
+mode: xml
+sgml-omittag:nil
+sgml-shorttag:nil
+sgml-namecase-general:nil
+sgml-general-insert-case:lower
+sgml-minimize-attributes:nil
+sgml-always-quote-attributes:t
+sgml-indent-step:2
+sgml-indent-data:t
+sgml-parent-document:("../template.html" "html" "body" "table" "tr" "td")
+sgml-exposed-tags:nil
+sgml-local-catalogs:nil
+sgml-local-ecat-files:nil
+End:
+-->
+""")
         f.close()
 
 
@@ -677,8 +785,11 @@ xemacs_codename="%s"
 
         # FIXME: excludes should be shared between makepatch and tar
         # need to exclude images and compressed files
-        cmd = "makepatch --diff 'diff --text -u' --verbose " \
-              + "--exclude MANIFEST --exclude .precious " + oldspace + " " \
+        # also info and elcs
+        cmd = "makepatch --diff 'diff --text -u' --verbose" \
+              + " --exclude '*.png' --exclude '*.bmp'" \
+              + " --exclude '*.info*' --exclude '*.elc'" \
+              + " --exclude MANIFEST --exclude .precious " + oldspace + " " \
               + newspace + " > " + patchkit
         execAndTrace(cmd)
         execAndTrace("gzip --best --force " + patchkit)
@@ -782,7 +893,7 @@ CHANGES-beta or CHANGES-release, maybe configure) and tag Repository:
 4. cvs -d %s tag %s-%d
 5. cvs -d %s tag -r %s-%d %s-current
 
-You can run the beta version of this function with `release.tag(0)'.
+You can run the beta version of this function with `release.tag(2,0)'.
 """ \
             % (cvsLogin, stem, self.releaseVersion, cvsLogin, stem, \
                self.releaseVersion, stem)
@@ -809,7 +920,7 @@ You can run the beta version of this function with `release.tag(0)'.
         if dryRun:                      # not ready for prime time
             print """Dry run: not executing uploads.
 
-You can run the beta version of this function with `release.upload(0)'."""
+You can run the beta version of this function with `release.upload(2,0)'."""
 
         # Procedure:
         # 0. generic config
@@ -818,8 +929,11 @@ You can run the beta version of this function with `release.upload(0)'."""
         os.chdir(project.stage)
 
         login = engineer.uploadAuthUser + "@" + project.uploadHost
+        # FIXME: why are these files not directories (no trailing /)?
         if self.isBeta:
-            distdir = "%s/beta/%s" % (project.uploadRoot, self.versionDir)
+            # Adrian (it looks like) changed this
+            #distdir = "%s/beta/%s" % (project.uploadRoot, self.versionDir)
+            distdir = "%s/beta" % (project.uploadRoot)
             tmpdir = distdir + "/tmp"
         else:
             distdir = "%s/%s" % (project.uploadRoot, self.versionDir)
@@ -884,7 +998,9 @@ You can run the beta version of this function with `release.upload(0)'."""
         patchkit = self.previousStem + "-" + self.versionString + ".patch.gz"
         # on upload host
         if self.isBeta:
-            distdir = "%s/beta/%s/" % (project.uploadRoot,self.versionDir)
+            # Adrian (it looks like) changed this
+            #distdir = "%s/beta/%s/" % (project.uploadRoot,self.versionDir)
+            distdir = "%s/beta/" % (project.uploadRoot)
             tmpdir = distdir + "tmp/"
         else:
             distdir = "%s/%s/" % (project.uploadRoot,self.versionDir)
@@ -946,7 +1062,7 @@ You can run the beta version of this function with `release.upload(0)'."""
         cmd = "ssh %s '%s'" % (login,remotecmd)
         execAndTrace(cmd,verbose,dryRun)
 
-    def announce (self, dryRun=1):
+    def announce (self, verbose=0, dryRun=1):
         """Post announcements.
 
         Relevant channels include xemacs-announce, the home page, and
@@ -957,18 +1073,19 @@ You must implement each step of release.announce() by hand.
 Post the announcement to the home pages (Martin has this automated, how?),
 ./index.content, ./Releases/index.content, and ./Releases/$VERSION.content.
 Update /pub/xemacs/{.message,README} on FTP site by ssh and sed.  Or see
-updateFtpREADME and updateFtpMessage below.
+updateFtpREADMEs and updateFtpMessage below.
 Post Release Manager Activity Report to xemacs-beta.
 Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
 (for public releases).  Also notify FreshMeat for public releases."""
         else:
-            os.chdir(project.stage)
+            # FIXME: this code is very bogus-looking
+            os.chdir(self.project.stage)
             print \
 """You must execute release.announce() by hand.
 Post the announcement to the home pages (Martin has this automated, how?),
 ./index.content, ./Releases/index.content, and ./Releases/$VERSION.content.
 Update /pub/xemacs/{.message,README} on FTP site by ssh and sed.  Or see
-updateFtpREADME and updateFtpMessage below.
+updateFtpREADMEs and updateFtpMessage below.
 Post Release Manager Activity Report to xemacs-beta.
 Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
 (for public releases).  Also notify FreshMeat for public releases."""
@@ -991,8 +1108,8 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
             if m:
                 filter.matchCount += 1
                 filter.text += "%s%d%s\n" % (m.group(1), \
-                                             self.releaseVersion, \
-                                             m.group(2)))
+                                             filter.releaseVersion, \
+                                             m.group(2))
             else:
                 filter.text += (line + "\n")
             return filter
@@ -1000,6 +1117,7 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
         filter = Filter()
         filter.regexp = r"^(.*%d\.%d\.)\d+(.*)$" % (self.majorVersion, \
                                                     self.minorVersion)
+        filter.releaseVersion = self.releaseVersion
         filter.matchCount = 0
         filter.filter = filterFunction
         filter.text = ""
@@ -1078,13 +1196,19 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
                          engineer.projectAlias,
                          self.project.mailDomain,
                          herald)
+           
+            if infile:
+                oldtext = infile.read()
+                infile.close()
+            else:
+                print "\nError: couldn't open old ChangeLog."
             if outfile:
-                outfile.write(logmsg)
-                if infile:
-                    outfile.write(infile.read())
-                    infile.close()
+                # FIXME: there have to be more efficient ways!
+                if not search(herald,oldtext):
+                    outfile.write(logmsg)
                 else:
-                    print "\nError: couldn't open old ChangeLog."
+                    print "\nWarning: herald already present in %s!" % log
+                outfile.write(oldtext)
                 outfile.close()
                 # FIXME: do some verification
                 os.unlink(log)
@@ -1148,7 +1272,7 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
         # build and clean leaving .elcs and .infos
         # FIXME: *must* check error returns!!  system() is inappropriate!!
         ret = execAndTrace("cd " + dir + " && ./configure --with-mule && make && make distclean")
-        if ret.code: print "Error return (%d) from build!" % (ret)
+        if ret.code: print "Error return (%d) from build!" % (ret.code)
 
         # make full tarball
         tarball = dir + ".tar"
@@ -1371,7 +1495,7 @@ steve = Developer(fullName        = "Stephen J. Turnbull",
                   comment         = "Release Manager, XEmacs 21.4",
                   projectAlias    = "stephen",
                   mailingAddress  = "turnbull@sk.tsukuba.ac.jp",
-                  cvsAuthUser     = "stephent",
+                  cvsAuthUser     = "xemacs",
                   uploadAuthUser  = "turnbull"
                   )
 steve.valid = 1
@@ -1383,13 +1507,13 @@ xemacs = Project(fullName      = "XEmacs",
                  uploadHost    = "ftp.xemacs.org",
                  uploadRoot    = "/ftp/pub/xemacs",
                  cvsHost       = "cvs.xemacs.org",
-                 cvsAnonUser   = "xemacs",
-                 cvsAnonPasswd = "zawinski",
-                 cvsRoot       = "/usr/CVSroot",
+                 cvsAnonUser   = "cvs",
+                 cvsAnonPasswd = "cvs",
+                 cvsRoot       = "/pack/xemacscvs",
                  cvsModule     = "xemacs",
-                 sourceSize    = 0,     # FIXME: should be 40!!
-                 buildSize     = 0,     # FIXME: should be 35!!
-                 installSize   = 0,     # FIXME: should be 50!!
+                 sourceSize    = 40,     # about 40
+                 buildSize     = 35,     # about 35
+                 installSize   = 50,     # about 50
                  versionFile   = "version.sh",
                  versionFormat = (r"#!/bin/sh",
                                   r"emacs_is_beta=(t?)", # match empty string
@@ -1397,11 +1521,13 @@ xemacs = Project(fullName      = "XEmacs",
                                   r"emacs_minor_version=(\d+)",
                                   r"emacs_beta_version=(\d+)",
                                   r'xemacs_codename="(.+)"',
+                                  # for build.el, _after_ codename
+                                  r"emacs_kit_version=(.*)",
                                   r"infodock_major_version=\d+",
                                   r"infodock_minor_version=\d+",
                                   r"infodock_build_version=\d+"
                                   ),
-                 stage          = "/playpen/mozilla/XEmacs"
+                 stage          = "/playpen/Projects/XEmacs/staging"
                  )
 xemacs.valid = 1
 
@@ -1413,18 +1539,18 @@ xemacs.valid = 1
 #               isBeta = 0               # force 0 for prerelease
 #               )
 #beta.valid = 1
-beta = Release(versionString = "21.5.3",
+beta = Release(versionString = "21.5.7",
                ancestorVersionString = "21.2.47", # unknown or new project
                codenameFile = "etc/VEGETABLES",
                project = xemacs,
                engineer = steve,
-               cvsTag = "HEAD",
+               cvsTag = "TRUNK",
                copySource = "/home/steve/Projects/XEmacs/xemacs-21.5",
                isBeta = 1
                )
 beta.valid = 1
 
-gamma = Release(versionString = "21.4.4",
+gamma = Release(versionString = "21.4.8",
                 ancestorVersionString = "21.2.47",
                 codenameFile = "etc/OXYMORONS",
                 project = xemacs,
@@ -1434,4 +1560,26 @@ gamma = Release(versionString = "21.4.4",
                 isBeta = 0
                 )
 gamma.valid = 1
+
+rc = Release(versionString = "21.4.9",
+                ancestorVersionString = "21.2.47",
+                codenameFile = "etc/OXYMORONS",
+                project = xemacs,
+                cvsTag = "candidate-21-4",
+                copySource = "/home/steve/Projects/XEmacs/21.4-HEAD",
+                engineer= steve,
+                isBeta = 1
+                )
+rc.valid = 1
+
+windows = Release(versionString = "21.4.5",
+                ancestorVersionString = "21.2.47",
+                codenameFile = "etc/OXYMORONS",
+                project = xemacs,
+                cvsTag = "r21-4-5-windows",
+                copySource = "/home/steve/Projects/XEmacs/21.4-HEAD",
+                engineer= steve,
+                isBeta = 1
+                )
+windows.valid = 1
 
