@@ -1,3 +1,7 @@
+2003-01-01  Rendhalver [Peter Brown]  <rendhalver@xemacs.org>
+
+	* sumo-build.pl: changed tar command to use uid and gid 0
+
 2002-12-30  Rendhalver [Peter Brown]  <rendhalver@xemacs.org>
 
 	* sumo-build.pl: misnamed the tar files fixed now
