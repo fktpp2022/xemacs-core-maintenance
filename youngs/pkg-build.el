@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2003-04-14 08:36:25 (steve)>
+;; Last-Modified: <2003-04-15 07:13:39 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -98,7 +98,7 @@
   (autoload 'with-electric-help "ehelp"))
 
 
-(defconst pkg-build-version "3.0.1"
+(defconst pkg-build-version "3.0.2"
   "The version of pkg-build.")
 
 (defgroup pkg-build nil
@@ -317,7 +317,7 @@ readiness for creating the Sumo package tarballs."
   (file-name-as-directory
    (expand-file-name "xemacs-packages"
 		     pkg-sumo-tarball-directory))
-  "*The directory where the standard packages are installed for Somo creation."
+  "*The directory where the standard packages are installed for Sumo creation."
   :group 'pkg-sumo
   :type 'directory)
 
@@ -325,7 +325,7 @@ readiness for creating the Sumo package tarballs."
   (file-name-as-directory
    (expand-file-name "mule-packages"
 		     pkg-sumo-tarball-directory))
-  "*The directory where the mule packages are installed for Somo creation."
+  "*The directory where the mule packages are installed for Sumo creation."
   :group 'pkg-sumo
   :type 'directory)
 
