@@ -1,3 +1,7 @@
+2000-01-15  Andreas Jaeger  <aj@suse.de>
+
+	* BuildSumo: Add prog/idlwave.
+
 1999-11-10  SL Baur  <steve@miho.m17n.org>
 
 	* MakeTarballs.zsh: Merge .elcs and .info files back into the main

@@ -44,7 +44,7 @@ for package in oa/calc oa/calendar oa/edit-utils oa/forms oa/frame-icon \
 done
 
 for package in prog/ada prog/c-support prog/cc-mode prog/debug prog/ediff \
-	prog/emerge prog/jde prog/pcl-cvs prog/prog-modes prog/scheme \
+	prog/emerge prog/idlwave prog/jde prog/pcl-cvs prog/prog-modes prog/scheme \
 	prog/sh-script prog/vc prog/vhdl; do
 
 	(cd $package
