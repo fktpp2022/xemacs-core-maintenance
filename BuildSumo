@@ -175,7 +175,9 @@ tar cyf xemacs-mule-sumo-`date +%Y-%m-%d`.tar.bz2 ./mule-packages/
 
 # Tag the package tree.
 cd $LOCAL_CVS_PACKAGE_ROOT
-cvs-rw tag sumo-`date +%Y-%m-%d`
+SUMO_DATE=`date +%Y-%m-%d`
+cvs tag sumo-${SUMO_DATE} 
+cvs tag -F sumo-current
 
 # Finally, upload the new Sumos to ftp.xemacs.org
 scp ${STAGING_ROOT}/*.gz youngs@ftp.xemacs.org:pkgtmp/
