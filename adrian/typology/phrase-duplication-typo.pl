@@ -4,7 +4,7 @@ use File::Basename;
 use File::Find;
 use File::Compare;
 use Getopt::Long;
-use vars qw($opt_convert);
+use vars qw($opt_convert $opt_help $opt_ignore $opt_quiet);
 
 # Match likely typos like the following:
 # I cannot cannot think.
@@ -20,16 +20,28 @@ my $phrase_duplication_regex =
 
 sub main {
     my (@cmd_line) = ($0, @ARGV);
-    # GetOptions("convert");
+    if (!GetOptions("convert", "help", "ignore=s", "quiet")
+        or defined($opt_help)) {
+        die( "Usage: perl $0 [-convert] [-help] [-ignore REGEXP] [-quiet] DIR [DIR ...]
+
+Produce grep-like output for likely phrase duplication typos,
+optionally remove duplication.
+
+-convert        Remove duplication.
+-help           Print this help message and exit.
+-ignore REGEXP  Ignore duplications matching REGEXP.
+-quiet          Do not print progress messages.
+" );
+    }
+    $opt_ignore = 'qr{(bad|evil\s+evil|kludge|much|nil|note|oink|t|urk|very|warning|way|xxx|yuck)\b}ix' unless defined($opt_ignore);
+    $opt_ignore = eval($opt_ignore);
     print STDERR "Produced by:\n@cmd_line\n$ID\n";
+    printf STDERR ("Ignoring duplication regexp: \"$opt_ignore\"\n")
+      unless defined($opt_quiet);
     if (scalar @ARGV) {
         for (@ARGV) {
             find(\&handle_all_files , ("$_"));
         }
-    } else {
-        die( "Usage: perl $0 [-convert] DIR [DIR ...]
-
-Produce grep-like output for likely phrase duplication typos.\n" );
     }
 }
 
@@ -37,6 +49,8 @@ sub handle_all_files {
     my $file = $_;
     my $newfile = $file . ".new";
     my $origfile = $file . ".orig";
+    my $duplication;
+    my $replacement;
     return unless ($file =~ '\.(el|texi|c|h|mak)\Z');
     print STDERR "Processing $File::Find::name\n";
     open(IN, $file) or die $!;
@@ -45,10 +59,16 @@ sub handle_all_files {
         select(ARGVOUT) or die $!;
     }
     while (<IN>) {
-        if (m|$phrase_duplication_regex| and $2 ne "nil" and $2 ne "t") {
-            printf STDERR "%s:%d:%s", $File::Find::name, $., $_;
-            s/\&/$1$2/g;
-            printf STDERR "%s:%d:%s", $File::Find::name, $., $_;
+        if (m|$phrase_duplication_regex|) {
+            $duplication = "$&";
+            $replacement = "$1$2";
+            unless ($2 =~ m{$opt_ignore}) {
+                printf STDERR ("%s:%d:DUPLICATION:%s:%s", $File::Find::name, $., $duplication, $_)
+                  unless defined($opt_quiet);
+                s/$duplication/$replacement/eg;
+                printf STDERR ("%s:%d:%s", $File::Find::name, $., $_)
+                  unless defined($opt_quiet);
+            }
         }
         print if (defined $opt_convert);
     }

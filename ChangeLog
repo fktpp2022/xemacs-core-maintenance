@@ -1,3 +1,12 @@
+2004-06-18  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/typology/phrase-duplication-typo.pl: Add support for
+	-help, -ignore REGEXP, -quiet.
+	* adrian/typology/phrase-duplication-typo.pl (main): Ditto.
+	Complete help message.
+	* adrian/typology/phrase-duplication-typo.pl (handle_all_files):
+	Add support for -ignore REGEXP, -quiet.
+
 2004-06-07  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/typology/phrase-duplication-typo.pl: Move top-level code
