@@ -1,3 +1,26 @@
+2002-06-02  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-call-process): New arg "displayp" if
+	non-nil update output buffer on	the fly.
+	(pkg-release-sumo): Use "displayp" arg for 'pkg-call-process'.
+	Use 'start-process-shell-command' to upload Sumo tarballs so it
+	can be done asynchronously.
+	(pkg-release-packages): Use "displayp" arg for
+	'pkg-call-process'. 
+	(pkg-upload-packages): Use 'start-process-shell-command' to upload
+	packages so it can be done asynchronously.
+	(pkg-tag-package): Use "displayp" arg for 'pkg-call-process'.
+	(pkg-commit-inc-ver): Ditto.
+	(pkg-make-bindist): Ditto.
+	(pkg-packages-omit-sumo): Remove "ess".
+	(pkg-commit-inc-ver): Fix bug that was stopping the ChangeLogs
+	from being committed.
+
+2002-06-01  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-upload-packages): Replace a couple of
+	local variables with strings to fix a problem with some loops.
+
 2002-05-28  Steve Youngs  <youngs@xemacs.org>
 
 	* youngs/pkg-build.el (pkg-get-info): New.

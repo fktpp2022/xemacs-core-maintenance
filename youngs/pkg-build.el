@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2002-05-28 11:54:42 (steve)>
+;; Last-Modified: <2002-06-02 06:43:57 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -47,6 +47,8 @@
 ;;; Todo:
 ;;
 ;;     - Automated release announcements.
+;;     - Fix problem with `pkg-get-info' doing the wrong thing if the
+;;       package you want info on isn't installed.
 ;;     - Lots and lots of code clean up.
 
 ;;##################### W A R N I N G ################################
@@ -196,7 +198,7 @@ just in case something goes wrong."
   :type 'directory)
 
 (defcustom pkg-packages-omit-sumo
-  '("Sun" "ess")
+  '("Sun")
   "*A list of packages to NOT include in the SUMO packages."
   :group 'pkg-sumo
   :type '(repeat string))
@@ -243,12 +245,14 @@ variable's value."
   (interactive)
   (customize-group 'pkg-build))
 
-(defsubst pkg-call-process (command &optional buffer)
+(defsubst pkg-call-process (command &optional buffer displayp)
   "Call a shell process executing COMMAND with output to BUFFER.
 
 Argument COMMAND is a string.
-Optional argument BUFFER if omitted will be the current buffer."
-  (apply 'call-process shell-file-name nil (or buffer t) nil
+Optional argument BUFFER if omitted will be the current buffer.
+Optional argument DISPLAYP if non-nil update the output buffer on the
+fly instead of just when command finishes."
+  (apply 'call-process shell-file-name nil (or buffer t) displayp
 	 shell-command-switch (list command)))
 
 ;; Shush the byte-compiler.
@@ -256,9 +260,6 @@ Optional argument BUFFER if omitted will be the current buffer."
   (defvar copy-cmd)
   (defvar cvs-cmd)
   (defvar staging)
-  (defvar idx-file)
-  (defvar idx-file-signed)
-  (defvar win-file)
   (defvar changelog)
   (defvar log-entry)
   (defvar ci-top-changelog)
@@ -267,7 +268,8 @@ Optional argument BUFFER if omitted will be the current buffer."
   (defvar tag)
   (defvar tar-gzip)
   (defvar tar-bzip)
-  (defvar sumo-build-directory))
+  (defvar sumo-build-directory)
+  (defvar files))
 
 (defun pkg-make-bindist (pkg type)
   "Build a binary distribution for package PKG.
@@ -299,11 +301,11 @@ The output from the compilations is appended to `pkg-log-buffer'."
     ;; Set the default directory to the working directory
     (setq default-directory copy-to)
     ;; make distclean.
-    (pkg-call-process "gmake distclean" pkg-log-buffer)
+    (pkg-call-process "gmake distclean" pkg-log-buffer t)
     ;; make autoloads.
-    (pkg-call-process "gmake autoloads" pkg-log-buffer)
+    (pkg-call-process "gmake autoloads" pkg-log-buffer t)
     ;; make bindist.
-    (pkg-call-process "gmake bindist" pkg-log-buffer)))
+    (pkg-call-process "gmake bindist" pkg-log-buffer t)))
 
 (defun pkg-commit-inc-ver (pkg type)
   "Commit the ChangeLog & Makefile of package PKG.
@@ -312,24 +314,19 @@ Argument TYPE is a string of either \"standard\" or \"mule\".
 
 Once $VERSION in Makefile has been incremented and a ChangeLog entry
 written, this function commits the Makefile & ChangeLog to CVS."
-  (let ((file-a)
-	(file-b)
+  (let ((files (setq files "ChangeLog Makefile"))
 	(cvs-cmd (setq cvs-cmd "cvs commit -m ")))
     ;; Mule or Standard.
     (cond
      ((string= type "standard")
-      (setq file-a "ChangeLog "
-	    file-b "Makefile"
-	    default-directory (concat pkg-std-directory pkg)))
+      (setq default-directory (concat pkg-std-directory pkg)))
      ((string= type "mule")
-      (setq file-a "ChangeLog "
-	    file-b "Makefile"
-	    default-directory (concat pkg-mule-directory pkg)))
+      (setq default-directory (concat pkg-mule-directory pkg)))
      (t
       (error (format "Type: %s is not valid for package: %s" type pkg))))
     (pkg-call-process
-     (concat cvs-cmd pkg-log-entry-inc-ver file-a file-b)
-     pkg-log-buffer)))
+     (concat cvs-cmd pkg-log-entry-inc-ver files)
+     pkg-log-buffer t)))
 
 (defun pkg-tag-package (pkg version type)
   "Run \"cvs tag package-x_xx\" for package PKG.
@@ -349,10 +346,10 @@ Argument TYPE is a string of either \"standard\" or \"mule\"."
     (cond
      ((string= type "standard")
       (setq default-directory (concat pkg-std-directory pkg))
-      (pkg-call-process (concat "cvs tag " tag-name) pkg-log-buffer))
+      (pkg-call-process (concat "cvs tag " tag-name) pkg-log-buffer t))
      ((string= type "mule")
       (setq default-directory (concat pkg-mule-directory pkg))
-      (pkg-call-process (concat "cvs tag " tag-name) pkg-log-buffer))
+      (pkg-call-process (concat "cvs tag " tag-name) pkg-log-buffer t))
      (t
       (error (format "Type: %s is not valid for package: %s" type pkg))))))
 
@@ -360,34 +357,32 @@ Argument TYPE is a string of either \"standard\" or \"mule\"."
   "Upload compiled XEmacs packages to the FTP site.
 
 Argument PKGS is a list of filenames to upload."
-  (let* ((staging (setq staging (concat pkg-working-base-directory
-					"/../xemacs-packages/")))
-	 (idx-file (setq idx-file "package-index"))
-	 (idx-file-signed (setq idx-file-signed (concat idx-file ".gpg")))
-	 (win-file (setq win-file "setup-packages.ini")))
+  (let* ((staging (concat pkg-working-base-directory
+			  "../xemacs-packages/")))
     (setq default-directory staging)
-    (loop for each in '(idx-file
-			idx-file-signed)
+    (loop for each in '("package-index"
+			"package-index.gpg")
       do (find-file-noselect each))
     (setq gpg-command-all-arglist
 	  (nreverse (push pkg-pgp-default-comment
 			  gpg-command-all-arglist)))
-    (gpg-sign-cleartext idx-file idx-file-signed pkg-log-buffer)
+    (gpg-sign-cleartext "package-index" "package-index.gpg" pkg-log-buffer)
     (delq pkg-pgp-default-comment gpg-command-all-arglist)
-    (set-buffer idx-file-signed)
+    (set-buffer "package-index.gpg")
     (save-buffer)
-    (loop for each in '(idx-file
-			idx-file-signed)
+    (loop for each in '("package-index"
+			"package-index.gpg")
       do (kill-buffer each))
-    (loop for each in '(idx-file
-			idx-file-signed
-			win-file)
+    (loop for each in '("package-index"
+			"package-index.gpg"
+			"setup-packages.ini")
       do (setq pkgs (push each pkgs)))
-    (pkg-call-process (concat pkg-upload-command
-			      pkgs " "
-			      pkg-ftp-username
-			      pkg-remote-path)
-		      pkg-log-buffer)))
+    (start-process-shell-command "Package Upload"
+				 pkg-log-buffer
+				 (concat pkg-upload-command
+					 pkgs " "
+					 pkg-ftp-username
+					 pkg-remote-path))))
 
 (defun pkg-release-packages (&rest packages)
   "Prepare PACKAGES for release.
@@ -434,7 +429,7 @@ upload them to the FTP site."
     (if (file-readable-p pkg-online-status-file)
 	(progn
 	  (setq default-directory pkg-base-directory)
-	  (pkg-call-process ci-top-changelog pkg-log-buffer))
+	  (pkg-call-process ci-top-changelog pkg-log-buffer t))
       (save-excursion
 	(set-buffer pkg-log-buffer)
 	(insert-string "\n*** OFFLINE *** Commit toplevel ChangeLog manually.\n")))
@@ -506,7 +501,7 @@ upload them to the FTP site."
       (setq sumo-std (cdr sumo-std)))
     ;; Do a 'make autoloads' just to be on the safe side.
     (setq default-directory pkg-working-base-directory)
-    (pkg-call-process "gmake autoloads" pkg-log-buffer)
+    (pkg-call-process "gmake autoloads" pkg-log-buffer t)
     ;; Build each package.
     (while sumo-pkgs
       (unless (member (car sumo-pkgs) pkg-packages-omit-sumo)
@@ -517,14 +512,14 @@ upload them to the FTP site."
 	  (pkg-call-process (concat "gmake "
 				    pkg-std-sumo-build-flags
 				    " install")
-			    pkg-log-buffer))
+			    pkg-log-buffer t))
 	 ((member (car sumo-pkgs) pkg-mule-packages)
 	  (setq default-directory (concat pkg-working-mule-directory
 					  (car sumo-pkgs)))
 	  (pkg-call-process (concat "gmake "
 				    pkg-mule-sumo-build-flags
 				    " install")
-			    pkg-log-buffer))
+			    pkg-log-buffer t))
 	 (t
 	  (error (format "%s is not a valid package" (car sumo-pkgs))))))
       (setq sumo-pkgs (cdr sumo-pkgs))))
@@ -544,48 +539,58 @@ upload them to the FTP site."
 	 (sumo-build-directory
 	  (setq sumo-build-directory (concat pkg-working-base-directory
 					     "../Sumo/"))))
-    ;; Commit the ChangeLog.
-    (setq default-directory pkg-base-directory)
-    (pkg-call-process (concat "cvs commit -m "
-			      log-msg
-			      " ChangeLog")
-		      pkg-log-buffer)
-    ;; Tag the tree.
-    (pkg-call-process (concat "cvs tag " tag) pkg-log-buffer)
-    (pkg-call-process "cvs tag -F sumo-current" pkg-log-buffer)
+    (if (file-readable-p pkg-online-status-file)
+	(progn
+	  ;; Commit the ChangeLog.
+	  (setq default-directory pkg-base-directory)
+	  (pkg-call-process (concat "cvs commit -m "
+				    log-msg
+				    " ChangeLog")
+			    pkg-log-buffer t)
+	  ;; Tag the tree.
+	  (pkg-call-process (concat "cvs tag " tag) pkg-log-buffer t)
+	  (pkg-call-process "cvs tag -F sumo-current" pkg-log-buffer t))
+      (save-excursion
+	(set-buffer pkg-log-buffer)
+	(insert
+	 (format 
+	  "\n*** OFFLINE *** Manually commit ChangeLog and tag tree as: %s.\n" 
+	  tag))))
     ;; Build the tarballs.
     (setq default-directory sumo-build-directory)
     (pkg-call-process (concat tar-gzip
 			      (format-time-string
 			       "./xemacs-sumo-%Y-%m-%d.tar.gz")
 			       " ./xemacs-packages/")
-		      pkg-log-buffer)
+		      pkg-log-buffer t)
     (pkg-call-process (concat tar-gzip
 			      (format-time-string
 			       "./xemacs-mule-sumo-%Y-%m-%d.tar.gz")
 			       " ./mule-packages/")
-		      pkg-log-buffer)
+		      pkg-log-buffer t)
     (pkg-call-process (concat tar-bzip
 			      (format-time-string
 			       "./xemacs-sumo-%Y-%m-%d.tar.bz2")
 			       " ./xemacs-packages/")
-		      pkg-log-buffer)
+		      pkg-log-buffer t)
     (pkg-call-process (concat tar-bzip
 			      (format-time-string
 			       "./xemacs-mule-sumo-%Y-%m-%d.tar.bz2")
 			       " ./mule-packages/")
-		      pkg-log-buffer)
+		      pkg-log-buffer t)
     ;; Upload them if we're online.
     (if (file-readable-p pkg-online-status-file)
-	(pkg-call-process (concat pkg-upload-command
-				  "*-sumo-*.tar.* "
-				  pkg-ftp-username
-				  pkg-remote-path)
-			  pkg-log-buffer)
+	(start-process-shell-command "Sumo Upload"
+				     pkg-log-buffer
+				     (concat pkg-upload-command
+					     "*-sumo-*.tar.* "
+					     pkg-ftp-username
+					     pkg-remote-path))
       (save-excursion
 	(set-buffer pkg-log-buffer)
 	(insert-string "\n*** OFFLINE *** Upload Sumo tarballs manually.\n")))))
 
+;;;FIXME: This doesn't work if PACKAGE isn't installed.
 (defun pkg-get-info (package information &optional remote)
   "Get INFORMATION about PACKAGE.
 
