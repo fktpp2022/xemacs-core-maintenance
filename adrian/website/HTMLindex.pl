@@ -10,8 +10,11 @@ main();
 sub main {
     my (@cmd_line) = ($0, @ARGV);
     my(@index);
+    my($modifiers) = "(not?|m?any|all|much|little)";
+    my($word_ends) = "(ed|ing|sion|tion|ould|ate|ize)";
+    my($words) = "(are|on|from|with|we)";
     my($data_pat) = 
-	".*?((\\bnot\\s+)?\\b[-\\w]+(ed|ing|sion|tion|ould|ate)|are|on|from|with|we)\\b.*";
+	".*?((\\b$modifiers\\s+)?\\b[-\\w]+$word_ends|$words)\\b.*";
     my($heading, $name, $data, $hstart, $hend);
     while (<>) {
 	#
