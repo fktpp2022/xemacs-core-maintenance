@@ -1,4 +1,28 @@
 \input texinfo.tex      @c -*- mode: texinfo; coding: iso-2022-8 -*-
+
+@c A primer on release engineering for XEmacs maintainers.
+
+@c Copyright (C) 2002, 2003 Free Software Foundation, Inc.
+
+@c This file is part of XEmacs.
+
+@c XEmacs is free software; you can redistribute it and/or modify it
+@c under the terms of the GNU General Public License as published by the
+@c Free Software Foundation; either version 2, or (at your option) any
+@c later version.
+
+@c XEmacs is distributed in the hope that it will be useful, but WITHOUT
+@c ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+@c FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+@c for more details.
+
+@c You should have received a copy of the GNU General Public License
+@c along with XEmacs; see the file COPYING.  If not, write to
+@c the Free Software Foundation, Inc., 59 Temple Place - Suite 330,
+@c Boston, MA 02111-1307, USA.  */
+
+@c Synched up with: Not in GNU Emacs.
+
 @c %**start of header
 @setfilename xemacs-release.info
 @settitle Administration of the XEmacs Project
@@ -33,12 +57,16 @@
 
 This is a manual for XEmacs release engineers.  It describes the current
 best practices of the XEmacs project in release engineering.  Most of
-these practices are automated by Martin Buchholz's @file{xre} Perl script.
+these practices are automated (for the core) by Martin Buchholz's
+@file{xre} Perl script, which may be considered the reference
+implementation.
 
-This manual is freely redistributable.  This manual is distributed in
-the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
-the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
-PURPOSE.
+This manual is freely redistributable under the GNU General Public
+License, version 2 or any later version as published by the FSF.  It is
+not the same license as most core XEmacs documentation, nor is it the
+GNU Free Documentation License.  This manual is distributed in the hope
+that it will be useful, but WITHOUT ANY WARRANTY; without even the
+implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
 @c If you have a Web browser, the official hypertext version is at
 @c @iftex
@@ -82,6 +110,7 @@ PURPOSE.
 @menu
 * Overview::             The why and how of release engineering.
 * Specification::        What needs to be done.
+* xre.py::               Utilities for release engineers, in Python.
 @end menu
 
 @node Overview, Specification, Top, Top
@@ -92,9 +121,9 @@ Why do releases need to be ``engineered''?
 Because neither bugs nor developers are willing to be disciplined to a
 schedule.  Critical fixes are incorporated at the last moment, testing
 is never sufficient, and support software such as CVS itself is often
-broken, not to mention pilot error by management.  Developers (and
-software) leave trash such as backup copies in the development tree, or
-edit allegedly pristine copies.
+broken, not to mention the hazards of pilot error by management.
+Developers (and software) leave trash such as backup copies in the
+development tree, or edit allegedly pristine copies.
 
 Dealing with these issues requires attention of an intelligent problem
 solver.  That's the release engineer.
@@ -120,7 +149,19 @@ file.  The latter are summaries of the important changes, even briefer
 than ChangeLog entries.
 
 @item
-Create a complete source tree, free of cruft.
+Create a complete source tree, free of cruft.  This includes updating
+generated files that for one reason or another are not automatically
+updated.  In particular, dependency files (make depend) and the
+configure script (autoconf, v 2.13 is required) must be updated.
+Although there should be no ``real'' changes to be logged, to help
+readers establish a time line, a herald stating the date, release
+engineer, and the version information for the release should be added to
+all ChangeLogs, whether or not any content has changed since the
+previous release.  Commit these changes.
+
+@item
+Tag the CVS repository, so the release can be reproduced for debugging
+purposes.
 
 @item
 Update certain generated files that are part of the distribution.  Some
@@ -129,11 +170,11 @@ some systems, and not necessarily to the average sysadmin.  Others for
 convenience of users.
 
 @item
-Bundle it up in various ways.
+Build the platform-independent objects (compiled Lisp and formatted Info
+files).  These should not be committed to the repository.
 
 @item
-Tag the CVS repository to reflect the bundle, so it can be reproduced
-for debugging purposes.
+Bundle it up in various ways.
 
 @item
 Upload the bundles to the primary distribution point.
@@ -148,17 +189,19 @@ For more details of current practice, see Martin Buchholz's Perl script
 @file{xre} and Stephen Turnbull's Python script @file{xre.py}.  Martin
 is the more experienced engineer; where semantics differ rely more on
 his practices unless the difference is documented to stem from a
-deliberate policy change.
+deliberate policy change.  Martin's script is the original, but Steve's
+script has more comments.
 
-Martin's script is the original, but Steve's script has more comments.
 There are also older scripts used by Steve Baur, which I don't know
-about.  All of these scripts are available from the XEmacs CVS
-repository in the module @samp{xemacs-build}.  See
-@url{http://cvs.xemacs.org/} for more information about checking out
-modules from CVS.
+about.  Steve Youngs has a set of scripts which are regularly updated,
+but his releases have so far all been betas.  His scripts may or may not
+implement everything required for a public release.  All of these
+scripts are available from the XEmacs CVS repository in the module
+@samp{xemacs-build}.  See @url{http://cvs.xemacs.org/} for more
+information about checking out modules from CVS.
 
 
-@node Specification, , Overview, Top
+@node Specification, xre.py, Overview, Top
 @chapter Specification of the Release Product
 
 This section is preliminary, and reflects the author's (stephen's)
@@ -180,10 +223,12 @@ this possibility, and implement practices to avoid it or deal with it.
 @section Updating Distribution Files
 
 Once the workspace is frozen, there are still some changes that need to
-be made to certain files.  If in fact regenerating the file results in a
-file identical to the repository version of that revision, CVS will
-update the workspace information, but not commit an identical file.  So
-there is no harm in regenerating and attempting to commit files.
+be made to certain files documenting history.  If in fact regenerating
+the file results in a file identical to the repository version of that
+revision, CVS will update the workspace information, but not commit an
+identical file.  So there is no harm in always regenerating and
+attempting to commit files, as long as this is done before updating
+history files and committing them.
 
 @table @file
 @item ChangeLog
@@ -234,9 +279,9 @@ has no branch tag because of the peculiarity that the CVS trunk has no
 branch tag.  For convenience of testers who would like to always check
 out the most recent tagged version, a ``moving'' tag named
 @samp{r@var{major}-@var{minor}-latest-beta} is updated to correspond
-to the release tag using the @samp{-r
-@samp{r@var{major}-@var{minor}-@var{patch}} option to @samp{cvs tag}
-in this case.
+to the release tag using the
+@samp{-r r@var{major}-@var{minor}-@var{patch}} option to
+@samp{cvs tag} in this case.
 
 In general, it's probably a good idea to do tagging at the very end,
 when all of the release products have been successfully generated.
@@ -305,3 +350,240 @@ updated to reflect the current version number for the appropriate
 release series.  By committing these changes, the announcement will be
 propagated to the primary web mirrors.  The Freshmeat entry is updated.
 
+
+@node xre.py, , Specification, Top
+
+@file{xre.py} is actually not a script, but a library of Python
+functions to be invoked interactively from the Python shell.  In
+principle, all that should need to be done is to start the interpreter,
+import a release object, and invoke the method @code{doit}:
+
+@example
+$ python
+>>> from xre import gamma
+>>> gamma.doit((21,4,12))
+>>> ^D
+$
+@end example
+
+In practice, there's still some amount of updating of the objects that
+must be done by hand.  More important, things go wrong, and need to be
+fixed.  To debug the script and avoid publishing your mistakes, most
+methods provide a dry run facility, in which all the computations are
+done, but commands which would change the repository or the FTP archive
+are echoed rather than executed.  The degree to which methods chatter
+about what they're doing is also adjustable.
+
+@itemize
+@item
+Objects:  In most cases a new engineer may need to update a
+@samp{Project} object, create a @samp{Developer} object for himself, and
+occasionally create new @samp{Access} and @samp{Release} objects.  Once
+this is done, almost all operations are done by calling the methods of
+the appropriate @samp{Release} object, as shown in the simple example.
+
+@table @samp
+@item Project
+
+A @samp{Project} object contains basic information about a project, such
+as its name(s), locations of public archives, public and developer
+repository access, and so on.
+
+@item Developer
+
+A @samp{Developer} object describes the engineer's working practices.
+Where he keeps his sources and staging areas, how he accesses archives
+and repositories, and so on.
+
+@item Access
+
+A less-than-100% successful attempt to provide a uniform API for uploads
+and downloads.
+
+@item Release
+
+A @samp{Release} object describes how a release is built.  It points to
+the engineer, gives branch tag and branch point, has provisions for a
+code name file, a version declaration file, and a CHANGES file (it
+assumes changelogs are named ChangeLog), and exports a number of public
+methods implementing operations useful to the engineer.
+
+@end table
+
+@item
+Release public methods:  With the exception of @samp{doit}, all
+@samp{Release} methods take a single argument of class @samp{Flags}.
+These control the mode of execution.  A few methods implement
+idiosyncratic flags, but globally defined flags respected by many
+methods include:
+
+@table @samp
+@item verbose
+
+message verbosity (nonnegative integer)
+
+@item dryRun
+
+whether to actually execute or not (Boolean)
+
+@item noNet
+
+don't do operations requiring a network connection (Boolean)
+
+@item dontAsk
+
+don't do operations requiring operator response (Boolean)
+@end table
+
+Every Python object has a Boolean value.  The canonical idioms are 0
+(false) and 1 (true).  A typical construction of a @samp{Flags} object,
+with assignment to a variable, might use a dictionary as
+
+@example
+flags = @{ 'verbose': 1, 'dryRun': 1, 'bogusArg': "random noise" @}
+@end example
+
+The @samp{Flags} class implements other constructors, but this
+conversion from a dictionary is probably clearest while still being
+somewhat concise.
+
+Python allows several different ways to specify actual arguments.  My
+preferred style is to specify the required argument(s) in order,
+followed by keyword syntax for the optional arguments.
+
+@example
+$ python
+>>> from xre import gamma
+>>> gamma.doit ((21, 4, 12), reallyCheckout=1, dontSign=0)
+>>>
+@end example
+
+Here are the descriptions of the methods:
+
+@table @samp
+@item doit
+
+Required argument is a (@var{major}, @var{minor}, @var{patch}) tuple.
+It also takes optional @samp{reallyCheckout} and @samp{dontSign} arguments.
+These are probably obsolete.  More precisely,
+@var{version} is a version spec, normally a tuple of integers.
+@var{reallyCheckout} is an integer:
+0 means ``check out from CVS repository'',
+1 means ``reuse an existing tree verbatim'', and
+2 means ``copy a local tree''.
+@var{dontSign} is tri-state:
+0 means ``make tarballs and sign gzip files with GnuPG (ASCII armored)'',
+1 means ``fake the signatures (avoid repeated entry of the passphrase)'',
+2 means ``do not make tarballs or try to sign anything''.
+
+@samp{doit((@var{major}, @var{minor}, @var{patch}) ...)} performs the
+following actions in order.  Note the doubled parentheses for the
+version specification: it is a single argument which is a tuple.
+
+@item prepare
+
+Create a clean source tree, updated to current state of CVS branch,
+verify consistency.  It takes a @samp{Flags} argument, and respects the
+@samp{dryRun} and @samp{verbose} flags.
+
+@item finalize
+
+Finalize by adding appropriate @file{ChangeLog}s and incrementing
+version in @file{version.sh}.  It takes a @samp{Flags} argument, and
+respects the @samp{dryRun} and @samp{verbose} flags.
+
+@item abstract
+
+Scarf @file{ChangeLog}s etc for use in announcements.  It takes a
+@samp{Flags} argument, and respects the @samp{noNet}, @samp{dryRun}, and
+@samp{verbose} flags.
+
+@item package
+
+Make tarball(s), patches, PGP signatures, ready for upload.  It takes a
+@samp{Flags} argument, and respects the @samp{dontAsk}, @samp{dryRun},
+and @samp{verbose} flags.
+
+@item check
+
+Do consistency testing.  It takes a @samp{Flags} argument, which
+currently is ignored, because the method is unimplemented.  Most methods
+do their own checking.
+
+@item tag
+
+Tag the CVS repository.  Expects to find a fresh branch for a .0
+release.  It takes a @samp{Flags} argument, and respects the
+@samp{dryRun} and @samp{verbose} flags.
+
+@item upload
+
+Upload tarball(s), patch, and PGP signatures to distribution host.  It
+takes a @samp{Flags} argument, and respects the @samp{dryRun} and
+@samp{verbose} flags.
+
+@item announce
+
+Post announcements to (eg) xemacs-announce, the home page, and
+FreshMeat.  It takes a @samp{Flags} argument, and respects the
+@samp{dryRun} and @samp{verbose} flags.  Currently mostly unimplemented.
+
+@end table
+@end itemize
+
+Here's the implementation of @samp{doit}.  Note that when called as a
+method, the first argument is indicated by the member syntax, as
+@code{self.doit (version, reallyCheckout, dontSign)}.
+
+@example
+    def doit (self, version, reallyCheckout=0, dontSign=0):
+        """Automated release procedure.
+
+        self is a Release object.
+        version is a version spec, normally a tuple of integers.
+        reallyCheckout is an integer:
+        0 -> check out from CVS repository,
+        1 -> reuse an existing tree verbatim,
+        2 -> copy a local tree.
+        dontSign is tri-state:
+        0 -> make tarballs and sign gzip files with GnuPG (ASCII armored),
+        1 -> fake the signatures (avoid repeated entry of the passphrase),
+        2 -> do not make tarballs or try to sign anything."""
+        # Most of these take some kind of dry run parameter, which
+        # defaults according to stability of implementation.  False (0)
+        # means "full steam ahead", execute a standard release.  However,
+        # there may be degrees of dry run, see the doc for each function.
+        defaultFlags = Flags(@{ 'dryRun'  : reallyCheckout,
+                               'dontAsk' : dontSign,
+                               'noNet'   : 0,
+                               'verbose' : 0 @})
+        packageFlags=Flags(defaultFlags)
+        packageFlags.set('verbose',2)
+
+        self.setVersion(version[0:3])
+        if len(version) == 4:
+            self.tagTail = "rc%d" % version[3]
+        self.validate()
+        self.prepare(flags=defaultFlags)
+        self.finalize()
+        self.abstract()
+        self.package(flags=packageFlags)
+        self.check()
+        print "The automated portion is done.  The rest is a dry run."
+        self.tag()
+        self.upload()
+        self.makePublic()
+        self.announce()
+        print """Now apply methods
+        tag (flags=@{'dryRun':0@})
+        upload (flags=@{'dryRun':0@})
+        makePublic (flags=@{'dryRun':0@})
+        announce (flags=@{'dryRun':0@})
+to the Release object in order."""
+@end example
+
+Note that in Python it is not a syntax error to have a multiline string,
+and newlines do not need to be escaped.  Also, the default of
+@code{verbose = 1, dryRun = 1} is hardcoded in @samp{tag},
+@samp{upload}, @samp{makePublic}, and @samp{announce}, as these
+functions make changes to a repository, and thus are somewhat dangerous.

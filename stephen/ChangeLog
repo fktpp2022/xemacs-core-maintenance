@@ -6,6 +6,8 @@
 
 	xre.texi:  Flesh out description of release procedure.
 
+	xemacs-release.info:  New.  Compiled version of xre.texi.
+
 2003-08-19  Stephen J. Turnbull  <stephen@xemacs.org>
 
 	* msgid-to-url.el: New file, more or less working condition.

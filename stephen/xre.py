@@ -492,7 +492,8 @@ class Release:
         upload                 Upload tarball(s), patch, and PGP signatures to
                                distribution host.
         announce               Post announcements to (eg) xemacs-announce,
-                               the home page, and FreshMeat."""
+                               the home page, and FreshMeat.
+        doit                   Perform the above actions in order."""
 
 
     def __init__ (self,
