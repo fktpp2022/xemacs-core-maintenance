@@ -1,3 +1,14 @@
+2004-10-07  Mats Lidell  <matsl@xemacs.org>
+
+	* matsl/package_smoketest/xemacs-smoketest.sh: New
+	* matsl/package_smoketest/showlogs.pl: New
+	* matsl/package_smoketest/crontab: New
+	* matsl/package_smoketest/checkBuild.sh: New
+	* matsl/package_smoketest/buildall.pl: New
+	* matsl/package_smoketest/README: New
+	* matsl/package_smoketest/MANIFEST: New
+	* matsl: New subdirectory.
+
 2004-10-04  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/documentation/texi-structure.pl (handle_all_files): Fix
