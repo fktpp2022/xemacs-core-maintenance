@@ -121,7 +121,7 @@ $TarCommand = $gzipCommand."xemacs-sumo-".$DateCommand.".tar.gz xemacs-packages"
 print "Standard gzip cmd : ".$TarCommand."\n";
 system ($TarCommand);
 # bzip version
-$TarCommand = $bzipCommand."xemacs-sumo-".$DateCommand.".tar.gz xemacs-packages";
+$TarCommand = $bzipCommand."xemacs-sumo-".$DateCommand.".tar.bz2 xemacs-packages";
 print "Standard bzip cmd : ".$TarCommand."\n";
 system ($TarCommand);
 # mule packages
@@ -130,7 +130,7 @@ $TarCommand = $gzipCommand."xemacs-mule-sumo-".$DateCommand.".tar.gz mule-packag
 print "Mule gzip cmd : ".$TarCommand."\n";
 system ($TarCommand);
 # bzip version
-$TarCommand = $bzipCommand."xemacs-mule-sumo-".$DateCommand.".tar.gz mule-packages";
+$TarCommand = $bzipCommand."xemacs-mule-sumo-".$DateCommand.".tar.bz2 mule-packages";
 print "Mule bzip cmd : ".$TarCommand."\n";
 system ($TarCommand);
 exit ();
