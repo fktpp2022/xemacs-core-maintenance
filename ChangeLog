@@ -1,3 +1,7 @@
+2003-01-11  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/HTMLindex.pl: Copycat typo fix.
+
 2002-10-17  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/website/update-about-created-from-article-buffer.el
