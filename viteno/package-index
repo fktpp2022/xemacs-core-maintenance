@@ -443,19 +443,19 @@
 (package-get-update-base-entry (quote
 (mmm-mode
   (standards-version 1.1
-   version "1.00"
+   version "1.01"
    author-version "0.4.7"
-   date "2002-02-24"
-   build-date "2002-02-28"
+   date "2003-10-29"
+   build-date "2003-10-29"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Multiple major modes in a single buffer"
-   filename "mmm-mode-1.00-pkg.tar.gz"
-   md5sum "c07c752ffd029d9a430c2fb118127e88"
-   size 176080
+   filename "mmm-mode-1.01-pkg.tar.gz"
+   md5sum "28cf0136d0d8e59e74a464074a98ef4b"
+   size 175927
    provides (mmm-auto mmm-class mmm-cmds mmm-compat mmm-mason mmm-mode mmm-region mmm-rpm mmm-sample mmm-univ mmm-utils mmm-vars)
    requires (xemacs-base fsf-compat )
    type regular
@@ -487,19 +487,19 @@
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "1.81"
-   author-version "21.4"
-   date "2003-09-20"
-   build-date "2003-09-20"
+   version "1.82"
+   author-version "No-Upstream-Ver"
+   date "2003-10-29"
+   build-date "2003-10-29"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-1.81-pkg.tar.gz"
-   md5sum "da5dd98ad1163954f26abb8ce6d3b6fa"
-   size 472539
+   filename "xemacs-base-1.82-pkg.tar.gz"
+   md5sum "7ba84839d26de61e4cb62741531d59ba"
+   size 472771
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -532,19 +532,19 @@
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.69"
-   author-version "21.4"
-   date "2003-10-19"
-   build-date "2003-10-19"
+   version "1.70"
+   author-version "No-Upstream-Ver"
+   date "2003-10-29"
+   build-date "2003-10-29"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.69-pkg.tar.gz"
-   md5sum "4781d3074a1e1ea43e3f44e483c48548"
-   size 377411
+   filename "text-modes-1.70-pkg.tar.gz"
+   md5sum "60fabb8337bff1652f7c13cb26fd9b54"
+   size 377588
    provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
@@ -1742,19 +1742,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "1.90"
-   author-version "21.4"
-   date "2003-10-16"
-   build-date "2003-10-16"
+   version "1.91"
+   author-version "No-Upstream-Ver"
+   date "2003-10-29"
+   build-date "2003-10-29"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-1.90-pkg.tar.gz"
-   md5sum "950de49f521a0a6225e4bff9aabe55cf"
-   size 716005
+   filename "prog-modes-1.91-pkg.tar.gz"
+   md5sum "b0203d7e022fdf730845ffbceaf41bf0"
+   size 715961
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
