@@ -21,11 +21,11 @@ use CGI;
 # Words modifying the sense of following words. 
 my(@modifiers) = 
   (
-   "not?",
-   "m?any",
    "all",
-   "much",
    "little",
+   "m?any",
+   "much",
+   "not?",
   );
 
 # Word-endings of `interesting' words to use as hyperlink data.
@@ -69,12 +69,13 @@ my(@word_ends) =
 
 # Common words to use as hyperlink-data.
 my(@words) =
-  ("after",
+  (
+   "after",
    "are",
-   "on",
    "from",
    "have",
    "here",
+   "on",
    "under",
    "we",
    "will",
