@@ -730,19 +730,19 @@
 (package-get-update-base-entry (quote
 (ps-print
   (standards-version 1.1
-   version "1.09"
+   version "1.10"
    author-version "6.5.6"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2004-03-08"
+   build-date "2004-03-08"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Printing functions and utilities"
-   filename "ps-print-1.09-pkg.tar.gz"
-   md5sum "9055fe7244e253e2a12cc7e4d69df041"
-   size 155737
+   filename "ps-print-1.10-pkg.tar.gz"
+   md5sum "b80edd40c0dc6fdce972d00d50a8c92d"
+   size 156159
    provides (lpr ps-bdf ps-mule ps-print)
    requires (text-modes)
    type regular
