@@ -1,4 +1,0 @@
-#!/bin/sh
-
-/src/xemacs/mule/lib-src/etags -a -r "/[ 	]*DEF\(VAR\|INE\)_[A-Z_]+[ 	]*([ 	]*\"\([^\"]+\)\"/\2/" -r "/[ 	]*DECLARE_INLINE_HEADER[ 	]*(.*?\([A-Za-z0-9_]+\)[ 	]*(/\1/" src/*.c src/*.h lwlib/*.c lwlib/*.h lib-src/*.c lib-src/*.h
-/src/xemacs/mule/lib-src/etags -a -l none -r "/^(def\(var\|un\|alias\|const\|macro\|subst\|struct\|face\|group\|custom\|ine-\(function\|compiler-macro\|[a-z-]+alias\)\)[ 	]+'?\([^ 	]+\)/\3/" lisp/*.el lisp/mule/*.el
