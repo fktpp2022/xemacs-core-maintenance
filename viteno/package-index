@@ -3,19 +3,19 @@
 (package-get-update-base-entry (quote
 (erc
   (standards-version 1.0
-   version "0.02"
-   author-version "Version 4.0 Revision: 1.584"
-   date "2003-11-26"
-   build-date "2003-11-26"
+   version "0.05"
+   author-version "Version 4.0 Revision: 1.608"
+   date "2004-01-20"
+   build-date "2004-01-20"
    maintainer "Adrian Aichner <adrian@xemacs.org>"
    distribution stable
    priority low
    category "standard"
    dump nil
    description "ERC is an Emacs InternetRelayChat client."
-   filename "erc-0.02-pkg.tar.gz"
-   md5sum "b1d2e3a4c4058bad4a2260c4d4bde139"
-   size 341373
+   filename "erc-0.05-pkg.tar.gz"
+   md5sum "2ba3bde1b4fd36cbe0fb77ce561952d5"
+   size 354537
    provides (erc)
    requires (edit-utils fsf-compat gnus pcomplete xemacs-base)
    type regular
@@ -2094,19 +2094,19 @@
 (package-get-update-base-entry (quote
 (zenirc
   (standards-version 1.1
-   version "1.14"
+   version "1.15"
    author-version "2.112"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2004-01-20"
+   build-date "2004-01-20"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "ZENIRC IRC Client."
-   filename "zenirc-1.14-pkg.tar.gz"
-   md5sum "9e40efa659a867dae6aac4673b474322"
-   size 277304
+   filename "zenirc-1.15-pkg.tar.gz"
+   md5sum "71b4ac4acf5be468b2ac9698caaf5d94"
+   size 277381
    provides (zenirc-18 zenirc-8ball zenirc-away zenirc-bork zenirc-color zenirc-command-queue zenirc-complete zenirc-ctcp-flood zenirc-dcc zenirc-doto zenirc-fill zenirc-finnish zenirc-format zenirc-fortran zenirc-french zenirc-history zenirc-ignore zenirc-iwantop zenirc-klingon zenirc-latin zenirc-meditate zenirc-netsplit zenirc-notify zenirc-oink zenirc-ojnk zenirc-pjg zenirc-popup zenirc-random-away zenirc-random-nick zenirc-signal zenirc-stamp zenirc-swedish zenirc-trigger zenirc-yow-filter zenirc-yow zenirc)
    requires (zenirc)
    type regular
