@@ -96,10 +96,15 @@ die "CVS_RSH environment variable unset!\n" if ! exists $ENV{CVS_RSH};
 # a separate config file to allow this to be a generic tool.
 use constant DEFAULT_MAJOR_VERSION => 21;
 use constant DEFAULT_MINOR_VERSION =>  2;
-use constant CVSROOT_READ  => ':pserver:xemacs@cvs.xemacs.org:/usr/CVSroot';
-use constant CVSROOT_WRITE => ':ext:martinb@cvs.xemacs.org:/usr/CVSroot';
-sub CVS_READ  { ('cvs', '-d', CVSROOT_READ)  }
-sub CVS_WRITE { ('cvs', '-d', CVSROOT_WRITE) }
+use constant CVSROOT_CODE_READ  => ':pserver:xemacs@cvs.xemacs.org:/usr/CVSroot';
+use constant CVSROOT_CODE_WRITE => ':ext:martinb@cvs.xemacs.org:/usr/CVSroot';
+sub CVS_CODE_READ  { ('cvs', '-d', CVSROOT_CODE_READ)  }
+sub CVS_CODE_WRITE { ('cvs', '-d', CVSROOT_CODE_WRITE) }
+
+use constant CVSROOT_WEB_READ  => ':pserver:anonymous@cvs.xemacs.sourceforge.net:/cvsroot/xemacs';
+use constant CVSROOT_WEB_WRITE => ':ext:mrb@cvs.xemacs.sourceforge.net:/cvsroot/xemacs';
+sub CVS_WEB_READ  { ('cvs', '-d', CVSROOT_WEB_READ)  }
+sub CVS_WEB_WRITE { ('cvs', '-d', CVSROOT_WEB_WRITE) }
 
 # Make warnings fatal; make death print out usage message if appropriate.
 $SIG{'__WARN__'} = sub { die $_[0]; };
@@ -132,6 +137,7 @@ my $newtag;   sub newtag   { $newtag   } # tag to use for beta about to be
 my $oldtag;   sub oldtag   { $oldtag   } # tag for prev beta
 my $lattag;   sub lattag   { $lattag   } # moving tag for latest beta
 my $herald;   sub herald   { $herald   } # announcement string
+my $annfn;    sub annfn    { $annfn    } # announcement string
 my $email;    sub email    { $email    } # address used in announcements
 my $login;    sub login    { $login    } # SSH login
 
@@ -160,6 +166,7 @@ sub InitProjectInfo {
   $oldtag   = "r$major-$minor-$oldbeta";
   $lattag   = "r$major-$minor-latest-beta";
   $herald   = "XEmacs $major.$minor.$newbeta is released.";
+  $annfn    = "announcement-$major.$minor.$newbeta";
   $email    = "martin\@$project.org";
   $login    = "mrb\@ftp.$project.org";
 }
@@ -184,7 +191,7 @@ sub SafeChdir {
 }
 
 sub SafeOpen {
-  open ((my $fh = new FileHandle), $_[0]);
+  my $fh = new FileHandle $_[0];
   confess "Can't open $_[0]: $!" if ! defined $fh;
   return $fh;
 }
@@ -194,7 +201,7 @@ sub SafeClose {
 }
 
 sub FileContents {
-  my $fh = SafeOpen ("< $_[0]");
+  my $fh = SafeOpen "< $_[0]";
   local $/ = undef;
   my $contents = <$fh>;
   $/ = "\n";
@@ -202,7 +209,7 @@ sub FileContents {
 }
 
 sub WriteStringToFile {
-  my $fh = SafeOpen ("> $_[0]");
+  my $fh = SafeOpen "> $_[0]";
   print $fh $_[1] or confess "$_[0]: $!\n";
   SafeClose $fh;
 }
@@ -234,7 +241,7 @@ sub CVSFileContents {
   my ($file) = @_;
   die "$file: $!" unless -r $file;
   local $/ = undef;
-  open (FILE, "-|") or exec CVS_READ, '-Q', 'update', '-p', $file;
+  open (FILE, "-|") or exec CVS_CODE_READ, '-Q', 'update', '-p', $file;
   my $contents = <FILE>;
   $/ = "\n";
   return $contents;
@@ -289,15 +296,25 @@ sub MapCVSfiles (&$) {
   }
 }
 
+# Checkout (or update) a `code' XEmacs CVS tree.
+sub Checkout_code {
+  my ($ws, $tag, $module) = @_;
+  Checkout_carefully (CVS_CODE_READ, '-w', '-q', 'checkout', '-d', $ws,
+		      defined $tag ? ('-r', $tag) : (),
+		      defined $module ? $module : module);
+}
+
+# Checkout (or update) a `web' XEmacs CVS tree.
+sub Checkout_web {
+  Checkout_carefully (CVS_WEB_READ, '-w', '-q', 'checkout', 'xemacsweb');
+}
+
 # Checkout (or update) a CVS tree.
 # Because, being maintainers, we're in paranoid mode, we continue to
 # do CVS checkouts until the repository appears to be "quiescent".
 # This avoids the problem documented in the CVS Info node "Concurrency".
-sub Checkout {
-  my ($ws, $tag, $module) = @_;
-  my @checkout_cmd = (CVS_READ, '-w', '-q', 'checkout', '-d', $ws,
-		      defined $tag ? ('-r', $tag) : (),
-		      defined $module ? $module : module);
+sub Checkout_carefully {
+  my @checkout_cmd = @_;
   while (1) {
     my $quiescent = 1;
     my $cvs_output = InputPipe (@checkout_cmd);
@@ -305,8 +322,8 @@ sub Checkout {
     while (<$cvs_output>) {
       print;
       # See CVS Info node "update options" for description of checkout output.
-      # We ignore C and M because otherwise we'll infloop.
-      $quiescent = 0 if /^[UPAR] /;
+      # We ignore C, M and A because otherwise we'll infloop.
+      $quiescent = 0 if /^[UPR] /;
     }
     last if $quiescent;
   }
@@ -321,7 +338,7 @@ sub mixmaster {
   my $tarball = "$ws.tar.gz";
   die "$tarball: $!" unless -r $tarball;
   my $tag = "r$major-$minor-$beta";
-  Checkout $ws, $tag;
+  Checkout_code $ws, $tag;
 
   # For releng-modified files, we trust tarball more than CVS.
   SYS 'tar', 'xzf', $tarball,
@@ -329,8 +346,8 @@ sub mixmaster {
 }
 
 sub checkout {
-  Checkout 'xemacs-21.2', 'release-21-2';
-  Checkout 'xemacs-21.1';
+  Checkout_code 'xemacs-21.2', 'release-21-2';
+  Checkout_code 'xemacs-21.1';
 }
 
 # Increment the version number of workspace.
@@ -374,7 +391,7 @@ sub incf_version {
   if (index ($changes, $marker) == -1) {
     $changes =~ s/\s*-\*- indented-text -\*-\n//;
     WriteStringToFile $changes_file, "$marker\n$changes";
-    SYS CVS_WRITE,
+    SYS CVS_CODE_WRITE,
     'commit', '-m', "release cycle for \"$codename\" begins", $changes_file;
   }
 }
@@ -472,16 +489,37 @@ sub make_tarball {
   SYS ('gzip', '--best', '--force', $tarball);
 }
 
+sub MakePath {
+  foreach my $path (@_) {
+    $path =~ s@/+$@@;
+    die unless $path =~ m@^/@;
+    while (! -d $path) {
+      my $partial = $path;
+      while (1) {
+	my $next = substr ($partial, 0, rindex ($partial, "/"));
+	$next = "/" if $next eq "";
+	last if -d $next;
+	$partial = $next;
+      }
+      mkdir $partial, 0777 or die "mkdir: $partial: $!";
+    }
+  }
+}
+
 sub bx {
   my ($ws, @bxflags) = @_;
   die "$ws: $!" unless -d $ws;
-  SYS "bx", "src=$ENV{PWD}/$ws", "workdir=$ENV{XEMACS_WORK}/releng", @bxflags;
+  $ENV{XEMACS_BUILD} = "$ENV{XEMACS_WORK}/releng/build";
+  $ENV{XEMACS_INST}  = "$ENV{XEMACS_WORK}/releng/inst";
+  MakePath "$ENV{XEMACS_BUILD}", "$ENV{XEMACS_INST}";
+  SYS "bx", "src=$ENV{PWD}/$ws", "prefix=$ENV{XEMACS_WORK}/releng/inst", @bxflags;
 }
 
 sub LinuxTest {
   InitProjectInfo @_;
 
   bx newws, 'opt', 'mule', 'cxx', 'install';
+#  bx newws, 'opt', 'mule', 'install';
   bx newws, 'debug', 'mule';
 }
 
@@ -489,6 +527,7 @@ sub SunTest {
   InitProjectInfo @_;
 
   bx newws, 'opt', 'us', 'suncc', 'cxx', 'install';
+#  bx newws, 'opt', 'us', 'suncc', 'install';
   bx newws, 'debug', 'mule';
 }
 
@@ -506,7 +545,7 @@ sub make_announcement {
 
   my ($newver, $herald, $newws) = (newver, herald, newws);
 
-  my $announce = SafeOpen "> announcement";
+  my $announce = SafeOpen "> $annfn";
 
   # Print mail headers
   print $announce "From: XEmacs Release Engineer <$email>\n";
@@ -548,7 +587,7 @@ sub make_announcement {
 sub prepare_release {
   InitProjectInfo @_;
 
-  Checkout cvsws, branch, module;
+  Checkout_code cvsws, branch, module;
 
   # The previous step might update version.sh, so re-init.
   InitProjectInfo @_;
@@ -557,12 +596,13 @@ sub prepare_release {
 
   SYS 'rm', '-rf', newws;
   SYS 'cp', '-rp', cvsws, newws;
-  # Checkout newws, branch, module;
+  # Checkout_code newws, branch, module;
   incf_version newws;
   make_announcement @_;
 
   # cleanCVS newws;
   bx newws, "opt", "cxx", "install";
+  # bx newws, "opt", "install";
   make_patch oldws, newws;
   make_tarball newws;
   SYS 'pgp-sign', tarball, patch;
@@ -591,15 +631,15 @@ sub upload_release {
   push @uploads, (my @pgp_files = map { "$_.sig" } @uploads);
   die "Release not ready" if grep (! -s, @uploads);
 
-  my $tmpdir = "/ftp/pub/tux/xemacs/beta/incoming";
-  my $ftpdir = "/ftp/pub/tux/xemacs/beta/$cvsws";
+  my $tmpdir = "/ftp/pub/xemacs/beta/tmp";
+  my $ftpdir = "/ftp/pub/xemacs/beta/$cvsws";
 
   # Maybe it's not a beta version anymore.
   $ftpdir =~ s@/beta/@/@ if not ftp_dir_p $ftpdir;
 
   # Maybe something's gone terribly wrong.
-  die "Can't find ftp target directory"   if not ftp_dir_p $ftpdir;
-  die "Can't find ftp incoming directory" if not ftp_dir_p $tmpdir;
+  die "Can't find ftp target directory" if not ftp_dir_p $ftpdir;
+  die "Can't find ftp tmp directory"    if not ftp_dir_p $tmpdir;
 
   my @latest = ("LATEST.IS.$newver",
 		"LATEST-IS-$newver");
@@ -642,7 +682,7 @@ sub cvs_tag {
 
   foreach my $subdir (Find ($dir, '-type', 'd', '!', '-name', 'CVS', '-print')) {
     # We use "-F" for idempotence, "-Q" for terseness.
-    SYS CVS_WRITE, '-Q', 'tag', '-l', '-F', $tag, $subdir;
+    SYS CVS_CODE_WRITE, '-Q', 'tag', '-l', '-F', $tag, $subdir;
   }
 }
 
@@ -650,7 +690,7 @@ sub tag_release {
   InitProjectInfo @_;
 
   if (my @cvs_mods = cvs_mods newws) {
-    SYS CVS_READ, 'update', @cvs_mods;
+    SYS CVS_CODE_READ, 'update', @cvs_mods;
     @cvs_mods = cvs_mods newws;
     for my $file (@cvs_mods) {
       if ($file =~ m:/ChangeLog$:) {
@@ -670,7 +710,7 @@ sub tag_release {
       }
       # Commit the ChangeLogs one file at a time, to avoid CVS :ext: bugs
       # They generate separate CVS notification mails anyways.
-      SYS CVS_WRITE, 'commit', '-m', herald, $file;
+      SYS CVS_CODE_WRITE, 'commit', '-m', herald, $file;
     }
   }
 
@@ -682,12 +722,61 @@ sub tag_release {
   SYS ('chmod', '-R', 'a-w', newws);  # And freeze it for ever!
 }
 
+sub announce_web_release {
+  InitProjectInfo @_;
+  my $announce_web = "xemacsweb/Releases/$newver.content";
+  my $index = "xemacsweb/Releases/index.content";
+  my $elisp = "xemacsweb/release-mail-to-html.el";
+
+  Checkout_web;
+  die unless -r annfn && -r $index && -r $elisp;
+  my $index_contents = FileContents $index;
+  chomp (my $date = `date +%Y-%m-%d`);
+  # Make updating index.html idempotent
+  if (index ($index_contents, "\"$newver.html\"") == -1) {
+    my $index_entry =
+      "\t    <li><strong>$date</strong>: <a href=\"$newver.html\" shape=\"rect\">[$newver release notice]</a> <a href=\"$newver.html#changes\" shape=\"rect\">[changelogs]</a></li>\n";
+    $index_contents =~
+      s:<h2>Unstable branch</h2>\n\t<ul>\n:<h2>Unstable branch</h2>\n\t<ul>\n$index_entry:;
+    WriteStringToFile $index, $index_contents;
+  }
+  
+  SYS ('xemacs', '-batch', '-l', $elisp,
+       '-eval', "
+	(progn
+	 (find-file \"$annfn\")
+	 (release-mail-to-html (current-buffer))
+	 (set-buffer \"$newver.content\")
+	 (write-file \"$announce_web\"))"
+      );
+  # `cvs add' only works for files in current directory!
+  confess "Can't fork: $!\n" unless defined (my $pid = fork());
+  if ($pid == 0) { # Child
+    SafeChdir "xemacsweb/Releases";
+    unless (FileContents ("CVS/Entries") =~ m:/$newver.content/:) {
+      SYS CVS_WEB_WRITE, 'add', "$newver.content";
+    }
+    SYS CVS_WEB_WRITE, 'commit', '-m', herald;
+    SafeChdir "..";
+    my $contents = FileContents "index.content";
+    if ($contents =~
+	s@<strong>Developmental branch:</strong> <a href=\"Releases/[0-9]+.[0-9]+.[0-9]+.html\" shape=\"rect\">[0-9]+.[0-9]+.[0-9]+</a>@<strong>Developmental branch:</strong> <a href=\"Releases/$newver.html\" shape=\"rect\">$newver</a>@) {
+      WriteStringToFile "index.content", $contents;
+      SYS CVS_WEB_WRITE, 'commit', '-m', herald, "index.content";
+    }
+  } else { # Parent
+    waitpid ($pid,0);
+    exit 1 if $?;
+  }
+}
+
 sub ship_release {
   upload_release @_;
+  announce_web_release @_;
   tag_release @_;
 
   #### Still haven't automated posting announcements to xemacs-beta
-  #### and freshmeat and web site.
+  #### and freshmeat.
 
   # We have changed the world.  Time to switch to next release,
   # and restart the cycle for the next beta.
