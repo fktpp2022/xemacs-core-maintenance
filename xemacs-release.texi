@@ -141,6 +141,6 @@ Stephen Turnbull's Python script @file{xre.py}.  Martin's script is the
 original, but Steve's script has more comments.  There are also older
 scripts used by Steve Baur, which I don't know about.  All of these
 scripts are available from the XEmacs CVS repository in the module
-@samp{xemacs-build}.  See http://cvs.xemacs.org/ for more information
+@samp{xemacs-builds}.  See http://cvs.xemacs.org/ for more information
 about checking out modules from CVS.
 

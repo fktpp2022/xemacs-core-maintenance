@@ -1,3 +1,8 @@
+2002-07-07  Adrian Aichner  <adrian@xemacs.org>
+
+	* xemacs-release.texi (Overview): Correct xemacs-builds module
+	reference.
+
 2002-06-30  Steve Youngs  <youngs@xemacs.org>
 
 	* youngs/welcome-new-maintainer: New.
