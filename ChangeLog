@@ -1,3 +1,8 @@
+2004-03-16  Steve Youngs  <sryoungs@bigpond.net.au>
+
+	* youngs/pkg-build.el (pkg-build-version): Bump.
+	(pkg-std-packages): Add some missing packages.
+
 2003-12-04  Steve Youngs  <sryoungs@bigpond.net.au>
 
 	* youngs/pkg-build.el (pkg-build-version): Bump.

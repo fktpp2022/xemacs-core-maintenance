@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2003-12-04 11:09:03 (steve)>
+;; Last-Modified: <2004-03-16 08:14:03 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -105,7 +105,7 @@
   (autoload 'with-electric-help "ehelp"))
 
 
-(defconst pkg-build-version "3.0.4"
+(defconst pkg-build-version "3.0.5"
   "The version of pkg-build.")
 
 (defgroup pkg-build nil
@@ -132,19 +132,19 @@
   '("Sun" "ada" "apel" "auctex" "bbdb" "build" "c-support" "calc"
     "calendar" "cc-mode" "clearcase" "cookie" "crisp" "debug" "dictionary"
     "dired" "docbookide" "ecb" "ecrypto" "edebug" "ediff" "edit-utils"
-    "edt" "efs" "eieio" "elib" "emerge" "eshell" "ess" "eterm" "eudc"
-    "footnote" "forms" "fortran-modes" "frame-icon" "fsf-compat" "games"
-    "general-docs" "gnats" "gnus" "haskell-mode" "hm--html-menus" "hyperbole"
-    "ibuffer" "idlwave" "igrep" "ilisp" "ispell" "jde" "liece" "mail-lib"
-    "mailcrypt" "mew" "mh-e" "mine" "misc-games" "mmm-mode" "net-utils"
-    "ocaml" "oo-browser" "os-utils" "pc" "pcl-cvs" "pcomplete" "perl-modes"
-    "pgg" "prog-modes" "ps-print" "psgml" "psgml-dtds" "python-modes" "reftex"
-    "riece" "rmail" "ruby-modes" "sasl" "scheme" "semantic" "sgml" "sh-script"
-    "sieve" "slider" "sml-mode" "sounds-au" "sounds-wav" "speedbar"
-    "strokes" "supercite" "texinfo" "text-modes" "textools" "time" "tm"
-    "tooltalk" "tpu" "tramp" "vc" "vc-cc" "vhdl" "view-process" "viper"
-    "vm" "w3" "x-symbol" "xemacs-base" "xemacs-devel" "xslide"
-    "xslt-process" "zenirc")
+    "edt" "efs" "eieio" "elib" "emerge" "erc" "escreen" "eshell" "ess" 
+    "eterm" "eudc" "footnote" "forms" "fortran-modes" "frame-icon" "fsf-compat"
+    "games" "general-docs" "gnats" "gnus" "haskell-mode" "hm--html-menus"
+    "hyperbole" "ibuffer" "idlwave" "igrep" "ilisp" "ispell" "jde" "liece"
+    "mail-lib" "mailcrypt" "mew" "mh-e" "mine" "misc-games" "mmm-mode"
+    "net-utils" "ocaml" "oo-browser" "os-utils" "pc" "pcl-cvs" "pcomplete"
+    "perl-modes" "pgg" "prog-modes" "ps-print" "psgml" "psgml-dtds" 
+    "python-modes" "reftex" "riece" "rmail" "ruby-modes" "sasl" "scheme"
+    "semantic" "sgml" "sh-script" "sieve" "slider" "sml-mode" "sounds-au"
+    "sounds-wav" "speedbar" "strokes" "supercite" "texinfo" "text-modes"
+    "textools" "time" "tm" "tooltalk" "tpu" "tramp" "vc" "vc-cc" "vhdl"
+    "view-process" "viper" "vm" "w3" "x-symbol" "xemacs-base" "xemacs-devel"
+    "xlib" "xslide" "xslt-process" "xwem" "zenirc")
   "*A list of all standard (non-Mule) packages."
   :group 'pkg-build
   :type '(repeat string)
