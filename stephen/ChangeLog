@@ -1,0 +1,10 @@
+2002-07-23  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* xre-old.py: Update to latest used version
+
+2002-07-23  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* ChangeLog: Created.
+
+	* xre-old.py: Moved from ../xre.py.
+
