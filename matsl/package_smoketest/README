@@ -1,0 +1,6 @@
+These are the scripts used for producing the package smoketest web
+page at "http://labb.contactor.se/~matsl/smoketest/logs/".
+
+I have started a rewrite in python but as long as the scripts here
+works the progress is slow. Old engineering principle: Don't change a
+thing that works ;-)

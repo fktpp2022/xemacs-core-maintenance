@@ -1,0 +1,8 @@
+--- SCRIPTS ---
+buildall.pl             - Controls the build process. The top script.
+xemacs-smoketest.sh     - Performs all the builds.
+showlogs.pl             - Generates the webpage.
+checkBuild.sh           - Simple minded guard for killing hung xemacs processes.
+
+--- EXECUTION ---
+crontab                 - Crontab entries for running the smoketest.
