@@ -554,19 +554,19 @@
 (package-get-update-base-entry (quote
 (mail-lib
   (standards-version 1.1
-   version "1.61"
+   version "1.62"
    author-version "21.4"
-   date "2003-09-04"
-   build-date "2003-09-04"
+   date "2003-09-12"
+   build-date "2003-09-12"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Fundamental lisp files for providing email support."
-   filename "mail-lib-1.61-pkg.tar.gz"
-   md5sum "4e4d83af04e8d3eb21a6d16d25676f08"
-   size 197677
+   filename "mail-lib-1.62-pkg.tar.gz"
+   md5sum "2f1477d5feb8bf58d9574ead7ef53311"
+   size 197867
    provides (base64 browse-url-xemacs browse-url highlight-headers mail-abbrevs mail-extr mail-utils mailheader netrc pop3 reporter rfc2104 rfc822 rmail rmail-mini rmailout sendmail smtpmail starttls tls)
    requires (eterm xemacs-base fsf-compat sh-script ecrypto)
    type regular
