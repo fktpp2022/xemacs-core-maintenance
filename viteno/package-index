@@ -663,19 +663,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "1.87"
+   version "1.88"
    author-version "No-Upstream-Ver"
-   date "2004-06-28"
-   build-date "2004-06-28"
+   date "2004-09-08"
+   build-date "2004-09-08"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-1.87-pkg.tar.gz"
-   md5sum "2daf0b56102f9be9c2815456114517b0"
-   size 480268
+   filename "xemacs-base-1.88-pkg.tar.gz"
+   md5sum "cab08aa08f6d35783220314bf571367a"
+   size 486839
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
