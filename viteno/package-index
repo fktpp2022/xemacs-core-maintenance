@@ -3,31 +3,35 @@
 (package-get-update-base-entry (quote
 (xwem
   (standards-version 1.1
-   version "1.18"
-   author-version "0.2"
-   date "2004-09-16"
-   build-date "2004-09-16"
+   version "1.19"
+   author-version "lg@xwem.org--2004/xwem--main--2.0--version-0"
+   date "2005-01-04"
+   build-date "2005-01-04"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "X Emacs Window Manager."
-   filename "xwem-1.18-pkg.tar.gz"
-   md5sum "a5859b47fb306e2b49f20b8d42ee795a"
-   size 432341
-   provides (xwem-clients xwem-compat xwem-events xwem-faces
-	     xwem-focus xwem-frame xwem-help xwem-icons
-	     xwem-interactive xwem-keyboard xwem-keydefs
-	     xwem-keymacro xwem-launcher xwem-load xwem-macros
-	     xwem-main xwem-manage xwem-minibuffer xwem-misc
-	     xwem-mouse xwem-root xwem-sound xwem-special
-	     xwem-strokes xwem-tabbing xwem-tray xwem-win
-	     xwem-clswi xwem-diagram xwem-edmacro xwem-framei
-	     xwem-gamma xwem-holer xwem-osd xwem-register
-	     xwem-rooter xwem-smartmods xwem-time xwem-worklog
-	     xwem-xfig xwem-keytt)
-   requires (xwem xemacs-base xlib strokes edit-utils text-modes time slider)
+   filename "xwem-1.19-pkg.tar.gz"
+   md5sum "1ca186106f422489a427926d1b726b48"
+   size 615167
+   provides (ixwem xwem-appcollect xwem-battery xwem-clgen 
+             xwem-clients xwem-clswi xwem-compat xwem-desktop 
+             xwem-diagram xwem-edmacro xwem-edprops xwem-events 
+             xwem-faces xwem-focus xwem-frame xwem-framei 
+             xwem-frametrans xwem-gamma xwem-help xwem-holer 
+             xwem-icons xwem-interactive xwem-keyboard xwem-keydefs
+             xwem-keymacro xwem-keytt xwem-launcher xwem-load
+             xwem-loaddefs xwem-macros xwem-main xwem-manage
+             xwem-minibuffer xwem-misc xwem-modes xwem-mouse
+             xwem-netwm xwem-osd xwem-pager xwem-ratanot xwem-recover
+             xwem-register xwem-report xwem-root xwem-rooter
+             xwem-rooticon xwem-selections xwem-smartmods xwem-sound
+             xwem-special xwem-strokes xwem-struct xwem-tabbing
+             xwem-theme xwem-time xwem-transient xwem-tray xwem-version
+             xwem-vert xwem-weather xwem-win xwem-worklog xwem-xfig) 
+   requires (xwem xemacs-base xlib strokes edit-utils text-modes time slider elib ilisp mail-lib)
    type regular
 ))
 ))
@@ -57,20 +61,20 @@
 (package-get-update-base-entry (quote
 (xlib
   (standards-version 1.1
-   version "1.12"
-   author-version "0.2"
-   date "2004-07-14"
-   build-date "2004-07-14"
+   version "1.13"
+   author-version "lg@xwem.org--2004/xlib--main--2.0--version-0"
+   date "2005-01-04"
+   build-date "2005-01-04"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs interface to X server."
-   filename "xlib-1.12-pkg.tar.gz"
-   md5sum "f62083a9b47e5208e40a78a1199555c2"
-   size 254955
-   provides (xlib-const xlib-math xlib-xc xlib-xr xlib-xwin xlib-xlib xlib-img xlib-xpm xlib-tray xlib-hello)
+   filename "xlib-1.13-pkg.tar.gz"
+   md5sum "4cc490f543e8379b5cd7c35a8cfe9a73"
+   size 200470
+   provides (xlib-composer xlib-const xlib-hello xlib-img xlib-keysymdb xlib-math xlib-testing xlib-tray xlib-version xlib-vidmode xlib-xc xlib-xdpms xlib-xinerama xlib-xlib xlib-xpm xlib-xr xlib-xrecord xlib-xshape xlib-xtest xlib-xwin)
    requires (xlib xemacs-base)
    type regular
 ))
