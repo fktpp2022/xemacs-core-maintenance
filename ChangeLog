@@ -1,3 +1,12 @@
+2003-07-31  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/package-info2table.pl: Remove -quiet switch.
+	* adrian/website/package-info2table.pl (main): Put "Produced by
+	..." information inside HTML comment.
+	* adrian/website/package-info2table.pl (handle_all_files): Trace
+	processing of files when -debug is specified.  Most changes are
+	inspired by suggestions from Norbert Koch.
+
 2003-06-28  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/website/package-info2table.pl: Convert to use STDERR

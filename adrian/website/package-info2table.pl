@@ -24,16 +24,15 @@ my $ID = '$Id$';
 # Read in whole file to allow multi-line matching on the entries.
 undef $INPUT_RECORD_SEPARATOR;
 
-use vars qw($opt_debug $opt_help $opt_quiet);
+use vars qw($opt_debug $opt_help);
 
 my $mule_packages;
 my $xemacs_packages;
 
 sub main {
     my (@cmd_line) = ($0, @ARGV);
-    print STDERR "Produced by:\n@cmd_line\n$ID\n" unless (defined $opt_quiet);
-    if (!GetOptions("debug", "help", "quiet") or defined $opt_help) {
-        die("Usage: perl $0 DIR
+    if (!GetOptions("debug", "help") or defined $opt_help) {
+        die("Usage: perl $0 [-debug] DIR
 
 Generate HTML table from local package-info.in files to update
  xemacsweb/Develop/packages.content.\n");
@@ -48,6 +47,7 @@ Generate HTML table from local package-info.in files to update
     #     print $d->Dump();
     #     $d = Data::Dumper->new([$xemacs_packages], [qw($xemacs_packages)]);
     #     print $d->Dump();
+    print STDERR "  <!-- Produced by:\n  @cmd_line\n  $ID -->\n";
     #
     # Begin of section produced by:
     # C:\Users\AichnerAd\pl\printfize.pl -p
@@ -76,7 +76,7 @@ Generate HTML table from local package-info.in files to update
 sub handle_all_files {
     my $file = $_;
     return unless ($file =~ '\A(package-info.in)\Z');
-    print STDERR "Processing $File::Find::name\n" unless (defined $opt_quiet);
+    print STDERR "Processing $File::Find::name\n" if (defined $opt_debug);
     open(IN, $file) or die $!;
     while (<IN>) {
         my $package = "";
