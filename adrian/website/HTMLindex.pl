@@ -12,7 +12,7 @@ sub main {
     my(@index, $list_index);
     $list_index = 1;
     my($modifiers) = "(not?|m?any|all|much|little)";
-    my($word_ends) = "(le[rs]?|are|ed|ings?|ite|sions?|tions?|ould|ates?|izes?|[cd]es?|ances?|[ae]nts?|e[lmr]s?|ups?|ores?|sis|ails?)";
+    my($word_ends) = "(le[rs]?|are|ed|ings?|ite|sions?|tions?|ould|ates?|izes?|[cd]es?|ances?|[ae]nts?|e[lmr]s?|ups?|ores?|sis|ails?|ell|ich|erp|tal|is|burg|ore|an|olm|oven)";
     my($words) = "(after|are|on|from|have|under|will|with|we)";
     my($data_pat) = 
 	".*?\\b(($modifiers\\s+)?\\b[-\\w]+$word_ends|$words)\\b.*";
