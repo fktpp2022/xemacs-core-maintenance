@@ -5,17 +5,27 @@
 # $Id$
 #
 
+use strict;
 use Getopt::Long;
 use APA::Usage;
 use CGI;
 
-%options = (
-	    "list" => "Include all HTML Lists in the index.",
-	    "headline" => "Include all HTML Headings in the index.",
-	    "help" => "Print this help message only.",
-	    "prefix=s" => "Prefix every line added by STRING.",
-	    "sort" => "Sort the index lexically.",
-	    "where=s" => "REGEXP specifying where to insert index.",
+my %options = (
+	       "list" => "Include all HTML Lists in the index.",
+	       "headline" => "Include all HTML Headings in the index.",
+	       "help" => "Print this help message only.",
+	       "prefix=s" => "Prefix every line added by STRING.",
+	       "sort" => "Sort the index lexically.",
+	       "where=s" => "REGEXP specifying where to insert index.",
+	      );
+
+use vars qw(
+	    $opt_list 
+	    $opt_headline 
+	    $opt_help 
+	    $opt_prefix 
+	    $opt_sort 
+	    $opt_where
 	   );
 
 # Words modifying the sense of following words. 
@@ -99,7 +109,7 @@ sub main {
     my($words) = join "|", @words;
     my($data_pat) =
 	"\\b((($modifiers)\\s+)?\\b[-\\w]+($word_ends)|($words))\\b";
-    my($heading, $name, $data, $hstart, $hend, $lws);
+    my($heading, $index, $quoted_data, $name, $data, $hstart, $hend, $lws);
     my($index_done) = 0;
     if (! GetOptions(keys(%options)) || $opt_help) {
 	Usage(\%options, "Create an indexed version of the HTML input.");
