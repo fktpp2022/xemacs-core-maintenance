@@ -1,3 +1,7 @@
+2001-01-10  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Add os/eshell, os/pcomplete.
+
 2000-10-31  Steve Youngs  <youngs@xemacs.org>
 
 	* BuildSumo: Add a 'make autoloads' and move the order of things

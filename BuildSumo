@@ -53,7 +53,7 @@ for package in wp/auctex wp/crisp wp/edt wp/reftex wp/texinfo wp/textools \
 done
 
 for package in os/eterm os/igrep os/ilisp os/os-utils os/ps-print-nomule \
-	os/view-process; do
+	os/view-process os/eshell os/pcomplete; do
 
 	(cd $package
 	 make XEMACS=$XEMACS STAGING=$STAGING install)
