@@ -1566,19 +1566,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (igrep
   (standards-version 1.1
-   version "1.12"
-   author-version "2.95"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   version "1.13"
+   author-version "2.111"
+   date "2004-07-19"
+   build-date "2004-07-19"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Enhanced front-end for Grep."
-   filename "igrep-1.12-pkg.tar.gz"
-   md5sum "a46e749b903ad526dad1a898496e9812"
-   size 17316
+   filename "igrep-1.13-pkg.tar.gz"
+   md5sum "9cf5cfc9df0e04706f83fe3840e7b038"
+   size 20853
    provides (igrep)
    requires (dired xemacs-base efs)
    type regular
