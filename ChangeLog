@@ -1,3 +1,9 @@
+2002-07-23  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* stephen: New subdirectory.
+
+	* xre.py: Moved to stephen/xre-old.py.
+
 2002-07-09  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/website/HTMLindex.pl: New script to update "Document
