@@ -58,6 +58,7 @@ sub new {
     # Word-endings of `interesting' words to use as hyperlink data.
     my $word_ends = join "|", (
                                "[ae]nts?",
+                               "[aeiou][nr]ds?",
                                "[bnrv]als?",
                                "[cd]es?",
                                "[dlrw]ays?",
