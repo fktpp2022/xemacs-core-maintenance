@@ -1,0 +1,11 @@
+2005-02-07  Ben Wing  <ben@xemacs.org>
+
+	* cvs-merge-diff:
+	* cvs-merge-diff (Value):
+	* cvs-merge-diff (sort_dot_pound_files):
+	* cvs-merge-diff (getfile):
+	Add -debug option and output debug info if so.
+	Correctly handle (as much as possible) the case where the
+	repository file was removed in the local workspace and
+	changed in the repository revisions being merged in.
+	
