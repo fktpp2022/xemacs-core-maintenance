@@ -179,19 +179,19 @@
 (package-get-update-base-entry (quote
 (ecrypto
   (standards-version 1.1
-   version "0.12"
+   version "0.13"
    author-version "2.0"
-   date "2002-09-25"
-   build-date "2002-09-25"
+   date "2003-06-22"
+   build-date "2003-06-22"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Crypto functionality in Emacs Lisp."
-   filename "ecrypto-0.12-pkg.tar.gz"
-   md5sum "89d677c85349ff2d16f8a9ecb41eca61"
-   size 69163
+   filename "ecrypto-0.13-pkg.tar.gz"
+   md5sum "b05bf91a006f1778c6199ce263548e7e"
+   size 68668
    provides (ascii-armor blowfish des hex-util md4 md5-dl md5-el md5 paranoid rander rc16 rijndael sha1-dl sha1-el sha1)
    requires ()
    type regular
@@ -708,19 +708,19 @@
 (package-get-update-base-entry (quote
 (dictionary
   (standards-version 1.1
-   version "1.11"
+   version "1.12"
    author-version "1.8"
-   date "2002-05-20"
-   build-date "2002-05-20"
+   date "2003-06-22"
+   build-date "2003-06-22"
    maintainer "Torsten Hilbrich <dictionary@myrkr.in-berlin.de>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Interface to RFC2229 dictionary servers."
-   filename "dictionary-1.11-pkg.tar.gz"
-   md5sum "6bead861baac049fb1807dd2e03a1475"
-   size 39886
+   filename "dictionary-1.12-pkg.tar.gz"
+   md5sum "717517bbad4e241f18941fd6c289b868"
+   size 39658
    provides (dictionary connection link)
    requires (xemacs-base)
    type regular
