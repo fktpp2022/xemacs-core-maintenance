@@ -443,19 +443,19 @@
 (package-get-update-base-entry (quote
 (latin-unity
   (standards-version 1.1
-   version "1.08"
-   author-version "1.08"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   version "1.09"
+   author-version "1.09"
+   date "2003-11-09"
+   build-date "2003-11-09"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: find single ISO 8859 character set to encode a buffer."
-   filename "latin-unity-1.08-pkg.tar.gz"
-   md5sum "d20338ef1ed76debcddb5b5a3a32cf93"
-   size 86518
+   filename "latin-unity-1.09-pkg.tar.gz"
+   md5sum "83b7fd603ad7cd5d9c459a0035501cac"
+   size 106267
    provides (latin-unity latin-unity-tables latin-unity-utils)
    requires (mule-base mule-ucs leim fsf-compat dired)
    type regular
