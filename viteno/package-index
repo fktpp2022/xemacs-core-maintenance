@@ -47,19 +47,19 @@
 (package-get-update-base-entry (quote
 (riece
   (standards-version 1.1
-   version "1.12"
+   version "1.13"
    author-version "0.1.5"
-   date "2003-10-29"
-   build-date "2003-10-29"
+   date "2003-12-01"
+   build-date "2003-12-01"
    maintainer "Daiki Ueno <ueno@unixuser.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "IRC (Internet Relay Chat) client for Emacs."
-   filename "riece-1.12-pkg.tar.gz"
-   md5sum "8859cfde4a93a31407e29c35a35e9669"
-   size 106360
+   filename "riece-1.13-pkg.tar.gz"
+   md5sum "7dc9acdddec8908291b590ef07d92b4c"
+   size 106399
    provides (riece-compat riece-xemacs riece-globals riece-options riece-version riece-coding riece-complete riece-identity riece-channel riece-user riece-misc riece-layout riece-display riece-server riece-naming riece-message riece-filter riece-handle riece-000 riece-200 riece-300 riece-400 riece-500 riece-commands riece riece-ctcp riece-highlight riece-log riece-mini riece-rdcc riece-url riece-unread riece-doctor riece-alias riece-guess riece-history riece-button riece-keyword riece-menu riece-icon)
    requires (xemacs-base mail-lib)
    type regular
@@ -553,19 +553,19 @@
 (package-get-update-base-entry (quote
 (tramp
   (standards-version 1.1
-   version "1.16"
+   version "1.17"
    author-version "2.0.35"
-   date "2003-07-21"
-   build-date "2003-07-21"
+   date "2003-12-02"
+   build-date "2003-12-02"
    maintainer "Kai Groﬂjohann <kai.grossjohann@gmx.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Remote shell-based file editing."
-   filename "tramp-1.16-pkg.tar.gz"
-   md5sum "ec5a21c4462d48ebe8dc01ea0e32373c"
-   size 251091
+   filename "tramp-1.17-pkg.tar.gz"
+   md5sum "b70b43b61d3ba3a4220260dfb45fd94d"
+   size 251038
    provides (tramp tramp-efs tramp-ftp tramp-smb tramp-util tramp-uu
              tramp-vc trampcache)
    requires (tramp xemacs-base vc fsf-compat efs dired mail-lib gnus ediff)
@@ -664,19 +664,19 @@
 (package-get-update-base-entry (quote
 (fsf-compat
   (standards-version 1.1
-   version "1.13"
+   version "1.14"
    author-version "No-Upstream-Ver"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2003-12-01"
+   build-date "2003-12-01"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "FSF Emacs compatibility files."
-   filename "fsf-compat-1.13-pkg.tar.gz"
-   md5sum "270a9deea6166bb38ac00f6191c7e8c0"
-   size 21687
+   filename "fsf-compat-1.14-pkg.tar.gz"
+   md5sum "864435dc2ed47d956ff8a5bab7f19189"
+   size 21752
    provides (overlay thingatpt timer x-popup-menu goto-addr)
    requires (xemacs-base)
    type single
@@ -1632,20 +1632,20 @@
 (package-get-update-base-entry (quote
 (auctex
   (standards-version 1.1
-   version "1.35"
+   version "1.36"
    author-version "11.13"
-   date "2003-01-03"
-   build-date "2003-01-03"
-   maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
+   date "2003-12-01"
+   build-date "2003-12-01"
+   maintainer "Uwe Brauer <oub@eucmos.sim.ucm.es>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Basic TeX/LaTeX support."
-   filename "auctex-1.35-pkg.tar.gz"
-   md5sum "168e82155e152dab8c7c913bc9a4788b"
-   size 406466
-   provides (auc-old auc-tex bib-cite font-latex latex multi-prompt tex-buf tex-info tex-jp tex-mik tex-site tex texmathp)
+   filename "auctex-1.36-pkg.tar.gz"
+   md5sum "52440a1f751a7bad6fb2d55956d9109c"
+   size 407705
+   provides (auc-old auc-tex bib-cite font-latex latex multi-prompt tex-buf tex-info tex-jp tex-mik tex-site tex texmathp hilit-LaTeX tex-font tex-fptex)
    requires (xemacs-base)
    type regular
 ))
