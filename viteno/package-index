@@ -1852,20 +1852,20 @@
 (package-get-update-base-entry (quote
 (cc-mode
   (standards-version 1.1
-   version "1.33"
-   author-version "5.28"
-   date "2003-01-13"
-   build-date "2003-01-13"
+   version "1.36"
+   author-version "5.30"
+   date "2003-07-06"
+   build-date "2003-07-06"
    maintainer "Martin Stjernholm <bug-cc-mode@gnu.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
-   description "C, C++ and Java language support."
-   filename "cc-mode-1.33-pkg.tar.gz"
-   md5sum "c711a14526fe18470934455f65c689d2"
-   size 261483
-   provides (cc-bytecomp cc-align cc-cmds cc-compat cc-defs cc-engine cc-guess cc-langs cc-lobotomy cc-menus cc-mode-19 cc-mode cc-styles cc-vars)
+   description "C, C++, Objective-C, Java, CORBA IDL, Pike and AWK language support."
+   filename "cc-mode-1.36-pkg.tar.gz"
+   md5sum "aa873f5487f537625c42facf99141938"
+   size 510918
+   provides (cc-align cc-awk cc-bytecomp cc-cmds cc-compat cc-defs cc-engine cc-fix cc-fonts cc-guess cc-langs cc-lobotomy cc-menus cc-mode cc-styles cc-vars)
    requires (xemacs-base mail-lib)
    type regular
 ))
