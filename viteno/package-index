@@ -93,8 +93,8 @@
   (standards-version 1.0
    version "1.15"
    author-version "4.18"
-   date "2004-01-12"
-   build-date "2004-01-12"
+   date "2004-02-20"
+   build-date "2004-02-20"
    maintainer "Mats Lidell <matsl@xemacs.org>"
    distribution stable
    priority high
@@ -102,8 +102,8 @@
    dump nil
    description "Hyperbole: The Everyday Info Manager"
    filename "hyperbole-1.15-pkg.tar.gz"
-   md5sum "9b10782a6b3d63e64b60de87c0f2a707"
-   size 634400
+   md5sum "7d57d468885b4b3011eba727b14b2a71"
+   size 634611
    provides (hact hactypes hargs hbdata hbmap hbut hgnus hhist hib-doc-id hib-kbd hibtypes hinit hlvar hmail hmh hmoccur hmous-info hmouse-drv hmouse-key hmouse-mod hmouse-tag hpath hrmail hsite hsmail hsys-w3 hsys-wais htz hui-menu hui-mini hui-mouse hui-window hui-xe-but hui hvar hversion hvm hypb hyperbole set wconfig wrolo-logic wrolo-menu wrolo)
    requires (xemacs-base mail-lib calendar vm text-modes gnus mh-e rmail apel tm sh-script net-utils)
    type regular
@@ -1852,19 +1852,19 @@
 (package-get-update-base-entry (quote
 (ediff
   (standards-version 1.1
-   version "1.49"
+   version "1.50"
    author-version "2.75"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2004-02-20"
+   build-date "2004-02-20"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Interface over GNU patch."
-   filename "ediff-1.49-pkg.tar.gz"
-   md5sum "de66f77ac38f2df7dd4c5a94d9582f55"
-   size 305252
+   filename "ediff-1.50-pkg.tar.gz"
+   md5sum "7d061f18835414731e4e3aca024f75d7"
+   size 305546
    provides (ediff-diff ediff-help ediff-hook ediff-init ediff-merg ediff-mult ediff-ptch ediff-tbar ediff-util ediff-vers ediff-wind ediff)
    requires (pcl-cvs elib dired xemacs-base edebug prog-modes)
    type regular
