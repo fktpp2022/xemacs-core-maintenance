@@ -1,0 +1,756 @@
+X-From-Line: rendhalver@xemacs.org  Sun Feb 20 13:16:53 2003
+Return-Path: <rendhalver@xemacs.org>
+Received: from mail025.syd.optusnet.com.au ([210.49.20.147]) by mailin00.aul.t-online.de
+	with esmtp id 18lhCT-149dVAC; Thu, 20 Feb 2003 04:16:41 +0100
+Received: from 192.168.0.101 (c18767.kelvn1.qld.optusnet.com.au [211.28.220.109])
+	by mail025.syd.optusnet.com.au (8.11.6/8.11.6) with ESMTP id h1K3Gcl31725
+	for <viteno@t-online.de>; Thu, 20 Feb 2003 14:16:38 +1100
+Subject: XEmacs package releasing
+From: Rendhalver <rendhalver@xemacs.org>
+To: Norbert Koch <viteno@t-online.de>
+Content-Type: text/plain
+Organization: 
+X-Gnus-Mail-Source: pop:viteno@t-online.de@pop.t-online.de
+Message-Id: <1045711012.27295.11.camel@sarcophagus>
+Mime-Version: 1.0
+X-Mailer: Ximian Evolution 1.2.1- 
+Date: 20 Feb 2003 13:16:53 +1000
+Content-Transfer-Encoding: 7bit
+X-Content-Length: 8045
+Lines: 255
+Xref: viteno.dyns.net xemacs:66
+
+hey Norbert
+
+here is the stuff steve youngs sent to me when i took over as packages
+guy
+
+i basically followed these instructions and worked out how to fix the
+bits that broke along the way
+
+i have icq and msn and yahoo and aim accounts if you want some real time
+help with packages releasing
+
+i find it helps to be subscribed to -paches and -cvs and maintain a
+to-do list of packages that need releasing
+
+ville is a cool guy and will prolly help out where he can
+
+he is in charge of applying and approving patches to the packages tree
+
+co-ordinating with ville about release times is a good idea too
+
+good luck and thanks dude
+
+
+
+package release instructions as written by steve young's
+---------------------------------------------------------
+As promised, although later than expected, here are the steps that I
+take to release packages.
+
+Patches:
+=======
+
+There are a number of different situations concerning patches to the
+packages... 
+
+        (a) Patches from package maintainers (those listed in
+            $MAINTAINER in the Makefile).
+
+        (b) Patches from other people (including the core developers)
+            to packages that have a listed maintainer.
+
+        (c) Same as (b) except to packages that don't have a listed
+            maintainer (those that have "XEmacs Dev Team" in
+            $MAINTAINER). 
+
+Taking each of those in turn, with (a) there are some maintainers who
+will commit their own patches (the majority).  There are a couple that
+either can't or don't commit their own patches.  You'll soon get to
+know which maintainers fall into this category, basically, if the
+patch doesn't get committed in a few days from when the patch arrived
+on -patches, the maintainer probably can't or won't commit it.  Of
+course, a quick polite email to the maintainer can confirm this.
+
+Patches in this category are pre-approved because they have come from
+the maintainer.  This doesn't mean that you shouldn't give the patch a
+quick look just to satisfy yourself that things won't break.
+
+With (b) the stance that I took was that if someone submits a patch to
+a package that has an active maintainer, then that patch *DOESN'T* get
+committed without the *EXPLICIT APPROVAL* of the maintainer.  Ben Wing
+didn't think that I meant *EVERYBODY* until I reverted a couple of his
+patches that he had committed without maintainer approval. :-)
+
+It's up to you guys how you want to handle it, but I always felt that
+an active maintainer has more say in what goes into their package than
+anyone else (including core developers or Review Board members).
+
+Patches in this category aren't approved until the maintainer says
+they are.
+
+With (c) I usually committed those patches because it saves time.
+
+Patches in this category aren't approved until you or another Review
+Board member approves it.  Review Board members have the privilege of
+"self-approval".  And I'd imagine that you guys would too.
+
+Like most things, strict rules can't always be applied to every
+situation so just use a bit of common sense and you'll know when to
+bend/break those rules.  If you're ever in doubt, just ask me.
+
+
+Testing:
+=======
+
+It's up to you how much testing you want to do.  This is what the
+"Pre-Release" is for anyway.  Quite often my testing was "does the
+dang thing build... yep, cool, upload it". :-)
+
+Building & Uploading:
+====================
+
+With a properly configured and byte-compiled pkg-build.el...
+
+M-x pkg-release-packages RET pkg1 RET [pkg2 RET ... pkgn RET]
+
+churn churn churn...
+
+at prompt for passphrase: enter your GnuPG passphrase
+
+XEmacs returns control over to you again because the packages are
+being uploaded to the FTP site in the background.
+
+On The FTP Site: [1]
+===============
+
+For this step I use a combination of Tramp, Eshell, and an Xterm so
+I'll give you the "what" but I'll leave the "how" up to you.
+
+ssh to ftp.xemacs.org
+
+everything that you have just uploaded is in ~youngs/pkgtmp/
+
+move 'setup-packages.ini' to ~youngs/windoze-crap/
+
+rename [2]
+
+  package-index to (format-time-string "package-index.%Y-%m-%d")
+  package-index.gpg to (format-time-string "package-index.%Y-%m-%d.gpg)
+
+ln -s package-index.9999-99-99 package-index.LATEST.pgp
+ln -s package-index.9999-99-99.gpg package-index.LATEST.gpg
+
+move everything in ~youngs/pkgtmp/ to
+
+  /ftp/pub/xemacs/beta/experimental/packages/
+
+change to that directory and delete any old package-index files and
+any old packages.  For example, say you put prog-modes-1.99-pkg.tar.gz
+into /ftp/pub/xemacs/beta/experimental/packages/ and there is already
+a prog-modes-1.98-pkg.tar.gz... delete the old one.
+
+
+Announcement (Pre-Release):
+==========================
+
+Send email to xemacs-beta@xemacs.org.  You've seen how I do it, you're
+welcome to continue the same (the template is in CVS) or come up with
+your own layout.
+
+I generally GnuPG signed my announcements to make them look a little
+more official.
+
+
+Making Public Releases:
+======================
+
+Public releases are when you move the packages out of the
+"Pre-Release" directory and into the normal directory.
+
+Again, I'll give you the "what" and not the "how".
+
+ssh to ftp.xemacs.org
+
+move setup-packages.ini from ~youngs/windoze-crap/ to
+/ftp/pub/xemacs/windows/ 
+
+change to that directory and do 'sh ./makeini.sh RET'
+
+That sets up Andy's netinstaller.
+
+cd to /ftp/pub/xemacs/beta/experimental/packages/
+
+move everything there to /ftp/pub/xemacs/packages/
+
+cd to /ftp/pub/xemacs/packages/
+
+move all the old packages and index-files to
+/ftp/pub/xemacs/Attic/packages/oldpkgs/ 
+
+do 'md5sum * > README.MD5 RET'
+
+
+Announcement (Public):
+=====================
+
+The same as the Pre-Release announcement except you use the "Public"
+format and send it to xemacs-announce@xemacs.org.
+
+
+Sumo Packages:
+=============
+
+If you want to put the Sumo packages into the Pre-Release directory
+initially, that's fine.  But usually by the time you are releasing a
+Sumo all the packages in it have already been tested.  I'll leave it
+to you to decide.
+
+M-x pkg-release-sumo RET
+
+Order pizza, drink beer, this is gonna take a while.
+
+The Sumo packages get uploaded to the same directory as the individual
+packages.  Once it's done... 
+
+ssh to ftp.xemacs.org
+
+ln -s xemacs-sumo-9999-99-99.tar.gz xemacs-sumo.tar.gz
+ln -s xemacs-sumo-9999-99-99.tar.bz2 xemacs-sumo.tar.bz2
+ln -s xemacs-mule-sumo-9999-99-99.tar.gz xemacs-mule-sumo.tar.gz
+ln -s xemacs-mule-sumo-9999-99-99.tar.bz2 xemacs-mule-sumo.tar.bz2
+
+move them to /ftp/pub/xemacs/packages/
+
+cd to that directory
+
+move any old Sumo packages to /ftp/pub/xemacs/Attic/packages/oldsumos/
+
+do 'md5sum * > README.MD5 RET'
+
+make a public announcement to xemacs-announce@xemacs.org
+
+
+Timing of Releases:
+==================
+
+This one's totally up to you.  I tried to release packages in batches
+to Pre-Release whenever packages were updated.  And I tried to make
+public releases of individual packages on a weekly or fortnightly
+basis, and Sumo releases on a monthly basis.
+
+I probably don't have to tell you that it wasn't often that I was able
+to deliver on these grand ambitions. :-)
+
+
+
+New Maintainers & Packages:
+==========================
+
+I'll be continuing as "CVS Admin" as well as "XEmacs Beta Release
+Manager" so when you need to give new people access, just send them my
+way.  One less thing you need to worry about. :-)
+
+-----------------------------------------------------------
+
+OK, I think that covers most things.  You've probably got heaps of
+questions, that's cool.  I'll do my best to answer them.
+
+My plan is to make one more Sumo release and then officially hand it
+over to you guys.  That will hopefully be in about a fortnight.
+
+Footnotes: 
+[1]  I'm not sure yet whether you guys will have your own accounts on
+     ftp.xemacs.org or whether you'll be using my account.  I haven't
+     yet heard back from the Tux admins.
+
+[2]  The format you want is `date +%Y-%m-%d`
+
+
+-- 
+XEmacs Developer <GnuPG KeyID: AE51D190>
+There are only two things that are infinite, 
+the universe and human stupidity, and i am not certain about the former 
+- Albert Einstein
+
+
+
+X-From-Line: youngs@xemacs.org  Fri Apr 04 21:06:57 2003
+Return-Path: <youngs@xemacs.org>
+Received: by mail.LF.net (Smail3.2.0.111/isc.LF.net)
+	via LF.net GmbH Internet Services
+	via remoteip 199.184.165.135
+	via remotehost gwyn.tux.org with esmtp
+	from youngs@xemacs.org for nk@viteno.net
+	for viteno.net
+	id m191P2N-00drikC; Fri, 4 Apr 2003 13:07:11 +0200 (CEST)
+Received: from mta07bw.bigpond.com (mta07bw.bigpond.com [144.135.24.134])
+	by gwyn.tux.org (8.11.6p2/8.9.1) with ESMTP id h34B73M27320
+	for <viteno@xemacs.org>; Fri, 4 Apr 2003 06:07:04 -0500
+Received: from eicq.dnsalias.org ([144.135.24.69]) by mta07bw.email.bigpond.com
+ (iPlanet Messaging Server 5.2 HotFix 1.09 (built Jan  7 2003))
+ with SMTP id <0HCT007KXG7860@mta07bw.email.bigpond.com> for viteno@xemacs.org;
+ Fri, 04 Apr 2003 21:06:46 +1000 (EST)
+Received: from ESS-p-144-138-77-192.mega.tmns.net.au ([144.138.77.192])
+ by bwmam01.bigpond.com(MAM V3.3.2 2/4564828); Fri, 04 Apr 2003 21:06:44 +0000
+Received: (from steve@localhost)	by eicq.dnsalias.org (8.12.7/8.12.7)
+ id h34B6vik023851; Fri, 04 Apr 2003 21:06:57 +1000
+X-URL: <http://www.xemacs.org/>
+Date: Fri, 04 Apr 2003 21:06:57 +1000
+From: Steve Youngs <youngs@xemacs.org>
+X-Face: %@A&y\ef)A6pi|q43;M>uyhO)~NP*fpdo0XrUuutf0|nku\O5JV(7EG%odc'n6}G@tYRl+B
+ #[n,%B`.sHZ5>3MZvrm%,rWE7)c}ZXjH\>=p@AL\y\gyu|.lJ8B`F++86
+Subject: Package Release one oh one (was: I'm finished in the packages again.
+ :-))
+In-reply-to: <vzhe9hfqy7.fsf@viteno.dyns.net>
+To: Norbert Koch <viteno@xemacs.org>
+X-Gnus-Mail-Source: pop:nk+viteno.net@mail.lf.net
+Message-id: <microsoft-free.8765puy10u.fsf@eicq.dnsalias.org>
+Organization: The XEmacs Development Team
+MIME-version: 1.0
+Content-type: text/plain; charset=us-ascii
+Content-transfer-encoding: 7BIT
+User-Agent: Gnus/5.090018 (Oort Gnus v0.18) XEmacs/21.5 (cabbage, linux)
+X-Attribution: SY
+References: <microsoft-free.871y0lo8fe.fsf@eicq.dnsalias.org>
+ <vzhe9hfqy7.fsf@viteno.dyns.net>
+Keywords: packages,sumo,xemacs,pub,ftp,viteno,org,move,announcement,tar,
+ release,run
+Received: from localhost via dovirt for nk@viteno.net
+X-Envelope-To: <nk@viteno.net>
+X-UIDL: 5`~!!-T1!!'"3!!foU!!
+X-Content-Length: 4308
+Lines: 114
+Xref: viteno.dyns.net xemacs:170
+
+|--==> "viteno" == Norbert Koch <viteno@xemacs.org> writes:
+
+  viteno> Steve Youngs <youngs@xemacs.org> writes:
+  >>Let me know if you want me to run through any of the mechanics of it. 
+
+  viteno> Uh yes and yes :-) This'll be my first SUMO, so I'm pretty sure
+  viteno> something won't work right away.
+
+Pessimist. :-)
+
+Releasing Sumo packages is a piece of cake, it's the announcement
+that's the killer.  Especially if you haven't prepared for it a Sumo
+release in advance (your _next_ Sumo will be easier).  More on this in
+a bit, lets do the actual mechanics first.
+
+         1) *DON'T* cvs up your tree unless you want any possible
+            changes that aren't in your tree to be in the Sumo, which
+            means that you'd also have to release the packages that
+            changed.  And that'd just be a pain in the bum. :-)
+
+            Of course you can play around with cvs tags, up to you.
+            Sometimes I did, sometimes I didn't.
+
+         2) M-x pkg-release-sumo RET
+
+         3) Have coffee, do the work you get paid to do, visit girl/boy
+            friend (depending on sexual preference), generally kill
+            some time. :-)
+
+[Much time passes...]
+
+There are now 4 files (a gzip and bzip std and mule) sitting in a
+directory on gwyn.tux.org.
+
+         4) ssh to gwyn and create some symlinks:
+                ln -s xemacs-sumo-dated.tar.gz xemacs-sumo.tar.gz
+                ln -s xemacs-sumo-dated.tar.bz2 xemacs-sumo.tar.bz2
+            Same again for the Mule ones.
+
+         5) If you're feeling confident/brave/fool-hardy, move all
+            that to /ftp/pub/xemacs/packages/  Or if you'd rather play
+            it safe /ftp/pub/xemacs/beta/experimental/packages/
+
+         6) Assuming you put the Sumo's in the Pre-Release directory,
+            send a short "Heads Up" type message to xemacs-beta to ask
+            all the Sumo Jockeys to download and test your Sumo
+            tarballs.  Don't forget to include a URL to the files.
+
+In the day or two or three that you are waiting to see if you've
+royally screwed the Sumo's or not, get your announcement organised.
+This is actually the hard part of the whole process (and the part I
+hated the most).
+
+The ideal Sumo announcement has:
+
+        - URL to where they can be found.
+
+        - List of packages that have changed since the last Sumo
+          release, highlighting any new packages (X-Symbol, not sure
+          if there are any others).
+
+        - All the ChangeLog entries for all the changes since the last
+          Sumo (this is why your Sumo announcements really need to be
+          thought about a release in advance).
+
+        - Instructions for installing the Sumo packages.
+
+        - Instructions for installing individual packages (Sumo's are
+          made up of individual packages after all).
+
+OK, you've ironed out your announcement and there's been no negative
+feedback about the Sumo's or packages currently in Pre-Release, on
+with the show...
+
+         7) ssh to gwyn and move everything that's in
+            /ftp/pub/xemacs/beta/experimental/packages/ to
+            /ftp/pub/xemacs/packages/ 
+
+         8) Move setup-packages.ini to /ftp/pub/xemacs/windows/ 
+
+         9) cd to /ftp/pub/xemacs/windows/ and run 'sh makeini.sh'
+
+        10) cd to /ftp/pub/xemacs/packages/ and move all the old
+            packages and package-index files to
+            /ftp/pub/xemacs/Attic/packages/old-pkgs/ 
+
+        11) Move all the old Sumo tarballs to
+            /ftp/pub/xemacs/Attic/packages/old-sumos/ 
+
+The idea with 10 and 11 is that there is only current packages in
+/ftp/pub/xemacs/packages/ 
+
+        12) Run 'md5sum * > README.MD5SUM'
+
+        13) Send your announcement to xemacs-announce@xemacs.org (you
+            need to be authorised to post to that list, I have just
+            set that up for viteno@xemacs.org).
+
+That's it!  Over and out, brussel sprout!
+
+It begins again with the next round of Pre-Release packages.  See,
+told you it was a piece of cake. :-)
+
+Any questions, comments, queries, or complaints?
+
+
+
+-- 
+|---<Steve Youngs>---------------<GnuPG KeyID: 10D5C9C5>---|
+|            XEmacs - It's not just an editor.             |
+|                    It's a way of life.                   |
+|------------------------------------<youngs@xemacs.org>---|
+
+
+
+X-From-Line: adrian@xemacs.org  Tue Nov 18 22:47:55 2003
+Return-path: <Adrian.Aichner@t-online.de>
+Envelope-to: nk@viteno.net
+Delivery-date: Tue, 18 Nov 2003 22:48:14 +0100
+Received: from exim by mail.LF.net with spam-scanned (Exim 4.22)
+	id 1AMDhm-000JAq-Nh
+	for nk@viteno.net; Tue, 18 Nov 2003 22:48:14 +0100
+Received: from gwyn.tux.org ([199.184.165.135])
+	by mail.LF.net with esmtp (Exim 4.22)
+	id 1AMDhm-000JAl-7a
+	for nk@viteno.net; Tue, 18 Nov 2003 22:48:14 +0100
+Received: from mailout02.sul.t-online.com (mailout02.sul.t-online.com [194.25.134.17])
+	by gwyn.tux.org (8.11.6p2/8.9.1) with ESMTP id hAILlfv22056;
+	Tue, 18 Nov 2003 16:47:41 -0500
+Received: from sfwd00.aul.t-online.de 
+	by mailout02.sul.t-online.com with smtp 
+	id 1AMDhE-0006WS-00; Tue, 18 Nov 2003 22:47:40 +0100
+Received: from D5DC120J.t-online.de (Gt582uZfweynOUuC7nYgO0alKqDJixtXaQalRdZ+LIGtS4gQ4lXJs+@[217.229.9.102]) by afwd00.sul.t-online.com
+	with esmtp id 1AMDh2-1rrMbg0; Tue, 18 Nov 2003 22:47:28 +0100
+To: Norbert Koch <viteno@xemacs.org>
+Cc: "Stephen J. Turnbull" <stephen@xemacs.org>
+Subject: Re: [Bill Wohler] MH-E update
+X-Face: 4[iHdXiTu\V3u[~\I)<f9HC);%~nG8`oUqv#uzvs6=\V{AjN6Sn
+ c/qi;YLwRmEbt8Y*=j5n(urqY@chPh@J'D"QlqD!C8>*}#kYF[-tYl3VZga/HSOP|K,{L
+ Rtu@f0y/=O&Cu}\:~d|P$JON?pn?j,&CnPb1z#/TL9bkAJwyol&a:SvYj-VYbM=Dtxhk9
+ =w|R6U3_;SH&B<Mfy6Q%#
+X-Attribution: APA
+References: <vzr805wsls.fsf@redqueen.bytechase.cx>
+Organization: The XEmacs Project
+From: Adrian Aichner <adrian@xemacs.org>
+Date: Tue, 18 Nov 2003 22:47:55 +0100
+In-Reply-To: <vzr805wsls.fsf@redqueen.bytechase.cx> (Norbert Koch's message
+ of "Tue, 18 Nov 2003 17:26:23 +0100")
+X-Gnus-Mail-Source: pop:nk+viteno.net@mail.lf.net
+Message-ID: <smkltkl0.fsf@smtpmail.t-online.de>
+User-Agent: Gnus/5.1002 (Gnus v5.10.2) XEmacs/21.4 (Reasonable Discussion,
+ windows-nt)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Seen: false
+X-ID: Gt582uZfweynOUuC7nYgO0alKqDJixtXaQalRdZ+LIGtS4gQ4lXJs+
+X-Spam-Status: No, hits=-6.8 required=5.0
+	tests=BAYES_10,IN_REP_TO,REFERENCES,USER_AGENT_GNUS_UA
+	version=2.55
+X-Spam-Level: 
+X-Spam-Checker-Version: SpamAssassin 2.55 (1.174.2.19-2003-05-19-exp)
+X-UIDL: 1%~"!Ik("!4B`"!2#T"!
+X-Content-Length: 4766
+Lines: 123
+Xref: redqueen.bytechase.cx xemacs:744
+
+>>>>> "Norbert" == Norbert Koch <viteno@xemacs.org> writes:
+
+    Norbert> Hi!
+
+    Norbert> About the mailing list issue below:
+
+    Norbert> I still don't know where I would have to change the
+    Norbert> destination of forwarded messages.  If one of you two
+    Norbert> could have a look, change it, and give me a short HOWTO,
+    Norbert> I'd be very happy.
+
+Hi Norbert, I know, we need a seeclit woking[1] wiki.
+
+The one guy who does any typical task jots down fragents of the
+session and others (including him/herself) will be eternally thankful.
+
+Awright, these aging aliases live at
+/[sshx/adrian@www.xemacs.org]/etc/mail/xemacs/aliases-xemacs
+for any reasonable value of adrian.
+
+They are even under version control, which doesn't keep tramp from
+touching them anyways.
+
+I have made the requested change and followed the instructions in
+/[sshx/adrian@www.xemacs.org]/etc/mail/xemacs/README
+to activate the change:
+
+(adrian@gwyn) ~ $ cd /etc/mail/xemacs
+cd /etc/mail/xemacs
+(adrian@gwyn) /etc/mail/xemacs $ cd ..; sudo /usr/bin/newaliases
+cd ..; sudo /usr/bin/newaliases
+Password:
+Warning: .cf file is out of date: sendmail 8.11.6p2 supports version 9, .cf file is version 8
+/etc/mail/aliases-xemacs: 517 aliases, longest 132 bytes, 24442 bytes total
+/etc/mail/aliases-hypermail: 25 aliases, longest 152 bytes, 2885 bytes total
+/etc/mail/aliases: 50 aliases, longest 97 bytes, 1761 bytes total
+/etc/mail/aliases-mailman: 198 aliases, longest 61 bytes, 9963 bytes total
+(adrian@gwyn) /etc/mail $ sendmail -bv mh-e-maintainer
+sendmail -bv mh-e-maintainer
+mh-e-devel@lists.sourceforge.net... deliverable: mailer esmtp, host lists.sourceforge.net., user mh-e-devel@lists.sourceforge.net
+(adrian@gwyn) /etc/mail $ 
+
+Stephen, do we need to worry about the ".cf file is out of date"?
+
+That's it!
+
+Adrian
+
+    Norbert> I apply/create a patch to update the package description
+    Norbert> in web and core.
+
+    Norbert> And time will tell about the new maintainer :-)
+
+    Norbert> Thanks,
+    Norbert> norbert.
+    Norbert> -- 
+    Norbert> From: Bill Wohler <wohler@newt.com>
+    Norbert> Subject: MH-E update
+    Norbert> To: Norbert Koch <viteno@xemacs.org>
+    Norbert> Cc: mh-e-devel@lists.sourceforge.net
+    Norbert> Date: Mon, 17 Nov 2003 23:28:00 -0800
+    Norbert> Organization: Newt Software
+    Norbert> Message-ID: <31084.1069140480@newt.com>
+    Norbert> Xref: redqueen.bytechase.cx xemacs:740
+
+    Norbert> Norbert,
+
+    Norbert> I'm the MH-E maintainer and lead a team of developers at
+    Norbert> mh-e.sourceforge.net.
+
+    Norbert> I heard that the MH-E aliases are woefully out of date. Please replace
+    Norbert> the following:
+
+    Norbert>     mh-e-bugs:                      gildea@lcs.mit.edu
+    Norbert>     mh-e-discuss:                   gildea@lcs.mit.edu
+    Norbert>     mh-e-patches:                   gildea@lcs.mit.edu
+    Norbert>     mh-e-maintainer:                gildea@lcs.mit.edu
+
+    Norbert> with:
+
+    Norbert>     mh-e-bugs:                      mh-e-devel@lists.sourceforge.net
+    Norbert>     mh-e-discuss:                   mh-e-users@lists.sourceforge.net
+    Norbert>     mh-e-patches:                   mh-e-devel@lists.sourceforge.net
+    Norbert>     mh-e-maintainer:                mh-e-devel@lists.sourceforge.net
+
+    Norbert> While we're at it, if you have any documentation that lists MH-E, please
+    Norbert> ensure that the case is correct. We changed the case of mh-e to MH-E in
+    Norbert> the past couple of years. If you have summary listings, the proper short
+    Norbert> description of MH-E should read like this (unless you do not use
+    Norbert> headline capitalization, in which case you'd downcase everything but
+    Norbert> Emacs and MH):
+
+    Norbert>   Emacs Interface to the MH Mail System
+
+    Norbert> Finally, Steve Youngs resigned from the MH-E development team and we're
+    Norbert> scrambling to pick up a new XEmacs package maintainer. This is a
+    Norbert> heads-up that one of us (maybe me) will be contacting you to get access
+    Norbert> to the XEmacs package repository. Steve will be providing us with some
+    Norbert> information for the transition, but any additional information or
+    Norbert> documentation that you have that will help us pick up this task will be
+    Norbert> much appreciated.
+
+    Norbert> -- 
+    Norbert> Bill Wohler <wohler@newt.com>  http://www.newt.com/wohler/  GnuPG ID:610BD9AD
+    Norbert> Maintainer of comp.mail.mh FAQ and MH-E. Vote Libertarian!
+    Norbert> If you're passed on the right, you're in the wrong lane.
+
+    Norbert> ----------
+
+
+
+Footnotes: 
+[1] Japanese pronounciation for working.  I learned that in a very
+enternaining TQM training video.
+
+
+-- 
+Adrian Aichner
+ mailto:adrian@xemacs.org
+ http://www.xemacs.org/
+
+
+
+
+X-From-Line: sryoungs@bigpond.net.au  Wed Jan 28 01:00:00 2004
+Return-path: <sryoungs@bigpond.net.au>
+Envelope-to: nk@viteno.net
+Delivery-date: Tue, 27 Jan 2004 16:00:27 +0100
+Received: from exim by mail.LF.net with spam-scanned (Exim 4.22)
+	id 1AlUhW-000Au6-LD
+	for nk@viteno.net; Tue, 27 Jan 2004 16:00:27 +0100
+Received: from gwyn.tux.org ([199.184.165.135])
+	by mail.LF.net with esmtp (Exim 4.22)
+	id 1AlUhW-000Atc-0H
+	for nk@viteno.net; Tue, 27 Jan 2004 16:00:26 +0100
+Received: from gizmo13ps.bigpond.com (gizmo13ps.bigpond.com [144.140.71.23])
+	by gwyn.tux.org (8.11.6p2/8.9.1) with SMTP id i0RF0Nv07880
+	for <viteno@xemacs.org>; Tue, 27 Jan 2004 10:00:23 -0500
+Received: (qmail 15501 invoked from network); 27 Jan 2004 14:56:25 -0000
+Received: from unknown (HELO psmam01.bigpond.com) (144.135.25.69)
+  by gizmo13ps.bigpond.com with SMTP; 27 Jan 2004 14:56:25 -0000
+Received: from cpe-138-130-242-38.qld.bigpond.net.au ([138.130.242.38]) by psmam01.bigpond.com(MAM REL_3_4_2 71/27508215) with SMTP id 27508215; Wed, 28 Jan 2004 01:00:11 +1000
+Received: (from steve@localhost)
+	by eicq.dnsalias.org (8.12.9/8.12.9) id i0RF04I4024192;
+	Wed, 28 Jan 2004 01:00:04 +1000
+To: Norbert Koch <viteno@xemacs.org>
+Subject: Re: Create a user @sunsite
+Keywords: xemacs,key,youngs,viteno,sunsite,c-x,authorized,ssh
+References: <vzznc9345a.fsf@redqueen.bytechase.cx>
+From: Steve Youngs <sryoungs@bigpond.net.au>
+X-Face: #/1'_-|5_1$xjR,mVKhpfMJcRh8"k}_a{EkIO:Ox<]@zl/Yr|H,qH#3jJi6Aw(Mg@"!+Z"C
+ N_S3!3jzW^FnPeumv4l#,E}J.+e%0q(U>#b-#`~>l^A!_j5AEgpU)>t+VYZ$:El7hLa1:%%L=3%B>n
+ K{^jU_{&
+Organization: Linux Users - Fanatics Dept.
+X-URL: <http://users.bigpond.net.au/sryoungs/>
+X-Request-PGP: <http://users.bigpond.net.au/sryoungs/pgp/sryoungs.asc>
+X-OpenPGP-Fingerprint: 1659 2093 19D5 C06E D320  3A20 1D27 DB4B A94B 3003
+X-Attribution: SY
+Date: Wed, 28 Jan 2004 01:00:00 +1000
+In-Reply-To: <vzznc9345a.fsf@redqueen.bytechase.cx> (Norbert Koch's message
+ of "Tue, 27 Jan 2004 14:36:01 +0100")
+X-Gnus-Mail-Source: pop:nk+viteno.net@mail.lf.net
+Message-ID: <microsoft-free.87d695sahb.fsf@eicq.dnsalias.org>
+User-Agent: Gnus/5.110002 (No Gnus v0.2) XEmacs/21.4 (Reasonable Discussion,
+ linux)
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha1; protocol="application/pgp-signature"
+X-Spam-Checker-Version: SpamAssassin 2.60 (1.212-2003-09-23-exp) on isc.lf.net
+X-Spam-Status: No, hits=-4.8 required=5.0 tests=BAYES_00,RCVD_IN_SORBS 
+	autolearn=no version=2.60
+X-Spam-Level: 
+X-UIDL: @fg!!dW8!!eTb"!Lf9"!
+X-Content-Length: 2061
+Lines: 86
+Xref: redqueen.bytechase.cx xemacs:867
+
+--=-=-=
+
+* Norbert Koch <viteno@xemacs.org> writes:
+
+  > Hello Steve,
+  > How's life?  Everything in working order?
+
+Yep, great thanks.
+
+  > Do you know how I can create a user @sunsite?
+
+It's pretty easy, all you have to do is tack their ssh key onto the
+end of the authorized_keys file.
+
+You'll need...
+
+#
+# [Developer Name/Email Here]
+#
+no-port-forwarding,no-X11-forwarding,no-agent-forwarding,command="/pack/cvs/cvs-1.11XEmacs/bin/cvs server",environment="CVS_USER=youngs",environment="USER=youngs",environment="LOGNAME=youngs" 
+
+...you concatenate their ssh key to the end so that from
+"no-port-forwarding" to the end of their key is one continuous line.
+And don't forget to replace all occurrences of "youngs" with the
+appropriate value.
+
+Save it to a file, say "developer.key".
+
+localhost$ scp developer.key viteno@sunsite.dk:tmp/ 
+
+localhost$ ssh viteno@sunsite.dk
+
+viteno@sunsite$ sudo -u xemacs /bin/bash
+
+xemacs@sunsite$ /pack/xemacs/bin/xemacs -l vc ~xemacs/.ssh/authorized_keys
+
+(`authorized_keys' for SSH1, and `authorized_keys2' for SSH2)
+
+[we're now in XEmacs with authorized_keys(2) loaded]
+
+C-s # $Log: RET
+
+go back a line or so...
+
+C-x v v
+
+C-x i ~viteno/tmp/developer.key RET
+
+C-x C-s
+
+C-x v v
+
+give it an appropriate log message
+
+C-x C-c
+
+exit
+
+exit
+
+You're done!
+
+OK, that was from memory and I didn't check any of the steps, let me
+know if it doesn't work.  And if I start seeing CVS commits by
+"youngs" that I didn't do I'll send Robin Socha around to sort you
+out. :-)
+
+-- 
+|---<Steve Youngs>---------------<GnuPG KeyID: A94B3003>---|
+|              Ashes to ashes, dust to dust.               |
+|      The proof of the pudding, is under the crust.       |
+|------------------------------<sryoungs@bigpond.net.au>---|
+
+--=-=-=
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.2.3 (GNU/Linux)
+Comment: Eicq - The XEmacs ICQ Client <http://eicq.sf.net/>
+
+iEYEABECAAYFAkAWfPQACgkQHSfbS6lLMANkDwCgnjkekDN3hgS8UrjDAUfV8lCn
+S4YAnj86hZTG/TbkTR/BEJBYdb/g29Ez
+=yHt9
+-----END PGP SIGNATURE-----
+--=-=-=--
+
+
