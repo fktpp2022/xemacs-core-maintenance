@@ -753,7 +753,7 @@ sub announce_web_release {
   # Make updating index.html idempotent
   if (index ($index_contents, "\"$newver.html\"") == -1) {
     my $index_entry =
-      "\t    <li><strong>$date</strong>: <a href=\"$newver.html\" shape=\"rect\">[$newver release notice]</a> <a href=\"$newver.html#changes\" shape=\"rect\">[changelogs]</a></li>\n";
+      "\t    <li><strong>$date</strong>: <a href=\"$newver.html\">[$newver release notice]</a> <a href=\"$newver.html#changes\">[changelogs]</a></li>\n";
     $index_contents =~
       s:<h2>Unstable branch</h2>\n\t<ul>\n:<h2>Unstable branch</h2>\n\t<ul>\n$index_entry:;
     WriteStringToFile $index, $index_contents;
@@ -778,7 +778,7 @@ sub announce_web_release {
     SafeChdir "..";
     my $contents = FileContents "index.content";
     if ($contents =~
-	s@<strong>Developmental branch:</strong> <a href=\"Releases/[0-9]+.[0-9]+.[0-9]+.html\" shape=\"rect\">[0-9]+.[0-9]+.[0-9]+</a>@<strong>Developmental branch:</strong> <a href=\"Releases/$newver.html\" shape=\"rect\">$newver</a>@) {
+	s@<strong>Developmental branch:</strong> <a href=\"Releases/[0-9]+.[0-9]+.[0-9]+.html\"( shape=\"rect\")?>[0-9]+.[0-9]+.[0-9]+</a>@<strong>Developmental branch:</strong> <a href=\"Releases/$newver.html\">$newver</a>@) {
       WriteStringToFile "index.content", $contents;
       SYS CVS_WEB_WRITE, 'commit', '-m', herald, "index.content";
     }

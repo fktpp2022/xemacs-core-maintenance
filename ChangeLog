@@ -1,3 +1,8 @@
+2003-01-13  Ville Skyttä  <scop@xemacs.org>
+
+	* xre (announce_web_release): Remove redundant use of
+	shape="rect" in anchors.
+
 2003-01-11  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/website/HTMLindex.pl: Typo fix for typo fix.
