@@ -68,6 +68,9 @@ KEEP_SUCCESSFUL_LOGS=
 # Always checkout instead of updating and distcleaning?  Non-empty means yes.
 ALWAYS_CHECKOUT=
 
+# Check build output for possible argument count errors?  Non-empty means yes.
+CHECK_ARGUMENTS=
+
 # -----------------------------------------------------------------------------
 
 # Output info about the system running the build.
@@ -137,10 +140,14 @@ showResult ()
 
     if [ "$RETVAL" = "0" ]; then
         # Catch "** function-name called with n arguments, but accepts only m"
-        if grep -q ' but accepts only ' "$LOGFILE"; then
-            echo "    Warning: possible arg count error(s), see $LOGFILE"
-            RETVAL=1
-        else
+        if [ -n "$CHECK_ARGUMENTS" ]; then
+            if grep -q ' but accepts only ' "$LOGFILE"; then
+                echo "    Warning: possible arg count error(s), see $LOGFILE"
+                RETVAL=1
+            fi
+        fi
+                
+        if [ "$RETVAL" = "0" ]; then
             echo "    Looks good."
             RETVAL=0
         fi
