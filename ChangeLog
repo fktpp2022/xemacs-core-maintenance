@@ -1,3 +1,8 @@
+2001-12-11  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Add ClearCase, Tramp & JDE packages.
+	Reorganise to ease maintainability.
+
 2001-09-26  Stephen J. Turnbull  <stephen@xemacs.org>
 
 	* xre.py: New file.  Release engineering script (Python port of xre).

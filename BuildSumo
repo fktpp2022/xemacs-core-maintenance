@@ -63,46 +63,103 @@ mkdir $STAGING $MULE_STAGING
 # Probably not necessary, but it's better to be safe than sorry.
 make autoloads
 
-# The standard packages.  Currently, we don't include the Sun, eicq
-# or JDE packages in Sumos.
-for package in 	xemacs-packages/ada xemacs-packages/apel xemacs-packages/auctex \
-	xemacs-packages/bbdb xemacs-packages/build xemacs-packages/c-support \
-	xemacs-packages/calc xemacs-packages/calendar xemacs-packages/cc-mode \
-	xemacs-packages/cookie xemacs-packages/crisp xemacs-packages/debug \
-	xemacs-packages/dired xemacs-packages/edebug xemacs-packages/ediff \
-	xemacs-packages/edit-utils xemacs-packages/edt xemacs-packages/efs \
-	xemacs-packages/eieio xemacs-packages/elib xemacs-packages/emerge \
-	xemacs-packages/eshell xemacs-packages/eterm xemacs-packages/eudc \
-	xemacs-packages/footnote xemacs-packages/forms xemacs-packages/frame-icon \
-	xemacs-packages/fsf-compat xemacs-packages/games xemacs-packages/gnats \
-	xemacs-packages/gnus xemacs-packages/hm--html-menus \
-	xemacs-packages/idlwave xemacs-packages/igrep xemacs-packages/ilisp \
-	xemacs-packages/ispell xemacs-packages/mail-lib xemacs-packages/mailcrypt \
-	xemacs-packages/mew xemacs-packages/mh-e xemacs-packages/mine \
-	xemacs-packages/misc-games xemacs-packages/net-utils 
-	xemacs-packages/os-utils xemacs-packages/pc xemacs-packages/pcl-cvs \
-	xemacs-packages/pcomplete xemacs-packages/prog-modes 
-	xemacs-packages/ps-print-nomule xemacs-packages/psgml 
-	xemacs-packages/reftex xemacs-packages/rmail xemacs-packages/scheme \
-	xemacs-packages/semantic xemacs-packages/sgml xemacs-packages/sh-script \
-	xemacs-packages/slider xemacs-packages/sounds-au \
-	xemacs-packages/sounds-wav xemacs-packages/speedbar \
-	xemacs-packages/strokes xemacs-packages/supercite xemacs-packages/texinfo \
-	xemacs-packages/text-modes xemacs-packages/textools \
-	xemacs-packages/time xemacs-packages/tm xemacs-packages/tooltalk \
-	xemacs-packages/tpu xemacs-packages/vc 	xemacs-packages/vc-cc \
-	xemacs-packages/vhdl xemacs-packages/view-process \
-	xemacs-packages/viper xemacs-packages/vm xemacs-packages/w3 \
-	xemacs-packages/xemacs-base xemacs-packages/xemacs-devel \
-	xemacs-packages/xslt-process xemacs-packages/zenirc; do
+# The standard packages.  Currently, we don't include the Sun or eicq
+# packages in Sumos.
+for package in 	xemacs-packages/ada \
+	xemacs-packages/apel \
+	xemacs-packages/auctex \
+	xemacs-packages/bbdb \
+	xemacs-packages/build \
+	xemacs-packages/c-support \
+	xemacs-packages/calc \
+	xemacs-packages/calendar \
+	xemacs-packages/clearcase \
+	xemacs-packages/cc-mode \
+	xemacs-packages/cookie \
+	xemacs-packages/crisp \
+	xemacs-packages/debug \
+	xemacs-packages/dired \
+	xemacs-packages/edebug \
+	xemacs-packages/ediff \
+	xemacs-packages/edit-utils \
+	xemacs-packages/edt \
+	xemacs-packages/efs \
+	xemacs-packages/eieio \
+	xemacs-packages/elib \
+	xemacs-packages/emerge \
+	xemacs-packages/eshell \
+	xemacs-packages/eterm \
+	xemacs-packages/eudc \
+	xemacs-packages/footnote \
+	xemacs-packages/forms \
+	xemacs-packages/frame-icon \
+	xemacs-packages/fsf-compat \
+	xemacs-packages/games \
+	xemacs-packages/gnats \
+	xemacs-packages/gnus \
+	xemacs-packages/hm--html-menus \
+	xemacs-packages/idlwave \
+	xemacs-packages/igrep \
+	xemacs-packages/ilisp \
+	xemacs-packages/ispell \
+	xemacs-packages/jde \
+	xemacs-packages/mail-lib \
+	xemacs-packages/mailcrypt \
+	xemacs-packages/mew \
+	xemacs-packages/mh-e \
+	xemacs-packages/mine \
+	xemacs-packages/misc-games \
+	xemacs-packages/net-utils \
+	xemacs-packages/os-utils \
+	xemacs-packages/pc \
+	xemacs-packages/pcl-cvs \
+	xemacs-packages/pcomplete \
+	xemacs-packages/prog-modes \
+	xemacs-packages/ps-print-nomule \
+	xemacs-packages/psgml \
+	xemacs-packages/reftex \
+	xemacs-packages/rmail \
+	xemacs-packages/scheme \
+	xemacs-packages/semantic \
+	xemacs-packages/sgml \
+	xemacs-packages/sh-script \
+	xemacs-packages/slider \
+	xemacs-packages/sounds-au \
+	xemacs-packages/sounds-wav \
+	xemacs-packages/speedbar \
+	xemacs-packages/strokes \
+	xemacs-packages/supercite \
+	xemacs-packages/texinfo \
+	xemacs-packages/text-modes \
+	xemacs-packages/textools \
+	xemacs-packages/time \
+	xemacs-packages/tm \
+	xemacs-packages/tooltalk \
+	xemacs-packages/tpu \
+	xeamcs-packages/tramp \
+	xemacs-packages/vc \
+	xemacs-packages/vc-cc \
+	xemacs-packages/vhdl \
+	xemacs-packages/view-process \
+	xemacs-packages/viper \
+	xemacs-packages/vm \
+	xemacs-packages/w3 \
+	xemacs-packages/xemacs-base \
+	xemacs-packages/xemacs-devel \
+	xemacs-packages/xslt-process \
+	xemacs-packages/zenirc; do
 
 	(cd $package
 	 make XEMACS=$XEMACS STAGING=$STAGING install)
 done
 
 # The Mule packages.
-for package in mule-packages/edict mule-packages/egg-its mule-packages/leim \
-	mule-packages/locale mule-packages/lookup mule-packages/mule-base \
+for package in mule-packages/edict \
+	mule-packages/egg-its \
+	mule-packages/leim \
+	mule-packages/locale \
+	mule-packages/lookup \
+	mule-packages/mule-base \
 	mule-packages/skk; do
 
 	(cd $package
