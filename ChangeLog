@@ -1,4 +1,13 @@
+2002-05-22  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-release-sumo): Fix a wrongly placed ')'
+	which threw the logic off.
+
 2002-05-21  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-upload-packages): Handle adding and
+	removing a GnuPG comment string.
+	(pkg-pgp-default-comment): Change default value.
 
 	* youngs/BuildSumo: Rewrite from scratch using functions to
 	modularise. 

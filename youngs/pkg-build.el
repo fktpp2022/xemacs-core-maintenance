@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2002-05-21 00:55:35 (steve)>
+;; Last-Modified: <2002-05-22 02:33:09 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -141,7 +141,7 @@ incrementing $VERSION."
   :group 'pkg-build
   :type 'string)
 
-(defcustom pkg-pgp-default-comment "\"The XEmacs Development Team\""
+(defcustom pkg-pgp-default-comment "--comment=The XEmacs Development Team"
   "*The comment string to use when signing the package-index file."
   :group 'pkg-build
   :type 'string)
@@ -363,14 +363,16 @@ Argument PKGS is a list of filenames to upload."
 					"/../xemacs-packages/")))
 	 (idx-file (setq idx-file "package-index"))
 	 (idx-file-signed (setq idx-file-signed (concat idx-file ".gpg")))
-	 (win-file (setq win-file "setup-packages.ini"))
-	 (gpg-command-all-arglist (concat "--comment="
-					  pkg-pgp-default-comment)))
+	 (win-file (setq win-file "setup-packages.ini")))
     (setq default-directory staging)
     (loop for each in '(idx-file
 			idx-file-signed)
       do (find-file-noselect each))
+    (setq gpg-command-all-arglist
+	  (nreverse (push pkg-pgp-default-comment
+			  gpg-command-all-arglist)))
     (gpg-sign-cleartext idx-file idx-file-signed pkg-log-buffer)
+    (delq pkg-pgp-default-comment gpg-command-all-arglist)
     (set-buffer idx-file-signed)
     (save-buffer)
     (loop for each in '(idx-file
@@ -523,8 +525,8 @@ upload them to the FTP site."
 				    " install")
 			    pkg-log-buffer))
 	 (t
-	  (error (format "%s is not a valid package" (car sumo-pkgs)))))
-	(setq sumo-pkgs (cdr sumo-pkgs)))))
+	  (error (format "%s is not a valid package" (car sumo-pkgs))))))
+      (setq sumo-pkgs (cdr sumo-pkgs))))
   ;; Add a ChangeLog entry to say that a Sumo package has been released.
   (save-excursion
     (find-file (concat pkg-base-directory "/ChangeLog"))
