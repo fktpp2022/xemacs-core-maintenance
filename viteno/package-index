@@ -171,19 +171,19 @@
 (package-get-update-base-entry (quote
 (riece
   (standards-version 1.1
-   version "1.18"
+   version "1.19"
    author-version "1.0.8"
-   date "2005-03-20"
-   build-date "2005-03-20"
+   date "2005-03-21"
+   build-date "2005-03-21"
    maintainer "Daiki Ueno <ueno@unixuser.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "IRC (Internet Relay Chat) client for Emacs."
-   filename "riece-1.18-pkg.tar.gz"
-   md5sum "d4422d2f91b2011d2d43d6037fd572c6"
-   size 175076
+   filename "riece-1.19-pkg.tar.gz"
+   md5sum "4c388184d92ecfa0e700735ede07ebf7"
+   size 175162
    provides (riece-compat riece-xemacs riece-globals riece-options riece-debug riece-version riece-coding riece-complete riece-addon riece-mode riece-identity riece-channel riece-user riece-misc riece-signal riece-layout riece-display riece-server riece-naming riece-message riece-filter riece-handle riece-000 riece-200 riece-300 riece-400 riece-500 riece-commands riece-irc riece riece-ctcp riece-highlight riece-log riece-mini riece-rdcc riece-url riece-unread riece-doctor riece-alias riece-skk-kakutei riece-foolproof riece-guess riece-history riece-button riece-keyword riece-menu riece-icon riece-async riece-lsdb riece-xface riece-ctlseq riece-ignore riece-hangman riece-biff riece-kakasi riece-yank riece-toolbar riece-eval riece-google riece-keepalive)
    requires (xemacs-base mail-lib)
    type regular
@@ -733,19 +733,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (tramp
   (standards-version 1.1
-   version "1.22"
-   author-version "2.0.47"
-   date "2005-01-17"
-   build-date "2005-01-17"
+   version "1.23"
+   author-version "2.0.48"
+   date "2005-03-21"
+   build-date "2005-03-21"
    maintainer "Kai Groﬂjohann <kai.grossjohann@gmx.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Remote shell-based file editing."
-   filename "tramp-1.22-pkg.tar.gz"
-   md5sum "ac4d1335e8bc981011c3e1eed68d3a11"
-   size 287589
+   filename "tramp-1.23-pkg.tar.gz"
+   md5sum "9ced5b81b98932271aab4bc45683c319"
+   size 288647
    provides (tramp tramp-efs tramp-ftp tramp-smb tramp-util tramp-uu
              tramp-vc trampcache)
    requires (tramp xemacs-base vc fsf-compat efs dired mail-lib gnus ediff)
