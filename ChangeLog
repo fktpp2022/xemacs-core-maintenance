@@ -1,3 +1,7 @@
+2002-03-12  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Add ibuffer, mmm-mode. 
+
 2002-01-13  Steve Youngs  <youngs@xemacs.org>
 
 	* BuildSumo: Add sieve, mule-ucs.

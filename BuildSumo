@@ -98,6 +98,7 @@ for package in 	xemacs-packages/ada \
 	xemacs-packages/gnats \
 	xemacs-packages/gnus \
 	xemacs-packages/hm--html-menus \
+	xemacs-packages/ibuffer \
 	xemacs-packages/idlwave \
 	xemacs-packages/igrep \
 	xemacs-packages/ilisp \
@@ -109,6 +110,7 @@ for package in 	xemacs-packages/ada \
 	xemacs-packages/mh-e \
 	xemacs-packages/mine \
 	xemacs-packages/misc-games \
+	xemacs-packages/mmm-mode \
 	xemacs-packages/net-utils \
 	xemacs-packages/os-utils \
 	xemacs-packages/pc \
@@ -155,6 +157,7 @@ for package in 	xemacs-packages/ada \
 done
 
 # The Mule packages.
+# Add latin-unity once Steve T gives it the "go ahead"
 for package in mule-packages/edict \
 	mule-packages/egg-its \
 	mule-packages/leim \
