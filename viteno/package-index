@@ -365,19 +365,19 @@
 (package-get-update-base-entry (quote
 (ecrypto
   (standards-version 1.1
-   version "0.18"
+   version "0.19"
    author-version "2.0"
-   date "2004-09-16"
-   build-date "2004-09-16"
+   date "2004-11-30"
+   build-date "2004-11-30"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Crypto functionality in Emacs Lisp."
-   filename "ecrypto-0.18-pkg.tar.gz"
-   md5sum "318773f1680997619e4dc7c47375ab73"
-   size 72091
+   filename "ecrypto-0.19-pkg.tar.gz"
+   md5sum "48bcb5885e0102dff89ce39065a0ce07"
+   size 76283
    provides (ascii-armor blowfish des hex-util md4 md5-dl md5-el md5 paranoid rander rc16 rijndael sha1-dl sha1-el sha1)
    requires (xemacs-base)
    type regular
@@ -752,19 +752,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (mail-lib
   (standards-version 1.1
-   version "1.69"
+   version "1.70"
    author-version "No-Upstream-Ver"
-   date "2004-11-08"
-   build-date "2004-11-08"
+   date "2004-11-30"
+   build-date "2004-11-30"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Fundamental lisp files for providing email support."
-   filename "mail-lib-1.69-pkg.tar.gz"
-   md5sum "cd7b2c9554bc04f091bf2e56bf2e8d9e"
-   size 203596
+   filename "mail-lib-1.70-pkg.tar.gz"
+   md5sum "4a30602b56ed6ba54d4ab3ad475b5888"
+   size 204062
    provides (base64 browse-url-xemacs browse-url highlight-headers mail-abbrevs mail-extr mail-utils mailheader netrc pop3 reporter rfc2104 rfc822 rmail rmail-mini rmailout sendmail smtpmail starttls tls)
    requires (eterm xemacs-base fsf-compat sh-script ecrypto)
    type regular
