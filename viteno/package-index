@@ -57,19 +57,19 @@
 (package-get-update-base-entry (quote
 (xlib
   (standards-version 1.1
-   version "1.10"
+   version "1.11"
    author-version "0.2"
-   date "2004-05-14"
-   build-date "2004-05-14"
+   date "2004-06-29"
+   build-date "2004-06-29"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs interface to X server."
-   filename "xlib-1.10-pkg.tar.gz"
-   md5sum "70afa641cabdb1f0be7f28e1bbd04272"
-   size 344261
+   filename "xlib-1.11-pkg.tar.gz"
+   md5sum "0f4051bd3c9ab0f27f24ee73effb4be1"
+   size 344447
    provides (xlib-const xlib-math xlib-xc xlib-xr xlib-xwin xlib-xlib xlib-img xlib-xpm xlib-tray xlib-hello)
    requires (xlib)
    type regular
@@ -1422,19 +1422,19 @@
 (package-get-update-base-entry (quote
 (eshell
   (standards-version 1.1
-   version "1.06"
+   version "1.07"
    author-version "2.4.1"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2004-06-29"
+   build-date "2004-06-29"
    maintainer "John Wiegley <johnw@gnu.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Command shell implemented entirely in Emacs Lisp"
-   filename "eshell-1.06-pkg.tar.gz"
-   md5sum "737f4d5caed7ffe8cb987f0e2459d6e8"
-   size 232041
+   filename "eshell-1.07-pkg.tar.gz"
+   md5sum "641b780a95d44419a1b6233acc65caef"
+   size 232411
    provides (em-alias em-banner em-basic em-cmpl em-dirs em-glob em-hist em-ls em-pred em-prompt em-rebind em-script em-smart em-term em-unix em-xtra esh-arg esh-cmd esh-ext esh-io esh-maint esh-mode esh-module esh-opt esh-proc esh-test esh-toggle esh-util esh-var eshell)
    requires (xemacs-base eterm)
    type regular
