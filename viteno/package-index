@@ -850,19 +850,19 @@
 (package-get-update-base-entry (quote
 (mule-ucs
   (standards-version 1.1
-   version "1.05"
+   version "1.06"
    author-version "0.84"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2004-06-21"
+   build-date "2004-06-21"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Extended coding systems (including Unicode) for XEmacs."
-   filename "mule-ucs-1.05-pkg.tar.gz"
-   md5sum "772c06a697d0b3b4d7b78e8df76c019c"
-   size 1314530
+   filename "mule-ucs-1.06-pkg.tar.gz"
+   md5sum "3633cf6cf72ffaeef445022df788f647"
+   size 1292593
    provides (mccl-font mucs-ccl mucs-error mucs-type mucs mule-uni tae tbl-mg trans-util txt-tbl un-data un-define un-supple un-tools un-trbase unicode unidata utf u-cns-1 u-cns-2 u-cns-3 u-cns-4 u-cns-5 u-cns-6 u-cns-7 uascii ubig5 uetiopic ugb2312 uipa uiscii uiso8859-1 uiso8859-14 uiso8859-15 uiso8859-2 uiso8859-3 uiso8859-4 uiso8859-5 uiso8859-6 uiso8859-7 uiso8859-8 uiso8859-9 ujisx0201 ujisx0208 ujisx0212 uksc5601 usisheng usupple utibetan utis620 uviscii)
    requires (mule-base)
    type regular
@@ -1202,19 +1202,19 @@
 (package-get-update-base-entry (quote
 (psgml
   (standards-version 1.1
-   version "1.42"
+   version "1.43"
    author-version "1.3.1"
-   date "2003-12-09"
-   build-date "2003-12-09"
+   date "2004-06-21"
+   build-date "2004-06-21"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Validated HTML/SGML editing."
-   filename "psgml-1.42-pkg.tar.gz"
-   md5sum "6a75a808765be0f77060e6fd19c80a8b"
-   size 301299
+   filename "psgml-1.43-pkg.tar.gz"
+   md5sum "f4da8050a82128b875615c4de1ce071c"
+   size 301335
    provides (iso-sgml psgml-api psgml-charent psgml-debug psgml-dtd psgml-edit psgml-fs psgml-html psgml-info psgml-parse psgml-sysdep psgml-xemacs psgml sgml-mode)
    requires (xemacs-base edit-utils edebug xemacs-devel mail-lib fsf-compat eterm sh-script ps-print)
    type regular
