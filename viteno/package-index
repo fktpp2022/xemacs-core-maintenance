@@ -1676,19 +1676,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (texinfo
   (standards-version 1.1
-   version "1.26"
+   version "1.27"
    author-version "No-Upstream-Ver"
-   date "2004-12-07"
-   build-date "2004-12-07"
+   date "2004-12-08"
+   build-date "2004-12-08"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "XEmacs TeXinfo support."
-   filename "texinfo-1.26-pkg.tar.gz"
-   md5sum "472bd54298a3e03f51fe9663e473fcfe"
-   size 144934
+   filename "texinfo-1.27-pkg.tar.gz"
+   md5sum "bdf7cbf3e59c28b03d53c484c7d2474d"
+   size 144947
    provides (makeinfo tex-mode texinfmt texinfo texnfo-tex texnfo-upd)
    requires (text-modes xemacs-base)
    type regular
