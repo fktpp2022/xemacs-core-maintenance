@@ -1,3 +1,9 @@
+2003-06-28  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/package-info2table.pl: New script generating HTML
+	table suitable to update xemacsweb\Develop\packages.content from
+	package-info.in files.
+
 2003-04-16  Steve Youngs  <youngs@xemacs.org>
 
 	* youngs/README: Update.
