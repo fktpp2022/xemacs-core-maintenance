@@ -289,21 +289,21 @@
 (package-get-update-base-entry (quote
 (ecrypto
   (standards-version 1.1
-   version "0.15"
+   version "0.16"
    author-version "2.0"
-   date "2003-12-16"
-   build-date "2003-12-16"
+   date "2004-01-17"
+   build-date "2004-01-17"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Crypto functionality in Emacs Lisp."
-   filename "ecrypto-0.15-pkg.tar.gz"
-   md5sum "2ad2f488d0f84aa7b2c0eb2c8eaf159a"
-   size 69371
+   filename "ecrypto-0.16-pkg.tar.gz"
+   md5sum "144a2fa4168dfb0ce898b67689de4a98"
+   size 71788
    provides (ascii-armor blowfish des hex-util md4 md5-dl md5-el md5 paranoid rander rc16 rijndael sha1-dl sha1-el sha1)
-   requires ()
+   requires (xemacs-base)
    type regular
 ))
 ))
@@ -443,19 +443,19 @@
 (package-get-update-base-entry (quote
 (liece
   (standards-version 1.1
-   version "1.12"
+   version "1.13"
    author-version "1.4.9"
-   date "2003-04-22"
-   build-date "2003-04-22"
+   date "2004-01-17"
+   build-date "2004-01-17"
    maintainer "Daiki Ueno <ueno@unixuser.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "IRC (Internet Relay Chat) client for Emacs."
-   filename "liece-1.12-pkg.tar.gz"
-   md5sum "c7f2aab45f8ada9398d4b0807e80433a"
-   size 199275
+   filename "liece-1.13-pkg.tar.gz"
+   md5sum "d3e000c7092967a60f5f8b2a3a6afa94"
+   size 199178
    provides (liece-xemacs gettext liece-clfns liece-handler liece-compat liece-version liece-vars liece-globals liece-inlines liece-filter liece-coding liece-dcc liece-menu liece-000 liece-200 liece-300 liece-400 liece-500 liece-nick liece-channel liece-commands liece-ctcp liece-q-el liece-message liece-handle liece-hilit liece-intl liece-mail liece-minibuf liece-misc liece-tcp liece-url liece-x-face liece-window liece)
    requires (apel mail-lib fsf-compat xemacs-base)
    type regular
@@ -752,21 +752,21 @@
 (package-get-update-base-entry (quote
 (sieve
   (standards-version 1.1
-   version "1.14"
+   version "1.15"
    author-version "No-Upstream-Ver"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2004-01-17"
+   build-date "2004-01-17"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Manage Sieve email filtering scripts."
-   filename "sieve-1.14-pkg.tar.gz"
-   md5sum "6a9234ad3e59c485869db92a3637d91f"
-   size 25677
+   filename "sieve-1.15-pkg.tar.gz"
+   md5sum "124f600bdd47a207bfc9ee4e4223fe3d"
+   size 26240
    provides (sieve sieve-mode sieve-manage)
-   requires (xemacs-base mail-lib cc-mode sasl)
+   requires (xemacs-base mail-lib cc-mode sasl ecrypto)
    type regular
 ))
 ))
@@ -2160,19 +2160,19 @@
 (package-get-update-base-entry (quote
 (gnus
   (standards-version 1.1
-   version "1.77"
+   version "1.78"
    author-version "5.10.6"
-   date "2004-01-12"
-   build-date "2004-01-12"
+   date "2004-01-17"
+   build-date "2004-01-17"
    maintainer "Steve Youngs <sryoungs@bigpond.net.au>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "The Gnus Newsreader and Mailreader."
-   filename "gnus-1.77-pkg.tar.gz"
-   md5sum "2bd77ba5d46b1e1349bcf721c3f3cad4"
-   size 3300264
+   filename "gnus-1.78-pkg.tar.gz"
+   md5sum "c8dcfd966362da9e2b4dee0d59a19467"
+   size 3300252
    provides (binhex canlock compface deuglify earcon flow-fill format-spec gnus-agent gnus-art gnus-async gnus-audio gnus-bcklg gnus-cache gnus-cite gnus-cus gnus-delay gnus-demon gnus-diary gnus-dired gnus-draft gnus-dup gnus-eform gnus-ems gnus-fun gnus-gl gnus-group gnus-int gnus-kill gnus-logic gnus-mh gnus-ml gnus-mlspl gnus-move gnus-msg gnus-nocem gnus-picon gnus-range gnus-registry gnus-salt gnus-score gnus-setup gnus-sieve gnus-soup gnus-spec gnus-srvr gnus-start gnus-sum gnus-topic gnus-undo gnus-util gnus-uu gnus-vm gnus-win gnus-xmas gnus ietf-drums imap mail-parse mail-prsvr mail-source mailcap message messagexmas messcompat mm-bodies mm-decode mm-encode mm-extern mm-partial mm-url mm-util mm-uu mm-view mml-sec mml-smime mml mml1991 mml2015 nnagent nnbabyl nndb nndiary nndir nndoc nndraft nneething nnfolder nngateway nnheader nnheaderxm nnimap nnkiboze nnlistserv nnmail nnmaildir nnmbox nnmh nnml nnnil nnoo nnrss nnslashdot nnsoup nnspool nntp nnultimate nnvirtual nnwarchive nnweb nnwfm parse-time qp rfc1843 rfc2045 rfc2047 rfc2231 score-mode smiley smime spam-report spam-stat spam time-date utf7 uudecode webmail yenc gnus-idna gpg-ring gpg hashcash vcard)
    requires (gnus mail-lib xemacs-base eterm sh-script net-utils os-utils dired mh-e sieve ps-print w3 pgg mailcrypt ecrypto sasl)
    type regular
@@ -2204,19 +2204,19 @@
 (package-get-update-base-entry (quote
 (mailcrypt
   (standards-version 1.1
-   version "2.13"
+   version "2.14"
    author-version "3.5.8"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2004-01-17"
+   build-date "2004-01-17"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Support for messaging encryption with PGP."
-   filename "mailcrypt-2.13-pkg.tar.gz"
-   md5sum "efe51870b559239cf48a102ea8a89e2f"
-   size 154111
+   filename "mailcrypt-2.14-pkg.tar.gz"
+   md5sum "df1654138b6a146868bb52addb33bf47"
+   size 154180
    provides (expect mailcrypt)
    requires (mail-lib fsf-compat xemacs-base cookie gnus mh-e rmail vm)
    type regular
