@@ -1,0 +1,3 @@
+#!/bin/sh
+
+make 2>&1 "$@" | grep -v "might be used uninitialized"

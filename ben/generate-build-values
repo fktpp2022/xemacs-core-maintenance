@@ -1,7 +1,11 @@
-#!/bin/sh
+#!/bin/bash
 
-# Generate the correct directory name to compile in,
-# given the options passed in.
+# Generate various values used for building (the name of the output
+# directory, the options to be passed to configure, the flags to the C
+# compiler) given the workspace name and the specified configuration
+# characteristics.
+
+. info-build-config
 
 if [ "$1" = "--opts" ]; then
   doopts=t
@@ -9,25 +13,38 @@ if [ "$1" = "--opts" ]; then
 elif [ "$1" = "--cflags" ]; then
   docflags=t
   shift
+elif [ "$1" = "--mflags" ]; then
+  domflags=t
+  shift
 fi
 
 dir=$1
 opts=
 cflags="-g -O3 -Wall -Wno-switch -Winline -Wmissing-prototypes -Wpointer-arith -Wno-sign-compare"
 cpp=
+mflags=
 
 shift
 
 badoption=
 
+if [ "$1" = "--keep-going" ] || [ "$1" = "-k" ] ; then
+  mflags="-k"
+  shift
+fi
+
 while [ "$1" != "" ] && [ "$badoption" = "" ] ; do
   if [ "$1" = "mule" ] ; then
     opts="$opts --with-mule=yes"
   elif [ "$1" = "cpp" ] ; then
-    opts="$opts --compiler=gcc --xemacs-compiler=g++"
+    # Database code includes incomplete prototypes with no args; this
+    # screws to all hell with C++
+    opts="$opts --compiler=gcc --xemacs-compiler=g++ --with-database=no"
     cpp=t
   elif [ "$1" = "union" ] ; then
     opts="$opts --use-union-type=yes"
+  elif [ "$1" = "nodebug" ] ; then
+    opts="$opts --debug=no"
   elif [ "$1" = "noerror" ] ; then
     opts="$opts --error-checking=none"
   elif [ "$1" = "nocoding" ] ; then
@@ -62,8 +79,10 @@ if [ "$doopts" != "" ] ; then
   echo $opts
 elif [ "$docflags" != "" ] ; then
   echo $cflags
+elif [ "$domflags" != "" ] ; then
+  echo $mflags
 else
-  [ -d /src/xemacs/cygbuild/$dir ] || mkdir /src/xemacs/cygbuild/$dir
+  [ -d "$conf_outtop/$dir" ] || mkdir $conf_outtop/$dir
   echo $dir
 fi
 

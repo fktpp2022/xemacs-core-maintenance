@@ -2,7 +2,7 @@
 
 ### runcc --- filter out compiler warning messages and output at end
 
-## Copyright (C) 2001 Ben Wing.
+## Copyright (C) 2001, 2002 Ben Wing.
 
 ## Author: Ben Wing <ben@xemacs.org>
 ## Maintainer: Ben Wing <ben@xemacs.org>
@@ -25,7 +25,7 @@
 ## Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
 ## 02111-1307, USA.
 
-eval 'exec perl -w -S $0 ${1+"$@"}' # Portability kludge
+eval 'exec perl -w -S $0 ${1+"$@"}'
     if 0;
 
 use strict;
@@ -95,7 +95,7 @@ my @filter =
    # Also make your regexps as specific as possible.
    "^for d in lib-src (lwlib )?src man  ;",
    "^for f in gnudoit gnuattach rcs-checkin ",
-   "^\tif test ! -r \$f; then ln -s .*/lib-src/\$f \$f;",
+   'if test ! -r \$f; then ln -s .*/lib-src/\$f \$f;',
    "^ +core temacs.exe sheap-adjust.h",
    "^ +GNUmakefile Makefile Makefile.in TAGS xemacs\\.\\*",
    "^Extracting information from the machine- and system-dependent headers...",
@@ -106,6 +106,8 @@ my @filter =
    "^ +(Source code location|Installation prefix|Additional header files|Additional libraries|Operating system description file|Machine description file|Compiler|Relocating allocator for buffers|GNU version of malloc):",
    "^(Compilation / Installation|Window System):\$",
    "^ +- (X Windows (headers|libraries) location|Athena headers location|Athena library to link):",
+   "^ +-  Drag'n'Drop prototype:",
+   "^ +Inhibiting IPv6 canonicalization at startup",
    "^ +- Handling WM_COMMAND properly\\.\$",
    "^(TTY|Images|Sound|Databases|Internationalization|Mail|Other Features):\$",
    "^ +- Using PostgreSQL",

@@ -1,0 +1,4 @@
+#!/bin/sh
+
+find . -name Root -print | xargs --replace sh -c 'echo :pserver:cvs@cvs.xemacs.org:/pack/xemacscvs > {}'
+find . -name Repository -print | xargs perl -p -i.bak -e 'binmode ARGVOUT;' -e 's|^xem|XEmacs/xem|'

@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# Build the workspace specified on the command line.  All the build
+# options must also be given, following the workspace name, as for
+# `doconfig' -- in fact, the arguments to `doconfig' and `build' are
+# identical, and the workspace should have had `doconfig' run first on
+# it.
+
+. info-build-config
+
+dir=`generate-build-values $@`
+makeopts=`generate-build-values --mflags $@` 
+echo "Building in $conf_outtop/$dir"
+cd "$conf_outtop/$dir"
+make $makeopts MAKE="make $makeopts"

@@ -31,7 +31,6 @@ eval 'exec perl -w -S $0 ${1+"$@"}' # Portability kludge
 
 use strict;
 use File::stat;
-use Getopt::Long;
 
 (my $myName = $0) =~ s@.*/@@; my $usage="
 Usage: $myName [--help] [--cvs-command COMMAND] [CVS-UPDATE-ARGS ...]
@@ -49,13 +48,20 @@ Does the following in addition to a simple \`cvs update':
 ";
 
 my %options;
+my $debug;
 
-&GetOptions (\%options, "help", "cvs-command=s",);
+while (@ARGV) {
+  if ($ARGV[0] eq "--help") { $options{"help"} = "t"; shift; }
+  elsif ($ARGV[0] eq "--cvs-command") {$options{"cvs-command"} = $ARGV[1];
+				       shift; shift; }
+  elsif ($ARGV[0] eq "--debug") { $debug = 1; shift; }
+  else { last; }
+}
 
 die $usage if $options{"help"};
 $options{"cvs-command"} = "cvs" unless $options{"cvs-command"};
 
-my $debug = defined $ENV{VERBOSE} || defined $ENV{DEBUG};
+$debug = $debug || defined $ENV{VERBOSE} || defined $ENV{DEBUG};
 
 die "Not a CVS directory tree.\n" unless -d "CVS";
 
@@ -77,7 +83,9 @@ die "Can't find any regular files here!\n" if !defined $rw;
 if (!open (CVS, "-|"))
   {
     open STDERR, ">&STDOUT";
-    exec $options{"cvs-command"}, $rw, '-q', 'update', @ARGV;
+    my $command = $options{"cvs-command"};
+    print "Executing $command $rw -q update @ARGV\n" if $debug;
+    exec $command, $rw, '-q', 'update', @ARGV;
   }
 
 my @conflicts = ();

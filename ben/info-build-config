@@ -1,0 +1,80 @@
+#!/bin/bash
+
+# This file gives specifics about the layout of the workspaces that
+# are to be compiled.  The file is included in each of the other scripts.
+
+# Parent of workspaces.  All workspaces are assumed to be subdirectories.
+conf_wstop=/src/xemacs
+
+# Parent of build output trees.  When a workspace is built, it is
+# built with the --srcdir option so that all output goes into a
+# parallel directory structure; this allows the workspace to be built
+# and tested with multiple different options simultaneously.  The
+# output trees are given long names under the specified parent,
+# consisting of the workspace name combined with the various options
+# used to build it.
+conf_outtop=/src/xemacs/cygbuild
+
+# Name of file containing the full output of a workspace build.
+# Stored in the top level directory of the workspace build tree.
+conf_fullout=makeout-full.txt
+
+# Name of file containing the filtered output of a workspace build.
+# Stored in the top level directory of the workspace build tree.
+
+conf_filteredout=makeout-filtered.txt
+
+# (Note also that the full and filtered output of the most recent
+# build of a workspace is stored in $conf_outtop/WORKSPACE-full.txt
+# and $conf_outtop/WORKSPACE-filtered.txt.  This may not be the same
+# as the output stored in any particular build tree, in particular
+# when a single command is issued to build a workspace in two or more
+# configurations.  In this case, the file in a workspace build tree
+# pertains only to that particular build, but the file in $conf_outtop
+# named after the workspace will have the concatenation of all builds
+# on that workspace.)
+
+
+# Package path to be configured into the builds, using the
+# --package-path option to `configure'.
+conf_package_path=/src/xemacs/xemacs-packages 
+
+# Site includes to be configured into the builds, using the
+# --site-include option to `configure'.
+conf_site_includes="/usr/local/include"
+
+# Site libraries to be configured into the builds, using the
+# --site-libraries option to `configure'.
+conf_site_libraries="/usr/local/lib"
+
+# Map from configuration name to its options
+
+function config_options()
+{
+  case $1 in
+    0 ) args="" ;;
+    1 ) args="mule" ;;
+    1nw ) args="mule nowin" ;;
+    2 ) args="union noerror cpp" ;;
+    3 ) args="mule union pdump cpp" ;;
+    3nw ) args="mule nowin union pdump cpp" ;;
+    4 ) args="union pdump nodebug" ;;
+    5 ) args="mule sysmalloc noerror pdump" ;;
+    6 ) args="mule nox notty noerror nodebug cpp pdump" ;;
+    6nw ) args="mule nowin nox noerror cpp pdump" ;;
+    7 ) args="noclash sysmalloc noerror pdump" ;;
+    7nw ) args="nocoding noclash sysmalloc noerror pdump" ;;
+    8nw ) args="nowin notty nocoding cpp" ;;
+  esac
+
+  echo $args;
+}
+
+# The name of the default configuration, when no configuration is
+# specified to `build'
+conf_default_config=0
+
+# The configurations to be built when `all' is given -- first those
+# when --mule-on-win is given, and then those when it isn't.
+conf_mule_win_steps="0 1 2 3 4 5 6 7"
+conf_mule_no_win_steps="0 1nw 2 3nw 4 5nw 6nw 7nw 8nw"

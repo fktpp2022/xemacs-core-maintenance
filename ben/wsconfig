@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# Configure a workspace
+
+. info-build-config
+
+cd $conf_outtop
+srcdir=$conf_wstop/$1
+blddir=`generate-build-values $@`
+opts="`generate-build-values --opts $@`"
+cflags="`generate-build-values --cflags $@`"
+
+[ -d ./$blddir ] || mkdir $blddir
+
+cd $blddir
+$srcdir/configure --verbose --extra-verbose --srcdir=$srcdir \
+  --site-includes=$conf_site_includes \
+  --site-libraries=$conf_site_libraries \
+  $opts --package-path=$conf_package_path
+  # --without-database \
+  # --cflags="$cflags"

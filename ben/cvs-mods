@@ -34,17 +34,18 @@ use File::stat;
 use Getopt::Long;
 
 (my $myName = $0) =~ s@.*/@@; my $usage="
-Usage: $myName [-v] [--help] [dir|file ...]
+Usage: $myName [-v] [--help] [--no-recurse] [dir|file ...]
 
-Finds and outputs all modified CVS files specified on the command line
-or within directory trees specified on the command line.  This does not
-contact the CVS server, so it is very fast, and is useful to speed up
-other CVS-based scripts.
-";
+Finds and outputs all modified CVS files specified on the command line or
+within directory trees specified on the command line.  This does not
+contact the CVS server, so it is very fast, and is useful to speed up other
+CVS-based scripts.  If --norecurse is given, then for any specified
+directories, only the files directly in them, not any in subdirectories,
+are examined.";
 
 my %options;
 
-&GetOptions (\%options, "help", "v",);
+&GetOptions (\%options, "help", "v", "no-recurse");
 
 die $usage if $options{"help"};
 
@@ -76,7 +77,12 @@ sub CheckModified {
 while (my $arg = shift @ARGV) {
   if (-d $arg) {
     die "Not a CVS directory tree.\n" unless -d "$arg/CVS";
-    open(FIND, "find $arg -type d -print |") or die "$!";
+    open(FIND,
+	 $options{"no-recurse"} ?
+	 ## Cheesy, but it works: Use echo to get just one argument, rather
+	 ## than rewriting the loop below.
+	 "echo $arg |" :
+	 "find $arg -type d -print |") or die "$!";
     while (<FIND>) {
       chomp (my $dir = $_);
       my $entries = "$dir/CVS/Entries";

@@ -4,16 +4,28 @@ I am gradually working on making these scripts more powerful and
 generally applicable.  For the moment, the best-written and
 most-useful scripts are
 
+*****************************************************
+*                   CVS Scripts                     *
+*****************************************************
+
 cvs-diff
   Generate a more intelligent `cvs diff'.
 
 cvs-update
   Generate a more intelligent `cvs update'.
 
+cvs-commit
+  Do a smart `crw commit', which works around the buggy CVS server we have
+  that will not process top-level files in some circumstances.
+
 cvs-merge-diff
   Extremely useful: Do a diff between various versions of a file (pre-merge
   in this workspace, pre-merge in workspace you did `cvs update' from,
   ancestor of these two, merged version).
+
+*****************************************************
+*               Search/Replace Scripts              *
+*****************************************************
 
 gr
   Global search and replace over files specified on the command line.
@@ -23,7 +35,57 @@ global-replace
   Version of `gr' meant to be called from
   `find ... | xargs global-replace ...'.
 
-runcc
-  Run a command that compiles XEmacs, but optionally filter out all
-  "normal" output so that only the warnings and such remain.
 
+*****************************************************
+*                   Build Scripts                   *
+*****************************************************
+
+I've designed a comprehensive build system.  The idea is that you have
+separate workspaces, and each of them can be configured and built in
+various ways. (This is handled using the --srcdir option when configuring,
+so that the built files go into a separate tree from the source.) You can
+easily issue commands to build a specified workspace according to a
+specified configuration, a list of specified configurations, or all
+possible configurations.  The output that appears on the screen while
+building is happening is filtered, so that only error messages, and a small
+number of status messages showing the major stages, appear.  Both the
+filtered and full output are available in log files.
+
+All configuration information is specified in a single place, the file
+`info-build-config'.  Workspaces are assumed to be parallel subdirectories
+under a single parent, and are specified using the name of the workspace
+directory; that makes it easy to add and move around workspaces without
+constantly having to update the config info.
+
+If an error happens, the build can be continued from where it last left off.
+
+Configurations are given short names (often numerical); each configuration
+is a list of "features" that should or should not be present when building.
+Each feature is a single word that translates to some argument or arguments
+to `configure'.  For example, `cpp' means use C++ to compile.  `mule' means
+compile with Mule support.  `noerror' means no error-checking code. (Each
+feature comes in a positive version and a negative version; the latter
+prefixes "no" onto the positive version.)
+
+build
+  Build (from scratch) or rebuild (after error) a workspace according to
+  specified configurations.
+
+info-build-config
+  Include file specifying all configuration information.
+
+runcc
+  Used by `build': Run a command that compiles XEmacs, but optionally filter
+  out all "normal" output so that only the warnings and such remain.
+
+generate-build-values
+  Converts the features into configure arguments and arguments to other
+  programs.
+
+wscompile
+wsconfig
+wsdir
+scratch-wscompile
+filter-scratch-wscompile
+  Some older and simpler alternatives to `build' when building.  May or may
+  not work perfectly currently.  Need to look into, maybe delete.

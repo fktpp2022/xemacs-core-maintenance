@@ -1,8 +1,169 @@
-#!/bin/sh
+#!/bin/bash
 
-# build $1/
+# This is the main entry point for rebuilding a workspace.
 
-dir=`generate-dirname $@`
-echo "Building in /src/xemacs/cygbuild/$dir"
-cd /src/xemacs/cygbuild/$dir
-make
+# Usage is
+
+# build [--mule-on-win] [--keep-going] [--filtered-output-file FILE] [--full-output-file FILE] WORKSPACE [scratch|rebuild] [all|CONFIGURATION ...]
+
+# CONFIGURATION is a number or number-like constant, see below.  If
+# `scratch' is given, the workspace will be reconfigured and rebuild
+# from scratch; otherwise, compilation will continue from wherever it
+# was before.  The output is filtered of all "normal" messages except
+# for occasional status messages (see `runcc' for how this works and
+# how the change what's filtered), so that only error messages and
+# other unusual output appears.  Both the full and filtered output
+# are saved into files -- per-build output files that are called (by
+# default) `makeout-full.txt' and `makeout-filtered.txt' in the
+# top-level directory of the build tree (i.e. the parallel directory
+# structure containing the build files, not the source tree), and
+# combined output files called (by default) `WORKSPACE-filtered.txt'
+# and `WORKSPACE-full.txt' in the parent directory of all build
+# trees. (The combined and per-build files will differ when more than
+# one build occurs with a single invocation of this script, e.g. when
+# `all' is given as the configuration.)
+
+# All configuration information is contained in `info-build-config'.
+
+# --mule-on-win indicates that in this workspace, Mule support works
+# on MS Windows. (This controls which configurations are selected by
+# `all'.) Currently this is the case only with Ben's or Ikeyama's new
+# Mule workspaces.
+
+# --keep-going specifies the -k flag on make, so that errors do not
+# stop the build. #### Need to generalize, allow for any flags to be
+# passed to the make command line.
+
+# --filtered-output-file and --full-output-file let you override the
+# locations of the combined output files.
+
+# Normally, for convenience, you should create shell aliases to make
+# it easier to run this script.  For example:
+
+## # basic function to build a workspace from scratch.  arguments are
+## # workspace name and configuration(s).
+## function bu()
+## {
+##   ws="$1"
+##   shift
+##   build $ws scratch "$@"
+## }
+## 
+## # basic function to rebuild an existing workspace.  arguments are
+## # workspace name and configuration(s).
+## function rebu()
+## {
+##   ws="$1"
+##   shift
+##   build $ws rebuild "$@"
+## }
+## 
+## # basic function to build a workspace from scratch for workspaces
+## # where the Mule support works under Windows.  arguments are
+## # workspace name and configuration(s).
+## function bum()
+## {
+##   ws="$1"
+##   shift
+##   build --mule-on-win $ws scratch "$@"
+## }
+## 
+## # basic function to rebuild an existing workspace for workspaces where
+## # the Mule support works under Windows.  arguments are
+## # workspace name and configuration(s).
+## function rebum()
+## {
+##   ws="$1"
+##   shift
+##   build --mule-on-win $ws rebuild "$@"
+## }
+ 
+. info-build-config
+
+mule_on_win=
+keep_going=
+ws_full_out=
+ws_filtered_out=
+build_full_out=
+build_filtered_out=
+
+workspace=
+configuration=
+command=
+
+badoption=
+while [ "$1" != "" ] && [ "$badoption" = "" ] ; do
+  if [ "$1" = "--mule-on-win" ] ; then
+    mule_on_win=t
+  elif [ "$1" = "--keep-going" ] ; then
+    keep_going="--keep-going"
+  elif [ "$1" = "--full-output-file" ] ; then
+    shift
+    ws_full_out=$1
+  elif [ "$1" = "--filtered-output-file" ] ; then
+    shift
+    ws_filtered_out=$1
+  else
+    badoption=t
+    # echo "Unknown option: $1"
+  fi
+  if [ "$badoption" = "" ] ; then
+    shift
+  fi
+done
+
+workspace=$1
+shift
+command=$1
+shift
+configuration=$*
+
+if [ "$configuration" = "" ] ; then
+  configuration=$conf_default_config
+fi
+
+if [ "$ws_full_out" = "" ] ; then
+  ws_full_out=$conf_outtop/${workspace}-full.out
+fi
+
+if [ "$ws_filtered_out" = "" ] ; then
+  ws_filtered_out=$conf_outtop/${workspace}-filtered.out
+fi
+
+if [ -f "$ws_full_out" ] ; then
+  mv "$ws_full_out" "$ws_full_out"~
+fi
+
+if [ -f "$ws_filtered_out" ] ; then
+  mv "$ws_filtered_out" "$ws_filtered_out"~
+fi
+
+
+# crazy [scratch|rebuild] CONFIGURATION WORKSPACE
+function crazy()
+{
+  args=`config_options $2`
+  dir=`generate-build-values "$3" $args`
+  build_full_out=$conf_outtop/$dir/$conf_fullout
+  build_filtered_out=$conf_outtop/$dir/$conf_filteredout
+
+  if [ "$1" = "scratch" ] ; then
+    runcc --filter --output="$build_full_out" -- scratch-wscompile "$3" $keep_going $args | tee $build_filtered_out
+  else
+    runcc --filter --output="$build_full_out" -- wscompile "$3" $keep_going $args | tee $build_filtered_out
+  fi
+  cat $build_full_out >> $ws_full_out
+  cat $build_filtered_out >> $ws_filtered_out
+}
+
+if [ "$configuration" = "all" ] ; then
+  if [ "$mule_on_win" = "" ] ; then
+    configuration=$conf_mule_no_win_steps
+  else
+    configuration=$conf_mule_win_steps
+  fi
+fi
+
+for x in $configuration ; do
+  crazy $command $x $workspace
+done
