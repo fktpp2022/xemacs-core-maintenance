@@ -510,19 +510,19 @@
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.67"
+   version "1.68"
    author-version "21.4"
-   date "2003-10-15"
-   build-date "2003-10-15"
+   date "2003-10-16"
+   build-date "2003-10-16"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.67-pkg.tar.gz"
-   md5sum "ee56719b6d5e20b1f84c1080d14af5fb"
-   size 369957
+   filename "text-modes-1.68-pkg.tar.gz"
+   md5sum "92e213b4ebe4e2c6e6860a72a908ad9c"
+   size 373725
    provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
@@ -620,20 +620,20 @@
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.07"
+   version "2.08"
    author-version "21.4"
-   date "2003-08-28"
-   build-date "2003-08-28"
+   date "2003-10-16"
+   build-date "2003-10-16"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.07-pkg.tar.gz"
-   md5sum "ed9ae51dbc72ece0af459f95932bac9b"
-   size 908753
-   provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline)
+   filename "edit-utils-2.08-pkg.tar.gz"
+   md5sum "116e109b8b3288030556377fa770f530"
+   size 912339
+   provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
 ))
@@ -1720,19 +1720,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "1.89"
+   version "1.90"
    author-version "21.4"
-   date "2003-09-30"
-   build-date "2003-09-30"
+   date "2003-10-16"
+   build-date "2003-10-16"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-1.89-pkg.tar.gz"
-   md5sum "75c9eed87d813a3fefba47db37d3c9b9"
-   size 714874
+   filename "prog-modes-1.90-pkg.tar.gz"
+   md5sum "950de49f521a0a6225e4bff9aabe55cf"
+   size 716005
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
