@@ -530,7 +530,7 @@ sub main {
         }
         # APA: If a Markup Language indexer has been instantiated,
         # then use it!
-        if ($indexer->isa('ML::Indexer')) {
+        if (ref $indexer and $indexer->isa('ML::Indexer')) {
             $indexer->skip_index();
             if ($opt_headline) {
                 $indexer->collect_headlines();
