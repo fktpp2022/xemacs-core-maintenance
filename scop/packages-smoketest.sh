@@ -40,7 +40,13 @@ LOG_DIR="$BUILD_DIR/logs"
 COMPRESS="bzip2 -9f"
 
 # The make command.  You will need GNU make (and GNU time(1) for the default).
-MAKE="/usr/bin/time --verbose make -k"
+MAKE="/usr/bin/time --verbose make"
+
+# Top level build options, followed by targets.
+TOPLEVEL_TARGETS="-k autoloads install"
+
+# Per-package build options, followed by targets.
+PACKAGE_TARGETS="autoloads install"
 
 # The XEmacs executables with which the smoketests are run.
 XEMACSEN="/usr/bin/xemacs \
@@ -55,12 +61,6 @@ CHECKOUT_OPTS="-P"
 
 # Options to "cvs update".
 UPDATE_OPTS="-dAP"
-
-# Top level build targets.
-TOPLEVEL_TARGETS="autoloads install"
-
-# Per-package build targets.
-PACKAGE_TARGETS="$TOPLEVEL_TARGETS"
 
 # Keep logs from successful build phases?  Non-empty means yes.
 KEEP_SUCCESSFUL_LOGS=
@@ -184,7 +184,9 @@ else
     cvs $CVS_OPTS update $UPDATE_OPTS
 fi
 
-sed 's/^XEMACS *=.*$/XEMACS ?= xemacs/' < Local.rules.template > Local.rules
+sed "s|^XEMACS *=.*\$|XEMACS ?= xemacs| ;
+     s|^\(XEMACS_INSTALLED_PACKAGES_ROOT *=\).*\$|\1 $BUILD_DIR|" \
+  < Local.rules.template > Local.rules
 
 [ ! -d "$LOG_DIR/$DATE" ] && mkdir -p "$LOG_DIR/$DATE"
 
