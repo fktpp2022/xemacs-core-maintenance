@@ -1918,20 +1918,20 @@ semantic-sas
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "1.99"
+   version "2.00"
    author-version "No-Upstream-Ver"
-   date "2004-07-29"
-   build-date "2004-07-29"
+   date "2004-08-15"
+   build-date "2004-08-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-1.99-pkg.tar.gz"
-   md5sum "9793b0c439b011c8b901e43988ee224a"
-   size 717236
-   provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
+   filename "prog-modes-2.00-pkg.tar.gz"
+   md5sum "14786520e202dd72b51e2f57c4325405"
+   size 734716
+   provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode lua-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
 ))
