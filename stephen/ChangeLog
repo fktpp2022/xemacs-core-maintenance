@@ -1,5 +1,9 @@
 2002-12-05  Stephen J. Turnbull  <stephen@xemacs.org>
 
+	* .cvsignore: New.
+
+2002-12-05  Stephen J. Turnbull  <stephen@xemacs.org>
+
 	* xre.py, xre_data.py:
 	53. Fix dict arg not converted to Flags bug.
 	49. Fix the flags argument not used in body bug.
