@@ -1,3 +1,12 @@
+2004-06-07  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/typology/phrase-duplication-typo.pl: Move top-level code
+	into sub handle_all_files.
+	* adrian/typology/phrase-duplication-typo.pl (main): Handle
+	directories.
+	* adrian/typology/phrase-duplication-typo.pl (handle_all_files):
+	Add -convert support.
+
 2004-06-06  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/website/avail2table.pl: Move top-level code to sub main.
