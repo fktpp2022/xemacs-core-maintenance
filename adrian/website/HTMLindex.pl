@@ -58,6 +58,7 @@ my(@word_ends) =
    "o[br]es?",
    "olm",
    "ould",
+   "ous",
    "outs?",
    "oven",
    "sions?",
@@ -71,15 +72,19 @@ my(@word_ends) =
 my(@words) =
   (
    "after",
+   "before",
    "are",
    "from",
+   "to",
    "have",
    "here",
    "on",
+   "over",
    "under",
    "we",
+   "you",
    "will",
-   "with",
+   "with(out)?",
   );
 
 main();
@@ -92,8 +97,8 @@ sub main {
     my($modifiers) = join "|", @modifiers;
     my($word_ends) = join "|", @word_ends;
     my($words) = join "|", @words;
-    my($data_pat) = 
-	".*?\\b((($modifiers)\\s+)?\\b[-\\w]+($word_ends)|($words))\\b.*";
+    my($data_pat) =
+	"\\b((($modifiers)\\s+)?\\b[-\\w]+($word_ends)|($words))\\b";
     my($heading, $name, $data, $hstart, $hend, $lws);
     my($index_done) = 0;
     if (! GetOptions(keys(%options)) || $opt_help) {
@@ -126,12 +131,11 @@ sub main {
 	    $_ =~ s/<[^>]+>//g;
 	    # Match a word in Heading somewhat meaningful as a
 	    # hyper-link.  Else use the whole headline data.
-	    m|$data_pat|i;
-	    if ($1) {
+	    if (m|$data_pat|i) {
 		$data = $1;
 	    }
 	    else {
-		$data = $_;
+		$data = $heading;
 	    }
 	    # Build hopefully unique link-target by using first letter
 	    # of each word in HEADING.
