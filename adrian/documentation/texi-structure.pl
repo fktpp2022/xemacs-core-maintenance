@@ -94,8 +94,8 @@ sub handle_all_files {
         if (m{$texi_structure_node_regex}) {
             # dircategoy and direntry commands are only noticed by
             # install-info # if they appear before the first node
-            # entry, accodring to
-            # (Info-goto-node "(texinfo)Installing Dir Entries")
+            # entry, according to
+            # (info "(texinfo)Installing Dir Entries")
             last;
         }
         if (m{$texi_structure_dircategory_regex}) {
