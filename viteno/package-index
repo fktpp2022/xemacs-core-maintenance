@@ -822,19 +822,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.20"
+   version "2.21"
    author-version "No-Upstream-Ver"
-   date "2005-01-31"
-   build-date "2005-01-31"
+   date "2005-02-03"
+   build-date "2005-02-03"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.20-pkg.tar.gz"
-   md5sum "cd9a406fbaddc89ba149420320a34f51"
-   size 930033
+   filename "edit-utils-2.21-pkg.tar.gz"
+   md5sum "7551248ab3cb6d4e5baad7f0864036be"
+   size 930131
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack highline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
@@ -1284,19 +1284,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (pc
   (standards-version 1.1
-   version "1.26"
+   version "1.27"
    author-version "No-Upstream-Ver"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2005-02-03"
+   build-date "2005-02-03"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "PC style interface emulation."
-   filename "pc-1.26-pkg.tar.gz"
-   md5sum "47189d077b363012c4b17f527eef2ec7"
-   size 17611
+   filename "pc-1.27-pkg.tar.gz"
+   md5sum "b0ba4f1342b496db5473d88b6a139061"
+   size 17698
    provides (delbs fusion pc-select pending-del s-region)
    requires (xemacs-base)
    type regular
@@ -1922,19 +1922,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "2.01"
+   version "2.02"
    author-version "No-Upstream-Ver"
-   date "2004-08-17"
-   build-date "2004-08-17"
+   date "2005-02-03"
+   build-date "2005-02-03"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-2.01-pkg.tar.gz"
-   md5sum "58334d1179eea7beb7f7f2992910f1fa"
-   size 734017
+   filename "prog-modes-2.02-pkg.tar.gz"
+   md5sum "cf6c1538af10148b34711b9043ed5895"
+   size 749143
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode lua-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
