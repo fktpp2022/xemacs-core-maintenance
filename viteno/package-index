@@ -510,19 +510,19 @@
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.62"
+   version "1.63"
    author-version "21.4"
-   date "2003-07-14"
-   build-date "2003-07-14"
+   date "2003-08-26"
+   build-date "2003-08-26"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.62-pkg.tar.gz"
-   md5sum "df886f8014868cb8a2e70c9f9f571790"
-   size 359181
+   filename "text-modes-1.63-pkg.tar.gz"
+   md5sum "e156b346535b0731f72ba05258811506"
+   size 359234
    provides (ansi-color autoinsert crontab-edit filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
@@ -554,19 +554,19 @@
 (package-get-update-base-entry (quote
 (mail-lib
   (standards-version 1.1
-   version "1.59"
-   author-version "21.5b13"
-   date "2003-05-14"
-   build-date "2003-05-14"
+   version "1.60"
+   author-version "21.4"
+   date "2003-08-26"
+   build-date "2003-08-26"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Fundamental lisp files for providing email support."
-   filename "mail-lib-1.59-pkg.tar.gz"
-   md5sum "576bfafe24b1b08cfdf184fe021066c9"
-   size 198415
+   filename "mail-lib-1.60-pkg.tar.gz"
+   md5sum "5dee13bf11937efb5018c4c930974703"
+   size 197784
    provides (base64 browse-url-xemacs browse-url highlight-headers mail-abbrevs mail-extr mail-utils mailheader netrc pop3 reporter rfc2104 rfc822 rmail rmail-mini rmailout sendmail smtpmail starttls tls)
    requires (eterm xemacs-base fsf-compat sh-script ecrypto)
    type regular
@@ -620,19 +620,19 @@
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.05"
+   version "2.07"
    author-version "21.4"
-   date "2003-08-14"
-   build-date "2003-08-14"
+   date "2003-08-28"
+   build-date "2003-08-28"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.05-pkg.tar.gz"
-   md5sum "5132c48c0d67f880862b7b7650f1ac04"
-   size 904575
+   filename "edit-utils-2.07-pkg.tar.gz"
+   md5sum "ed9ae51dbc72ece0af459f95932bac9b"
+   size 908753
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
@@ -1060,19 +1060,19 @@
 (package-get-update-base-entry (quote
 (psgml
   (standards-version 1.1
-   version "1.40"
+   version "1.41"
    author-version "1.3.1"
-   date "2003-01-19"
-   build-date "2003-01-19"
+   date "2003-08-29"
+   build-date "2003-08-29"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Validated HTML/SGML editing."
-   filename "psgml-1.40-pkg.tar.gz"
-   md5sum "794e98e745f17aaa5fc3d731a59b9d0d"
-   size 301036
+   filename "psgml-1.41-pkg.tar.gz"
+   md5sum "33baca4b85d3d9c48df682b748c9a273"
+   size 301000
    provides (iso-sgml psgml-api psgml-charent psgml-debug psgml-dtd psgml-edit psgml-fs psgml-html psgml-info psgml-parse psgml-sysdep psgml-xemacs psgml sgml-mode)
    requires (xemacs-base edit-utils edebug xemacs-devel mail-lib fsf-compat eterm sh-script ps-print)
    type regular
@@ -1192,19 +1192,19 @@
 (package-get-update-base-entry (quote
 (calendar
   (standards-version 1.1
-   version "1.20"
+   version "1.21"
    author-version "21.4"
-   date "2003-08-19"
-   build-date "2003-08-19"
+   date "2003-08-28"
+   build-date "2003-08-28"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Calendar and diary support."
-   filename "calendar-1.20-pkg.tar.gz"
-   md5sum "95918f9c39a09c24ed342c02c14dc1ba"
-   size 253597
+   filename "calendar-1.21-pkg.tar.gz"
+   md5sum "de06cc4c9cd464cfccf9bb18282679c3"
+   size 253617
    provides (appt cal-china cal-coptic cal-dst cal-french cal-hebrew cal-islam cal-iso cal-japanese cal-julian cal-mayan cal-move cal-persia cal-tex cal-x cal-xemacs calendar diary-lib holidays lunar solar)
    requires (xemacs-base)
    type regular
@@ -1324,19 +1324,19 @@
 (package-get-update-base-entry (quote
 (os-utils
   (standards-version 1.1
-   version "1.31"
+   version "1.32"
    author-version "21.4"
-   date "2003-06-01"
-   build-date "2003-06-01"
+   date "2003-08-28"
+   build-date "2003-08-28"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Miscellaneous O/S utilities."
-   filename "os-utils-1.31-pkg.tar.gz"
-   md5sum "ea1a8bcaa8dde3ab5e617197d7f6d587"
-   size 201059
+   filename "os-utils-1.32-pkg.tar.gz"
+   md5sum "2c85c7009561f7c70735911cb41f3f7e"
+   size 225275
    provides (archive-mode background crypt++ crypt ftelnet inf-lisp jka-compr mchat rlogin ssh tar-mode telnet terminal uncompress)
    requires (xemacs-base)
    type single
@@ -1874,19 +1874,19 @@
 (package-get-update-base-entry (quote
 (cc-mode
   (standards-version 1.1
-   version "1.38"
-   author-version "5.30.5"
-   date "2003-08-03"
-   build-date "2003-08-03"
+   version "1.39"
+   author-version "5.30.6"
+   date "2003-08-26"
+   build-date "2003-08-26"
    maintainer "Martin Stjernholm <bug-cc-mode@gnu.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "C, C++, Objective-C, Java, CORBA IDL, Pike and AWK language support."
-   filename "cc-mode-1.38-pkg.tar.gz"
-   md5sum "b047e57af7cf45d245094454273cbb06"
-   size 511533
+   filename "cc-mode-1.39-pkg.tar.gz"
+   md5sum "50c15780b2ad841be7f933038e2975fc"
+   size 512451
    provides (cc-align cc-awk cc-bytecomp cc-cmds cc-compat cc-defs cc-engine cc-fix cc-fonts cc-guess cc-langs cc-lobotomy cc-menus cc-mode cc-styles cc-vars)
    requires (xemacs-base mail-lib)
    type regular
