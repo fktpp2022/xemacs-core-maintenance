@@ -25,19 +25,19 @@
 (package-get-update-base-entry (quote
 (hyperbole
   (standards-version 1.0
-   version "1.11"
+   version "1.12"
    author-version "4.18"
-   date "2003-07-02"
-   build-date "2003-07-02"
+   date "2003-08-03"
+   build-date "2003-08-03"
    maintainer "Mats Lidell <matsl@xemacs.org>"
    distribution stable
    priority high
    category "standard"
    dump nil
    description "Hyperbole: The Everyday Info Manager"
-   filename "hyperbole-1.11-pkg.tar.gz"
-   md5sum "56b0b62a3fe5ee7dccfdd73496381e4d"
-   size 633532
+   filename "hyperbole-1.12-pkg.tar.gz"
+   md5sum "27f593114b9c71591614b1d32eedbc36"
+   size 633929
    provides (hact hactypes hargs hbdata hbmap hbut hgnus hhist hib-doc-id hib-kbd hibtypes hinit hlvar hmail hmh hmoccur hmous-info hmouse-drv hmouse-key hmouse-mod hmouse-tag hpath hrmail hsite hsmail hsys-w3 hsys-wais htz hui-menu hui-mini hui-mouse hui-window hui-xe-but hui hvar hversion hvm hypb hyperbole set wconfig wrolo-logic wrolo-menu wrolo)
    requires (xemacs-base mail-lib calendar vm text-modes gnus mh-e rmail apel tm sh-script net-utils)
    type regular
@@ -862,19 +862,19 @@
 (package-get-update-base-entry (quote
 (edict
   (standards-version 1.1
-   version "1.14"
+   version "1.15"
    author-version "0.9.9"
-   date "2003-07-02"
-   build-date "2003-07-02"
+   date "2003-08-05"
+   build-date "2003-08-05"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
-   description "MULE: Lisp Interface to EDICT, Kanji Dictionary"
-   filename "edict-1.14-pkg.tar.gz"
-   md5sum "17473362ac8d351125c7b6e7bc321b8d"
-   size 96085
+   description "MULE: Lisp Interface to EDICT, Kanji Dictionary."
+   filename "edict-1.15-pkg.tar.gz"
+   md5sum "4f3715b09b8ac8fa364f3252c2f9128a"
+   size 96124
    provides (dui-registry dui edict-edit edict-english edict-japanese edict-morphology edict-test edict ts-mode)
    requires (mule-base xemacs-base)
    type regular
@@ -1720,19 +1720,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "1.81"
+   version "1.82"
    author-version "21.4"
-   date "2003-07-21"
-   build-date "2003-07-21"
+   date "2003-08-05"
+   build-date "2003-08-05"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-1.81-pkg.tar.gz"
-   md5sum "917736a2b1b8b358cd693c0cc38f260a"
-   size 658389
+   filename "prog-modes-1.82-pkg.tar.gz"
+   md5sum "5b9c329d00b1914877af8a666e984bab"
+   size 658584
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
@@ -1874,19 +1874,19 @@
 (package-get-update-base-entry (quote
 (cc-mode
   (standards-version 1.1
-   version "1.37"
-   author-version "5.30"
-   date "2003-07-17"
-   build-date "2003-07-17"
+   version "1.38"
+   author-version "5.30.5"
+   date "2003-08-03"
+   build-date "2003-08-03"
    maintainer "Martin Stjernholm <bug-cc-mode@gnu.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "C, C++, Objective-C, Java, CORBA IDL, Pike and AWK language support."
-   filename "cc-mode-1.37-pkg.tar.gz"
-   md5sum "128c9b7f72b06371d9a5831816a30de3"
-   size 512159
+   filename "cc-mode-1.38-pkg.tar.gz"
+   md5sum "b047e57af7cf45d245094454273cbb06"
+   size 511533
    provides (cc-align cc-awk cc-bytecomp cc-cmds cc-compat cc-defs cc-engine cc-fix cc-fonts cc-guess cc-langs cc-lobotomy cc-menus cc-mode cc-styles cc-vars)
    requires (xemacs-base mail-lib)
    type regular
