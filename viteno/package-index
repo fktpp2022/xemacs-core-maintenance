@@ -1306,19 +1306,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (ispell
   (standards-version 1.1
-   version "1.29"
+   version "1.30"
    author-version "3.6"
-   date "2004-01-14"
-   build-date "2004-01-14"
+   date "2005-01-23"
+   build-date "2005-01-23"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Spell-checking with GNU ispell."
-   filename "ispell-1.29-pkg.tar.gz"
-   md5sum "04056f2030d7200ab5b01c124943553d"
-   size 83158
+   filename "ispell-1.30-pkg.tar.gz"
+   md5sum "8740f5a1544b2d64636d06db61eb7b9d"
+   size 83293
    provides (ispell)
    requires ()
    type regular
@@ -1460,19 +1460,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (pcomplete
   (standards-version 1.1
-   version "1.03"
+   version "1.04"
    author-version "1.1.6"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2005-01-23"
+   build-date "2005-01-23"
    maintainer "John Wiegley <johnw@gnu.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Provides programmatic completion."
-   filename "pcomplete-1.03-pkg.tar.gz"
-   md5sum "43bad91be873dd6ae2f9483e90c42226"
-   size 37443
+   filename "pcomplete-1.04-pkg.tar.gz"
+   md5sum "f8631085f1355707234110c9ab043a53"
+   size 37573
    provides (pcomplete)
    requires (sh-script xemacs-base)
    type regular
