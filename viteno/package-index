@@ -3,19 +3,19 @@
 (package-get-update-base-entry (quote
 (xlib
   (standards-version 1.1
-   version "1.04"
+   version "1.05"
    author-version "0.1"
-   date "2004-03-12"
-   build-date "2004-03-12"
-   maintainer "Zajcev Evgeny"
+   date "2004-03-15"
+   build-date "2004-03-15"
+   maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs interface to X server."
-   filename "xlib-1.04-pkg.tar.gz"
-   md5sum "69987ff784c65e646af76d8831ffe4d8"
-   size 256711
+   filename "xlib-1.05-pkg.tar.gz"
+   md5sum "51f610c938e6bf32ca76bab33c1b0ad6"
+   size 256729
    provides (xlib-const xlib-math xlib-xc xlib-xr xlib-xwin xlib-xlib xlib-img xlib-xpm xlib-tray xlib-hello)
    requires ()
    type regular
@@ -1588,21 +1588,21 @@
 (package-get-update-base-entry (quote
 (reftex
   (standards-version 1.1
-   version "1.33"
+   version "1.34"
    author-version "4.21"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2004-03-15"
+   build-date "2004-03-15"
    maintainer "Carsten Dominik <dominik@science.uva.nl>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs support for LaTeX cross-references, citations.."
-   filename "reftex-1.33-pkg.tar.gz"
-   md5sum "4d9a603199ad55c5d3f3cd31413a56de"
-   size 352053
+   filename "reftex-1.34-pkg.tar.gz"
+   md5sum "161d28002e1a7c80bdaf9facb3559fad"
+   size 352338
    provides (reftex-auc reftex-cite reftex-dcr reftex-vcr reftex-global reftex-index reftex-parse reftex-ref reftex-sel reftex-toc reftex-vars reftex)
-   requires (fsf-compat xemacs-base)
+   requires (xemacs-base)
    type regular
 ))
 ))
