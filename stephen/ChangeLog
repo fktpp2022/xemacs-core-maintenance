@@ -1,3 +1,11 @@
+2002-12-06  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* xre.py (Release.__init__):
+	(Release.doit):
+	(Release.tag):
+	Add tagTail handling for tags like r21-4-11rc1.
+	(Release.makeTarball): Add additionalConfigureFlags handling.
+
 2002-12-05  Stephen J. Turnbull  <stephen@xemacs.org>
 
 	* .cvsignore: New.

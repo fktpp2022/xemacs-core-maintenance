@@ -500,6 +500,7 @@ class Release:
                   engineer,
                   versionStandardFields,
                   versionRequiredFields,
+                  tagTail = None,
                   isBeta = None,
                   changesFile = None,
                   branchPointTag = None
@@ -509,17 +510,15 @@ class Release:
         self.project = project
         self.engineer = engineer
         self.cvsTag = cvsTag
+        if tagTail is None:
+            self.tagTail = ""
+        else:
+            self.tagTail = tagTail
         self.version = None
         self.ancestorVersion = ancestorVersion    # redundant?
         self.codenameFile = codenameFile
-        if isBeta != None:
-            self.isBeta = isBeta
-        else:
-            self.isBeta = None
-        if changesFile:
-            self.changesFile = changesFile
-        else:
-            self.changesFile = None
+        self.isBeta = isBeta
+        self.changesFile = changesFile
         self.branchPointTag = branchPointTag
         self.versionStandardFields = versionStandardFields
         self.versionRequiredFields = versionRequiredFields
@@ -578,7 +577,9 @@ class Release:
         packageFlags=Flags(defaultFlags)
         packageFlags.set('verbose',2)
 
-        self.setVersion(version)
+        self.setVersion(version[0:3])
+        if len(version) == 4:
+            self.tagTail = "rc%d" % version[3]
         self.validate()
         self.prepare(flags=defaultFlags)
         self.finalize()
@@ -1025,7 +1026,7 @@ End:
         tag = copy(p.cvsRW)
         tag.merge(e.cvsRW)
         tag.query = "tag"
-        releaseTag = "r%d-%d-%d" % self.version
+        releaseTag = ("r%d-%d-%d" % self.version) + self.tagTail
 
         rtag = copy(tag)
         rtag.fragment = releaseTag
@@ -1355,6 +1356,9 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
 
         # build and clean leaving .elcs and .infos
         # FIXME: *must* check error returns!!
+        # FIXME: all of these flags should be configured in Release and
+        # Project objects
+        additionalConfigureFlags = " --with-sound=none"
         testXEmacsAuto = " && make check"
         testXEmacsOnX = " && LC_ALL=C src/xemacs -vanilla" \
                            + " -eval '(sleep-for 2)' -kill"
@@ -1363,7 +1367,8 @@ Post to xemacs-beta (for betas and prereleases) and to xemacs-announce
                            + " --with-dialogs=athena" \
                            + " --with-widgets=athena" \
                            + " --with-athena=xaw" \
-                           + " --pdump"
+                           + " --pdump" \
+                           + additionalConfigureFlags \
                            + " && make" \
                            + testXEmacsAuto \
                            + testXEmacsOnX \
