@@ -3,19 +3,19 @@
 (package-get-update-base-entry (quote
 (xwem
   (standards-version 1.1
-   version "1.15"
+   version "1.16"
    author-version "0.2"
-   date "2004-09-13"
-   build-date "2004-09-13"
+   date "2004-09-15"
+   build-date "2004-09-15"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "X Emacs Window Manager."
-   filename "xwem-1.15-pkg.tar.gz"
-   md5sum "b8aa94b256a315b52bd4b80cb1277d77"
-   size 432071
+   filename "xwem-1.16-pkg.tar.gz"
+   md5sum "32f8170e1ed0daca28394022377d4e56"
+   size 432193
    provides (xwem-clients xwem-compat xwem-events xwem-faces
 	     xwem-focus xwem-frame xwem-help xwem-icons
 	     xwem-interactive xwem-keyboard xwem-keydefs
