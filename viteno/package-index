@@ -443,19 +443,19 @@
 (package-get-update-base-entry (quote
 (tramp
   (standards-version 1.1
-   version "1.14"
-   author-version "2.0.34"
-   date "2003-06-15"
-   build-date "2003-06-15"
-   maintainer "Kai Groﬂjohann <Kai.Grossjohann@CS.Uni-Dortmund.DE>"
+   version "1.15"
+   author-version "2.0.35"
+   date "2003-06-20"
+   build-date "2003-06-20"
+   maintainer "Kai Groﬂjohann <kai.grossjohann@gmx.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Remote shell-based file editing."
-   filename "tramp-1.14-pkg.tar.gz"
-   md5sum "3436a90d5d141eb99480d23ac6812c75"
-   size 242534
+   filename "tramp-1.15-pkg.tar.gz"
+   md5sum "239ea97dafee64640e7c10082dd131d9"
+   size 247697
    provides (tramp tramp-efs tramp-ftp tramp-smb tramp-util tramp-uu
              tramp-vc trampcache)
    requires (tramp xemacs-base vc fsf-compat efs dired mail-lib gnus ediff)
@@ -576,19 +576,19 @@
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.01"
+   version "2.02"
    author-version "21.4"
-   date "2003-06-01"
-   build-date "2003-06-01"
+   date "2003-06-20"
+   build-date "2003-06-20"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.01-pkg.tar.gz"
-   md5sum "b18ae8e430a17d9c64fb22a4179dbefa"
-   size 719829
+   filename "edit-utils-2.02-pkg.tar.gz"
+   md5sum "9155b838e5c09dd07dcefc926f5433e4"
+   size 720244
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
@@ -1676,19 +1676,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "1.78"
+   version "1.79"
    author-version "21.4"
-   date "2003-06-11"
-   build-date "2003-06-11"
+   date "2003-06-20"
+   build-date "2003-06-20"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-1.78-pkg.tar.gz"
-   md5sum "59c3c977bde013cbf5db27b2ad572d20"
-   size 657212
+   filename "prog-modes-1.79-pkg.tar.gz"
+   md5sum "6f066a6b89b7f0bbdab99a8bade933bf"
+   size 657717
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
