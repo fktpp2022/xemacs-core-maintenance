@@ -136,8 +136,9 @@ my $branch;   sub branch   { $branch   } # branch to use for CVS commands
 my $newtag;   sub newtag   { $newtag   } # tag to use for beta about to be
 my $oldtag;   sub oldtag   { $oldtag   } # tag for prev beta
 my $lattag;   sub lattag   { $lattag   } # moving tag for latest beta
+my $codename; sub codename { $codename } # "Crater Lake"
 my $herald;   sub herald   { $herald   } # announcement string
-my $annfn;    sub annfn    { $annfn    } # announcement string
+my $annfn;    sub annfn    { $annfn    } # announcement filename
 my $email;    sub email    { $email    } # address used in announcements
 my $login;    sub login    { $login    } # SSH login
 
@@ -165,7 +166,8 @@ sub InitProjectInfo {
   $newtag   = "r$major-$minor-$newbeta";
   $oldtag   = "r$major-$minor-$oldbeta";
   $lattag   = "r$major-$minor-latest-beta";
-  $herald   = "XEmacs $major.$minor.$newbeta is released.";
+  $codename = &get_codename;
+  $herald   = "XEmacs $major.$minor.$newbeta \"$codename\" is released.";
   $annfn    = "announcement-$major.$minor.$newbeta";
   $email    = "martin\@$project.org";
   $login    = "mrb\@ftp.$project.org";
@@ -350,14 +352,7 @@ sub checkout {
   Checkout_code 'xemacs-21.1';
 }
 
-# Increment the version number of workspace.
-# Note: NOT idempotent.
-sub incf_version {
-  die $usage unless @_ == 1;
-  my ($ws) = @_;
-  die "$ws: $!\n\n$usage" if not -d $ws;
-  InitProjectInfo @_;
-
+sub get_codename {
   # Get next codename
   my $codename;
   my $codenames = SafeOpen "Codenames-$major.$minor";
@@ -368,6 +363,16 @@ sub incf_version {
     }
   }
   die "Ran out of codenames?" if not defined $codename;
+  $codename;
+}
+
+# Increment the version number of workspace.
+# Note: NOT idempotent.
+sub incf_version {
+  die $usage unless @_ == 1;
+  my ($ws) = @_;
+  die "$ws: $!\n\n$usage" if not -d $ws;
+  InitProjectInfo @_;
 
   # Add announcements to ChangeLogs
   foreach my $ChangeLog (Find (newws, '-name', 'ChangeLog', '-print')) {
@@ -568,7 +573,7 @@ sub make_announcement {
     my $contents = FileContents $ChangeLog;
     my $herald = herald;
     my $changes;
-    if ($contents =~ /^\d[^\n]+\n\n\t\* $herald\n\n((?:.*\n)*?)[^\n]+\n\n\t\* XEmacs \d+\.\d+\.\d+ is released\.\n/m) {
+    if ($contents =~ /^\d[^\n]+\n\n\t\* $herald\n\n((?:.*\n)*?)[^\n]+\n\n\t\* XEmacs \d+\.\d+\.\d+.* is released\.\n/m) {
       $changes = $1;
     } elsif (length ($contents) < 50000 && $contents =~ /^\d[^\n]+\n\n\t\* $herald\n\n((?:.*\n)+)/m) {
       $changes = $1;
