@@ -355,19 +355,19 @@
 (package-get-update-base-entry (quote
 (sml-mode
   (standards-version 1.1
-   version "0.10"
+   version "0.11"
    author-version "3.9.5"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2003-12-09"
+   build-date "2003-12-09"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "SML editing support."
-   filename "sml-mode-0.10-pkg.tar.gz"
-   md5sum "87914cf428610799a98815b17393f6e0"
-   size 81763
+   filename "sml-mode-0.11-pkg.tar.gz"
+   md5sum "c83be3222a366fa3fa177d90ef751436"
+   size 81807
    provides (sml-compat sml-defs sml-mode sml-move sml-proc sml-util)
    requires (xemacs-base edebug fsf-compat)
    type regular
@@ -1126,19 +1126,19 @@
 (package-get-update-base-entry (quote
 (psgml
   (standards-version 1.1
-   version "1.41"
+   version "1.42"
    author-version "1.3.1"
-   date "2003-08-29"
-   build-date "2003-08-29"
+   date "2003-12-09"
+   build-date "2003-12-09"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Validated HTML/SGML editing."
-   filename "psgml-1.41-pkg.tar.gz"
-   md5sum "33baca4b85d3d9c48df682b748c9a273"
-   size 301000
+   filename "psgml-1.42-pkg.tar.gz"
+   md5sum "6a75a808765be0f77060e6fd19c80a8b"
+   size 301299
    provides (iso-sgml psgml-api psgml-charent psgml-debug psgml-dtd psgml-edit psgml-fs psgml-html psgml-info psgml-parse psgml-sysdep psgml-xemacs psgml sgml-mode)
    requires (xemacs-base edit-utils edebug xemacs-devel mail-lib fsf-compat eterm sh-script ps-print)
    type regular
@@ -1676,19 +1676,19 @@
 (package-get-update-base-entry (quote
 (x-symbol
   (standards-version 1.1
-   version "1.08"
+   version "1.09"
    author-version "4.5.1"
-   date "2003-12-06"
-   build-date "2003-12-06"
+   date "2003-12-09"
+   build-date "2003-12-09"
    maintainer "Steve Youngs <sryoungs@bigpond.net.au>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Semi WYSIWYG for LaTeX, HTML, etc, using additional fonts."
-   filename "x-symbol-1.08-pkg.tar.gz"
-   md5sum "e3ce55c3a03075331ec36788b06638c7"
-   size 679780
+   filename "x-symbol-1.09-pkg.tar.gz"
+   md5sum "2d6bec6b88938a284748b9cd331d6f90"
+   size 680061
    provides (x-symbol-bib x-symbol-hooks x-symbol-image x-symbol-macs x-symbol-mule x-symbol-nomule x-symbol-sgml x-symbol-tex x-symbol-texi x-symbol-vars x-symbol-xmacs x-symbol)
    requires (x-symbol xemacs-base auctex mail-lib)
    type regular
@@ -1786,19 +1786,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "1.91"
+   version "1.92"
    author-version "No-Upstream-Ver"
-   date "2003-10-29"
-   build-date "2003-10-29"
+   date "2003-12-09"
+   build-date "2003-12-09"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-1.91-pkg.tar.gz"
-   md5sum "b0203d7e022fdf730845ffbceaf41bf0"
-   size 715961
+   filename "prog-modes-1.92-pkg.tar.gz"
+   md5sum "19e72508017993cae18feaf0051440bf"
+   size 715996
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
