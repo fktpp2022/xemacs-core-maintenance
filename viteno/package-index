@@ -1,6 +1,28 @@
 ;; Package Index file -- Do not edit manually.
 ;;;@@@
 (package-get-update-base-entry (quote
+(hyperbole
+  (standards-version 1.0
+   version "1.11"
+   author-version "4.18"
+   date "2003-07-02"
+   build-date "2003-07-02"
+   maintainer "Mats Lidell <matsl@xemacs.org>"
+   distribution stable
+   priority high
+   category "standard"
+   dump nil
+   description "Hyperbole: The Everyday Info Manager"
+   filename "hyperbole-1.11-pkg.tar.gz"
+   md5sum "56b0b62a3fe5ee7dccfdd73496381e4d"
+   size 633532
+   provides (hact hactypes hargs hbdata hbmap hbut hgnus hhist hib-doc-id hib-kbd hibtypes hinit hlvar hmail hmh hmoccur hmous-info hmouse-drv hmouse-key hmouse-mod hmouse-tag hpath hrmail hsite hsmail hsys-w3 hsys-wais htz hui-menu hui-mini hui-mouse hui-window hui-xe-but hui hvar hversion hvm hypb hyperbole set wconfig wrolo-logic wrolo-menu wrolo)
+   requires (xemacs-base mail-lib calendar vm text-modes gnus mh-e rmail apel tm sh-script net-utils)
+   type regular
+))
+))
+;;;@@@
+(package-get-update-base-entry (quote
 (ecb
   (standards-version 1.1
    version "1.08"
@@ -311,19 +333,19 @@
 (package-get-update-base-entry (quote
 (xslide
   (standards-version 1.1
-   version "1.06"
-   author-version "0.2"
-   date "2003-01-13"
-   build-date "2003-01-13"
+   version "1.07"
+   author-version "0.2.1"
+   date "2003-06-28"
+   build-date "2003-06-28"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "XSL editing support."
-   filename "xslide-1.06-pkg.tar.gz"
-   md5sum "138dedbfed8cd72785c7c1cd9aa5e7f3"
-   size 36027
+   filename "xslide-1.07-pkg.tar.gz"
+   md5sum "1e07a704f0aba2774feb20ee36065c36"
+   size 37872
    provides (xslide-abbrev xslide-data xslide-font xslide-process xslide)
    requires (ispell mail-lib xemacs-base)
    type regular
@@ -818,19 +840,19 @@
 (package-get-update-base-entry (quote
 (edict
   (standards-version 1.1
-   version "1.13"
+   version "1.14"
    author-version "0.9.9"
-   date "2002-01-30"
-   build-date "2002-02-13"
+   date "2003-07-02"
+   build-date "2003-07-02"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Lisp Interface to EDICT, Kanji Dictionary"
-   filename "edict-1.13-pkg.tar.gz"
-   md5sum "ceef82c336de553e504aa3d216fbd366"
-   size 95541
+   filename "edict-1.14-pkg.tar.gz"
+   md5sum "17473362ac8d351125c7b6e7bc321b8d"
+   size 96085
    provides (dui-registry dui edict-edit edict-english edict-japanese edict-morphology edict-test edict ts-mode)
    requires (mule-base xemacs-base)
    type regular
@@ -862,19 +884,19 @@
 (package-get-update-base-entry (quote
 (leim
   (standards-version 1.1
-   version "1.20"
+   version "1.21"
    author-version "21.4"
-   date "2003-01-03"
-   build-date "2003-01-03"
+   date "2003-07-02"
+   build-date "2003-07-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority medium
    category "mule"
    dump nil
    description "MULE: Quail.  All non-English and non-Japanese language support."
-   filename "leim-1.20-pkg.tar.gz"
-   md5sum "33e2983108fb7c55f748b855a40e2a04"
-   size 1708682
+   filename "leim-1.21-pkg.tar.gz"
+   md5sum "21c35b3a114e4e365e235ae3a301d4f1"
+   size 1708559
    provides ()
    requires (leim mule-base fsf-compat xemacs-base)
    type regular
@@ -1082,19 +1104,19 @@
 (package-get-update-base-entry (quote
 (hm--html-menus
   (standards-version 1.1
-   version "1.20"
+   version "1.21"
    author-version "5.9"
-   date "2002-03-25"
-   build-date "2002-03-25"
+   date "2003-06-28"
+   build-date "2003-06-28"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "HTML editing."
-   filename "hm--html-menus-1.20-pkg.tar.gz"
-   md5sum "68e8c2a1a7011e184a42c971be52cbec"
-   size 179485
+   filename "hm--html-menus-1.21-pkg.tar.gz"
+   md5sum "77d84c92c6ce3109dbec828ac24bb25d"
+   size 179706
    provides (adapt hm--date hm--html-configuration hm--html-drag-and-drop hm--html-indentation hm--html-keys hm--html-menu hm--html-mode hm--html-not-standard hm--html html-view internal-drag-and-drop tmpl-minor-mode)
    requires (dired xemacs-base)
    type regular
@@ -1676,19 +1698,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "1.79"
+   version "1.80"
    author-version "21.4"
-   date "2003-06-20"
-   build-date "2003-06-20"
+   date "2003-07-02"
+   build-date "2003-07-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-1.79-pkg.tar.gz"
-   md5sum "6f066a6b89b7f0bbdab99a8bade933bf"
-   size 657717
+   filename "prog-modes-1.80-pkg.tar.gz"
+   md5sum "de95c2b4689bd135e44d5b3b8f1716ab"
+   size 658294
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
