@@ -223,19 +223,19 @@
 (package-get-update-base-entry (quote
 (sasl
   (standards-version 1.1
-   version "1.12"
+   version "1.13"
    author-version "1.14.4"
-   date "2003-03-30"
-   build-date "2003-05-18"
+   date "2003-05-28"
+   build-date "2003-05-28"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Simple Authentication and Security Layer (SASL) library."
-   filename "sasl-1.12-pkg.tar.gz"
-   md5sum "b583cc11a62f56ec79490274e3deb3ec"
-   size 26974
+   filename "sasl-1.13-pkg.tar.gz"
+   md5sum "d6121fb31ab47213f97862dc0d0ec7a1"
+   size 27008
    provides (hmac-def hmac-md5 hmac-sha1 ntlm sasl sasl-cram sasl-digest sasl-ntlm sasl-plain sasl-login sasl-anonymous)
    requires (ecrypto)
    type regular
@@ -443,20 +443,20 @@
 (package-get-update-base-entry (quote
 (tramp
   (standards-version 1.1
-   version "1.12"
-   author-version "2.0.22"
-   date "2003-01-03"
-   build-date "2003-01-03"
+   version "1.13"
+   author-version "2.0.34"
+   date "2003-05-26"
+   build-date "2003-05-26"
    maintainer "Kai Groﬂjohann <Kai.Grossjohann@CS.Uni-Dortmund.DE>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Remote shell-based file editing."
-   filename "tramp-1.12-pkg.tar.gz"
-   md5sum "35f6508e3c4598bc9f8901ab530f3af0"
-   size 214545
-   provides (tramp tramp-util tramp-vc trampcache)
+   filename "tramp-1.13-pkg.tar.gz"
+   md5sum "98988c10f00746bbece86354ffc155d1"
+   size 218136
+   provides (tramp tramp-util tramp-vc trampcache tramp-uu)
    requires (tramp xemacs-base vc fsf-compat efs dired mail-lib gnus ediff)
    type regular
 ))
