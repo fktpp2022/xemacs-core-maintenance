@@ -3,19 +3,19 @@
 (package-get-update-base-entry (quote
 (xwem
   (standards-version 1.1
-   version "1.14"
+   version "1.15"
    author-version "0.2"
-   date "2004-07-14"
-   build-date "2004-07-14"
+   date "2004-09-13"
+   build-date "2004-09-13"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "X Emacs Window Manager."
-   filename "xwem-1.14-pkg.tar.gz"
-   md5sum "88fb4496c4426ff928993813e97493bf"
-   size 431770
+   filename "xwem-1.15-pkg.tar.gz"
+   md5sum "b8aa94b256a315b52bd4b80cb1277d77"
+   size 432071
    provides (xwem-clients xwem-compat xwem-events xwem-faces
 	     xwem-focus xwem-frame xwem-help xwem-icons
 	     xwem-interactive xwem-keyboard xwem-keydefs
@@ -1764,19 +1764,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (auctex
   (standards-version 1.1
-   version "1.38"
-   author-version "11.14"
-   date "2004-08-10"
-   build-date "2004-08-10"
+   version "1.40"
+   author-version "11.53"
+   date "2004-09-13"
+   build-date "2004-09-13"
    maintainer "Uwe Brauer <oub@mat.ucm.es>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Basic TeX/LaTeX support."
-   filename "auctex-1.38-pkg.tar.gz"
-   md5sum "5b1a9b7f416fafafc2006e3df2598df4"
-   size 409555
+   filename "auctex-1.40-pkg.tar.gz"
+   md5sum "8b9deeb6140846739f95ec63a241494b"
+   size 602968
    provides (auc-old auc-tex bib-cite font-latex latex multi-prompt tex-buf tex-info tex-jp tex-mik tex-site tex texmathp hilit-LaTeX tex-font tex-fptex)
    requires (xemacs-base)
    type regular
