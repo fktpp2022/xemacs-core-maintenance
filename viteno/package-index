@@ -3,19 +3,19 @@
 (package-get-update-base-entry (quote
 (xwem
   (standards-version 1.1
-   version "1.13"
+   version "1.14"
    author-version "0.2"
-   date "2004-05-19"
-   build-date "2004-05-19"
+   date "2004-07-14"
+   build-date "2004-07-14"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "X Emacs Window Manager."
-   filename "xwem-1.13-pkg.tar.gz"
-   md5sum "fb6114c609a696e3c4bde1c259dc26ee"
-   size 431376
+   filename "xwem-1.14-pkg.tar.gz"
+   md5sum "88fb4496c4426ff928993813e97493bf"
+   size 431770
    provides (xwem-clients xwem-compat xwem-events xwem-faces
 	     xwem-focus xwem-frame xwem-help xwem-icons
 	     xwem-interactive xwem-keyboard xwem-keydefs
@@ -57,21 +57,21 @@
 (package-get-update-base-entry (quote
 (xlib
   (standards-version 1.1
-   version "1.11"
+   version "1.12"
    author-version "0.2"
-   date "2004-06-29"
-   build-date "2004-06-29"
+   date "2004-07-14"
+   build-date "2004-07-14"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs interface to X server."
-   filename "xlib-1.11-pkg.tar.gz"
-   md5sum "0f4051bd3c9ab0f27f24ee73effb4be1"
-   size 344447
+   filename "xlib-1.12-pkg.tar.gz"
+   md5sum "f62083a9b47e5208e40a78a1199555c2"
+   size 254955
    provides (xlib-const xlib-math xlib-xc xlib-xr xlib-xwin xlib-xlib xlib-img xlib-xpm xlib-tray xlib-hello)
-   requires (xlib)
+   requires (xlib xemacs-base)
    type regular
 ))
 ))
@@ -2468,19 +2468,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (net-utils
   (standards-version 1.1
-   version "1.43"
+   version "1.44"
    author-version "N/A"
-   date "2004-05-19"
-   build-date "2004-05-19"
+   date "2004-07-14"
+   build-date "2004-07-14"
    maintainer "Steve Youngs <sryoungs@bigpond.net.au>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Miscellaneous Networking Utilities."
-   filename "net-utils-1.43-pkg.tar.gz"
-   md5sum "878fecd3d767dad6ab3f0fb8de6f0e40"
-   size 150438
+   filename "net-utils-1.44-pkg.tar.gz"
+   md5sum "a89d33e1f60f41ee555fed5dcb156b9f"
+   size 150795
    provides (ilisp-browse-cltl2 xemacsbug feedmail metamail net-utils rcompile shadowfile webjump webster-www dig dns xml google-query mozmail)
    requires (bbdb w3 efs mail-lib xemacs-base eterm sh-script gnus rmail tm apel vm fsf-compat mh-e mew)
    type single
