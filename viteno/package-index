@@ -25,19 +25,19 @@
 (package-get-update-base-entry (quote
 (ecb
   (standards-version 1.1
-   version "1.09"
-   author-version "1.95"
-   date "2003-07-08"
-   build-date "2003-07-08"
+   version "1.10"
+   author-version "1.95.1"
+   date "2003-07-18"
+   build-date "2003-07-18"
    maintainer "Klaus Berndl <klaus.berndl@sdm.de>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs source code browser."
-   filename "ecb-1.09-pkg.tar.gz"
-   md5sum "cf2c7c6a9b785ac2b5d154b05a744348"
-   size 470515
+   filename "ecb-1.10-pkg.tar.gz"
+   md5sum "bdd0cd68f2bacedf6b61528752ac082e"
+   size 479951
    provides (ecb-buffertab ecb-compilation ecb-create-layout ecb-cycle ecb ecb-eshell ecb-examples ecb-face ecb-help ecb-layout ecb-layout-defs ecb-mode-line ecb-navigate ecb-speedbar ecb-tod ecb-autogen ecb-jde ecb-upgrade ecb-util silentcomp tree-buffer)
    requires (xemacs-base semantic eieio fsf-compat edit-utils jde mail-lib eshell ediff xemacs-devel speedbar c-support)
    type regular
@@ -1852,19 +1852,19 @@
 (package-get-update-base-entry (quote
 (cc-mode
   (standards-version 1.1
-   version "1.36"
+   version "1.37"
    author-version "5.30"
-   date "2003-07-06"
-   build-date "2003-07-06"
+   date "2003-07-17"
+   build-date "2003-07-17"
    maintainer "Martin Stjernholm <bug-cc-mode@gnu.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "C, C++, Objective-C, Java, CORBA IDL, Pike and AWK language support."
-   filename "cc-mode-1.36-pkg.tar.gz"
-   md5sum "aa873f5487f537625c42facf99141938"
-   size 510918
+   filename "cc-mode-1.37-pkg.tar.gz"
+   md5sum "128c9b7f72b06371d9a5831816a30de3"
+   size 512159
    provides (cc-align cc-awk cc-bytecomp cc-cmds cc-compat cc-defs cc-engine cc-fix cc-fonts cc-guess cc-langs cc-lobotomy cc-menus cc-mode cc-styles cc-vars)
    requires (xemacs-base mail-lib)
    type regular
