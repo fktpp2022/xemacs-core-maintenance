@@ -123,20 +123,20 @@
 (package-get-update-base-entry (quote
 (riece
   (standards-version 1.1
-   version "1.15"
-   author-version "0.2.2"
-   date "2004-05-05"
-   build-date "2004-05-05"
+   version "1.16"
+   author-version "1.0.3"
+   date "2004-09-06"
+   build-date "2004-09-06"
    maintainer "Daiki Ueno <ueno@unixuser.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "IRC (Internet Relay Chat) client for Emacs."
-   filename "riece-1.15-pkg.tar.gz"
-   md5sum "32748da3305724450115588a36943d75"
-   size 124392
-   provides (riece-compat riece-xemacs riece-globals riece-options riece-version riece-coding riece-complete riece-identity riece-channel riece-user riece-misc riece-layout riece-display riece-server riece-naming riece-message riece-filter riece-handle riece-000 riece-200 riece-300 riece-400 riece-500 riece-commands riece riece-ctcp riece-highlight riece-log riece-mini riece-rdcc riece-url riece-unread riece-doctor riece-alias riece-guess riece-history riece-button riece-keyword riece-menu riece-icon)
+   filename "riece-1.16-pkg.tar.gz"
+   md5sum "00c49c6fdefa93f6d8fb4fde58a81c4f"
+   size 145334
+   provides (riece-compat riece-xemacs riece-globals riece-options riece-version riece-coding riece-complete riece-addon riece-mode riece-identity riece-channel riece-user riece-misc riece-signal riece-layout riece-display riece-server riece-naming riece-message riece-filter riece-handle riece-000 riece-200 riece-300 riece-400 riece-500 riece-commands riece-irc riece riece-ctcp riece-highlight riece-log riece-mini riece-rdcc riece-url riece-unread riece-doctor riece-alias riece-foolproof riece-guess riece-history riece-button riece-keyword riece-menu riece-icon riece-async riece-lsdb riece-xface riece-ctlseq riece-ignore riece-hangman riece-biff riece-kakasi)
    requires (xemacs-base mail-lib)
    type regular
 ))
@@ -189,19 +189,19 @@
 (package-get-update-base-entry (quote
 (ecb
   (standards-version 1.1
-   version "1.18"
-   author-version "2.24"
-   date "2004-04-14"
-   build-date "2004-04-14"
+   version "1.19"
+   author-version "2.27"
+   date "2004-09-06"
+   build-date "2004-09-06"
    maintainer "Klaus Berndl <klaus.berndl@sdm.de>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs source code browser."
-   filename "ecb-1.18-pkg.tar.gz"
-   md5sum "bd5656e4adba8dcf69b23fa38c045ce2"
-   size 755711
+   filename "ecb-1.19-pkg.tar.gz"
+   md5sum "0ff7af5c5fa810ba8ac10c1454801ef9"
+   size 789929
    provides (ecb-buffertab ecb-compilation ecb-create-layout ecb-cycle ecb ecb-eshell ecb-examples ecb-face ecb-file-browser ecb-help ecb-layout ecb-layout-defs ecb-method-browser ecb-mode-line ecb-navigate ecb-speedbar ecb-tod ecb-autogen ecb-jde ecb-upgrade ecb-util ecb-winman-support ecb-semantic-wrapper silentcomp tree-buffer ecb-compatibility)
    requires (xemacs-base semantic eieio fsf-compat edit-utils jde mail-lib eshell ediff xemacs-devel speedbar c-support)
    type regular
@@ -2578,19 +2578,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.64"
+   version "1.65"
    author-version "No-Upstream-Ver"
-   date "2004-06-30"
-   build-date "2004-06-30"
+   date "2004-09-06"
+   build-date "2004-09-06"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.64-pkg.tar.gz"
-   md5sum "2a9c2e375c0be9a56540cf243134d8ac"
-   size 234476
+   filename "xemacs-devel-1.65-pkg.tar.gz"
+   md5sum "083c103d8184716672dca7deea2357d9"
+   size 235593
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm)
    type single
@@ -2666,19 +2666,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (Sun
   (standards-version 1.1
-   version "1.15"
+   version "1.16"
    author-version "No-Upstream-Ver"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2004-09-06"
+   build-date "2004-09-06"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Support for Sparcworks."
-   filename "Sun-1.15-pkg.tar.gz"
-   md5sum "ac4b09817681596ba032cf868c7c6dac"
-   size 64660
+   filename "Sun-1.16-pkg.tar.gz"
+   md5sum "e82c814a75cab21586f81c6aef7d6ea9"
+   size 64431
    provides (sccs eos-browser eos-common eos-debugger eos-debugger eos-editor eos-init eos-load eos-menubar eos-toolbar sunpro)
    requires (cc-mode xemacs-base)
    type regular
