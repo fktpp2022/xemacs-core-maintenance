@@ -223,19 +223,19 @@
 (package-get-update-base-entry (quote
 (fortran-modes
   (standards-version 1.1
-   version "1.03"
+   version "1.04"
    author-version "No-Upstream-Ver"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2004-02-11"
+   build-date "2004-02-11"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Fortran support."
-   filename "fortran-modes-1.03-pkg.tar.gz"
-   md5sum "413d2f5ea1497c29b436fee52073563b"
-   size 66719
+   filename "fortran-modes-1.04-pkg.tar.gz"
+   md5sum "0ffa638d8929a59b81f65394cf4a4ff5"
+   size 69002
    provides (f90 fortran)
    requires (xemacs-base)
    type regular
@@ -1896,19 +1896,19 @@
 (package-get-update-base-entry (quote
 (c-support
   (standards-version 1.1
-   version "1.19"
+   version "1.20"
    author-version "No-Upstream-Ver"
-   date "2004-01-05"
-   build-date "2004-01-05"
+   date "2004-02-11"
+   build-date "2004-02-11"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Basic single-file add-ons for editing C code."
-   filename "c-support-1.19-pkg.tar.gz"
-   md5sum "ffadb2994d57e382c9e3e0bad4566e8c"
-   size 70768
+   filename "c-support-1.20-pkg.tar.gz"
+   md5sum "97265a70bb6c3fd1abe8c61dc0733090"
+   size 78020
    provides (c-comment-edit cmacexp ctypes hideif hideshow)
    requires (cc-mode xemacs-base)
    type regular
