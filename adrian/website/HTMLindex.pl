@@ -13,7 +13,7 @@ sub main {
     $list_index = 1;
     my($modifiers) = "(not?|m?any|all|much|little)";
     my($word_ends) = "(ed|ing|sion|tion|ould|ate|ize)";
-    my($words) = "(after|are|on|from|under|with|we)";
+    my($words) = "(after|are|on|from|have|under|will|with|we)";
     my($data_pat) = 
 	".*?((\\b$modifiers\\s+)?\\b[-\\w]+$word_ends|$words)\\b.*";
     my($heading, $name, $data, $hstart, $hend);
