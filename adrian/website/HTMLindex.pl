@@ -483,17 +483,17 @@ sub collect_headlines {
         $index = "$_";
         # Quote regular expression meta characters in headlines!
         $quoted_data = quotemeta $data;
-        $index =~ s|$quoted_data|<a href="#$name" shape="rect">$data</a>|;
+        $index =~ s|$quoted_data|<a href="#$name">$data</a>|;
         # Push the index-line onto the index-stack to be dumped
         # before $opt_where.
         $self->add_to_index($index);
         # Re-assemble HEADING.
         $heading = $_;
         $_ = "$prefix$lws$hstart$heading$hend";
-        $_ .= "\n$prefix$lws<p><a href=\"\#index\" shape=\"rect\">Goto</a> Index</p>\n";
+        $_ .= "\n$prefix$lws<p><a href=\"\#index\">Goto</a> Index</p>\n";
         # APA: Use name and id attribute to satisfy current and
         # future browsers as well as HTML 4.0 and XHTML 1.0.
-        s|$quoted_data|<a id="$name" name="$name" shape="rect">$data</a>|;
+        s|$quoted_data|<a id="$name" name="$name">$data</a>|;
     }
 }
 
@@ -517,7 +517,7 @@ sub insert_index {
         # See http://www.xml.com/axml/target.html#sec-comments
         $cmd_line =~ s{-}{&\#45;}g;
         print $cmd_line . " -->\n$prefix    <ul>\n";
-        print "$prefix      <li><a href=\"#\" shape=\"rect\">Goto</a> Top</li>\n";
+        print "$prefix      <li><a href=\"#\">Goto</a> Top</li>\n";
         if ($sort) {
             @index = sort byText @index;
         }

@@ -34,7 +34,7 @@
       (insert (format "\n<!-- Date: %s -->" date))
       (insert (format "\n<!-- Organization: %s -->" organization))
       (insert (format "\n<!-- Message-ID: %s -->" message-id))
-      (insert (format "\n    <li>\n<a href=\"%s\" shape=\"rect\">%s</a></li>" url title))
+      (insert (format "\n    <li>\n<a href=\"%s\">%s</a></li>" url title))
       ;; #### Find a way to indent file (except for the initial
       ;; Genpage keywords) without using region!
       (mark-whole-buffer)

@@ -1,3 +1,13 @@
+2003-03-18  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/HTMLindex.pl (collect_headlines): Thanks Ville
+	for submitting this patch originally (2003-01-13)!  Get rid of
+	remaining instances of shape attribute.  Be sure for pattern
+	matches to support old files containing shape attributes.
+	* adrian/website/HTMLindex.pl (insert_index): Ditto.
+	* adrian/website/update-about-created-from-article-buffer.el
+	(update-about-created-from-article-buffer): Ditto.
+
 2003-03-17  Steve Youngs  <youngs@xemacs.org>
 
 	* youngs/pkg-build.el (pkg-build-version): Bump.
