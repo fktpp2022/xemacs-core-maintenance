@@ -255,19 +255,19 @@
 (package-get-update-base-entry (quote
 (python-modes
   (standards-version 1.1
-   version "1.05"
+   version "1.06"
    author-version "No-Upstream-Ver"
-   date "2004-03-25"
-   build-date "2004-03-25"
+   date "2004-04-13"
+   build-date "2004-04-13"
    maintainer "Skip Montanaro <skip@pobox.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Python support."
-   filename "python-modes-1.05-pkg.tar.gz"
-   md5sum "68ed45183cdbbd9942f7eea58d87cf1c"
-   size 92489
+   filename "python-modes-1.06-pkg.tar.gz"
+   md5sum "ecda2909abf566525b9c2e7bc6c58e54"
+   size 92702
    provides (pydoc python-mode)
    requires (xemacs-base mail-lib edit-utils fsf-compat)
    type regular
@@ -696,19 +696,19 @@
 (package-get-update-base-entry (quote
 (mail-lib
   (standards-version 1.1
-   version "1.64"
+   version "1.65"
    author-version "No-Upstream-Ver"
-   date "2003-12-07"
-   build-date "2003-12-07"
+   date "2004-04-13"
+   build-date "2004-04-13"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Fundamental lisp files for providing email support."
-   filename "mail-lib-1.64-pkg.tar.gz"
-   md5sum "c484bfad70c6ef5ca87a360e21444672"
-   size 194662
+   filename "mail-lib-1.65-pkg.tar.gz"
+   md5sum "746d6f114da1751007d58ce30d469898"
+   size 194870
    provides (base64 browse-url-xemacs browse-url highlight-headers mail-abbrevs mail-extr mail-utils mailheader netrc pop3 reporter rfc2104 rfc822 rmail rmail-mini rmailout sendmail smtpmail starttls tls)
    requires (eterm xemacs-base fsf-compat sh-script ecrypto)
    type regular
