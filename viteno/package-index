@@ -1,6 +1,28 @@
 ;; Package Index file -- Do not edit manually.
 ;;;@@@
 (package-get-update-base-entry (quote
+(latin-euro-standards
+  (standards-version 1.1
+   version "1.03"
+   author-version "1.03"
+   date "2005-02-16"
+   build-date "2005-02-16"
+   maintainer "Aidan Kehoe <aidan@xemacs.org>"
+   distribution mule
+   priority high
+   category "mule"
+   dump nil
+   description "MULE: Support for the Latin{7,8,9,10} character sets & coding systems."
+   filename "latin-euro-standards-1.03-pkg.tar.gz"
+   md5sum "931994603ad0dac181bbe1a48fd6c73f"
+   size 11609
+   provides ()
+   requires (mule-base)
+   type regular
+))
+))
+;;;@@@
+(package-get-update-base-entry (quote
 (xwem
   (standards-version 1.1
    version "1.19"
@@ -601,21 +623,21 @@ semantic-sas
 (package-get-update-base-entry (quote
 (latin-unity
   (standards-version 1.1
-   version "1.10"
-   author-version "1.10"
-   date "2004-05-14"
-   build-date "2004-05-14"
+   version "1.13"
+   author-version "1.13"
+   date "2005-02-16"
+   build-date "2005-02-16"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: find single ISO 8859 character set to encode a buffer."
-   filename "latin-unity-1.10-pkg.tar.gz"
-   md5sum "7f54d420d003e4dffac0b1bfbba36680"
-   size 109778
+   filename "latin-unity-1.13-pkg.tar.gz"
+   md5sum "e1bc78d1ea01c96d6bf9706bd390eb7d"
+   size 103929
    provides (latin-unity latin-unity-tables latin-unity-utils)
-   requires (mule-base mule-ucs leim fsf-compat dired)
+   requires (mule-base latin-euro-standards mule-ucs leim fsf-compat dired)
    type regular
 ))
 ))
@@ -910,21 +932,21 @@ semantic-sas
 (package-get-update-base-entry (quote
 (mule-ucs
   (standards-version 1.1
-   version "1.07"
+   version "1.09"
    author-version "0.84"
-   date "2005-01-31"
-   build-date "2005-01-31"
+   date "2005-02-16"
+   build-date "2005-02-16"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Extended coding systems (including Unicode) for XEmacs."
-   filename "mule-ucs-1.07-pkg.tar.gz"
-   md5sum "61756987e3fbeae708dcf73b30da581b"
-   size 1292593
+   filename "mule-ucs-1.09-pkg.tar.gz"
+   md5sum "c474ef497116a8b067f04d05296f8e8b"
+   size 1301604
    provides (mccl-font mucs-ccl mucs-error mucs-type mucs mule-uni tae tbl-mg trans-util txt-tbl un-data un-define un-supple un-tools un-trbase unicode unidata utf u-cns-1 u-cns-2 u-cns-3 u-cns-4 u-cns-5 u-cns-6 u-cns-7 uascii ubig5 uetiopic ugb2312 uipa uiscii uiso8859-1 uiso8859-14 uiso8859-15 uiso8859-2 uiso8859-3 uiso8859-4 uiso8859-5 uiso8859-6 uiso8859-7 uiso8859-8 uiso8859-9 ujisx0201 ujisx0208 ujisx0212 uksc5601 usisheng usupple utibetan utis620 uviscii)
-   requires (mule-base)
+   requires (mule-base latin-euro-standards)
    type regular
 ))
 ))
