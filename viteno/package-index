@@ -465,19 +465,19 @@
 (package-get-update-base-entry (quote
 (tramp
   (standards-version 1.1
-   version "1.15"
+   version "1.16"
    author-version "2.0.35"
-   date "2003-06-20"
-   build-date "2003-06-20"
+   date "2003-07-21"
+   build-date "2003-07-21"
    maintainer "Kai Groﬂjohann <kai.grossjohann@gmx.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Remote shell-based file editing."
-   filename "tramp-1.15-pkg.tar.gz"
-   md5sum "239ea97dafee64640e7c10082dd131d9"
-   size 247697
+   filename "tramp-1.16-pkg.tar.gz"
+   md5sum "ec5a21c4462d48ebe8dc01ea0e32373c"
+   size 251091
    provides (tramp tramp-efs tramp-ftp tramp-smb tramp-util tramp-uu
              tramp-vc trampcache)
    requires (tramp xemacs-base vc fsf-compat efs dired mail-lib gnus ediff)
@@ -1698,20 +1698,20 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "1.80"
+   version "1.81"
    author-version "21.4"
-   date "2003-07-02"
-   build-date "2003-07-02"
+   date "2003-07-21"
+   build-date "2003-07-21"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-1.80-pkg.tar.gz"
-   md5sum "de95c2b4689bd135e44d5b3b8f1716ab"
-   size 658294
-   provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco verilog-mode)
+   filename "prog-modes-1.81-pkg.tar.gz"
+   md5sum "917736a2b1b8b358cd693c0cc38f260a"
+   size 658389
+   provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
 ))
