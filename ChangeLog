@@ -1,0 +1,455 @@
+2003-09-20  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/documentation/texi-structure.pl: Report structure based
+	on dircategory and direntry.
+
+2003-08-29  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-build-version): Bump.
+	(pkg-release-sumo): Error when non-Mule.
+	(pkg-release-packages): Ditto.
+
+2003-07-31  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/package-info2table.pl: Remove -quiet switch.
+	* adrian/website/package-info2table.pl (main): Put "Produced by
+	..." information inside HTML comment.
+	* adrian/website/package-info2table.pl (handle_all_files): Trace
+	processing of files when -debug is specified.  Most changes are
+	inspired by suggestions from Norbert Koch.
+
+2003-06-28  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/package-info2table.pl: Convert to use STDERR
+	only.  Clean up some errors, most prominently the listing of
+	unsupported packages.
+
+2003-06-28  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/package-info2table.pl: New script generating HTML
+	table suitable to update xemacsweb\Develop\packages.content from
+	package-info.in files.
+
+2003-04-16  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/README: Update.
+
+	* youngs/announce-prerelease-sumo: New.
+
+2003-04-14  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-build-version): Bump
+	(pkg-sumo-tarball-directory): New.
+	(pkg-std-sumo-install-directory): New.
+	(pkg-mule-sumo-install-directory): New.
+	(pkg-std-sumo-build-flags): Use 'pkg-std-sumo-install-directory'.
+	(pkg-mule-sumo-build-flags): Use
+	'pkg-mule-sumo-install-directory'.
+	(pkg-release-sumo): Use 'pkg-sumo-tarball-directory'.
+
+2003-04-03  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-build-version): Bump.
+	(pkg-make-targets): Use ` and , so we can expand within the
+	alist. 
+	Add an "install-only" target.
+	(pkg-packages-to-release-file): New.
+	(pkg-release-packages-later): New.
+	(pkg-release-packages-from-file): New.
+	(pkg-clear-release-file): New.
+	(pkg-make-bindist): Use `wrong-type-argument' error datum.
+	(pkg-commit-inc-ver): Ditto.
+	(pkg-tag-package): Ditto.
+	(pkg-release-packages): Use `invalid-argument' error datum.
+	Remove unused local variable 'package'.
+	(pkg-release-sumo): Use `invalid-argument' error datum.
+	(pkg-commentary): New.
+
+2003-03-18  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/HTMLindex.pl (collect_headlines): Thanks Ville
+	for submitting this patch originally (2003-01-13)!  Get rid of
+	remaining instances of shape attribute.  Be sure for pattern
+	matches to support old files containing shape attributes.
+	* adrian/website/HTMLindex.pl (insert_index): Ditto.
+	* adrian/website/update-about-created-from-article-buffer.el
+	(update-about-created-from-article-buffer): Ditto.
+
+2003-03-17  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-build-version): Bump.
+	(pkg-make-program): New.
+	(pkg-make-targets): New.
+	(pkg-make-bindist): Use them.
+	(pkg-release-sumo): Ditto.
+	(pkg-get-info): Removed.
+
+2003-03-09  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-staging-directory): New.
+	(pkg-upload-packages): Use it.
+	From Norbert Koch <viteno@xeamcs.org>.
+
+2003-02-05  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-build-version): Increment.
+	(pkg-std-packages): Add some new packages.
+	(pkg-std-sumo-build-flags): Update to reflect Ben's variable name
+	changes. 
+	(pkg-mule-sumo-build-flags): Ditto.
+
+2003-01-13  Ville Skyttä  <scop@xemacs.org>
+
+	* xre (announce_web_release): Remove redundant use of
+	shape="rect" in anchors.
+
+2003-01-11  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/HTMLindex.pl: Typo fix for typo fix.
+
+2003-01-11  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/HTMLindex.pl: Copycat typo fix.
+
+2002-10-17  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/update-about-created-from-article-buffer.el
+	(update-about-created-from-article-buffer): Expand definition of
+	`indent-region-or-balanced-expression' which is not in 21.4.
+
+2002-09-26  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-std-packages): Update.
+
+2002-09-19  Rendhalver [Peter Brown]  <rendhalver@xemacs.org>
+
+	* rendhalver New subdirectory
+
+2002-09-01  Ville Skyttä  <ville.skytta@xemacs.org>
+
+	* scop: New subdirectory.
+
+2002-08-18  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/update-about-created-from-article-buffer.el
+	(update-about-created-from-article-buffer): New.
+
+2002-08-12  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-upload-packages): Temporarily set
+	default-directory when deleting files in pkg-upload-directory.
+	(pkg-build-version): Bump.
+
+2002-08-11  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-copy-cmd): New.
+	(pkg-copy-glob): New.
+	(pkg-make-bindist): Use them.
+	Don't use concat to construct any paths.
+
+2002-08-10  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-std-packages): Add docbookide, ecrypto,
+	ocaml, sasl, and sml-mode.
+	(pkg-build-version): Bump.
+	(pkg-base-directory): Use 'file-name-as-directory'.
+	(pkg-std-directory): Ditto.
+	(pkg-mule-directory): Ditto.
+	(pkg-working-base-directory): Ditto.
+	(pkg-working-std-directory): Ditto.
+	(pkg-working-mule-directory): Ditto.
+	(pkg-upload-directory): Ditto.
+	(pkg-sumo-tar-gzip): Use '--use-compress-program'.
+	(pkg-sumo-tar-bzip): Ditto.
+	(pkg-ftp-username): Remove.
+	(pkg-remote-path): Include username.
+	(pkg-customize): Autoload it.
+	(pkg-version): Ditto.
+	(pkg-release-packages): Ditto.
+	(pkg-release-sumo): Ditto.
+	(pkg-get-info): Ditto.
+	(pkg-release-sumo): Don't use concat to construct any paths.
+	(pkg-release-packages): Ditto.
+	(pkg-upload-packages): Ditto.
+	(pkg-tag-package): Ditto.
+	(pkg-commit-inc-ver): Ditto.
+
+2002-08-02  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el: Checkdoc fixes.
+	(pkg-version): Forgot to make the arg optional and the "P"
+	interactive spec.
+	(pkg-build-version): Bump.
+
+2002-08-01  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-commit-inc-ver): Add a "/" to the
+	constructed directory name.
+	(pkg-tag-package): Ditto.
+	(pkg-release-sumo): Ditto.
+	(pkg-sumo-tar-gzip): New.
+	(pkg-sumo-tar-bzip): New.
+	(pkg-release-sumo): Use them.
+	(pkg-upload-packages): Erase the package-index.gpg buffer before
+	signing package-index.
+	(pkg-release-packages): Fix bug with package version ending with
+	one or more zeroes.
+	(pkg-tag-package): Ditto.
+	(pkg-upload-packages): Optionally delete any file that is in the
+	upload directory before we copy any files into it.
+	(pkg-build-version): New.
+	(pkg-version): New.
+
+2002-07-23  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* stephen: New subdirectory.
+
+	* xre.py: Moved to stephen/xre-old.py.
+
+2002-07-09  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/HTMLindex.pl: New script to update "Document
+	Index" in xemacsweb/About/Website.content,
+	xemacsweb/Download/elispPackages.content,
+	xemacsweb/Download/how-to-mirror-ftp.content
+
+2002-07-08  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/typology/improper-an-typo.pl: Check improper use of "a"
+	as well.  Whitespace fix.
+	* adrian/typology/improper-form-typo.pl: Whitespace fix.
+	* adrian/typology/phrase-duplication-typo.pl: Ditto.
+
+2002-07-07  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/avail2table.pl: New script to update commiter
+	table in xemacsweb/About/Website.content.
+	* xemacs-release.texi (Overview): Correct xemacs-builds module
+	reference.
+
+2002-06-30  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/welcome-new-maintainer: New.
+
+	* youngs/announce-public: New.
+
+	* youngs/announce-prerelease: New.
+
+	* youngs/README: Update.
+
+	* youngs/pkg-build.el (TODO): Update.
+
+2002-06-26  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-release-packages): Do a
+	`fill-paragraph' on the ChangeLog entries to keep everything neat
+	and tidy.
+	(pkg-make-bindist): Fix bug that caused building mule packages to
+	fail.  It was a typo.
+
+2002-06-08  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-release-packages): Switch to the log
+	buffer after prompting for args.
+
+2002-06-04  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-upload-directory): New.
+	(pkg-make-bindist): Fix up let form.
+	(pkg-commit-inc-ver): Ditto.
+	(pkg-release-packages): Ditto.
+	(pkg-release-sumo): Ditto.
+	(pkg-upload-packages): Ditto.  Also copy files to be uploaded to
+	'pkg-upload-directory'. 
+	(pkg-get-info): Fix infinite loop.
+
+2002-06-02  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-call-process): New arg "displayp" if
+	non-nil update output buffer on	the fly.
+	(pkg-release-sumo): Use "displayp" arg for 'pkg-call-process'.
+	Use 'start-process-shell-command' to upload Sumo tarballs so it
+	can be done asynchronously.
+	(pkg-release-packages): Use "displayp" arg for
+	'pkg-call-process'. 
+	(pkg-upload-packages): Use 'start-process-shell-command' to upload
+	packages so it can be done asynchronously.
+	(pkg-tag-package): Use "displayp" arg for 'pkg-call-process'.
+	(pkg-commit-inc-ver): Ditto.
+	(pkg-make-bindist): Ditto.
+	(pkg-packages-omit-sumo): Remove "ess".
+	(pkg-commit-inc-ver): Fix bug that was stopping the ChangeLogs
+	from being committed.
+
+2002-06-01  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-upload-packages): Replace a couple of
+	local variables with strings to fix a problem with some loops.
+
+2002-05-28  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-get-info): New.
+
+2002-05-22  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-release-sumo): Fix a wrongly placed ')'
+	which threw the logic off.
+	(pkg-release-sumo): Fix the path where the Sumo tarballs are built
+	from, typo in a filename, change tar flags.
+
+2002-05-21  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-upload-packages): Handle adding and
+	removing a GnuPG comment string.
+	(pkg-pgp-default-comment): Change default value.
+
+	* youngs/BuildSumo: Rewrite from scratch using functions to
+	modularise. 
+	(MAKE): New.
+	(LOCAL_CVS_PACKAGE_ROOT): New.
+	(BUILD_PACKAGE_ROOT): New.
+	(STAGING_ROOT): New.
+	(STAGING): New.
+	(MULE_STAGING): New.
+	(XEMACS): New.
+	(SUMO_DATE): New.
+
+	* youngs/pkg-build.el: Major update, implementing lots of nifty
+	features.  Check "Currently Implemented Features" in the file's
+	commentary section.
+	(pkg-directory): New.
+	(pkg-remote): New.
+	(pkg-sumo): New.
+	(pkg-log-buffer): New.
+	(pkg-log-entry-inc-ver): New.
+	(pkg-pgp-default-comment): New.
+	(pkg-increment-version): Removed.
+	(pkg-working-base-directory): New.
+	(pkg-working-std-directory): New.
+	(pkg-working-mule-directory): New.
+	(pkg-packages-omit-sumo): New.
+	(pkg-std-sumo-build-flags): New.
+	(pkg-mule-sumo-build-flags): New.
+	(pkg-online-status-file): New.
+	(pkg-upload-command): New.
+	(pkg-ftp-username): New.
+	(pkg-remote-path): New.
+	(pkg-customize): New.
+	(pkg-call-process): New.
+	(pkg-make-bindist): New.
+	(pkg-commit-inc-ver): New.
+	(pkg-tag-package): New.
+	(pkg-upload-packages): New.
+	(pkg-release-packages): New.
+	(pkg-release-sumo): New.
+
+2002-05-20  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Move to ./youngs/
+
+	* youngs/BuildSumo: Moved here from ../
+	Re-written from scratch.
+
+	* youngs/README: New.
+
+2002-04-11  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el: New.  Replace me with an elisp library. :-)
+
+2002-04-04  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo (TAR_BZIP): New.
+	(TAR_BZIP): New.
+	Use $SUMO_DATE in building Sumo tarballs and use those 2 new vars
+	to set user and group to root/root.
+
+2002-03-25  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Add liece, xslide, and latin-unity. 
+
+2002-03-12  Ben Wing  <ben@xemacs.org>
+
+	* asmcmp, cvs-commit, cvs-diff, cvs-mods, cvs-revert, cvs-rw,
+	cvs-update, cvs2patch, elccmp, syshgrep, sysnmgrep: Move Martin's
+	non-release scripts into the martin/ directory.
+	* martin/README: Create.
+	* README: Update.
+	
+2002-03-12  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Add ibuffer, mmm-mode. 
+
+2002-01-13  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Add sieve, mule-ucs.
+	Change 'ps-print-nomule' to 'ps-print'.
+
+2001-12-12  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Improve sumo tag, also tag as "sumo-current". 
+
+2001-12-27  Adrian Aichner  <adrian@xemacs.org>
+
+	* ben\crw: Convert to repository at SunSITE.dk.
+
+2001-12-27  Adrian Aichner  <adrian@xemacs.org>
+
+	* BuildXEmacs.zsh: Convert to repository at SunSITE.dk.
+	* upload-package.pl: Ditto.
+	* xre: Ditto.
+	* xre.py (xemacs): Ditto.
+
+2001-12-11  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Add ClearCase, Tramp & JDE packages.
+	Reorganise to ease maintainability.
+
+2001-09-26  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* xre.py: New file.  Release engineering script (Python port of xre).
+
+	* xemacs-release.texi: New file.  Documentation for this module.
+
+	* README: Request documentation.
+
+2001-08-16  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Re-write for new package tree.
+	Also tag the tree, make the tarballs and upload them.
+
+2001-04-20  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Don't include Sun, Eicq, JDE, VC-CC in SUMOs.
+
+2001-02-18  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Add libs/eieio and prog/xslt-process.
+
+2001-01-11  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Remove vc-cc as it is incompatible with vc.
+
+2001-01-10  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Add os/eshell, os/pcomplete.
+
+2000-10-31  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Add a 'make autoloads' and move the order of things
+	to match the Makefiles in the package tree.
+
+2000-08-27  Andreas Jaeger  <aj@suse.de>
+
+	* BuildSumo (XEMACS): Add eicq and semantic.
+
+	* upload-package.pl: New file.
+
+2000-01-15  Andreas Jaeger  <aj@suse.de>
+
+	* BuildSumo: Add prog/idlwave.
+
+1999-11-10  SL Baur  <steve@miho.m17n.org>
+
+	* MakeTarballs.zsh: Merge .elcs and .info files back into the main
+	tarball.
+
