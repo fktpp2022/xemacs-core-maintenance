@@ -576,19 +576,19 @@
 (package-get-update-base-entry (quote
 (jde
   (standards-version 1.1
-   version "1.45"
+   version "1.46"
    author-version "2.3.2"
-   date "2003-01-26"
-   build-date "2003-01-26"
+   date "2003-10-08"
+   build-date "2003-10-08"
    maintainer "Andy Piper <andy@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Integrated Development Environment for Java."
-   filename "jde-1.45-pkg.tar.gz"
-   md5sum "64c39644d4e12e053aa0eb982d473405"
-   size 2403338
+   filename "jde-1.46-pkg.tar.gz"
+   md5sum "60f5d299a53be811f6ef6006f2566c20"
+   size 2403395
    provides (beanshell efc jde-ant jde-bug jde-checkstyle jde-compat jde-compile jde-complete jde-db jde-dbo jde-dbs jde-ejb jde-gen jde-help jde-imenu jde-import jde-java-font-lock jde-java-grammar jde-javadoc-gen jde-javadoc jde-jdb jde-make jde-open-source jde-package jde-parse-class jde-parse jde-run jde-setnu jde-stat jde-util jde-which-method jde-widgets jde-wiz jde-xref jde tree-widget)
    requires (jde cc-mode semantic debug speedbar edit-utils eterm mail-lib xemacs-base xemacs-devel eieio elib sh-script fsf-compat)
    type regular
@@ -1126,19 +1126,19 @@
 (package-get-update-base-entry (quote
 (hm--html-menus
   (standards-version 1.1
-   version "1.21"
+   version "1.22"
    author-version "5.9"
-   date "2003-06-28"
-   build-date "2003-06-28"
+   date "2003-10-08"
+   build-date "2003-10-08"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "HTML editing."
-   filename "hm--html-menus-1.21-pkg.tar.gz"
-   md5sum "77d84c92c6ce3109dbec828ac24bb25d"
-   size 179706
+   filename "hm--html-menus-1.22-pkg.tar.gz"
+   md5sum "4ed9652ec957dddbc828efa03a4cb952"
+   size 179000
    provides (adapt hm--date hm--html-configuration hm--html-drag-and-drop hm--html-indentation hm--html-keys hm--html-menu hm--html-mode hm--html-not-standard hm--html html-view internal-drag-and-drop tmpl-minor-mode)
    requires (dired xemacs-base)
    type regular
@@ -1324,19 +1324,19 @@
 (package-get-update-base-entry (quote
 (os-utils
   (standards-version 1.1
-   version "1.32"
+   version "1.33"
    author-version "21.4"
-   date "2003-08-28"
-   build-date "2003-08-28"
+   date "2003-10-08"
+   build-date "2003-10-08"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Miscellaneous O/S utilities."
-   filename "os-utils-1.32-pkg.tar.gz"
-   md5sum "2c85c7009561f7c70735911cb41f3f7e"
-   size 225275
+   filename "os-utils-1.33-pkg.tar.gz"
+   md5sum "768a868f22df1441644783b315eab153"
+   size 225674
    provides (archive-mode background crypt++ crypt ftelnet inf-lisp jka-compr mchat rlogin ssh tar-mode telnet terminal uncompress)
    requires (xemacs-base)
    type single
@@ -1610,19 +1610,19 @@
 (package-get-update-base-entry (quote
 (x-symbol
   (standards-version 1.1
-   version "1.05"
+   version "1.06"
    author-version "4.5.1"
-   date "2003-06-01"
-   build-date "2003-06-01"
-   maintainer "Steve Youngs <youngs@xemacs.org>"
+   date "2003-10-10"
+   build-date "2003-10-10"
+   maintainer "Steve Youngs <sryoungs@bigpond.net.au>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Semi WYSIWYG for LaTeX, HTML, etc, using additional fonts."
-   filename "x-symbol-1.05-pkg.tar.gz"
-   md5sum "cac33616d6c1b40258d7e49cf161c5f6"
-   size 682785
+   filename "x-symbol-1.06-pkg.tar.gz"
+   md5sum "1adc5da0e7743828acb891b6249241b9"
+   size 679715
    provides (x-symbol-bib x-symbol-hooks x-symbol-image x-symbol-macs x-symbol-mule x-symbol-nomule x-symbol-sgml x-symbol-tex x-symbol-texi x-symbol-vars x-symbol-xmacs x-symbol)
    requires (x-symbol xemacs-base auctex mail-lib)
    type regular
@@ -2094,19 +2094,19 @@
 (package-get-update-base-entry (quote
 (gnus
   (standards-version 1.1
-   version "1.71"
+   version "1.72"
    author-version "5.10.2"
-   date "2003-05-18"
-   build-date "2003-05-18"
-   maintainer "Steve Youngs <youngs@xemacs.org>"
+   date "2003-10-10"
+   build-date "2003-10-10"
+   maintainer "Steve Youngs <sryoungs@bigpond.net.au>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "The Gnus Newsreader and Mailreader."
-   filename "gnus-1.71-pkg.tar.gz"
-   md5sum "87a26e70ef2632dc11831964c5b9267b"
-   size 3282718
+   filename "gnus-1.72-pkg.tar.gz"
+   md5sum "8ece2cd1f791929344eb9f613e9d4a17"
+   size 3245175
    provides (binhex canlock compface deuglify earcon flow-fill format-spec gnus-agent gnus-art gnus-async gnus-audio gnus-bcklg gnus-cache gnus-cite gnus-cus gnus-delay gnus-demon gnus-diary gnus-dired gnus-draft gnus-dup gnus-eform gnus-ems gnus-fun gnus-gl gnus-group gnus-int gnus-kill gnus-logic gnus-mh gnus-ml gnus-mlspl gnus-move gnus-msg gnus-nocem gnus-picon gnus-range gnus-registry gnus-salt gnus-score gnus-setup gnus-sieve gnus-soup gnus-spec gnus-srvr gnus-start gnus-sum gnus-topic gnus-undo gnus-util gnus-uu gnus-vm gnus-win gnus-xmas gnus ietf-drums imap mail-parse mail-prsvr mail-source mailcap message messagexmas messcompat mm-bodies mm-decode mm-encode mm-extern mm-partial mm-url mm-util mm-uu mm-view mml-sec mml-smime mml mml1991 mml2015 nnagent nnbabyl nndb nndiary nndir nndoc nndraft nneething nnfolder nngateway nnheader nnheaderxm nnimap nnkiboze nnlistserv nnmail nnmaildir nnmbox nnmh nnml nnnil nnoo nnrss nnslashdot nnsoup nnspool nntp nnultimate nnvirtual nnwarchive nnweb nnwfm parse-time qp rfc1843 rfc2045 rfc2047 rfc2231 score-mode smiley smime spam-report spam-stat spam time-date utf7 uudecode webmail yenc gnus-idna gpg-ring gpg hashcash vcard)
    requires (gnus w3 mh-e mailcrypt rmail eterm mail-lib xemacs-base fsf-compat ecrypto tm apel pgg net-utils sh-script os-utils dired sieve sasl)
    type regular
@@ -2380,19 +2380,19 @@
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.58"
+   version "1.59"
    author-version "21.4"
-   date "2003-08-19"
-   build-date "2003-08-19"
+   date "2003-10-08"
+   build-date "2003-10-08"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.58-pkg.tar.gz"
-   md5sum "423a1f7ccadf798ffcddb7c38e2fb274"
-   size 231332
+   filename "xemacs-devel-1.59-pkg.tar.gz"
+   md5sum "95f6b995a9016ef6bcd77e9fb565025d"
+   size 231953
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm)
    type single
