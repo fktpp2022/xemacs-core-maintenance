@@ -1,3 +1,8 @@
+2003-10-25  Steve Youngs  <sryoungs@bigpond.net.au>
+
+	* youngs/pkg-build.el (pkg-std-packages): Add missing packages.
+	From Norbert Koch <viteno@xemacs.org>.
+
 2003-10-14  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/website/package-info2table.pl (main): Remove $ from RCS
