@@ -41,25 +41,25 @@ mv xemacs-${MAJOR}.${MINOR} xemacs-${FULLVERSION}
 
 # Main Tarball
 rm -f xemacs-${FULLVERSION}.tar*
-tar --exclude CVS --exclude .precious --exclude '*.info*' \
-	--exclude '*.elc'  --exclude xemacs-packages --exclude mule-packages \
+tar --exclude CVS --exclude .precious \
+	--exclude xemacs-packages --exclude mule-packages \
 	-cf "xemacs-${FULLVERSION}.tar" \
 	"xemacs-${FULLVERSION}"
 gzip -v9 "xemacs-${FULLVERSION}.tar"
 chmod 444 "xemacs-${FULLVERSION}.tar".gz
 
 # bytecompiled XEmacs Lisp Tarball
-rm -f xemacs-${FULLVERSION}-elc.tar*
-tar -cf xemacs-${FULLVERSION}-elc.tar \
-	xemacs-${FULLVERSION}/lisp/**/*.elc
-gzip -v9 xemacs-${FULLVERSION}-elc.tar
-chmod 444 xemacs-${FULLVERSION}-elc.tar.gz
+#rm -f xemacs-${FULLVERSION}-elc.tar*
+#tar -cf xemacs-${FULLVERSION}-elc.tar \
+#	xemacs-${FULLVERSION}/lisp/**/*.elc
+#gzip -v9 xemacs-${FULLVERSION}-elc.tar
+#chmod 444 xemacs-${FULLVERSION}-elc.tar.gz
 
 # compiled XEmacs info tree
-rm -f xemacs-${FULLVERSION}-info.tar*
-tar -cf xemacs-${FULLVERSION}-info.tar xemacs-${FULLVERSION}/**/*.info*
-gzip -v9 xemacs-${FULLVERSION}-info.tar
-chmod 444 xemacs-${FULLVERSION}-info.tar.gz
+#rm -f xemacs-${FULLVERSION}-info.tar*
+#tar -cf xemacs-${FULLVERSION}-info.tar xemacs-${FULLVERSION}/**/*.info*
+#gzip -v9 xemacs-${FULLVERSION}-info.tar
+#chmod 444 xemacs-${FULLVERSION}-info.tar.gz
 
 mv xemacs-${FULLVERSION} xemacs-${MAJOR}.${MINOR}
 

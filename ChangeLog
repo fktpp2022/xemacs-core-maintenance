@@ -1,0 +1,5 @@
+1999-11-10  SL Baur  <steve@miho.m17n.org>
+
+	* MakeTarballs.zsh: Merge .elcs and .info files back into the main
+	tarball.
+
