@@ -1,0 +1,18 @@
+#!/bin/sh
+
+# Configure $1/ for building a Cygwin XEmacs from sources in /src/xemacs/$1/
+
+cd /src/xemacs/cygbuild
+srcdir=$1
+blddir=`generate-dirname $@`
+opts="`generate-dirname --opts $@`"
+cflags="`generate-dirname --cflags $@`"
+
+[ -d ./$blddir ] || mkdir $blddir
+
+cd $blddir
+../../$srcdir/configure --verbose --extra-verbose --srcdir=../../$srcdir \
+  --site-includes=/usr/local/include \
+  --site-libraries=/usr/local/lib \
+  $opts --package-path=/src/xemacs/xemacs-packages \
+  --without-database # --cflags="$cflags"

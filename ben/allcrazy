@@ -1,0 +1,91 @@
+#!/bin/bash
+
+# Usage is
+
+# allcrazy [--mule-no-win] [--filtered-output-file FILE] [--full-output-file FILE] WORKSPACE [scratch|rebuild] [all|CONFIGURATION ...]
+
+# CONFIGURATION is a number or number-like constant, see below.
+
+mule_win_steps="0 1 2 3 4 5 6 7"
+mule_no_win_steps="0 1nw 2 3nw 4 5 6nw 7"
+
+mule_no_win=
+full_output_file=
+filtered_output_file=
+
+workspace=
+configuration=
+command=
+
+badoption=
+while [ "$1" != "" ] && [ "$badoption" = "" ] ; do
+  if [ "$1" = "--mule-no-win" ] ; then
+    mule_no_win=t
+  elif [ "$1" = "--full-output-file" ] ; then
+    shift
+    full_output_file=$1
+  elif [ "$1" = "--filtered-output-file" ] ; then
+    shift
+    filtered_output_file=$1
+  else
+    badoption=t
+    # echo "Unknown option: $1"
+  fi
+  if [ "$badoption" = "" ] ; then
+    shift
+  fi
+done
+
+if [ -f "$full_output_file" ] ; then
+  mv "$full_output_file" "$full_output_file"~
+fi
+
+workspace=$1
+shift
+command=$1
+shift
+configuration=$1
+
+# crazy [scratch|rebuild] CONFIGURATION WORKSPACE
+function crazy()
+{
+  case $2 in
+    0 ) args="" ;;
+    1 ) args="mule" ;;
+    1nw ) args="mule nowin" ;;
+    2 ) args="union noerror cpp" ;;
+    3 ) args="mule union pdump cpp" ;;
+    3nw ) args="mule nowin union pdump cpp" ;;
+    4 ) args="union pdump" ;;
+    5 ) args="nowin notty nocoding cpp" ;;
+    6 ) args="mule nox notty noerror cpp pdump" ;;
+    6nw ) args="mule nowin nox noerror cpp pdump" ;;
+    7 ) args="nocoding noclash sysmalloc noerror pdump" ;;
+  esac
+
+  dir=`generate-dirname "$3" $args`
+  if [ "$1" = "scratch" ] ; then
+    runcc --filter --output="$full_output_file" --append scratch-build "$3" $args
+  else
+    runcc --filter --output="$full_output_file" --append build "$3" $args
+  fi
+}
+
+(
+  if [ "$configuration" = "all" ] ; then
+    if [ "$mule_no_win" = "" ] ; then
+      configs=$mule_win_steps
+    else
+      configs=$mule_no_win_steps
+    fi
+    for x in $configs ; do
+      crazy $command $x $workspace
+    done
+  else
+    while [ "$1" != "" ] ; do
+      crazy $command $1 $workspace
+      shift
+    done
+  fi
+) | (if [ "$filtered_output_file" == "" ] ; then cat ;
+     else tee $filtered_output_file ; fi)

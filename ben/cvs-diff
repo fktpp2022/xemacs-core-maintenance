@@ -1,0 +1,166 @@
+: #-*- Perl -*-
+
+### cvs-diff --- front end to `cvs diff'
+
+## Copyright (C) 2001 Ben Wing.
+
+## Author: Ben Wing <ben@xemacs.org>
+## Based on: Earlier version by Martin Buchholz <martin@xemacs.org>
+## Maintainer: Ben Wing <ben@xemacs.org>
+## Current Version: 1.2, June 24, 2001
+
+## This file is part of XEmacs.
+
+## XEmacs is free software; you can redistribute it and/or modify it
+## under the terms of the GNU General Public License as published by
+## the Free Software Foundation; either version 2, or (at your option)
+## any later version.
+
+## XEmacs is distributed in the hope that it will be useful, but
+## WITHOUT ANY WARRANTY; without even the implied warranty of
+## MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+## General Public License for more details.
+
+## You should have received a copy of the GNU General Public License
+## along with XEmacs; see the file COPYING.  If not, write to the Free
+## Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+## 02111-1307, USA.
+
+eval 'exec perl -w -S $0 ${1+"$@"}' # Portability kludge
+    if 0;
+
+use strict;
+use Cwd;
+use File::Basename;
+
+my ($myName, $myPath) = fileparse ($0);
+
+require $myPath . "process-diff-args.pl";
+
+my $usage="
+Usage: $myName [--no-changelog] [--help] [--cvs-command COMMAND] [DIFF-ARG ...] [FILES ...]
+
+Front end to \`cvs diff'.
+
+Does the following in addition to a simple \`cvs diff':
+
+-- removes ChangeLog diffs from the diff output, and (unless -no-changelog
+   was specified) prepends the entries to the beginning of the diff.  This
+   is useful for submitting a diff to the maintainers.
+-- removes the generated files auto-autoloads.el, custom-load.el, depend,
+   and configure from the output.
+-- fixes CVS bug when specifying files to diff in multiple directories.
+-- hacks the line used by `patch' to contain the directory relative to
+   the workspace root, so you can easily apply this patch to another
+   workspace.
+-- \`--cvs-command' specifies the command to use in place of just \"cvs\".
+";
+
+my $debug = defined $ENV{VERBOSE} || defined $ENV{DEBUG};
+
+sub ParsePath {
+  my $pos = rindex ($_[0], "/");
+  return ($pos > 0 ? (substr ($_[0], 0, $pos), substr ($_[0], $pos+1)) :
+          $pos == -1 ? ('.', $_[0]) :
+          ("/", substr ($_[0], 1)));
+}
+
+# Find the current directory relative to the root of the CVS workspace.
+
+die "Not a CVS directory tree.\n" unless -d "CVS";
+my $root = cwd ();
+my $rootrel = "";
+while (-d "$root/../CVS") {
+  ($root, my $root_component) = ParsePath ($root);
+  $rootrel = "$root_component/$rootrel";
+}
+
+my @SAVE_ARGV = @ARGV;
+my %options;
+
+GetDiffOptions (\%options, 'no-changelog', 'cvs-command=s',);
+
+die $usage if $options{"help"};
+$options{"cvs-command"} = "cvs" unless $options{"cvs-command"};
+
+# extract options, but eliminate --no-changelog and --cvs-command=
+
+my @OPTIONS = grep (!/(-|--|\+)(no-changelog|cvs-command=)/,
+		    @SAVE_ARGV[0 .. (@SAVE_ARGV - @ARGV - 1)]);
+
+# eliminate --cvs-command X
+
+my $seen_kill_me = 0;
+
+@OPTIONS = grep (!($seen_kill_me && ($seen_kill_me = 0, 1)) &&
+		 !($seen_kill_me = /(-|--|\+)(cvs-command)/),
+		 @OPTIONS);
+
+# print "ARGV: @ARGV\n";
+# print "SAVE_ARGV: @SAVE_ARGV\n";
+# print "OPTIONS: @OPTIONS\n";
+
+select(STDOUT); $| = 1;
+
+# now output the ChangeLogs.
+
+@ARGV = ('.') if (! @ARGV);
+
+if (!$options{"no-changelog"}) {
+  foreach my $file (@ARGV) {
+    if (-d $file) {
+      chomp (my @changelogs = `find $file -name ChangeLog -print`);
+      foreach my $changelog (@changelogs) {
+	# use cvs-mods to filter out non-modified ChangeLogs; this greatly
+	# speeds things up
+	if (`cvs-mods $changelog`) {
+	  # print "Checking $changelog\n";
+	  open (CHANGELOG, "cvs diff -w @OPTIONS $changelog | sed -n 's/^\+//p' | grep -v '^\\+\\+\\+' |");
+	  if (my @slurp = <CHANGELOG>) {
+	    print "\n$changelog:\n\n";
+	    print @slurp;
+	  }
+	}
+	close (CHANGELOG);
+      }
+    }
+  }
+}
+print "\n";
+
+# this construct forks a subprocess, with the parent reading the
+# child's output and the child executing the code within braces.
+
+if (!open (CVS, "-|"))
+  {
+    open STDERR, ">&STDOUT";
+    # cvs has an evil bug that if I give a list of files containing
+    # both files in the current directory and in subdirectories, cvs
+    # ignores the files in the current directory.  simplest just to
+    # call `cvs diff' once per file.
+    foreach my $file (@ARGV) {
+      # do not use -w option here by default -- explicitly specify it if
+      # you want it.  Otherwise, you end up with output that looks right
+      # but will fail in all sorts of random ways if you try to use
+      # `patch' with it.  Furthermore, it doesn't actually make the output
+      # much (if any) shorter in most cases.
+      die "Can't exec @_: $!\n" if system ($options{"cvs-command"}, 'diff',
+					   @OPTIONS, $file) < 0;
+    }
+    exit 0;
+  }
+
+my $file;
+my $print = 1;
+while (<CVS>) {
+  # track files as they go by.
+  if (/^Index: (.*)/) {
+    $file = $1;
+    # look for files to remove.
+    $print = !($file =~ /(ChangeLog|auto-autoloads.el|custom-load.el|depend|configure)$/);
+  }
+  # hack patch file lines to include the directory.
+  s!^(---|\+\+\+) (\S+)!$1 $rootrel$file!;
+  print if $print;
+}
+

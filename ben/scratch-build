@@ -1,0 +1,15 @@
+#!/bin/sh
+
+# Reconfigure and build $1/ from scratch
+
+dir=`generate-dirname $@`
+echo "Building in /src/xemacs/cygbuild/$dir"
+(cd /src/xemacs/cygbuild/$dir && test -f Makefile && make extraclean)
+doconfig $@
+cd /src/xemacs/cygbuild/$dir
+if make ; then
+echo "SUCCESS: Done building in /src/xemacs/cygbuild/$dir"
+else
+echo "FAILURE: Done building in /src/xemacs/cygbuild/$dir"
+fi
+

@@ -1,0 +1,8 @@
+#!/bin/sh
+
+# build $1/
+
+dir=`generate-dirname $@`
+echo "Building in /src/xemacs/cygbuild/$dir"
+cd /src/xemacs/cygbuild/$dir
+make

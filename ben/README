@@ -1,0 +1,28 @@
+This directory contains scripts used by Ben for developing XEmacs.
+
+I am gradually working on making these scripts more powerful and
+generally applicable.  For the moment, the best-written and
+most-useful scripts are
+
+cvs-diff
+  Generate a more intelligent `cvs diff'.
+
+cvs-update
+  Generate a more intelligent `cvs update'.
+
+cvs-merge-diff
+  Extremely useful: Do a diff between various versions of a file (pre-merge
+  in this workspace, pre-merge in workspace you did `cvs update' from,
+  ancestor of these two, merged version).
+
+gr
+  Global search and replace over files specified on the command line.
+
+global-replace
+  Global search and replace, meant to be called from
+  `find ... | xargs global-replace ...'.
+
+runcc
+  Run a command that compiles XEmacs, but optionally filter out all
+  "normal" output so that only the warnings and such remain.
+

@@ -1,0 +1,25 @@
+: #-*- Perl -*-
+eval 'exec perl -w -S $0 ${1+"$@"}' # Portability kludge
+    if 0; # Author: Martin Buchholz
+
+use strict;
+
+(my $myName = $0) =~ s@.*/@@; my $usage="
+Usage: $myName [diff-arg ...] file ...
+
+Undo the last change made to FILE in the repository.
+Commit the workspace to make permanent.\n";
+
+die $usage if grep (/^-h/, @ARGV);
+
+my @diff_args = grep (! -f, @ARGV);
+my @files     = grep (  -f, @ARGV);
+
+foreach my $file (@files) {
+  next unless my ($version) = (`cvs status $file` =~ /Working revision:\s*([0-9.]+)$/m);
+  (my $lastversion = $version) =~ s/(\d+)$/$1-1/e;
+  if ($lastversion =~ /\.0$/) {
+    $lastversion =~ s/\.\d+\.\d+$//;
+  }
+  system 'cvs', 'update', @diff_args, '-j', $version, '-j', $lastversion, $file;
+}

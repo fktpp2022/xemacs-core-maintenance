@@ -1,0 +1,69 @@
+#!/bin/sh
+
+# Generate the correct directory name to compile in,
+# given the options passed in.
+
+if [ "$1" = "--opts" ]; then
+  doopts=t
+  shift
+elif [ "$1" = "--cflags" ]; then
+  docflags=t
+  shift
+fi
+
+dir=$1
+opts=
+cflags="-g -O3 -Wall -Wno-switch -Winline -Wmissing-prototypes -Wpointer-arith -Wno-sign-compare"
+cpp=
+
+shift
+
+badoption=
+
+while [ "$1" != "" ] && [ "$badoption" = "" ] ; do
+  if [ "$1" = "mule" ] ; then
+    opts="$opts --with-mule=yes"
+  elif [ "$1" = "cpp" ] ; then
+    opts="$opts --compiler=gcc --xemacs-compiler=g++"
+    cpp=t
+  elif [ "$1" = "union" ] ; then
+    opts="$opts --use-union-type=yes"
+  elif [ "$1" = "noerror" ] ; then
+    opts="$opts --error-checking=none"
+  elif [ "$1" = "nocoding" ] ; then
+    opts="$opts --with-file-coding=no"
+  elif [ "$1" = "pdump" ] ; then
+    opts="$opts --pdump=yes"
+  elif [ "$1" = "nowin" ] ; then
+    opts="$opts --with-msw=no"
+  elif [ "$1" = "notty" ] ; then
+    opts="$opts --with-tty=no"
+  elif [ "$1" = "nox" ] ; then
+    opts="$opts --with-x=no"
+  elif [ "$1" = "noclash" ] ; then
+    opts="$opts --with-clash-detection=no"
+  elif [ "$1" = "sysmalloc" ] ; then
+    opts="$opts --with-system-malloc"
+  else
+    badoption=t
+    echo "Unknown option: $1"
+  fi
+  if [ "$badoption" = "" ] ; then
+    dir="${dir}-$1"
+    shift
+  fi
+done
+
+if [ "$cpp" = "" ] ; then
+  cflags="$cflags -Wshadow"
+fi
+
+if [ "$doopts" != "" ] ; then
+  echo $opts
+elif [ "$docflags" != "" ] ; then
+  echo $cflags
+else
+  [ -d /src/xemacs/cygbuild/$dir ] || mkdir /src/xemacs/cygbuild/$dir
+  echo $dir
+fi
+
