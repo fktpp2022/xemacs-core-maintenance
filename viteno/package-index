@@ -47,7 +47,7 @@
 (package-get-update-base-entry (quote
 (ecb
   (standards-version 1.1
-   version "1.11"
+   version "1.12"
    author-version "1.96"
    date "2003-09-18"
    build-date "2003-09-18"
@@ -57,9 +57,9 @@
    category "standard"
    dump nil
    description "Emacs source code browser."
-   filename "ecb-1.11-pkg.tar.gz"
-   md5sum "2e5b6a48080ee4a2b620217dd8d33f7a"
-   size 525876
+   filename "ecb-1.12-pkg.tar.gz"
+   md5sum "0f4cc2bef85eff0684bd6ebec3593c06"
+   size 525771
    provides (ecb-buffertab ecb-compilation ecb-create-layout ecb-cycle ecb ecb-eshell ecb-examples ecb-face ecb-help ecb-layout ecb-layout-defs ecb-mode-line ecb-navigate ecb-speedbar ecb-tod ecb-autogen ecb-jde ecb-upgrade ecb-util ecb-winman-support silentcomp tree-buffer)
    requires (xemacs-base semantic eieio fsf-compat edit-utils jde mail-lib eshell ediff xemacs-devel speedbar c-support)
    type regular
