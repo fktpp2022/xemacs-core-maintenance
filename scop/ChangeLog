@@ -1,3 +1,10 @@
+2002-12-01  Ville Skyttä  <scop@xemacs.org>
+
+	* packages-smoketest.sh (MAKE): Use GNU time(1) here so the
+	output goes to the logs, and remove the output from elsewhere,
+	add -k to make(1) options.
+	(getInfo): Add texi2html version to output.
+
 2002-10-20  Ville Skyttä  <scop@xemacs.org>
 
 	* packages-smoketest.sh (CHECK_ARGUMENTS): New.

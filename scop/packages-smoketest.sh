@@ -39,8 +39,8 @@ LOG_DIR="$BUILD_DIR/logs"
 # Compress logs?  Leave this empty if you don't want that.
 COMPRESS="bzip2 -9f"
 
-# The make executable.  You will need GNU make.
-MAKE="make"
+# The make command.  You will need GNU make (and GNU time(1) for the default).
+MAKE="/usr/bin/time --verbose make -k"
 
 # The XEmacs executables with which the smoketests are run.
 XEMACSEN="/usr/bin/xemacs \
@@ -84,6 +84,7 @@ getInfo ()
     dvips --version | head -1
     # msgfmt (from GNU gettext) is required to build liece
     msgfmt --version | head -1
+    echo -n "texi2html: " ; texi2html -version 2>&1 | head -1
 }
 
 # -----------------------------------------------------------------------------
@@ -193,7 +194,7 @@ for XEMACS in $XEMACSEN; do
     N=`expr $N + 1`
     LOGFILE="$LOG_DIR/$DATE/build-all-$N.log"
     echo "  Building all packages from top level..."
-    time buildAll $XEMACS > $LOGFILE 2>&1
+    buildAll $XEMACS > $LOGFILE 2>&1
     showResult $? $LOGFILE
     RETVAL=$?
     if [ "$RETVAL" = "0" -a -z "$KEEP_SUCCESSFUL_LOGS" ]; then
@@ -209,7 +210,7 @@ for XEMACS in $XEMACSEN; do
 
         echo "  Building package mule-packages/$PACKAGE..."
         cd "mule-packages/$PACKAGE"
-        time buildOne $XEMACS "mule-packages/$PACKAGE" > $LOGFILE 2>&1
+        buildOne $XEMACS "mule-packages/$PACKAGE" > $LOGFILE 2>&1
         showResult $? $LOGFILE
         RETVAL=$?
         cleanUp 1 ".."
@@ -227,7 +228,7 @@ for XEMACS in $XEMACSEN; do
 
         echo "  Building package xemacs-packages/$PACKAGE"
         cd "xemacs-packages/$PACKAGE"
-        time buildOne $XEMACS "xemacs-packages/$PACKAGE" > $LOGFILE 2>&1
+        buildOne $XEMACS "xemacs-packages/$PACKAGE" > $LOGFILE 2>&1
         showResult $? $LOGFILE
         RETVAL=$?
         cleanUp 1 ".."
