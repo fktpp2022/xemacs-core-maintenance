@@ -47,19 +47,19 @@
 (package-get-update-base-entry (quote
 (riece
   (standards-version 1.1
-   version "1.13"
-   author-version "0.1.5"
-   date "2003-12-01"
-   build-date "2003-12-01"
+   version "1.14"
+   author-version "0.1.7"
+   date "2003-12-28"
+   build-date "2003-12-28"
    maintainer "Daiki Ueno <ueno@unixuser.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "IRC (Internet Relay Chat) client for Emacs."
-   filename "riece-1.13-pkg.tar.gz"
-   md5sum "7dc9acdddec8908291b590ef07d92b4c"
-   size 106399
+   filename "riece-1.14-pkg.tar.gz"
+   md5sum "9c599119d10431d940b26b43807d4a63"
+   size 110500
    provides (riece-compat riece-xemacs riece-globals riece-options riece-version riece-coding riece-complete riece-identity riece-channel riece-user riece-misc riece-layout riece-display riece-server riece-naming riece-message riece-filter riece-handle riece-000 riece-200 riece-300 riece-400 riece-500 riece-commands riece riece-ctcp riece-highlight riece-log riece-mini riece-rdcc riece-url riece-unread riece-doctor riece-alias riece-guess riece-history riece-button riece-keyword riece-menu riece-icon)
    requires (xemacs-base mail-lib)
    type regular
