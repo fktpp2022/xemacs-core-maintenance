@@ -1,3 +1,7 @@
+2002-04-11  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el: New.  Replace me with an elisp library. :-)
+
 2002-04-04  Steve Youngs  <youngs@xemacs.org>
 
 	* BuildSumo (TAR_BZIP): New.
