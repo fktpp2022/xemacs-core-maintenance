@@ -652,7 +652,7 @@
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.75"
+   version "1.76"
    author-version "No-Upstream-Ver"
    date "2004-04-05"
    build-date "2004-04-05"
@@ -662,9 +662,9 @@
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.75-pkg.tar.gz"
-   md5sum "774035adafd2f712bfbfaa3c42331bd4"
-   size 380780
+   filename "text-modes-1.76-pkg.tar.gz"
+   md5sum "ed02343f2ebd751c9a72013a704bff17"
+   size 381022
    provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
