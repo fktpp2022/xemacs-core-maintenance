@@ -34,31 +34,26 @@ use strict qw(vars);
 
 # vars we will need
 # ones you should change if needed
-#my $SumoBaseDir = "/home/rendhalver/Sumo/";
-#my $PackagesDir = "/ftp/pub/xemacs/packages/";
-my $SumoBaseDir = "/home/rendhalver/Hacking/XEmacs/Sumo/";
-my $PackagesDir = "/home/rendhalver/Hacking/XEmacs/testing/xemacs-packages/";
+my $SumoBaseDir = "/home/rendhalver/Sumo/";
+my $PackagesDir = "/ftp/pub/xemacs/packages/";
 
-my @StdPackages = qw(Sun ada apel auctex bbdb build c-support calc
-		     calendar cc-mode clearcase cookie crisp debug dictionary
-		     dired docbookide ecrypto edebug ediff edit-utils edt efs 
-		     eieio elib emerge eshell ess eterm eudc footnote forms 
-		     frame-icon fsf-compat games gnats gnus haskell-mode 
-		     hm--html-menus ibuffer idlwave igrep ilisp ispell jde 
-		     liece mail-lib mailcrypt mew mh-e mine misc-games 
-		     mmm-mode net-utils ocaml os-utils pc pcl-cvs pcomplete 
-		     prog-modes ps-print psgml psgml-dtds reftex rmail sasl scheme
-		     semantic sgml sh-script sieve slider sml-mode sounds-au 
-		     sounds-wav speedbar strokes supercite texinfo text-modes 
-		     textools time tm tooltalk tpu tramp vc vc-cc vhdl 
-		     view-process viper vm w3 xemacs-base xemacs-devel xslide 
-		     xslt-process zenirc);
+my @StdPackages = qw(Sun ada apel auctex bbdb build c-support calc calendar cc-mode 
+		     clearcase cookie crisp debug dictionary dired docbookide ecb 
+		     ecrypto edebug ediff edit-utils edt efs  eieio elib emerge eshell 
+		     ess eterm eudc footnote forms fortran-modes frame-icon fsf-compat 
+		     games gnats gnus haskell-mode hm--html-menus ibuffer idlwave igrep 
+		     ilisp ispell jde liece mail-lib mailcrypt mew mh-e mine misc-games 
+		     mmm-mode net-utils ocaml os-utils pc pcl-cvs pcomplete pgg prog-modes 
+		     ps-print psgml psgml-dtds reftex rmail ruby-modes sasl scheme semantic 
+		     sgml sh-script sieve slider sml-mode sounds-au sounds-wav speedbar strokes 
+		     supercite texinfo text-modes textools time tm tooltalk tpu tramp vc vc-cc vhdl 
+		     view-process viper vm w3 xemacs-base xemacs-devel xslide xslt-process zenirc);
 
 my @MulePackages = qw(edict egg-its latin-unity leim locale lookup mule-base mule-ucs skk);
 
 my @DontInclude = qw(Sun);
 
-my $Debug = "1";
+my $Debug = "0";
 
 # ones you shouldn't change
 my $Extract = "tar -xzf ";
@@ -79,7 +74,7 @@ foreach my $File (@PkgsDirList) {
   my $PkgName;
   next if ($File =~ /^\./);
   next if ($File !~ /\-pkg\.tar\.gz$/);
-  $File =~ /^([a-zA-Z\-]*)\-\d{1}\.\d{2}\-pkg\.tar\.gz$/;
+  $File =~ /^([a-zA-Z0-9\-]*)\-\d{1}\.\d{2}\-pkg\.tar\.gz$/;
   $PkgName = $1;
   next if (! $PkgName);
   if ($Debug) {
@@ -97,6 +92,7 @@ foreach my $File (@PkgsDirList) {
       print "ExtractCommand : ".$ExtractCommand."\n";
       print "ExtractDir : ".$ExtractDir."\n";
     }
+    print "extracting ".$File." to ".$SumoBaseDir.$MuleDir."\n";
     system("cd $ExtractDir && $ExtractCommand");
   }
   @Result = grep /$PkgName/, @StdPackages;
@@ -107,11 +103,34 @@ foreach my $File (@PkgsDirList) {
       print "ExtractCommand : ".$ExtractCommand."\n";
       print "ExtractDir : ".$ExtractDir."\n";
     }
+    print "extracting ".$File." to ".$SumoBaseDir.$StdPkgDir."\n";
     system("cd $ExtractDir && $ExtractCommand");
   }
 
 }
-
-my $SumoDate = &DateToday();
-
+#tar -cvIf xemacs-mule-sumo-`date +%Y-%m-%d`.tar.bz2 mule-packages/
+# make sumo tar files
+my $TarCommand;
+my $gzipCommand = "tar -cvzf ";
+my $bzipCommand = "tar -cvIf ";
+my $DateCommand = `date +%Y-%m-%d`;
+chomp $DateCommand;
+# standard packages
+# gzip version
+$TarCommand = $gzipCommand."xemacs-sumo-".$DateCommand.".tar.gz xemacs-packages";
+print "Standard gzip cmd : ".$TarCommand."\n";
+system ($TarCommand);
+# bzip version
+$TarCommand = $bzipCommand."xemacs-sumo-".$DateCommand.".tar.gz xemacs-packages";
+print "Standard bzip cmd : ".$TarCommand."\n";
+system ($TarCommand);
+# mule packages
+# gzip version
+$TarCommand = $gzipCommand."xemacs-mule-sumo-".$DateCommand.".tar.gz mule-packages";
+print "Mule gzip cmd : ".$TarCommand."\n";
+system ($TarCommand);
+# bzip version
+$TarCommand = $bzipCommand."xemacs-mule-sumo-".$DateCommand.".tar.gz mule-packages";
+print "Mule bzip cmd : ".$TarCommand."\n";
+system ($TarCommand);
 exit ();
