@@ -157,7 +157,8 @@ sub main {
             $name = $_;
             # APA: Handle SGML entities as well.  e.g. &szlig;
             $name =~ s/&?([A-Za-z])[A-Za-z&;]+/$1/g;
-            $name =~ s/[\'\",.!?\s]//g;
+            # APA: "-" must be first in character class!
+            $name =~ s|[-+*%/\'\",.!?\s]||g;
             # Incorporate the link-target into the current line, which
             # is a HEADING.  Create an index-line, containing a
             # hyper-link to this HEADING.
