@@ -905,19 +905,19 @@
 (package-get-update-base-entry (quote
 (mule-base
   (standards-version 1.1
-   version "1.42"
-   author-version "21.5b6"
-   date "2002-06-27"
-   build-date "2002-06-27"
+   version "1.43"
+   author-version "21.5b13"
+   date "2003-05-11"
+   build-date "2003-05-11"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Basic Mule support, required for building with Mule."
-   filename "mule-base-1.42-pkg.tar.gz"
-   md5sum "d521ca4256a8333db5dc686b9d719232"
-   size 443826
+   filename "mule-base-1.43-pkg.tar.gz"
+   md5sum "5caadede1749519085b30a016c99a7af"
+   size 444550
    provides (canna-leim canna char-table china-util cyril-util isearch-ext japan-util ccl can-n-egg mule-help)
    requires (fsf-compat xemacs-base apel)
    type regular
@@ -949,19 +949,19 @@
 (package-get-update-base-entry (quote
 (time
   (standards-version 1.1
-   version "1.12"
+   version "1.13"
    author-version "1.17"
-   date "2002-08-26"
-   build-date "2002-08-26"
+   date "2003-05-11"
+   build-date "2003-05-11"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Display time & date on the modeline."
-   filename "time-1.12-pkg.tar.gz"
-   md5sum "151911897d2540bd7461f1a5324017b5"
-   size 20127
+   filename "time-1.13-pkg.tar.gz"
+   md5sum "6fff6a2cf70c65710a905de3bbbc2e5d"
+   size 20550
    provides (time)
    requires (xemacs-base)
    type regular
