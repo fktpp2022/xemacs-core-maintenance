@@ -454,10 +454,10 @@ sub make_patch {
   MakeManifest ($newws, $newmanifest);
 
   my $makepatch =
-    InputPipe 'makepatch', '-quiet',
+    InputPipe 'makepatch', '-verbose',
     # Wise installer filename has embedded blank
     '-exclude', 'display',
-    '-diff', 'diff -u',
+    '-diff', 'diff --text -u',
     '-oldmanifest', $oldmanifest,
     '-newmanifest', $newmanifest,
     $oldws, $newws;
