@@ -1,6 +1,28 @@
 ;; Package Index file -- Do not edit manually.
 ;;;@@@
 (package-get-update-base-entry (quote
+(escreen
+  (standards-version 1.1
+   version "1.01"
+   author-version "1.16"
+   date "2004-03-15"
+   build-date "2004-03-15"
+   maintainer "Jan Rychter <jan@rychter.com>"
+   distribution xemacs
+   priority low
+   category "standard"
+   dump nil
+   description "Multiple editing sessions withing a single frame (like screen)."
+   filename "escreen-1.01-pkg.tar.gz"
+   md5sum "2998cd0d7a90b89a3c3860549c43622a"
+   size 14639
+   provides (escreen)
+   requires (xemacs-base)
+   type regular
+))
+))
+;;;@@@
+(package-get-update-base-entry (quote
 (xlib
   (standards-version 1.1
    version "1.05"
