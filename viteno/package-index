@@ -1675,7 +1675,7 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "1.74"
+   version "1.76"
    author-version "21.4"
    date "2003-06-01"
    build-date "2003-06-01"
@@ -1685,9 +1685,9 @@
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-1.74-pkg.tar.gz"
-   md5sum "f9f27f00a6997d10e677c5c103e4e0cc"
-   size 656929
+   filename "prog-modes-1.76-pkg.tar.gz"
+   md5sum "d9bfa8ead3899c17a7c16309b06e146c"
+   size 657008
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
