@@ -3,19 +3,19 @@
 (package-get-update-base-entry (quote
 (xwem
   (standards-version 1.1
-   version "1.10"
+   version "1.11"
    author-version "0.2"
-   date "2004-05-11"
-   build-date "2004-05-11"
+   date "2004-05-14"
+   build-date "2004-05-14"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "X Emacs Window Manager."
-   filename "xwem-1.10-pkg.tar.gz"
-   md5sum "024bee1934b61de483d08e0d973c2cb1"
-   size 472942
+   filename "xwem-1.11-pkg.tar.gz"
+   md5sum "54e1d7cbd19a732a3ac5a4930186d1dd"
+   size 479113
    provides (xwem-clients xwem-compat xwem-events xwem-faces
 	     xwem-focus xwem-frame xwem-help xwem-icons
 	     xwem-interactive xwem-keyboard xwem-keydefs
@@ -57,19 +57,19 @@
 (package-get-update-base-entry (quote
 (xlib
   (standards-version 1.1
-   version "1.09"
+   version "1.10"
    author-version "0.2"
-   date "2004-05-05"
-   build-date "2004-05-05"
+   date "2004-05-14"
+   build-date "2004-05-14"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs interface to X server."
-   filename "xlib-1.09-pkg.tar.gz"
-   md5sum "14c3d92069169c61d333e520d4495ace"
-   size 343371
+   filename "xlib-1.10-pkg.tar.gz"
+   md5sum "70afa641cabdb1f0be7f28e1bbd04272"
+   size 344261
    provides (xlib-const xlib-math xlib-xc xlib-xr xlib-xwin xlib-xlib xlib-img xlib-xpm xlib-tray xlib-hello)
    requires (xlib)
    type regular
@@ -541,19 +541,19 @@
 (package-get-update-base-entry (quote
 (latin-unity
   (standards-version 1.1
-   version "1.09"
-   author-version "1.09"
-   date "2003-11-09"
-   build-date "2003-11-09"
+   version "1.10"
+   author-version "1.10"
+   date "2004-05-14"
+   build-date "2004-05-14"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: find single ISO 8859 character set to encode a buffer."
-   filename "latin-unity-1.09-pkg.tar.gz"
-   md5sum "83b7fd603ad7cd5d9c459a0035501cac"
-   size 106267
+   filename "latin-unity-1.10-pkg.tar.gz"
+   md5sum "7f54d420d003e4dffac0b1bfbba36680"
+   size 109778
    provides (latin-unity latin-unity-tables latin-unity-utils)
    requires (mule-base mule-ucs leim fsf-compat dired)
    type regular
