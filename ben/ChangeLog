@@ -2,6 +2,15 @@
 
 	* cvs-merge-diff:
 	* cvs-merge-diff (Value):
+	Update usage message.
+	Always compute revision C because in the process of doing so
+	we may discover that the local file has been killed, which will
+	affect the computation of all files/revisions.
+
+2005-02-07  Ben Wing  <ben@xemacs.org>
+
+	* cvs-merge-diff:
+	* cvs-merge-diff (Value):
 	* cvs-merge-diff (sort_dot_pound_files):
 	* cvs-merge-diff (getfile):
 	Add -debug option and output debug info if so.
