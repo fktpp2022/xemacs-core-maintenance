@@ -822,19 +822,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.19"
+   version "2.20"
    author-version "No-Upstream-Ver"
-   date "2004-12-22"
-   build-date "2004-12-22"
+   date "2005-01-31"
+   build-date "2005-01-31"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.19-pkg.tar.gz"
-   md5sum "b60cca6429a1548d738d0b6c086842c9"
-   size 929971
+   filename "edit-utils-2.20-pkg.tar.gz"
+   md5sum "cd9a406fbaddc89ba149420320a34f51"
+   size 930033
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack highline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
@@ -910,18 +910,18 @@ semantic-sas
 (package-get-update-base-entry (quote
 (mule-ucs
   (standards-version 1.1
-   version "1.06"
+   version "1.07"
    author-version "0.84"
-   date "2004-06-21"
-   build-date "2004-06-21"
+   date "2005-01-31"
+   build-date "2005-01-31"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Extended coding systems (including Unicode) for XEmacs."
-   filename "mule-ucs-1.06-pkg.tar.gz"
-   md5sum "3633cf6cf72ffaeef445022df788f647"
+   filename "mule-ucs-1.07-pkg.tar.gz"
+   md5sum "61756987e3fbeae708dcf73b30da581b"
    size 1292593
    provides (mccl-font mucs-ccl mucs-error mucs-type mucs mule-uni tae tbl-mg trans-util txt-tbl un-data un-define un-supple un-tools un-trbase unicode unidata utf u-cns-1 u-cns-2 u-cns-3 u-cns-4 u-cns-5 u-cns-6 u-cns-7 uascii ubig5 uetiopic ugb2312 uipa uiscii uiso8859-1 uiso8859-14 uiso8859-15 uiso8859-2 uiso8859-3 uiso8859-4 uiso8859-5 uiso8859-6 uiso8859-7 uiso8859-8 uiso8859-9 ujisx0201 ujisx0208 ujisx0212 uksc5601 usisheng usupple utibetan utis620 uviscii)
    requires (mule-base)
@@ -1526,19 +1526,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (os-utils
   (standards-version 1.1
-   version "1.35"
+   version "1.36"
    author-version "No-Upstream-Ver"
-   date "2004-01-13"
-   build-date "2004-01-13"
+   date "2005-01-31"
+   build-date "2005-01-31"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Miscellaneous O/S utilities."
-   filename "os-utils-1.35-pkg.tar.gz"
-   md5sum "ff2213a2c5f9f1defaebf76b73238836"
-   size 225764
+   filename "os-utils-1.36-pkg.tar.gz"
+   md5sum "56d04bd914e392d03719206469964f20"
+   size 225865
    provides (archive-mode background crypt++ crypt ftelnet inf-lisp jka-compr mchat rlogin ssh tar-mode telnet terminal uncompress)
    requires (xemacs-base)
    type single
