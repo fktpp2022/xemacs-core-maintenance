@@ -1412,19 +1412,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (calc
   (standards-version 1.1
-   version "1.25"
+   version "1.26"
    author-version "2.02fX3"
-   date "2004-06-06"
-   build-date "2004-06-06"
+   date "2004-09-07"
+   build-date "2004-09-07"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs calculator"
-   filename "calc-1.25-pkg.tar.gz"
-   md5sum "3566b0cad03ee951e56fb449e634b3a7"
-   size 1600004
+   filename "calc-1.26-pkg.tar.gz"
+   md5sum "2ebbdf5c8cba89d50ab6300287697a6b"
+   size 1600637
    provides (calc-ext calc-macs calc)
    requires (xemacs-base)
    type regular
