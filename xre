@@ -763,6 +763,7 @@ sub announce_web_release {
 	s@<strong>Developmental branch:</strong> <a href=\"Releases/[0-9]+.[0-9]+.[0-9]+.html\" shape=\"rect\">[0-9]+.[0-9]+.[0-9]+</a>@<strong>Developmental branch:</strong> <a href=\"Releases/$newver.html\" shape=\"rect\">$newver</a>@) {
       WriteStringToFile "index.content", $contents;
       SYS CVS_WEB_WRITE, 'commit', '-m', herald, "index.content";
+      exit 0;
     }
   } else { # Parent
     waitpid ($pid,0);
