@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2003-04-03 13:10:34 (steve)>
+;; Last-Modified: <2003-04-14 08:36:25 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -98,7 +98,7 @@
   (autoload 'with-electric-help "ehelp"))
 
 
-(defconst pkg-build-version "3.0.0"
+(defconst pkg-build-version "3.0.1"
   "The version of pkg-build.")
 
 (defgroup pkg-build nil
@@ -302,14 +302,43 @@ it for any other purpose.  You have been warned!!"
   :group 'pkg-sumo
   :type '(repeat string))
 
+(defcustom pkg-sumo-tarball-directory
+  (file-name-as-directory
+   (expand-file-name "Sumo"
+		     pkg-staging-directory))
+  "*The top level Sumo directory.
+
+Under this directory is where all the packages are installed to in
+readiness for creating the Sumo package tarballs."
+  :group 'pkg-sumo
+  :type 'directory)
+
+(defcustom pkg-std-sumo-install-directory
+  (file-name-as-directory
+   (expand-file-name "xemacs-packages"
+		     pkg-sumo-tarball-directory))
+  "*The directory where the standard packages are installed for Somo creation."
+  :group 'pkg-sumo
+  :type 'directory)
+
+(defcustom pkg-mule-sumo-install-directory
+  (file-name-as-directory
+   (expand-file-name "mule-packages"
+		     pkg-sumo-tarball-directory))
+  "*The directory where the mule packages are installed for Somo creation."
+  :group 'pkg-sumo
+  :type 'directory)
+
 (defcustom pkg-std-sumo-build-flags
-  "NONMULE_INSTALLED_PACKAGES_ROOT=../../../Sumo/xemacs-packages"
+  (format "NONMULE_INSTALLED_PACKAGES_ROOT=%s"
+	  pkg-std-sumo-install-directory)
   "*Args to pass to make when building the standard Sumo."
   :group 'pkg-sumo
   :type 'string)
 
 (defcustom pkg-mule-sumo-build-flags
-  "MULE_INSTALLED_PACKAGES_ROOT=../../../Sumo/mule-packages"
+  (format "MULE_INSTALLED_PACKAGES_ROOT=%s"
+	  pkg-mule-sumo-install-directory)
   "*Args to pass to make when building the Mule Sumo."
   :group 'pkg-sumo
   :type 'string)
@@ -741,13 +770,9 @@ of keeping a list to do later."
     (add-change-log-entry nil nil nil t)
     (insert-string "Sumo packages released.")
     (change-log-exit))
-  (let* ((log-msg "\"Sumo packages released\"")
-	 (tag-date (format-time-string "%Y-%m-%d"))
-	 (tag (concat "sumo-" tag-date))
-	 (sumo-build-directory
-	  (file-name-as-directory (expand-file-name 
-				   "../Sumo"
-				   pkg-working-base-directory))))
+  (let ((log-msg "\"Sumo packages released\"")
+	(tag (format-time-string "sumo-%Y-%m-%d"))
+	(sumo-build-directory pkg-sumo-tarball-directory))
     (if (file-readable-p pkg-online-status-file)
 	(progn
 	  ;; Commit the ChangeLog.

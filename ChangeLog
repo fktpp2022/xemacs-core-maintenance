@@ -1,3 +1,14 @@
+2003-04-14  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-build-version): Bump
+	(pkg-sumo-tarball-directory): New.
+	(pkg-std-sumo-install-directory): New.
+	(pkg-mule-sumo-install-directory): New.
+	(pkg-std-sumo-build-flags): Use 'pkg-std-sumo-install-directory'.
+	(pkg-mule-sumo-build-flags): Use
+	'pkg-mule-sumo-install-directory'.
+	(pkg-release-sumo): Use 'pkg-sumo-tarball-directory'.
+
 2003-04-03  Steve Youngs  <youngs@xemacs.org>
 
 	* youngs/pkg-build.el (pkg-build-version): Bump.
