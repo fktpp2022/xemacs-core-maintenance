@@ -487,19 +487,19 @@
 (package-get-update-base-entry (quote
 (mmm-mode
   (standards-version 1.1
-   version "1.01"
+   version "1.02"
    author-version "0.4.7"
-   date "2003-10-29"
-   build-date "2003-10-29"
+   date "2004-03-02"
+   build-date "2004-03-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Multiple major modes in a single buffer"
-   filename "mmm-mode-1.01-pkg.tar.gz"
-   md5sum "28cf0136d0d8e59e74a464074a98ef4b"
-   size 175927
+   filename "mmm-mode-1.02-pkg.tar.gz"
+   md5sum "f68f90fb1b870f7a8e89c83e9b6c3973"
+   size 176072
    provides (mmm-auto mmm-class mmm-cmds mmm-compat mmm-mason mmm-mode mmm-region mmm-rpm mmm-sample mmm-univ mmm-utils mmm-vars)
    requires (xemacs-base fsf-compat )
    type regular
@@ -1786,19 +1786,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "1.94"
+   version "1.95"
    author-version "No-Upstream-Ver"
-   date "2004-01-27"
-   build-date "2004-01-27"
+   date "2004-03-02"
+   build-date "2004-03-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-1.94-pkg.tar.gz"
-   md5sum "e21594d5804c49e65ad5bcf446eb2304"
-   size 716564
+   filename "prog-modes-1.95-pkg.tar.gz"
+   md5sum "e7acdad637f4f06e7b882b29dcb6a261"
+   size 716726
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
