@@ -104,6 +104,7 @@ for package in 	xemacs-packages/ada \
 	xemacs-packages/ilisp \
 	xemacs-packages/ispell \
 	xemacs-packages/jde \
+	xemacs-packages/liece \
 	xemacs-packages/mail-lib \
 	xemacs-packages/mailcrypt \
 	xemacs-packages/mew \
@@ -149,6 +150,7 @@ for package in 	xemacs-packages/ada \
 	xemacs-packages/w3 \
 	xemacs-packages/xemacs-base \
 	xemacs-packages/xemacs-devel \
+	xemacs-packages/xslide \
 	xemacs-packages/xslt-process \
 	xemacs-packages/zenirc; do
 
@@ -157,9 +159,9 @@ for package in 	xemacs-packages/ada \
 done
 
 # The Mule packages.
-# Add latin-unity once Steve T gives it the "go ahead"
 for package in mule-packages/edict \
 	mule-packages/egg-its \
+	mule-packages/latin-unity \
 	mule-packages/leim \
 	mule-packages/locale \
 	mule-packages/lookup \
