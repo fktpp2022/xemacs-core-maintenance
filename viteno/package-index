@@ -465,19 +465,19 @@
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "1.80"
+   version "1.81"
    author-version "21.4"
-   date "2003-09-19"
-   build-date "2003-09-19"
+   date "2003-09-20"
+   build-date "2003-09-20"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-1.80-pkg.tar.gz"
-   md5sum "c8dda2cbc4dda88ccab9397a6be28016"
-   size 470184
+   filename "xemacs-base-1.81-pkg.tar.gz"
+   md5sum "da5dd98ad1163954f26abb8ce6d3b6fa"
+   size 472539
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
