@@ -756,19 +756,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.84"
+   version "1.85"
    author-version "No-Upstream-Ver"
-   date "2005-02-14"
-   build-date "2005-02-14"
+   date "2005-03-26"
+   build-date "2005-03-26"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.84-pkg.tar.gz"
-   md5sum "51e7b1d612516d305e2ad73f7b3011cb"
-   size 395728
+   filename "text-modes-1.85-pkg.tar.gz"
+   md5sum "49a27ce67233c2d7a9c21daf417a61d5"
+   size 395736
    provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode whitespace-visual-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
@@ -1724,19 +1724,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (texinfo
   (standards-version 1.1
-   version "1.28"
+   version "1.29"
    author-version "No-Upstream-Ver"
-   date "2004-12-22"
-   build-date "2004-12-22"
+   date "2005-03-26"
+   build-date "2005-03-26"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "XEmacs TeXinfo support."
-   filename "texinfo-1.28-pkg.tar.gz"
-   md5sum "e73eabd3a7a011725a3fec1af080f8a1"
-   size 144956
+   filename "texinfo-1.29-pkg.tar.gz"
+   md5sum "0844f60696d1bca22892efee687b45b4"
+   size 145067
    provides (makeinfo tex-mode texinfmt texinfo texnfo-tex texnfo-upd)
    requires (text-modes xemacs-base)
    type regular
