@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2002-08-12 16:44:55 (steve)>
+;; Last-Modified: <2002-09-26 18:54:57 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -112,18 +112,18 @@
 (defcustom pkg-std-packages
   '("Sun" "ada" "apel" "auctex" "bbdb" "build" "c-support" "calc"
     "calendar" "cc-mode" "clearcase" "cookie" "crisp" "debug" "dictionary"
-    "dired" "docbookide" "ecrypto" "edebug" "ediff" "edit-utils" "edt" "efs" 
-    "eieio" "elib" "emerge" "eshell" "ess" "eterm" "eudc" "footnote" "forms" 
-    "frame-icon" "fsf-compat" "games" "gnats" "gnus" "haskell-mode" 
-    "hm--html-menus" "ibuffer" "idlwave" "igrep" "ilisp" "ispell" "jde" 
-    "liece" "mail-lib" "mailcrypt" "mew" "mh-e" "mine" "misc-games" 
-    "mmm-mode" "net-utils" "ocaml" "os-utils" "pc" "pcl-cvs" "pcomplete" 
-    "prog-modes" "ps-print" "psgml" "reftex" "rmail" "sasl" "scheme"
-    "semantic" "sgml" "sh-script" "sieve" "slider" "sml-mode" "sounds-au" 
-    "sounds-wav" "speedbar" "strokes" "supercite" "texinfo" "text-modes" 
-    "textools" "time" "tm" "tooltalk" "tpu" "tramp" "vc" "vc-cc" "vhdl" 
-    "view-process" "viper" "vm" "w3" "xemacs-base" "xemacs-devel" "xslide" 
-    "xslt-process" "zenirc")
+    "dired" "docbookide" "ecrypto" "edebug" "ediff" "edit-utils" "edt" "efs"
+    "eieio" "elib" "emerge" "eshell" "ess" "eterm" "eudc" "footnote" "forms"
+    "fortran-modes" "frame-icon" "fsf-compat" "games" "general-docs" "gnats"
+    "gnus" "haskell-mode" "hm--html-menus" "ibuffer" "idlwave" "igrep" "ilisp"
+    "ispell" "jde" "liece" "mail-lib" "mailcrypt" "mew" "mh-e" "mine" 
+    "misc-games" "mmm-mode" "net-utils" "ocaml" "os-utils" "pc" "pcl-cvs"
+    "pcomplete" "perl-modes" "prog-modes" "ps-print" "psgml" "psgml-dtds"
+    "python-modes" "reftex" "rmail" "ruby-modes" "sasl" "scheme" "semantic"
+    "sgml" "sh-script" "sieve" "slider" "sml-mode" "sounds-au" "sounds-wav"
+    "speedbar" "strokes" "supercite" "texinfo" "text-modes" "textools" "time"
+    "tm" "tooltalk" "tpu" "tramp" "vc" "vc-cc" "vhdl" "view-process" "viper"
+    "vm" "w3" "xemacs-base" "xemacs-devel" "xslide" "xslt-process" "zenirc")
   "*A list of all standard (non-Mule) packages."
   :group 'pkg-build
   :type '(repeat string)
