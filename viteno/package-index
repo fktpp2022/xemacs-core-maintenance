@@ -123,20 +123,20 @@
 (package-get-update-base-entry (quote
 (riece
   (standards-version 1.1
-   version "1.16"
-   author-version "1.0.3"
-   date "2004-09-06"
-   build-date "2004-09-06"
+   version "1.17"
+   author-version "1.0.6"
+   date "2004-12-07"
+   build-date "2004-12-07"
    maintainer "Daiki Ueno <ueno@unixuser.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "IRC (Internet Relay Chat) client for Emacs."
-   filename "riece-1.16-pkg.tar.gz"
-   md5sum "00c49c6fdefa93f6d8fb4fde58a81c4f"
-   size 145334
-   provides (riece-compat riece-xemacs riece-globals riece-options riece-version riece-coding riece-complete riece-addon riece-mode riece-identity riece-channel riece-user riece-misc riece-signal riece-layout riece-display riece-server riece-naming riece-message riece-filter riece-handle riece-000 riece-200 riece-300 riece-400 riece-500 riece-commands riece-irc riece riece-ctcp riece-highlight riece-log riece-mini riece-rdcc riece-url riece-unread riece-doctor riece-alias riece-foolproof riece-guess riece-history riece-button riece-keyword riece-menu riece-icon riece-async riece-lsdb riece-xface riece-ctlseq riece-ignore riece-hangman riece-biff riece-kakasi)
+   filename "riece-1.17-pkg.tar.gz"
+   md5sum "027d6a6fef1f27df13700e379699a4cf"
+   size 161627
+   provides (riece-compat riece-xemacs riece-globals riece-options riece-version riece-coding riece-complete riece-addon riece-mode riece-identity riece-channel riece-user riece-misc riece-signal riece-layout riece-display riece-server riece-naming riece-message riece-filter riece-handle riece-000 riece-200 riece-300 riece-400 riece-500 riece-commands riece-irc riece riece-ctcp riece-highlight riece-log riece-mini riece-rdcc riece-url riece-unread riece-doctor riece-alias riece-foolproof riece-guess riece-history riece-button riece-keyword riece-menu riece-icon riece-async riece-lsdb riece-xface riece-ctlseq riece-ignore riece-hangman riece-biff riece-kakasi riece-yank)
    requires (xemacs-base mail-lib)
    type regular
 ))
@@ -663,19 +663,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "1.92"
+   version "1.93"
    author-version "No-Upstream-Ver"
-   date "2004-11-26"
-   build-date "2004-11-26"
+   date "2004-12-07"
+   build-date "2004-12-07"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-1.92-pkg.tar.gz"
-   md5sum "62c717959daee9de69ba41616703f102"
-   size 512321
+   filename "xemacs-base-1.93-pkg.tar.gz"
+   md5sum "eb204fc022804ef019979678d892d8d5"
+   size 512546
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -1126,19 +1126,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (locale
   (standards-version 1.1
-   version "1.21"
+   version "1.22"
    author-version "No-Upstream-Ver"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2004-12-07"
+   build-date "2004-12-07"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Localized menubars and localized splash screens."
-   filename "locale-1.21-pkg.tar.gz"
-   md5sum "2256243bb8cdd282af7b40bc2cf30018"
-   size 36961
+   filename "locale-1.22-pkg.tar.gz"
+   md5sum "2a3accb220d0c67b3e76762fb2872ab9"
+   size 37968
    provides ()
    requires (mule-base)
    type regular
@@ -1676,21 +1676,21 @@ semantic-sas
 (package-get-update-base-entry (quote
 (texinfo
   (standards-version 1.1
-   version "1.25"
+   version "1.26"
    author-version "No-Upstream-Ver"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2004-12-07"
+   build-date "2004-12-07"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "XEmacs TeXinfo support."
-   filename "texinfo-1.25-pkg.tar.gz"
-   md5sum "a2755f74e1f4c76ba36d844abc718d3a"
-   size 133884
+   filename "texinfo-1.26-pkg.tar.gz"
+   md5sum "472bd54298a3e03f51fe9663e473fcfe"
+   size 144934
    provides (makeinfo tex-mode texinfmt texinfo texnfo-tex texnfo-upd)
-   requires (xemacs-base)
+   requires (text-modes xemacs-base)
    type regular
 ))
 ))
@@ -2578,19 +2578,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.69"
+   version "1.70"
    author-version "No-Upstream-Ver"
-   date "2004-11-28"
-   build-date "2004-11-28"
+   date "2004-12-07"
+   build-date "2004-12-07"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.69-pkg.tar.gz"
-   md5sum "67aa96231c94718b3fdbb14dda826db2"
-   size 236812
+   filename "xemacs-devel-1.70-pkg.tar.gz"
+   md5sum "fb6d3056dd58a24b7eedbcc623601663"
+   size 237102
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm ecrypto)
    type single
