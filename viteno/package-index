@@ -1720,19 +1720,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "1.85"
+   version "1.86"
    author-version "21.4"
-   date "2003-08-31"
-   build-date "2003-08-31"
+   date "2003-09-03"
+   build-date "2003-09-03"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-1.85-pkg.tar.gz"
-   md5sum "9d687ba4e3c401881bfe9f447d2f701e"
-   size 661126
+   filename "prog-modes-1.86-pkg.tar.gz"
+   md5sum "789f90c1654ec1d39d84cea31118e267"
+   size 660987
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
@@ -2182,20 +2182,20 @@
 (package-get-update-base-entry (quote
 (mh-e
   (standards-version 1.1
-   version "1.23"
-   author-version "7.3"
-   date "2003-05-19"
-   build-date "2003-05-19"
+   version "1.24"
+   author-version "7.4.2"
+   date "2003-09-03"
+   build-date "2003-09-03"
    maintainer "Steve Youngs <mh-e-devel@lists.sf.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Front end support for MH."
-   filename "mh-e-1.23-pkg.tar.gz"
-   md5sum "d7d99f142797bbe3fba206d6932a1e75"
-   size 551037
-   provides (mh-alias mh-comp mh-customize mh-e mh-funcs mh-identity mh-inc mh-index mh-junk mh-loaddefs mh-mime mh-pick mh-seq mh-speed mh-unit mh-utils mh-xemacs-compat mh-xemacs-icons)
+   filename "mh-e-1.24-pkg.tar.gz"
+   md5sum "55df0259ca3f2b803a00196e086664d0"
+   size 601567
+   provides (mh-alias mh-comp mh-customize mh-e mh-funcs mh-gnus mh-identity mh-inc mh-index mh-junk mh-loaddefs mh-mime mh-pick mh-seq mh-speed mh-unit mh-utils mh-xemacs-compat mh-xemacs-icons)
    requires (gnus mail-lib xemacs-base speedbar rmail tm apel sh-script fsf-compat xemacs-devel net-utils eterm os-utils)
    type regular
 ))
@@ -2314,19 +2314,19 @@
 (package-get-update-base-entry (quote
 (vm
   (standards-version 1.1
-   version "7.14"
-   author-version "7.14"
-   date "2002-06-08"
-   build-date "2002-06-08"
+   version "7.17"
+   author-version "7.17"
+   date "2003-09-03"
+   build-date "2003-09-03"
    maintainer "Kyle Jones <kyle_jones@wonderworks.com>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "An Emacs mailer."
-   filename "vm-7.14-pkg.tar.gz"
-   md5sum "18c68c9165f4877a00f0fea395dc4aa3"
-   size 793198
+   filename "vm-7.17-pkg.tar.gz"
+   md5sum "d4a69bb401492f8fd366f6dd641f6504"
+   size 811471
    provides (tapestry vm-byteopts vm-delete vm-digest vm-easymenu vm-edit vm-folder vm-imap vm-license vm-macro vm-mark vm-menu vm-message vm-mime vm-minibuf vm-misc vm-motion vm-mouse vm-page vm-pop vm-reply vm-save vm-search vm-sort vm-startup vm-summary vm-thread vm-toolbar vm-undo vm-user vm-vars vm vm-version vm-virtual vm-window)
    requires (mail-lib xemacs-base)
    type regular
