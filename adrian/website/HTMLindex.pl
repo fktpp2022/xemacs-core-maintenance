@@ -366,7 +366,7 @@ sub new {
     return $self;
 }
 
-# Functionality specific to indexing HMTL files.
+# Functionality specific to indexing XHMTL files.
 package XHTML::Indexer;
 
 use strict;
