@@ -2512,19 +2512,19 @@
 (package-get-update-base-entry (quote
 (efs
   (standards-version 1.0
-   version "1.30"
-   author-version "1.21"
-   date "2003-08-31"
-   build-date "2003-08-31"
+   version "1.31"
+   author-version "1.22"
+   date "2003-09-29"
+   build-date "2003-09-29"
    maintainer "Mike Sperber <sperber@informatik.uni-tuebingen.de>"
    distribution stable
    priority medium
    category "standard"
    dump nil
    description "Treat files on remote systems the same as local files."
-   filename "efs-1.30-pkg.tar.gz"
-   md5sum "2776a5b665b83564f22e87bfea752ebc"
-   size 375499
+   filename "efs-1.31-pkg.tar.gz"
+   md5sum "0fc568e18784bdfab436edc8469b9e87"
+   size 375744
    provides (efs)
    requires (xemacs-base dired)
    type regular
