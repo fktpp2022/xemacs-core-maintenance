@@ -928,21 +928,21 @@ semantic-sas
 (package-get-update-base-entry (quote
 (clearcase
   (standards-version 1.0
-   version "1.08"
-   author-version "No-Upstream-Ver"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   version "1.09"
+   author-version "/main/laptop/156"
+   date "2004-10-10"
+   build-date "2004-10-10"
    maintainer "Michael Diers <mdiers@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "New Clearcase Version Control for XEmacs (UNIX, Windows)."
-   filename "clearcase-1.08-pkg.tar.gz"
-   md5sum "6fedc7464137eae08c25517276f8a7ab"
-   size 94543
+   filename "clearcase-1.09-pkg.tar.gz"
+   md5sum "6f6cb75dac2f3a9d59d2e971c9a11360"
+   size 104209
    provides (clearcase)
-   requires (dired fsf-compat mail-lib xemacs-base)
+   requires (dired fsf-compat mail-lib xemacs-base sh-script)
    type regular
 ))
 ))
