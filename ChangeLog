@@ -1,3 +1,7 @@
+2001-04-20  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Don't include Sun, Eicq, JDE, VC-CC in SUMOs.
+
 2001-02-18  Steve Youngs  <youngs@xemacs.org>
 
 	* BuildSumo: Add libs/eieio and prog/xslt-process.
