@@ -1192,19 +1192,19 @@
 (package-get-update-base-entry (quote
 (calendar
   (standards-version 1.1
-   version "1.19"
+   version "1.20"
    author-version "21.4"
-   date "2002-09-26"
-   build-date "2002-09-26"
+   date "2003-08-19"
+   build-date "2003-08-19"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Calendar and diary support."
-   filename "calendar-1.19-pkg.tar.gz"
-   md5sum "f41fe8405fc58fefe03fef27428223fe"
-   size 252793
+   filename "calendar-1.20-pkg.tar.gz"
+   md5sum "95918f9c39a09c24ed342c02c14dc1ba"
+   size 253597
    provides (appt cal-china cal-coptic cal-dst cal-french cal-hebrew cal-islam cal-iso cal-japanese cal-julian cal-mayan cal-move cal-persia cal-tex cal-x cal-xemacs calendar diary-lib holidays lunar solar)
    requires (xemacs-base)
    type regular
@@ -1720,19 +1720,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "1.82"
+   version "1.83"
    author-version "21.4"
-   date "2003-08-05"
-   build-date "2003-08-05"
+   date "2003-08-19"
+   build-date "2003-08-19"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-1.82-pkg.tar.gz"
-   md5sum "5b9c329d00b1914877af8a666e984bab"
-   size 658584
+   filename "prog-modes-1.83-pkg.tar.gz"
+   md5sum "775336971fc22c238e45d93c64fcbf5b"
+   size 658841
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
@@ -2380,19 +2380,19 @@
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.57"
+   version "1.58"
    author-version "21.4"
-   date "2003-08-06"
-   build-date "2003-08-06"
+   date "2003-08-19"
+   build-date "2003-08-19"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.57-pkg.tar.gz"
-   md5sum "25eaf8b1762c128b0178f63a88ab4a4f"
-   size 231178
+   filename "xemacs-devel-1.58-pkg.tar.gz"
+   md5sum "423a1f7ccadf798ffcddb7c38e2fb274"
+   size 231332
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm)
    type single
