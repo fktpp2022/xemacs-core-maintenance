@@ -1,3 +1,8 @@
+2003-10-14  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/package-info2table.pl (main): Remove $ from RCS
+	keyword to avoid substitution in target file.
+
 2003-09-20  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/documentation/texi-structure.pl: Report structure based
