@@ -38,7 +38,7 @@ done
 
 for package in prog/cc-mode prog/pcl-cvs prog/ada prog/c-support prog/debug \
 	prog/ediff prog/emerge prog/idlwave prog/jde prog/prog-modes \
-	prog/scheme prog/sh-script prog/vc prog/vc-cc prog/vhdl \
+	prog/scheme prog/sh-script prog/vc prog/vhdl \
 	prog/semantic; do
 
 	(cd $package

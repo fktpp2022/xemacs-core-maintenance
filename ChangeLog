@@ -1,3 +1,7 @@
+2001-01-11  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Remove vc-cc as it is incompatible with vc.
+
 2001-01-10  Steve Youngs  <youngs@xemacs.org>
 
 	* BuildSumo: Add os/eshell, os/pcomplete.
