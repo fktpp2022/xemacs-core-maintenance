@@ -1830,19 +1830,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (vc
   (standards-version 1.1
-   version "1.38"
+   version "1.39"
    author-version "No-Upstream-Ver"
-   date "2003-10-27"
-   build-date "2003-10-27"
+   date "2004-11-22"
+   build-date "2004-11-22"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Version Control for Free systems."
-   filename "vc-1.38-pkg.tar.gz"
-   md5sum "b19fa9b253ec9335829c3289ea1b046b"
-   size 93835
+   filename "vc-1.39-pkg.tar.gz"
+   md5sum "034c4294fc7487d9226c7a121be0df6d"
+   size 94288
    provides (vc vc-hooks)
    requires (dired xemacs-base vc mail-lib ediff)
    type regular
@@ -2578,19 +2578,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.66"
+   version "1.67"
    author-version "No-Upstream-Ver"
-   date "2004-11-09"
-   build-date "2004-11-09"
+   date "2004-11-22"
+   build-date "2004-11-22"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.66-pkg.tar.gz"
-   md5sum "e92b79101ee85b1cde9cb3b1142d2080"
-   size 235722
+   filename "xemacs-devel-1.67-pkg.tar.gz"
+   md5sum "2bb26b26b3687903bf3f01b534ac86c4"
+   size 235733
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm ecrypto)
    type single
