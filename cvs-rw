@@ -1,0 +1,32 @@
+: #-*- Perl -*-
+eval 'exec perl -w -S $0 ${1+"$@"}' # Portability kludge
+    if 0; # Author: Martin Buchholz
+
+use strict;
+
+(my $myName = $0) =~ s@.*/@@; my $usage="
+Usage: $myName cvs-arg ...
+
+Run cvs in r/w mode.
+
+The idea is to do most CVS operations, especially checkout, in
+read-only, or anonymous :pserver: mode, and only switch to ssh/:ext:
+mode when performing write operations\n";
+
+die $usage if !@ARGV || $ARGV[0] eq '-h';
+die "Not a CVS repository\n" unless -r "CVS/Root";
+
+open (ROOT, "< CVS/Root") or die "CVS/Root: $!";
+chomp (my $root = <ROOT>);
+
+# Make $root writable by switching from :pserver: to :ext:
+
+# Modify the following two lines for your own CVS commits:
+$root =~ s/:pserver:anonymous@(?=.*\bsourceforge\.net:)/:ext:mrb@/;
+$root =~ s/:pserver:xemacs@(?=.*\bcvs\.xemacs\.org:)/:ext:martinb@/;
+
+$ENV{CVS_RSH} = 'ssh';
+$ENV{CVS_IGNORE_REMOTE_ROOT} = 'yes';
+
+exec 'cvs', '-w', '-z3', '-d', $root, @ARGV
+  or die "Can't run cvs: $!\n";

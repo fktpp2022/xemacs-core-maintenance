@@ -1,0 +1,83 @@
+: #-*- Perl -*-
+eval 'exec perl -w -S $0 ${1+"$@"}' # Portability kludge
+    if 0; # Author: Martin Buchholz
+
+use strict;
+use POSIX;
+
+(my $myName = $0) =~ s@.*/@@; my $usage="
+Usage: $myName DIR1 DIR2
+
+Finds code mismatches between .o files in different build dirs.\n";
+
+die $usage unless @ARGV == 2;
+my ($dir1, $dir2) = @ARGV;
+die $usage unless -d $dir1 && -d $dir2;
+
+my @ofiles = grep (/\.o$/ && ! /EmacsShell/, DirList ($dir1));
+s/\.o$/.s/ for my @sfiles = @ofiles;
+SYS ("cd $dir1 && make -k @sfiles");
+SYS ("cd $dir2 && make -k @sfiles");
+
+foreach my $sfile (@sfiles) {
+  my %code1 = FileCodeHash ("$dir1/$sfile");
+  my %code2 = FileCodeHash ("$dir2/$sfile");
+
+  foreach my $function (keys %code1) {
+    if (! defined $code2{$function}) {
+      print "Function renamed: $sfile $function\n";
+    } elsif ($code1{$function} ne $code2{$function}) {
+      print "Code mismatch: $sfile $function\n"; #$code1{$function}\n\n$code2{$function}\n\n";
+    }
+  } 
+}
+
+sub FileCodeHash {
+  my $contents = FileContents ($_[0]);
+  my %code;
+  #my @matches = ($contents =~ /^\.globl\s+([A-Za-z0-9_]+)\n\s+\.type\s+\1:\n((?:.*\n)*?)\s+\.size\s+\1,/mog);
+  my @matches = ($contents =~ /^\s+\.type\s+([A-Za-z0-9_]+),\@function\n\1:\n((?:.*\n)*?)\s+\.size\s+\1,/mog);
+  while (@matches) {
+    my ($function, $code) = splice (@matches, 0, 2);
+    $code =~ s/\.L[0-9a-f]{2,}/LABEL/g;
+    $code =~ s/\.LC[0-9a-f]{2,}/LABEL/g;
+    $code =~ s/\$[0-9a-f]{2,}/NUMBER/g;
+    $code =~ s/device_matches_console_spec/device_matches_device_spec/g;
+    $code =~ s/frame_matches_frametype/frame_matches_frame_spec/g;
+    $code{$function} = $code;
+  }
+  FunctionRename (\%code, 'device_matches_console_spec', 'device_matches_device_spec');
+  FunctionRename (\%code, 'frame_matches_frametype', 'frame_matches_frame_spec');
+  %code;
+}
+
+sub FunctionRename {
+  my ($ref, $name1, $name2) = @_;
+  if (exists $$ref{$name1}) {
+    $$ref{$name2} = $$ref{$name1};
+  } elsif (exists $$ref{$name2}) {
+    $$ref{$name1} = $$ref{$name2};
+  }
+}
+
+sub DirList {
+  my ($dir) = @_;
+  opendir (DIR, $dir) or die "$dir: $!";
+  my @files = readdir (DIR);
+  closedir (DIR);
+  return @files;
+}
+
+sub FileContents {
+  local $/ = undef;
+  open (FILE, "< $_[0]") or die "$_[0]: $!";
+  return scalar <FILE>;
+}
+
+sub SYS {
+  die "Can't fork: $!\n" unless defined (my $pid = fork());
+  if ($pid == 0) { exec @_ or die "Can't exec @_: $!\n"; }
+  print "==> @_\n";
+  waitpid($pid,0);
+  die "Command \"@_\" failed: ".($?<256 ? "signal $?" : "rc=".($?>>8))."\n" if $?;
+}

@@ -1,0 +1,76 @@
+: #-*- Perl -*-
+eval 'exec perl -w -S $0 ${1+"$@"}' # Portability kludge
+    if 0; # Author: Martin Buchholz
+
+use strict;
+use File::stat;
+
+(my $myName = $0) =~ s@.*/@@; my $usage="
+Usage: $myName [cvs update args]
+
+Semantically equivalent to CVS update, with these modifications:
+- if the tree was checked out R/W using \`checkout -w', keep it that way.
+- if configure or configure.in are checked out, rerun autoconf.
+- When updating ChangeLogs, automatically resolve conflicts.
+
+Update a CVS directory tree, making sure to maintain the
+read-writeness of the current files.\n";
+
+die $usage if grep (/^-h/, @ARGV);
+my $debug = defined $ENV{VERBOSE} || defined $ENV{DEBUG};
+
+die "Not a CVS directory tree.\n" unless -d "CVS";
+
+# Check the read/writeness of the first plain file in the current directory.
+opendir (DOT, ".") or die "opendir: $!";
+my $rw;
+while (my $file = readdir (DOT)) {
+  if (-f $file) {
+    $rw = -w $file ? "-w" : "-r";
+    print "Using r/w flag $rw\n" if $debug;
+    last;
+  }
+}
+die "Can't find any regular files here!\n" if !defined $rw;
+
+open (CVS, "-|") or exec 'cvs', $rw, '-q', 'update', @ARGV;
+
+while (<CVS>) {
+  print;
+  chomp;
+  my ($code, $file) = split(' ');
+  next unless grep ($code eq $_, qw(U P M C));
+  next unless -r $file;
+  my ($dirname, $basename) = &ParsePath ($file);
+
+  if ($basename eq 'ChangeLog' && $code eq 'C') {
+    print "Automatically resolving conflict in $file\n";
+    my $contents = &FileContents ($file);
+    # Resolve conflicts in the obvious way...
+    die "Unexpected resolution error" unless
+      $contents =~ s/^<{7} \S+\n((?:.*\n)*?)={7}\n((?:.*\n)*?)>{7} \S+\n/$1$2/mg;
+    open (FILE, "> $file") or die "$file: $!\n";
+    sleep 1; # CVS will get confused if we resolve the conflict too `quickly'.
+    print FILE $contents or die  "$file: $!\n";
+    close FILE or die "$file: $!\n";
+  }
+
+  if ($rw eq '-w'
+      && ($basename eq 'configure' || $basename eq 'configure.in')
+      && ($code eq 'M' || $code eq 'C')) {
+    system "set +x; cd $dirname && autoconf";
+  }
+}
+
+sub ParsePath {
+  my $pos = rindex ($_[0], "/");
+  return ($pos > 0 ? (substr ($_[0], 0, $pos), substr ($_[0], $pos+1)) :
+	  $pos == -1 ? ('.', $_[0]) :
+	  ("/", substr ($_[0], 1)));
+}
+
+sub FileContents {
+  local $/ = undef;
+  open (FILE, "< $_[0]") or die "$_[0]: $!";
+  return scalar <FILE>;
+}

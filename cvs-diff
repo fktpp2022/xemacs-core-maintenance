@@ -1,0 +1,141 @@
+: #-*- Perl -*-
+eval 'exec perl -w -S $0 ${1+"$@"}' # Portability
+    if 0;
+
+# This program is in the public domain.
+# Author: Martin Buchholz
+
+(my $myName = $0) =~ s@.*/@@; my $usage="
+Usage: $myName [diff-option ...] [file ...]
+
+Make a CVS diff for submission as a patch to the maintainers.
+
+Identical to the behavior of \`cvs diff' except that:
+
+- ChangeLog files have ZERO lines of context, to avoid \`patch' conflicts.
+- cvs diff output is modified for compatibility with the \`patch' program.
+- includes workarounds for bugs in some CVS server versions.
+- it runs faster since only locally modified files are diffed.
+- some files known to be generated (like \`configure') are ignored.
+- in effect, the \`-q' cvs option is always on.
+
+Diff options must begin with \`-', so that they can be distinguished
+from file arguments; for example, use \`-U5', not \`-U 5'.
+
+To avoid having to type in an ssh password for every cvs command
+executed by this program, use ssh-agent(1).\n";
+
+die $usage if grep (/^-h/, @ARGV);
+die "Not a CVS workspace" unless -d "CVS";
+
+# cvs has an evil bug that if I give a list of files containing both
+# files in the current directory and in subdirectories, cvs ignores
+# the files in the current directory.
+
+# CVS has another evil bug that if `too much' data is requested, the
+# server will get an error.  We mitigate this problem by issuing
+# separate CVS commands for each directory.
+
+use strict;
+use File::stat;
+use FileHandle;
+
+my @diff_args = grep (/^-/, @ARGV);
+my @file_args = grep (! /^-/, @ARGV);
+for (@file_args) { if (! m@/@) { $_ = "./$_"; } }
+
+select (STDOUT); $| = 1;
+
+sub Diff {
+  # Make sure we actually have some files to diff.
+  return unless grep (/^[^-]/, @_);
+
+  # Some versions of `cvs diff' generate output that `patch' doesn't like.
+  # So we fix it up to make it patch-friendly.
+  # Hint  : Index: src/sysproc.h
+  # Before: +++ sysproc.h	2000/10/10 02:15:20
+  # After : +++ src/sysproc.h	2000/10/10 02:15:20
+  open (DIFF, "-|") or exec 'cvs', 'diff', @diff_args, @_ or die "Can't exec: $!";
+  my $current_dir  = undef;
+  my $current_file = undef;
+  while (<DIFF>) {
+    if (m@^Index: (\S+)/(\S+)$@) {
+      ($current_dir, $current_file) = ($1, $2);
+    } elsif (m@^Index: (\S+)$@) {
+      undef $current_dir;
+    }
+    if (defined $current_dir) {
+      s@^(---|\+\+\+)(\s+)$current_file(\s)@$1$2$current_dir/$current_file$3@;
+    }
+    print;
+  }
+}
+
+sub ParsePath {
+  my $pos = rindex ($_[0], "/");
+  return ($pos > 0 ? (substr ($_[0], 0, $pos), substr ($_[0], $pos+1)) :
+	  $pos == -1 ? ('.', $_[0]) :
+	  ("/", substr ($_[0], 1)));
+}
+
+# Implement efficient checking of CVS file modification.
+# We believe a file is unmodified if the timestamp from the
+# CVS/Entries file suggests it is.  We cache entries from Entries.
+# A file which is not a CVS file is considered unmodified.
+{
+  my %ModifiedP;
+  my %dir_was_searched;
+  sub ModifiedP {
+    my ($file) = @_;
+    if (! defined $ModifiedP{$file}) {
+      my ($dir, $basename) = ParsePath ($file);
+      if (! defined $dir_was_searched{$dir}) {
+	if (-r (my $entries = "$dir/CVS/Entries")) {
+	  open (ENTRIES, "$entries") or die "$!";
+	  while (my $entry = <ENTRIES>) {
+	    next unless $entry =~ m:^/:;
+	    my ($entry_name, $entry_timestamp) = (split('/', $entry))[1,3];
+	    my $entry_file = "$dir/$entry_name";
+	    if (-e $entry_file) {
+	      my $file_timestamp = scalar gmtime (stat($entry_file)->mtime);
+	      if ($entry_timestamp ne $file_timestamp) {
+		$ModifiedP{$entry_file} = 1;
+	      }
+	    }
+	  }
+	}
+	$dir_was_searched{$dir} = 1;
+      }
+    }
+    return defined $ModifiedP{$file};
+  }
+}
+
+my %dirfiles;
+my @changelogs = ();
+open (FIND, "-|") or exec 'find', @file_args, '-print';
+while (my $file = <FIND>) {
+  chomp $file;
+  if (ModifiedP ($file)) {
+    my ($dir, $basename) = ParsePath ($file);
+    next if $basename eq 'configure';
+    next if $basename eq 'depend';
+    next if $basename eq 'auto-autoloads.el';
+    next if $basename eq 'custom-load.el';
+    $file =~ s@^./@@;
+    if ($basename eq 'ChangeLog') {
+      push @changelogs, $file;
+    } else {
+      push @{$dirfiles{$dir}}, $file;
+    }
+  }
+}
+
+foreach my $changelog (@changelogs) {
+  # We want NO context for ChangeLogs, to avoid pointless conflicts.
+  Diff '-w', '-U0', $changelog;
+}
+
+foreach my $dir (keys %dirfiles) {
+  Diff '-w', @{$dirfiles{$dir}};
+}
