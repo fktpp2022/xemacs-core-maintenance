@@ -333,19 +333,19 @@
 (package-get-update-base-entry (quote
 (liece
   (standards-version 1.1
-   version "1.11"
+   version "1.12"
    author-version "1.4.9"
-   date "2002-10-15"
-   build-date "2002-10-15"
+   date "2003-04-22"
+   build-date "2003-04-22"
    maintainer "Daiki Ueno <ueno@unixuser.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "IRC (Internet Relay Chat) client for Emacs."
-   filename "liece-1.11-pkg.tar.gz"
-   md5sum "f4c6488e97125cdb6533bbe0ef5535f7"
-   size 198675
+   filename "liece-1.12-pkg.tar.gz"
+   md5sum "c7f2aab45f8ada9398d4b0807e80433a"
+   size 199275
    provides (liece-xemacs gettext liece-clfns liece-handler liece-compat liece-version liece-vars liece-globals liece-inlines liece-filter liece-coding liece-dcc liece-menu liece-000 liece-200 liece-300 liece-400 liece-500 liece-nick liece-channel liece-commands liece-ctcp liece-q-el liece-message liece-handle liece-hilit liece-intl liece-mail liece-minibuf liece-misc liece-tcp liece-url liece-x-face liece-window liece)
    requires (apel mail-lib fsf-compat xemacs-base)
    type regular
@@ -421,19 +421,19 @@
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "1.75"
+   version "1.77"
    author-version "21.4"
-   date "2003-01-18"
-   build-date "2003-01-18"
+   date "2003-04-29"
+   build-date "2003-04-29"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-1.75-pkg.tar.gz"
-   md5sum "0d6c6012b7a21c867b59ae902d95ca77"
-   size 469016
+   filename "xemacs-base-1.77-pkg.tar.gz"
+   md5sum "b25c2c30ba719d7152ab24210fa27045"
+   size 469663
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -1433,19 +1433,19 @@
 (package-get-update-base-entry (quote
 (texinfo
   (standards-version 1.1
-   version "1.23"
+   version "1.24"
    author-version "21.4"
-   date "2003-01-13"
-   build-date "2003-01-13"
+   date "2003-04-26"
+   build-date "2003-04-26"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "XEmacs TeXinfo support."
-   filename "texinfo-1.23-pkg.tar.gz"
-   md5sum "4321534b29660dc130a55bb6526ef128"
-   size 133424
+   filename "texinfo-1.24-pkg.tar.gz"
+   md5sum "76c161778c926f90312f1596e75a9d76"
+   size 133715
    provides (makeinfo tex-mode texinfmt texinfo texnfo-tex texnfo-upd)
    requires (xemacs-base)
    type regular
@@ -1565,19 +1565,19 @@
 (package-get-update-base-entry (quote
 (x-symbol
   (standards-version 1.1
-   version "1.03"
+   version "1.04"
    author-version "4.5"
-   date "2003-04-02"
-   build-date "2003-04-02"
+   date "2003-04-22"
+   build-date "2003-04-22"
    maintainer "Steve Youngs <youngs@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Semi WYSIWYG for LaTeX, HTML, etc, using additional fonts."
-   filename "x-symbol-1.03-pkg.tar.gz"
-   md5sum "6ea6966d62caf49fbef5ba8d656e5f47"
-   size 585973
+   filename "x-symbol-1.04-pkg.tar.gz"
+   md5sum "eafad9c20b1327b05e0d5987be665e85"
+   size 687520
    provides (x-symbol-bib x-symbol-hooks x-symbol-image x-symbol-macs x-symbol-mule x-symbol-nomule x-symbol-sgml x-symbol-tex x-symbol-texi x-symbol-vars x-symbol-xmacs x-symbol)
    requires (x-symbol xemacs-base auctex mail-lib)
    type regular
@@ -1675,19 +1675,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "1.72"
+   version "1.73"
    author-version "21.4"
-   date "2003-01-24"
-   build-date "2003-01-24"
+   date "2003-04-26"
+   build-date "2003-04-26"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-1.72-pkg.tar.gz"
-   md5sum "39cc163d6e6408ae317a228c4430733d"
-   size 655779
+   filename "prog-modes-1.73-pkg.tar.gz"
+   md5sum "12a9d668f797d1bcf2acbded8ad5d95d"
+   size 655974
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode m4-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
@@ -2137,21 +2137,21 @@
 (package-get-update-base-entry (quote
 (mh-e
   (standards-version 1.1
-   version "1.19"
-   author-version "7.2"
-   date "2003-01-13"
-   build-date "2003-01-13"
+   version "1.21"
+   author-version "7.3"
+   date "2003-04-30"
+   build-date "2003-04-30"
    maintainer "Steve Youngs <mh-e-devel@lists.sf.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Front end support for MH."
-   filename "mh-e-1.19-pkg.tar.gz"
-   md5sum "a74a2a0836d5ba0f428fa250489a40c8"
-   size 466000
-   provides (mh-comp mh-e mh-funcs mh-index mh-mime mh-pick mh-seq mh-speed mh-utils mh-xemacs-compat)
-   requires (gnus mail-lib xemacs-base speedbar rmail tm apel sh-script fsf-compat)
+   filename "mh-e-1.21-pkg.tar.gz"
+   md5sum "b2e98c5aa04acbc120124571149956a8"
+   size 551256
+   provides (mh-alias mh-comp mh-customize mh-e mh-funcs mh-identity mh-inc mh-index mh-junk mh-loaddefs mh-mime mh-pick mh-seq mh-speed mh-unit mh-utils mh-xemacs-compat mh-xemacs-icons)
+   requires (gnus mail-lib xemacs-base speedbar rmail tm apel sh-script fsf-compat xemacs-devel)
    type regular
 ))
 ))
@@ -2335,19 +2335,19 @@
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.52"
+   version "1.53"
    author-version "21.4"
-   date "2003-01-03"
-   build-date "2003-01-03"
+   date "2003-04-26"
+   build-date "2003-04-26"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.52-pkg.tar.gz"
-   md5sum "dc83cba7e8689c7de1f34fcd59872d55"
-   size 232825
+   filename "xemacs-devel-1.53-pkg.tar.gz"
+   md5sum "3978f99abf71555f3b904901a4772668"
+   size 233049
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel)
    type single
