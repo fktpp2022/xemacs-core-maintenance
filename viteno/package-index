@@ -663,19 +663,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "1.89"
+   version "1.90"
    author-version "No-Upstream-Ver"
-   date "2004-10-22"
-   build-date "2004-10-22"
+   date "2004-11-08"
+   build-date "2004-11-08"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-1.89-pkg.tar.gz"
-   md5sum "5a7c3ed803e6f92bd5d82164acc331b0"
-   size 493045
+   filename "xemacs-base-1.90-pkg.tar.gz"
+   md5sum "0cbf78500efcff12c1404c718ba7b742"
+   size 511832
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -708,19 +708,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.79"
+   version "1.80"
    author-version "No-Upstream-Ver"
-   date "2004-09-13"
-   build-date "2004-09-13"
+   date "2004-11-08"
+   build-date "2004-11-08"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.79-pkg.tar.gz"
-   md5sum "826be2e24a0b7a58114255d319cdf327"
-   size 381777
+   filename "text-modes-1.80-pkg.tar.gz"
+   md5sum "d40532e5967c9e9d72f1e73b1d158be9"
+   size 395966
    provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
@@ -752,19 +752,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (mail-lib
   (standards-version 1.1
-   version "1.68"
+   version "1.69"
    author-version "No-Upstream-Ver"
-   date "2004-09-16"
-   build-date "2004-09-16"
+   date "2004-11-08"
+   build-date "2004-11-08"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Fundamental lisp files for providing email support."
-   filename "mail-lib-1.68-pkg.tar.gz"
-   md5sum "f6bfa3ef004a3974983f0689a6115ea2"
-   size 199420
+   filename "mail-lib-1.69-pkg.tar.gz"
+   md5sum "cd7b2c9554bc04f091bf2e56bf2e8d9e"
+   size 203596
    provides (base64 browse-url-xemacs browse-url highlight-headers mail-abbrevs mail-extr mail-utils mailheader netrc pop3 reporter rfc2104 rfc822 rmail rmail-mini rmailout sendmail smtpmail starttls tls)
    requires (eterm xemacs-base fsf-compat sh-script ecrypto)
    type regular
@@ -818,19 +818,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.16"
+   version "2.17"
    author-version "No-Upstream-Ver"
-   date "2004-10-01"
-   build-date "2004-10-01"
+   date "2004-11-08"
+   build-date "2004-11-08"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.16-pkg.tar.gz"
-   md5sum "244eba0c23e062202a10ea53037563a7"
-   size 927263
+   filename "edit-utils-2.17-pkg.tar.gz"
+   md5sum "3e18691ab6560de8184b927dd8043aac"
+   size 930035
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack highline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
@@ -2204,21 +2204,21 @@ semantic-sas
 (package-get-update-base-entry (quote
 (bbdb
   (standards-version 1.1
-   version "1.24"
+   version "1.25"
    author-version "2.34"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2004-11-08"
+   build-date "2004-11-08"
    maintainer "Ronan Waide <waider@waider.ie>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "The Big Brother Data Base"
-   filename "bbdb-1.24-pkg.tar.gz"
-   md5sum "bb9a7c33c742e28076643be7fda317ed"
-   size 373736
+   filename "bbdb-1.25-pkg.tar.gz"
+   md5sum "43a063e0e5a52597c53b8e1ef5329640"
+   size 371475
    provides (bbdb-com bbdb-ftp bbdb-gnus bbdb-gui bbdb-hooks bbdb-merge bbdb-mhe bbdb-migrate bbdb-print bbdb-reportmail bbdb-rmail bbdb-sc bbdb-snarf bbdb-srv bbdb-vm bbdb-w3 bbdb-whois bbdb-xemacs bbdb)
-   requires (bbdb edit-utils gnus mh-e rmail supercite vm tm apel mail-lib xemacs-base w3 fsf-compat eterm sh-script net-utils os-utils)
+   requires (bbdb edit-utils gnus mh-e rmail supercite vm tm apel mail-lib xemacs-base w3 fsf-compat eterm sh-script net-utils os-utils ecrypto)
    type regular
 ))
 ))
