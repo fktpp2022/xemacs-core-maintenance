@@ -1,6 +1,28 @@
 ;; Package Index file -- Do not edit manually.
 ;;;@@@
 (package-get-update-base-entry (quote
+(oo-browser
+  (standards-version 1.1
+   version "1.02"
+   author-version "4.08"
+   date "2003-07-30"
+   build-date "2003-07-30"
+   maintainer "Jake Colman <jake.colman@xemacs.org>"
+   distribution xemacs
+   priority high
+   category "standard"
+   dump nil
+   description "OO-Browser: The Multi-Language Object-Oriented Code Browser"
+   filename "oo-browser-1.02-pkg.tar.gz"
+   md5sum "bb97a3f9b86e07981f9ab6d6e115d21d"
+   size 515456
+   provides (c++-browse clos-browse eif-browse hasht hmouse-br info-browse java-brows objc-brows pyth-brows smt-browse)
+   requires (xemacs-base hyperbole)
+   type regular
+))
+))
+;;;@@@
+(package-get-update-base-entry (quote
 (hyperbole
   (standards-version 1.0
    version "1.11"
@@ -2358,19 +2380,19 @@
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.55"
+   version "1.56"
    author-version "21.4"
-   date "2003-05-18"
-   build-date "2003-05-18"
+   date "2003-07-30"
+   build-date "2003-07-30"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.55-pkg.tar.gz"
-   md5sum "6fe0e1b869502c94adaa9e5d6623d5f3"
-   size 233111
+   filename "xemacs-devel-1.56-pkg.tar.gz"
+   md5sum "038d3b3f0cc2e37d59116523c6eac6e8"
+   size 231327
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm)
    type single
