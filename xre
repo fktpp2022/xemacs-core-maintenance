@@ -364,7 +364,7 @@ sub incf_version {
   my $version_sh = newws . "/version.sh";
   my $contents = FileContents $version_sh;
   $contents =~ s/(?<=emacs_beta_version=)\d+/newbeta/e;
-  $contents =~ s/(?<=xemacs_codename=\")\S+(?=\")/$codename/;
+  $contents =~ s/(?<=xemacs_codename=\").+(?=\")/$codename/;
   WriteStringToFile $version_sh, $contents;
 
   # Fix up CHANGES-beta, if we don't have a new version yet.
@@ -374,7 +374,8 @@ sub incf_version {
   if (index ($changes, $marker) == -1) {
     $changes =~ s/\s*-\*- indented-text -\*-\n//;
     WriteStringToFile $changes_file, "$marker\n$changes";
-    SYS CVS_WRITE, 'commit', '-m', herald, $changes_file;
+    SYS CVS_WRITE,
+    'commit', '-m', "release cycle for \"$codename\" begins", $changes_file;
   }
 }
 
@@ -536,8 +537,10 @@ sub make_announcement {
       die "Bad ChangeLog $ChangeLog";
     }
 
-    print $announce "-------- ChangeLog entries from $ChangeLog -------\n\n";
-    print $announce $changes;
+    if ($changes) {
+      print $announce "-------- ChangeLog entries from $ChangeLog -------\n\n";
+      print $announce $changes;
+    }
   }
   SafeClose $announce;
 }
@@ -688,5 +691,5 @@ sub ship_release {
 
   # We have changed the world.  Time to switch to next release,
   # and restart the cycle for the next beta.
-  prepare_release @_;
+  # prepare_release @_;
 }
