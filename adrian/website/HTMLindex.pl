@@ -48,68 +48,70 @@ sub new {
     $self->{'index_done'} = 0;
     $self->{'list_index'} = 1;
     # Words modifying the sense of following words.
-    $self->{'modifiers'} = [
-                            "all",
-                            "little",
-                            "m?any",
-                            "much",
-                            "not?",
-                           ];
+    my $modifiers = join "|", (
+                               "all",
+                               "little",
+                               "m?any",
+                               "much",
+                               "not?",
+                              );
     # Word-endings of `interesting' words to use as hyperlink data.
-    $self->{'word_ends'} = [
-                            "[ae]nts?",
-                            "[bnrv]als?",
-                            "[cd]es?",
-                            "[dlrw]ays?",
-                            "[glm]e[rs]?",
-                            "[lmn]ess",
-                            "[lmn]it(y|ies)",
-                            "[lmr]ows?",
-                            "ails?",
-                            "an",
-                            "ances?",
-                            "are",
-                            "ates?",
-                            "burg",
-                            "ea?[lmr]s?",
-                            "ed",
-                            "ell",
-                            "erp",
-                            "ests?",
-                            "ich",
-                            "in[eg]s?",
-                            "is",
-                            "ite",
-                            "izes?",
-                            "o[br]es?",
-                            "olm",
-                            "ould",
-                            "ous",
-                            "outs?",
-                            "oven",
-                            "sions?",
-                            "sis",
-                            "tal",
-                            "tions?",
-                            "ups?",
-                           ];
+    my $word_ends = join "|", (
+                               "[ae]nts?",
+                               "[bnrv]als?",
+                               "[cd]es?",
+                               "[dlrw]ays?",
+                               "[glmv]e[rs]?",
+                               "[lmn]ess",
+                               "[lmn]it(y|ies)",
+                               "[lmr]ows?",
+                               "ails?",
+                               "an",
+                               "ances?",
+                               "are",
+                               "ates?",
+                               "burg",
+                               "ea?[lmr]s?",
+                               "ed",
+                               "ell",
+                               "erp",
+                               "ests?",
+                               "ich",
+                               "in[eg]s?",
+                               "is",
+                               "ite",
+                               "izes?",
+                               "o[br]es?",
+                               "olm",
+                               "ould",
+                               "ous",
+                               "outs?",
+                               "oven",
+                               "sions?",
+                               "sis",
+                               "tal",
+                               "tions?",
+                               "ups?",
+                              );
     # Common words to use as hyperlink-data.
-    $self->{'words'} = [
-                        "after",
-                        "before",
-                        "are",
-                        "from",
-                        "to",
-                        "have",
-                        "here",
-                        "on",
-                        "over",
-                        "under",
-                        "we",
-                        "you",
-                        "will",
-                        "with(out)?"
-                       ];
+    my $words = join "|", (
+                           "after",
+                           "before",
+                           "are",
+                           "from",
+                           "to",
+                           "have",
+                           "here",
+                           "on",
+                           "over",
+                           "under",
+                           "we",
+                           "you",
+                           "will",
+                           "with(out)?"
+                          );
+    $self->{data_pat} =
+      "\\b((($modifiers)\\s+)?\\b[-\\w]+($word_ends)|($words))\\b";
     bless $self, $class;
     return $self;
 }
@@ -131,6 +133,7 @@ sub collect_headlines {
     #
     my($heading, $index, $quoted_data, $name, $data, $hstart, $hend, $lws);
     my $prefix = $self->get_prefix();
+    my $data_pat = $self->data_pat();
     if (m|^(\s*).*(<h[1-6][^>]*>)(.*)(</h[1-6]>)|i) {
         if ($self->index_done()) {
             warn "Index has already been written before \""
@@ -147,8 +150,7 @@ sub collect_headlines {
         $_ =~ s/<[^>]+>//g;
         # Match a word in Heading somewhat meaningful as a
         # hyper-link.  Else use the whole headline data.
-        #### FIXME if (m|$data_pat|i) {
-        if (1) {
+        if (m|$data_pat|i) {
             $data = $1;
         } else {
             $data = $heading;
@@ -252,6 +254,12 @@ sub add_to_index {
     my $index = $_[1];
     #
     push @{$self->{index}}, $index;
+}
+
+sub data_pat {
+    my $self = $_[0];
+    #
+    return $self->{data_pat};
 }
 
 sub get_cmd_line {
@@ -476,11 +484,6 @@ main();
 
 sub main {
     my (@cmd_line) = ($0, @ARGV);
-    #     my($modifiers) = join "|", @modifiers;
-    #     my($word_ends) = join "|", @word_ends;
-    #     my($words) = join "|", @words;
-    #     my($data_pat) =
-    #       "\\b((($modifiers)\\s+)?\\b[-\\w]+($word_ends)|($words))\\b";
     my @dtd = ();
     my $indexer;
     if (! GetOptions(keys(%options)) || $opt_help) {
@@ -525,7 +528,9 @@ sub main {
                 }
             }
         }
-        if ($indexer->can('skip_index')) {
+        # APA: If a Markup Language indexer has been instantiated,
+        # then use it!
+        if ($indexer->isa('ML::Indexer')) {
             $indexer->skip_index();
             if ($opt_headline) {
                 $indexer->collect_headlines();
