@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2003-03-02 18:03:55 (nk)>
+;; Last-Modified: <2003-03-09 13:59:27 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -86,7 +86,7 @@
   (require 'gpg)
   (require 'package-get))
 
-(defconst pkg-build-version "2.0.4"
+(defconst pkg-build-version "2.0.5"
   "The version of pkg-build.")
 
 (defgroup pkg-build nil
