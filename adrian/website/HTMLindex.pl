@@ -64,7 +64,7 @@ my(@word_ends) =
    "erp",
    "ests?",
    "ich",
-   "ings?",
+   "in[eg]s?",
    "is",
    "ite",
    "izes?",
@@ -125,10 +125,10 @@ sub main {
         # Perform line-oriented actions below.
         #
         if (m|<P>This\s+<A\s+NAME=\"index\">index</A>\s+was\s+generated\s+by|
-            .. m|<HR>|) {
+            .. m|<HR>|i) {
             next;
         }
-        if (m|<P><A HREF=\"\#index\"(\s+NAME[^>]*)?>Goto</A> Index</P>|) {
+        if (m|<P><A HREF=\"\#index\"(\s+NAME[^>]*)?>Goto</A> Index</P>|i) {
             next;
         }
         if ($opt_headline && m|^(\s*).*(<H[1-6][^>]*>)(.*)(</H[1-6]>)|i) {
