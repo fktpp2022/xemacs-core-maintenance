@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2002-05-22 03:38:03 (steve)>
+;; Last-Modified: <2002-05-28 11:54:42 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -79,7 +79,8 @@
 (eval-when-compile
   (require 'add-log)
   (require 'dired)
-  (require 'gpg))
+  (require 'gpg)
+  (require 'package-get))
 
 (defgroup pkg-build nil
   "Preparing XEmacs packages for release."
@@ -585,6 +586,55 @@ upload them to the FTP site."
 	(set-buffer pkg-log-buffer)
 	(insert-string "\n*** OFFLINE *** Upload Sumo tarballs manually.\n")))))
 
+(defun pkg-get-info (package information &optional remote)
+  "Get INFORMATION about PACKAGE.
+
+Argument PACKAGE is the name of an XEmacs package (a symbol).  It
+must be a valid package, ie, a member of either `pkg-std-packages' or
+`pkg-mule-packages'.
+
+Argument INFORMATION is a symbol that can be any one of:
+
+   standards-version     Package system version (not used).
+   version               Version of the XEmacs package.
+   author-version        The upstream version of the package.
+   date                  The date the package was last modified.
+   build-date            The date the package was last built.
+   maintainer            The maintainer of the package.
+   distribution          Will always be \"xemacs\" (not used).
+   priority              \"low\", \"medium\", or \"high\" (not used).
+   category              Either \"standard\" or \"mule\".
+   dump                  Is the package dumped (not used).
+   description           A description of the package.
+   filename              The filename of the binary tarball of the package.
+   md5sum                The md5sum of filename.
+   size                  The size in bytes of filename.
+   provides              A list of symbols that this package provides.
+   requires              A list of packages that this package requires.
+   type                  Can be either \"regular\" or \"single-file\".
+
+If optional argument REMOTE is non-nil use a package list from a
+remote site.  For this to work `package-get-remote' must be non-nil.
+
+If this function is called interactively it will display INFORMATION
+in the minibuffer."
+  (interactive "SPackage: \nSInfo: ")
+  (let ((remote-site package-get-remote))
+    (unless remote
+      (setq package-get-remote nil))
+    (package-get-require-base t)
+    (let ((all-pkgs package-get-base)
+	  info)
+      (if (package-get-key package :version)
+	  (progn
+	    (loop until (equal package (caar all-pkgs))
+	      do (setq all-pkgs (cdr all-pkgs)))
+	    (setq info (plist-get (cadar all-pkgs) information))
+	    (if (interactive-p)
+		(message "%s" info)))
+	(setq package-get-remote remote-site)
+	(error (format "%s is not a valid package" package))))
+    (setq package-get-remote remote-site)))
 
 (provide 'pkg-build)
 

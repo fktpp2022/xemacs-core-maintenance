@@ -1,3 +1,7 @@
+2002-05-28  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/pkg-build.el (pkg-get-info): New.
+
 2002-05-22  Steve Youngs  <youngs@xemacs.org>
 
 	* youngs/pkg-build.el (pkg-release-sumo): Fix a wrongly placed ')'
