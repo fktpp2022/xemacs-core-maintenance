@@ -1,0 +1,68 @@
+#! /bin/sh
+
+cd xemacs-packages
+
+STAGING=`pwd`/../Sumo/xemacs-packages; export STAGING
+MULE_STAGING=`pwd`/../Sumo/mule-packages; export MULE_STAGING
+XEMACS=`pwd`/../xemacs-21.1/src/xemacs; export XEMACS
+
+rm -rf $STAGING $MULE_STAGING
+if [ ! -d ../Sumo ]; then
+	mkdir ../Sumo
+fi
+mkdir $STAGING $MULE_STAGING
+
+for package in comm/bbdb comm/eudc comm/footnote comm/gnats comm/gnus \
+	comm/mailcrypt comm/mew comm/mh-e comm/net-utils comm/rmail \
+	comm/supercite comm/tm comm/vm comm/w3 comm/zenirc; do
+
+	(cd $package
+	 make XEMACS=$XEMACS STAGING=$STAGING install)
+done
+
+for package in games/cookie games/games games/mine games/misc-games; do
+
+	(cd $package
+	 make XEMACS=$XEMACS STAGING=$STAGING install)
+done
+
+for package in libs/Sun libs/apel libs/dired libs/edebug libs/efs libs/elib \
+	libs/fsf-compat libs/mail-lib libs/sounds-au libs/sounds-wav \
+	libs/tooltalk libs/xemacs-base libs/xemacs-devel; do
+
+	(cd $package
+	 make XEMACS=$XEMACS STAGING=$STAGING install)
+done
+
+for package in oa/calc oa/calendar oa/edit-utils oa/forms oa/frame-icon \
+	oa/hm--html-menus oa/ispell oa/pc oa/psgml oa/sgml oa/slider \
+	oa/speedbar oa/strokes oa/text-modes oa/time os/eterm os/igrep \
+	os/ilisp os/ps-print-nomule os/os-utils os/view-process; do
+
+	(cd $package
+	 make XEMACS=$XEMACS STAGING=$STAGING install)
+done
+
+for package in prog/ada prog/c-support prog/cc-mode prog/debug prog/ediff \
+	prog/emerge prog/jde prog/pcl-cvs prog/prog-modes prog/scheme \
+	prog/sh-script prog/vc prog/vhdl; do
+
+	(cd $package
+	 make XEMACS=$XEMACS STAGING=$STAGING install)
+done
+
+for package in wp/auctex wp/crisp wp/edt wp/reftex wp/texinfo wp/textools \
+	wp/tpu wp/viper; do
+
+	(cd $package
+	 make XEMACS=$XEMACS STAGING=$STAGING install)
+done
+
+for package in mule/edict mule/egg-its mule/leim mule/locale mule/lookup \
+	mule/mule-base mule/skk; do
+
+	(cd $package
+	 make XEMACS=$XEMACS STAGING=$MULE_STAGING install)
+done
+
+exit 0

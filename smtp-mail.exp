@@ -1,0 +1,180 @@
+#! /usr/local/bin/expect --
+# Forgeries-R-Us.  Quick and dirty smtp mailer for mailing out status during
+# a build.
+
+set smtp_host [lindex $argv 0];
+set version [lindex $argv 1];
+set installation [lindex $argv 2];
+
+set my_address "<xemacs-dist@xemacs.org>";
+set my_name "XEmacs Build 'Bot $my_address";
+# set to_address "<steve@etl.go.jp>";
+set to_address "<xemacs-beta@xemacs.org>";
+
+log_user 0
+
+spawn telnet $smtp_host smtp;
+expect {
+    -re "\n2\[0-9\]\[0-9\] " {
+	send_user "connected to SMTP server $smtp_host ...";
+    } -re "\n2\[0-9\]\[0-9\]-" {
+	continue;
+    }
+};
+
+send "ehlo [info hostname]\r";
+## Need 2xx [220]
+expect {
+    -re "\n2\[0-9\]\[0-9\] " {
+	send_user "using esmtp ...";
+    } -re "\n2\[0-9\]\[0-9\]-" {
+	continue;
+    } -re "\n\[0-9\]\[0-9\]\[0-9\]-" {
+	continue;
+    } -re "\n\[0-9\]\[0-9\]\[0-9\] " {
+	## dumb smtp server, fallback to regular smtp
+	send "helo [info hostname]\r";
+	expect {
+	    -re "\n2\[0-9\]\[0-9\] " {
+		send_user "using smtp ...";
+	    } -re "\n2\[0-9\]\[0-9\]-" {
+		continue;
+	    } -re "\n\[0-9\]\[0-9\]\[0-9\]-" {
+		continue;
+	    } -re "\n\[0-9\]\[0-9\]\[0-9\] " {
+		send_user "Cannot contact SMTP server.\n";
+		exit;
+	    } timeout {
+		send_user "Connection timed out.\n";
+		exit;
+	    };
+	};
+    } timeout {
+	send_user "Connection timed out.\n";
+	exit;
+    };
+};
+
+send "Mail From:$my_address\r";
+## Need 2xx [250]
+expect {
+    -re "\n2\[0-9\]\[0-9\] " {
+    } -re "\n2\[0-9\]\[0-9\]-" {
+	continue;
+    } -re "\n\[0-9\]\[0-9\]\[0-9\]-" {
+	# we're gonna lose, but slurp up to the final line anyway
+	continue;
+    } -re "\n\[0-9\]\[0-9\]\[0-9\] " {
+	# we've lost.
+	send_user "The smtp server doesn't like me :-(\n";
+	exit;
+    } timeout {
+	send_user "Lost connection while sending my address.\n";
+	exit;
+    };
+};
+
+send "Rcpt To:$to_address\r";
+## Need 2xx
+expect {
+    -re "\n2\[0-9\]\[0-9\] " {
+    } -re "\n2\[0-9\]\[0-9\]-" {
+	continue;
+    } -re "\n\[0-9\]\[0-9\]\[0-9\]-" {
+	# we're gonna lose, but slurp up to the final line anyway
+	continue;
+    } -re "\n\[0-9\]\[0-9\]\[0-9\] " {
+	# we've lost.
+	send_user "The smtp server doesn't like you :-(\n";
+	exit;
+    } timeout {
+	send_user "Lost connection while sending your address.\n";
+	exit;
+    };
+};
+
+send "data\r";
+## Need 3xx
+expect {
+    -re "\n3\[0-9\]\[0-9\] " {
+    } -re "\n3\[0-9\]\[0-9\]-" {
+	continue;
+    } -re "\n\[0-9\]\[0-9\]\[0-9\]-" {
+	# we're gonna lose, but slurp up to the final line anyway
+	continue;
+    } -re "\n\[0-9\]\[0-9\]\[0-9\] " {
+	# we've lost.
+	send_user "The smtp server doesn't want to listen to me :-(\n";
+	exit;
+    } timeout {
+	send_user "Lost connection before transmitting message.\n";
+	exit;
+    };
+};
+
+set headers [list \
+		 "Mail-Copies-To: Never" \
+		 "From: $my_name" \
+		 "Subject: XEmacs Build Report for XEmacs-$version" \
+		 "To: $to_address" ];
+
+foreach header $headers {
+    send "$header\r";
+};
+
+send "\n";
+
+set hour [clock format [clock seconds] -format "%H" ];
+
+switch -regexp $hour {
+    ^[0-4]$		-
+    ^1[89]$		-
+    ^2?$		{set greeting "Good evening"}
+    ^[5-9]$		-
+    ^1[01]$		{set greeting "Good morning"}
+    ^1[234567]$		{set greeting "Good afternoon"}
+};
+
+set greetings \
+    [list \
+	 "$greeting XEmacs beta testers.  I am in the process of building" \
+	 "XEmacs-$version for distribution.  I have tested the attached" \
+	 "configuration.  Have a great day!" \
+	 "" \
+	 "Sincerely," \
+	 "The XEmacs Build 'Bot (revision 2)" \
+	 "" \
+	 "-- " ];
+     
+foreach line $greetings {
+    send -- "$line\r";
+};
+
+set send_slow {10 .01};
+
+set fp [open $installation "r"];
+fconfigure $fp -translation binary
+set data [read $fp];
+send -s "$data\r";
+close $fp
+
+send ".\r";
+## Need xxx message accepted for delivery
+expect {
+    -re "\n\[2-3\]\[0-9\]\[0-9\] " {
+	send_user " done.\n";
+	exit;
+    } -re "\n\[2-3\]\[0-9\]\[0-9\]-" {
+	continue;
+    } -re "\n\[0-9\]\[0-9\]\[0-9\]-" {
+	# we're gonna lose, but slurp up to the final line anyway
+	continue;
+    } -re "\n\[0-9\]\[0-9\]\[0-9\] " {
+	# we've lost.
+	send_user "The smtp server doesn't want my message :-(\n";
+	exit;
+    } timeout {
+	send_user "Lost connection after transmitting message.\n";
+	exit;
+    };
+};
