@@ -1,0 +1,117 @@
+#!/usr/bin/perl
+# sumo-build.pl
+
+## Copyright (C) 2001, 2002 Rendhalver
+
+## This file is part of XEmacs
+
+## XEmacs is free software; you can redistribute it and/or modify
+## it under the terms of the GNU General Public License as published by
+## the Free Software Foundation; either version 2 of the License, or
+## (at your option) any later version.
+
+## XEmacs is distributed in the hope that it will be useful,
+## but WITHOUT ANY WARRANTY; without even the implied warranty of
+## MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+## GNU General Public License for more details.
+
+## You should have received a copy of the GNU General Public License
+## along with this program; if not, write to the Free Software
+## Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA
+
+
+# Commentary:
+
+# This script if for building sumo packages
+# it makes a sumo based on current packages
+
+# Usage:
+# sumo-build.pl
+
+# now for the fun bits :)
+
+use strict qw(vars);
+
+# vars we will need
+# ones you should change if needed
+#my $SumoBaseDir = "/home/rendhalver/Sumo/";
+#my $PackagesDir = "/ftp/pub/xemacs/packages/";
+my $SumoBaseDir = "/home/rendhalver/Hacking/XEmacs/Sumo/";
+my $PackagesDir = "/home/rendhalver/Hacking/XEmacs/testing/xemacs-packages/";
+
+my @StdPackages = qw(Sun ada apel auctex bbdb build c-support calc
+		     calendar cc-mode clearcase cookie crisp debug dictionary
+		     dired docbookide ecrypto edebug ediff edit-utils edt efs 
+		     eieio elib emerge eshell ess eterm eudc footnote forms 
+		     frame-icon fsf-compat games gnats gnus haskell-mode 
+		     hm--html-menus ibuffer idlwave igrep ilisp ispell jde 
+		     liece mail-lib mailcrypt mew mh-e mine misc-games 
+		     mmm-mode net-utils ocaml os-utils pc pcl-cvs pcomplete 
+		     prog-modes ps-print psgml psgml-dtds reftex rmail sasl scheme
+		     semantic sgml sh-script sieve slider sml-mode sounds-au 
+		     sounds-wav speedbar strokes supercite texinfo text-modes 
+		     textools time tm tooltalk tpu tramp vc vc-cc vhdl 
+		     view-process viper vm w3 xemacs-base xemacs-devel xslide 
+		     xslt-process zenirc);
+
+my @MulePackages = qw(edict egg-its latin-unity leim locale lookup mule-base mule-ucs skk);
+
+my @DontInclude = qw(Sun);
+
+my $Debug = "1";
+
+# ones you shouldn't change
+my $Extract = "tar -xzf ";
+if ($Debug) {
+  $Extract = "tar -xvzf ";
+}
+my $MuleDir = "mule-packages/";
+my $StdPkgDir = "xemacs-packages/";
+
+# declared vars
+
+# main code bits
+
+opendir(PKGSDIR, $PackagesDir) or die "cant open directory\n";
+my @PkgsDirList = readdir(PKGSDIR);
+
+foreach my $File (@PkgsDirList) {
+  my $PkgName;
+  next if ($File =~ /^\./);
+  next if ($File !~ /\-pkg\.tar\.gz$/);
+  $File =~ /^([a-zA-Z\-]*)\-\d{1}\.\d{2}\-pkg\.tar\.gz$/;
+  $PkgName = $1;
+  next if (! $PkgName);
+  if ($Debug) {
+    print "File    : ".$File."\n";
+    print "PkgName : ".$PkgName."\n";
+  }
+  my @Result;
+  @Result = grep /$PkgName/, @DontInclude;
+  next if @Result;
+  @Result = grep /$PkgName/, @MulePackages;
+  if (@Result) {
+    my $ExtractCommand = $Extract." ".$PackagesDir.$File;
+    my $ExtractDir = $SumoBaseDir.$MuleDir;
+    if ($Debug) {
+      print "ExtractCommand : ".$ExtractCommand."\n";
+      print "ExtractDir : ".$ExtractDir."\n";
+    }
+    system("cd $ExtractDir && $ExtractCommand");
+  }
+  @Result = grep /$PkgName/, @StdPackages;
+  if (@Result) {
+    my $ExtractCommand = $Extract." ".$PackagesDir.$File;
+    my $ExtractDir = $SumoBaseDir.$StdPkgDir;
+    if ($Debug) {
+      print "ExtractCommand : ".$ExtractCommand."\n";
+      print "ExtractDir : ".$ExtractDir."\n";
+    }
+    system("cd $ExtractDir && $ExtractCommand");
+  }
+
+}
+
+my $SumoDate = &DateToday();
+
+exit ();
