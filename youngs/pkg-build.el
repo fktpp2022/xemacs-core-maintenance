@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2002-06-26 13:28:31 (steve)>
+;; Last-Modified: <2002-06-30 10:12:14 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -48,6 +48,9 @@
 ;;
 ;;     - Automated release announcements.
 ;;     - Lots and lots of code clean up.
+;;     - Work out why I can't specify multiple packages at once, but
+;;       have to put them in one at a time.  Hey, I know what I mean,
+;;       I think...
 
 ;;##################### W A R N I N G ################################
 ;;                                                         

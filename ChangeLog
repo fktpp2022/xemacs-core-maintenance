@@ -1,3 +1,15 @@
+2002-06-30  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/welcome-new-maintainer: New.
+
+	* youngs/announce-public: New.
+
+	* youngs/announce-prerelease: New.
+
+	* youngs/README: Update.
+
+	* youngs/pkg-build.el (TODO): Update.
+
 2002-06-26  Steve Youngs  <youngs@xemacs.org>
 
 	* youngs/pkg-build.el (pkg-release-packages): Do a

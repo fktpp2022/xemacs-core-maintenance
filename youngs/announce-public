@@ -1,0 +1,45 @@
+Hello.
+
+The following XEmacs packages have just been released.
+
+Updated or New Packages:
+=======================
+
+
+Detailed Changes:
+================
+
+
+Installing These:
+================
+
+Manually:
+--------
+  1) Download the packages that you want to install from: [1]
+        /ftp.xemacs.org:/pub/xemacs/packages/
+  2) Unpack them to: [2]
+        /usr/local/lib/xemacs/xemacs-packages/
+  3) Re-start XEmacs.
+
+Using XEmacs Package Tools (XEmacs 21.[245].x):
+----------------------------------------------
+  1) Tools -> Packages -> Add Download Site -> choose site
+  2) Tools -> Packages -> List and Install
+  3) Select the packages you wish to install (there are brief
+     instructions at the bottom of the packages buffer).
+  4) Packages -> Install/Remove Selected
+  5) Re-start XEmacs.
+
+Using XEmacs Package Tools (XEmacs 21.1.14):
+-------------------------------------------
+  1) Options -> Manage Packages -> Add Download Site -> choose site
+  2) Options -> Manage Packages -> List and Install
+  3 - 5) As per XEmacs 21.[245].x.
+
+
+Footnotes: 
+[1]  Or from a mirror near you.
+
+[2]  Note:  Mule packages should be installed into:
+        /usr/local/lib/xemacs/mule-packages/
+
