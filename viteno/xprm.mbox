@@ -1058,6 +1058,7 @@ nk@viteno.net, Tue Jul 22 08:00:22 CEST 2003
   - build it
   - customise the pkg-(standard|mule)-packages variable, send a patch
     to syoungs
+  - update the top level files of the package test area
   - release it
   - announce on web-page, in 21.5, patch against 21.4
 
