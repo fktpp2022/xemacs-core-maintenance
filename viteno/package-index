@@ -818,19 +818,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.17"
+   version "2.18"
    author-version "No-Upstream-Ver"
-   date "2004-11-08"
-   build-date "2004-11-08"
+   date "2004-11-09"
+   build-date "2004-11-09"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.17-pkg.tar.gz"
-   md5sum "3e18691ab6560de8184b927dd8043aac"
-   size 930035
+   filename "edit-utils-2.18-pkg.tar.gz"
+   md5sum "cbb8dde5091e89b8eb3f0755f9eda577"
+   size 929953
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack highline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
@@ -2578,21 +2578,21 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.65"
+   version "1.66"
    author-version "No-Upstream-Ver"
-   date "2004-09-06"
-   build-date "2004-09-06"
+   date "2004-11-09"
+   build-date "2004-11-09"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.65-pkg.tar.gz"
-   md5sum "083c103d8184716672dca7deea2357d9"
-   size 235593
+   filename "xemacs-devel-1.66-pkg.tar.gz"
+   md5sum "e92b79101ee85b1cde9cb3b1142d2080"
+   size 235722
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
-   requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm)
+   requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm ecrypto)
    type single
 ))
 ))
