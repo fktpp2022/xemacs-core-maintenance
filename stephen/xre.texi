@@ -1,0 +1,146 @@
+\input texinfo.tex      @c -*- mode: texinfo; coding: iso-2022-8 -*-
+@c %**start of header
+@setfilename xemacs-release.info
+@settitle Administration of the XEmacs Project
+@setchapternewpage off
+@c %**end of header
+@finalout
+@titlepage
+@title XEmacs Release Engineering
+@subtitle Manual for Release Engineers @* Last Modified: $Date$
+@sp 1
+@author Stephen J. Turnbull <stephen@xemacs.org>
+@page
+@end titlepage
+
+@c TO DEVELOPERS:
+@c If you know anything about any of the scripts in the xemacs-builds
+@c module, please add a description to this file.  If you have opinions
+@c about procedure or policy in general, go ahead and add them.  Release
+@c procedures are ultimately the property of the release engineer, but
+@c this file is not my property.
+
+@ifinfo
+@dircategory XEmacs Editor
+@direntry
+* Releases: (xemacs-release).  XEmacs Release Engineering.
+@end direntry
+@end ifinfo
+
+@node Top, Overview, , (dir)
+@top XEmacs Release Engineering
+@unnumbered Introduction
+
+This is a manual for XEmacs release engineers.  It describes the current
+best practices of the XEmacs project in release engineering.  Most of
+these practices are automated by Martin Buchholz's @file{xre} Perl script.
+
+This manual is freely redistributable.  This manual is distributed in
+the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
+the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+PURPOSE.
+
+@c If you have a Web browser, the official hypertext version is at
+@c @iftex
+@c @*
+@c @end iftex
+@c @uref{http://www.xemacs.org/XXXX/xemacs-release.html}
+
+@c @ifset CANONICAL
+@c @html
+@c This document is available in several different formats:
+@c @itemize @bullet
+@c @item
+@c @uref{xemacs-release.txt, As a single ASCII file}, produced by
+@c @code{makeinfo --no-headers}
+@c @item
+@c @uref{xemacs-release.dvi, As a .dvi file}, as used with
+@c @uref{http://www.tug.org, TeX.}
+@c @item
+@c As a PostScript file @uref{xemacs-release-a4.ps, in A4 format},
+@c as well as in @uref{xemacs-release-letter.ps, letter format}
+@c @item
+@c In html format, @uref{xemacs-release_1.html, split by chapter}, or in
+@c @uref{xemacs-project.html, one monolithic} document.
+@c @item
+@c The canonical version of the FAQ is the texinfo document
+@c @uref{xemacs-project.texi, man/xemacs-release.texi}.
+@c @item
+@c If you do not have makeinfo installed, you may @uref{xemacs-release.info,
+@c download the manual} in info format, and install it in @file{<XEmacs
+@c library directory>/info/}. For example in
+@c @file{/usr/local/lib/xemacs-21.4.4/info/}.
+@c 
+@c @end itemize
+@c 
+@c @end html
+@c 
+@c @end ifset
+@c 
+@c end ifset points to CANONICAL
+
+@menu
+* Overview::             The why and how of release engineering.
+@end menu
+
+@node Overview, , Top, Top
+
+Why do releases need to be ``engineered''?
+
+Because neither bugs nor developers are willing to be disciplined to a
+schedule.  Critical fixes are incorporated at the last moment, testing
+is never sufficient, and support software such as CVS itself is often
+broken, not to mention pilot error by management.  Developers (and
+software) leave trash such as backup copies in the development tree, or
+edit allegedly pristine copies.
+
+Dealing with these issues requires attention of an intelligent problem
+solver.  That's the release engineer.
+
+It's pretty much a routine job.  Mostly you need to make sure you devote
+sufficient resources (primarily time and disk space) so that your
+scripts can complete their tasks.
+
+The basic tasks the release engineer must accomplish, more or less in
+chronological order are:
+
+@enumerate
+@item
+Decide to release.  Factors affecting the release decision include
+recent application of critical fixes, time since last release, and (for
+the trunk) providing a baseline release in anticipation of large
+destabilizing merges of code.
+
+@item
+Update internal release documents.  These include the @file{PROBLEMS}
+file and the @file{NEWS}, @file{CHANGES-release}, or @file{CHANGES-beta}
+file.  The latter are summaries of the important changes, even briefer
+than ChangeLog entries.
+
+@item
+Create a complete source tree, free of cruft.
+
+@item
+Bundle it up in various ways.
+
+@item
+Tag the CVS repository to reflect the bundle, so it can be reproduced
+for debugging purposes.
+
+@item
+Upload the bundles to the primary distribution point.
+
+@item
+Announce the release.
+@end enumerate
+
+Most of these tasks can fairly well be automated.
+
+For more details, see Martin Buchholz's Perl script @file{xre} and
+Stephen Turnbull's Python script @file{xre.py}.  Martin's script is the
+original, but Steve's script has more comments.  There are also older
+scripts used by Steve Baur, which I don't know about.  All of these
+scripts are available from the XEmacs CVS repository in the module
+@samp{xemacs-build}.  See http://cvs.xemacs.org/ for more information
+about checking out modules from CVS.
+
