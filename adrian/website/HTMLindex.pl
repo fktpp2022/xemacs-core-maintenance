@@ -90,7 +90,7 @@ my(@words) =
 main();
 
 sub main {
-    my ($cgi) = new CGI();
+    my ($cgi) = new CGI({});
     my (@cmd_line) = ($0, @ARGV);
     my(@index, $list_index);
     $list_index = 1;
@@ -139,9 +139,11 @@ sub main {
 	    }
 	    # Build hopefully unique link-target by using first letter
 	    # of each word in HEADING.
+	    # Numbers are made part of the link-target, while
+	    # white-space is deleted.
 	    $name = $_;
-	    $name =~ s/(\w)\w*/$1/g;
-	    $name =~ s/\W+//g;
+	    $name =~ s/([A-Za-z])[A-Za-z]*/$1/g;
+	    $name =~ s/\s+//g;
 	    # Incorporate the link-target into the current line, which
 	    # is a HEADING.  Create an index-line, containing a
 	    # hyper-link to this HEADING.
