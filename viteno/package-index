@@ -1698,19 +1698,19 @@
 (package-get-update-base-entry (quote
 (vhdl
   (standards-version 1.1
-   version "1.18"
-   author-version "3.31.20"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   version "1.19"
+   author-version "3.32.20"
+   date "2004-03-18"
+   build-date "2004-03-18"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Support for VHDL."
-   filename "vhdl-1.18-pkg.tar.gz"
-   md5sum "6a38f9e4428754114593b94089c71943"
-   size 273202
+   filename "vhdl-1.19-pkg.tar.gz"
+   md5sum "2d97483e5af1f070dfe1d0b59b3e062d"
+   size 296356
    provides (vhdl-mode)
    requires (xemacs-base edit-utils c-support speedbar ps-print os-utils)
    type regular
