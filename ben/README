@@ -17,9 +17,10 @@ cvs-merge-diff
 
 gr
   Global search and replace over files specified on the command line.
+  Store old files in `backup/'.
 
 global-replace
-  Global search and replace, meant to be called from
+  Version of `gr' meant to be called from
   `find ... | xargs global-replace ...'.
 
 runcc
