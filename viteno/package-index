@@ -255,21 +255,21 @@
 (package-get-update-base-entry (quote
 (python-modes
   (standards-version 1.1
-   version "1.04"
+   version "1.05"
    author-version "No-Upstream-Ver"
-   date "2004-02-16"
-   build-date "2004-02-16"
+   date "2004-03-25"
+   build-date "2004-03-25"
    maintainer "Skip Montanaro <skip@pobox.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Python support."
-   filename "python-modes-1.04-pkg.tar.gz"
-   md5sum "a5a04b4cd7be74fcae5e8e8f86314a86"
-   size 82105
+   filename "python-modes-1.05-pkg.tar.gz"
+   md5sum "68ed45183cdbbd9942f7eea58d87cf1c"
+   size 92489
    provides (pydoc python-mode)
-   requires (xemacs-base mail-lib)
+   requires (xemacs-base mail-lib edit-utils fsf-compat)
    type regular
 ))
 ))
