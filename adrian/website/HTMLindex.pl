@@ -174,7 +174,8 @@ sub main {
             $_ .= "\n$opt_prefix$lws<p><a href=\"\#index\">Goto</a> Index</p>\n";
             s|$quoted_data|<a name="$name">$data</a>|;
         }
-        if ($opt_list && m|(<(D|O|U)L>)|i) {
+        # APA: Using m{}i because pattern contains |.
+        if ($opt_list && m{(<(D|O|U)L>)}i) {
             my($list_tag) = $1;
             if ($index_done) {
                 warn "Index has already been written before \"$opt_where\".\n";
