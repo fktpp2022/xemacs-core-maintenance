@@ -1,3 +1,11 @@
+2002-03-12  Ben Wing  <ben@xemacs.org>
+
+	* asmcmp, cvs-commit, cvs-diff, cvs-mods, cvs-revert, cvs-rw,
+	cvs-update, cvs2patch, elccmp, syshgrep, sysnmgrep: Move Martin's
+	non-release scripts into the martin/ directory.
+	* martin/README: Create.
+	* README: Update.
+	
 2002-03-12  Steve Youngs  <youngs@xemacs.org>
 
 	* BuildSumo: Add ibuffer, mmm-mode. 
