@@ -2380,7 +2380,7 @@
 (package-get-update-base-entry (quote
 (net-utils
   (standards-version 1.1
-   version "1.39"
+   version "1.40"
    author-version "N/A"
    date "2004-03-19"
    build-date "2004-03-19"
@@ -2390,9 +2390,9 @@
    category "standard"
    dump nil
    description "Miscellaneous Networking Utilities."
-   filename "net-utils-1.39-pkg.tar.gz"
-   md5sum "7f4ff62afe730f0aecf6bd8a0d9b4764"
-   size 148807
+   filename "net-utils-1.40-pkg.tar.gz"
+   md5sum "77b5ce120abed19bdb8fddd3ab0fdec6"
+   size 148903
    provides (ilisp-browse-cltl2 xemacsbug feedmail metamail net-utils rcompile shadowfile webjump webster-www dig dns xml google-query mozmail)
    requires (bbdb w3 efs mail-lib xemacs-base eterm sh-script gnus rmail tm apel vm fsf-compat)
    type single
