@@ -2182,19 +2182,19 @@
 (package-get-update-base-entry (quote
 (mh-e
   (standards-version 1.1
-   version "1.24"
+   version "1.25"
    author-version "7.4.2"
-   date "2003-09-03"
-   build-date "2003-09-03"
+   date "2003-09-16"
+   build-date "2003-09-16"
    maintainer "Steve Youngs <mh-e-devel@lists.sf.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Front end support for MH."
-   filename "mh-e-1.24-pkg.tar.gz"
-   md5sum "55df0259ca3f2b803a00196e086664d0"
-   size 601567
+   filename "mh-e-1.25-pkg.tar.gz"
+   md5sum "c971f11d37ef9904b514c7b80f98cf9c"
+   size 573289
    provides (mh-alias mh-comp mh-customize mh-e mh-funcs mh-gnus mh-identity mh-inc mh-index mh-junk mh-loaddefs mh-mime mh-pick mh-seq mh-speed mh-unit mh-utils mh-xemacs-compat mh-xemacs-icons)
    requires (gnus mail-lib xemacs-base speedbar rmail tm apel sh-script fsf-compat xemacs-devel net-utils eterm os-utils)
    type regular
