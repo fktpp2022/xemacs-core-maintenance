@@ -6,7 +6,7 @@
 ;; Author:        Steve Youngs <youngs@xemacs.org>
 ;; Maintainer:    Steve Youngs <youngs@xemacs.org>
 ;; Created:       2002-04-07
-;; Last-Modified: <2002-04-12 09:45:41 (steve)>
+;; Last-Modified: <2002-05-21 00:55:35 (steve)>
 ;; Keywords:      maint packages
 
 ;; This file is part of XEmacs
@@ -29,37 +29,92 @@
 ;;; Commentary:
 ;;
 ;;  This is far from finished.  The intention here is to automate as
-;;  much as possible the work of the XEmacs Package Release Manager.  It
-;;  can build single or multiple packages (including Sumo), incrementing
-;;  version numbers and writing appropriate ChangeLogs and committing
-;;  those changes to CVS.  It GnuPG signs the package-index file and
-;;  uploads everything to ftp.xemacs.org.
+;;  much as possible the work of the XEmacs Package Release Manager.
 
-;;  Currently implemented features:
+;;; Currently implemented features:
 ;;
-;;     - Increment Makefile $VERSION
-;;     - Write ChangeLog entry for incremented Makefile $VERSION
+;;     - Increment Makefile $VERSION.
+;;     - Write ChangeLog entry for incremented Makefile $VERSION.
+;;     - Write ChangeLog entry in toplevel directory listing released
+;;       packages.
+;;     - Commit changed files to CVS.
+;;     - Build single or multiple packages,
+;;     - Do a 'cvs tag pkgname-x_xx' for each package built.
+;;     - GnuPG sign package-index file.
+;;     - Upload packages to FTP site.
+;;     - Handle Sumo packages.  Building, tagging, uploading.
+
+;;; Todo:
+;;
+;;     - Automated release announcements.
+;;     - Lots and lots of code clean up.
+
+;;##################### W A R N I N G ################################
+;;                                                         
+;;              DANGER Will Robinson! DANGER!!
+;;
+;; This will *NOT* run out of the box.  You *MUST* customise it to
+;; suit first.  And while on the subject of warnings... If you don't
+;; have commit access to the entire packages CVS repository, this file
+;; is not for you.  If you don't have an account on gwyn.tux.org, this
+;; file is not for you.  If you are not the XEmacs Packages Release
+;; Manager, this file is not for you.  Pretty God damned restrictive,
+;; huh.
+;;
+;;####################################################################
+
+;; OK, warnings over, now Setup and Usage:
+;;
+;;   1) Stick this file somewhere in your load-path and byte-compile
+;;      it.  And then add: (require 'pkg-build) to ~/.xemacs/init.el
+;;      (or similar).
+;;
+;;   2) Run 'M-x pkg-customize'  (remember those big fat warnings?)
+;;
+;;   3) There's only two functions you need to remember:
+;;      'pkg-release-packages' and 'pkg-release-sumo'.  Do I really
+;;      need to tell you what they do?
 
 ;;; Code:
+(eval-when-compile
+  (require 'add-log)
+  (require 'dired)
+  (require 'gpg))
+
 (defgroup pkg-build nil
   "Preparing XEmacs packages for release."
   :prefix "pkg-"
-  :group "package-tools")
+  :group 'package-tools)
+
+(defgroup pkg-directory nil
+  "The directories associated with building packages."
+  :prefix "pkg-"
+  :group 'pkg-build)
+
+(defgroup pkg-remote nil
+  "Remote host options associated with building packages."
+  :prefix "pkg-"
+  :group 'pkg-build)
+
+(defgroup pkg-sumo nil
+  "Sumo options."
+  :prefix "pkg-"
+  :group 'pkg-build)
 
 (defcustom pkg-std-packages
   '("Sun" "ada" "apel" "auctex" "bbdb" "build" "c-support" "calc"
     "calendar" "cc-mode" "clearcase" "cookie" "crisp" "debug" "dictionary"
     "dired" "edebug" "ediff" "edit-utils" "edt" "efs" "eieio" "elib" "emerge"
     "eshell" "ess" "eterm" "eudc" "footnote" "forms" "frame-icon" "fsf-compat"
-    "games" "gnats" "gnus" "hm--html-menus" "ibuffer" "idlwave" "igrep"
-    "ilisp" "ispell" "jde" "liece" "mail-lib" "mailcrypt" "mew" "mh-e" "mine"
-    "misc-games" "mmm-mode" "net-utils" "os-utils" "pc" "pcl-cvs" "pcomplete"
-    "prog-modes" "ps-print" "psgml" "reftex" "rmail" "scheme" "semantic"
-    "sgml" "sh-script" "sieve" "slider" "sounds-au" "sounds-wav" "speedbar"
-    "strokes" "supercite" "texinfo" "text-modes" "textools" "time" "tm"
-    "tooltalk" "tpu" "tramp" "vc" "vc-cc" "vhdl" "view-process" "viper" "vm"
-    "w3" "xemacs-base" "xemacs-devel" "xslide" "xslt-process" "zenirc")
-  "A list of all standard (non-Mule) packages."
+    "games" "gnats" "gnus" "haskell-mode" "hm--html-menus" "ibuffer" "idlwave"
+    "igrep" "ilisp" "ispell" "jde" "liece" "mail-lib" "mailcrypt" "mew" "mh-e"
+    "mine" "misc-games" "mmm-mode" "net-utils" "os-utils" "pc" "pcl-cvs"
+    "pcomplete" "prog-modes" "ps-print" "psgml" "reftex" "rmail" "scheme"
+    "semantic" "sgml" "sh-script" "sieve" "slider" "sounds-au" "sounds-wav"
+    "speedbar" "strokes" "supercite" "texinfo" "text-modes" "textools" "time"
+    "tm" "tooltalk" "tpu" "tramp" "vc" "vc-cc" "vhdl" "view-process" "viper"
+    "vm" "w3" "xemacs-base" "xemacs-devel" "xslide" "xslt-process" "zenirc")
+  "*A list of all standard (non-Mule) packages."
   :group 'pkg-build
   :type '(repeat string)
   :tag "Standard Packages"
@@ -68,59 +123,337 @@
 (defcustom pkg-mule-packages
   '("edict" "egg-its" "latin-unity" "leim" "locale" "lookup"
     "mule-base" "mule-ucs" "skk")
-  "A list of all Mule packages."
+  "*A list of all Mule packages."
   :group 'pkg-build
   :type '(repeat string)
   :link '(info-link "(xemacs)Available Packages"))
 
+(defcustom pkg-log-buffer "*Pkg Build Log*"
+  "*The buffer that logs all the goings on from building packages."
+  :group 'pkg-build
+  :type 'string)
+
+(defcustom pkg-log-entry-inc-ver "\"Increment VERSION in Makefile \""
+  "*CVS commit log entry.
+
+It is used when committing a package's Makefile & ChangeLog after
+incrementing $VERSION."
+  :group 'pkg-build
+  :type 'string)
+
+(defcustom pkg-pgp-default-comment "\"The XEmacs Development Team\""
+  "*The comment string to use when signing the package-index file."
+  :group 'pkg-build
+  :type 'string)
 
 (defcustom pkg-base-directory
   (expand-file-name "~/programming/XEmacs/packages/")
-  "Base directory of the XEmacs packages source."
-  :group 'pkg-build
+  "*Base directory of the XEmacs packages source."
+  :group 'pkg-directory
   :type 'directory)
 
 (defcustom pkg-std-directory
   (concat pkg-base-directory "xemacs-packages/")
-  "Parent directory of standard packages."
-  :group 'pkg-build
+  "*Parent directory of standard packages."
+  :group 'pkg-directory
   :type 'directory)
 
 (defcustom pkg-mule-directory
   (concat pkg-base-directory "mule-packages/")
-  "Parent directory of Mule packages."
-  :group 'pkg-build
+  "*Parent directory of Mule packages."
+  :group 'pkg-directory
   :type 'directory)
 
-(defun pkg-increment-version (&rest packages)
-  "Increment the package's version.
+(defcustom pkg-working-base-directory
+  (expand-file-name "~/test-it/build/packages/")
+  "*Base directory of the XEmacs packages source.
 
-It increments \"VERSION =\" in the Makefile and writes a new ChangeLog
-entry.  
+The `pkg-working-*-directory' are where the packages are actually
+built.  I use a different directory from the checked out CVS source
+just in case something goes wrong."
+  :group 'pkg-directory
+  :type 'directory)
 
-Argument PACKAGES is a list of one or more XEmacs packages to operate
-on."
+(defcustom pkg-working-std-directory
+  (concat pkg-working-base-directory "xemacs-packages/")
+  "*Parent directory of standard packages.
+
+The `pkg-working-*-directory' are where the packages are actually
+built.  I use a different directory from the checked out CVS source
+just in case something goes wrong."
+  :group 'pkg-directory
+  :type 'directory)
+
+(defcustom pkg-working-mule-directory
+  (concat pkg-working-base-directory "mule-packages/")
+  "*Parent directory of Mule packages.
+
+The `pkg-working-*-directory' are where the packages are actually
+built.  I use a different directory from the checked out CVS source
+just in case something goes wrong."
+  :group 'pkg-directory
+  :type 'directory)
+
+(defcustom pkg-packages-omit-sumo
+  '("Sun" "ess")
+  "*A list of packages to NOT include in the SUMO packages."
+  :group 'pkg-sumo
+  :type '(repeat string))
+
+(defcustom pkg-std-sumo-build-flags
+  "XEMACS=xemacs STAGING=../../../Sumo/xemacs-packages"
+  "*Args to pass to make when building the standard Sumo."
+  :group 'pkg-sumo
+  :type 'string)
+
+(defcustom pkg-mule-sumo-build-flags
+  "XEMACS=xemacs STAGING=../../../Sumo/mule-packages"
+  "*Args to pass to make when building the Mule Sumo."
+  :group 'pkg-sumo
+  :type 'string)
+
+(defcustom pkg-online-status-file "/var/run/ppp0.pid"
+  "*This file must exist for CVS tagging and commits to happen."
+  :group 'pkg-remote
+  :type 'file)
+
+(defcustom pkg-upload-command "scp -qC "
+  "*Program to use for uploading packages & Sumo's to the FTP site."
+  :group 'pkg-remote
+  :type 'string)
+
+(defcustom pkg-ftp-username "youngs"
+  "*Username used to log into the FTP site."
+  :group 'pkg-remote
+  :type 'string)
+
+(defcustom pkg-remote-path "@ftp.xemacs.org:pkgtmp/"
+  "*Path where packages get uploaded to.
+
+If `pkg-upload-cmd' is set to \"scp\" (the default), this path must
+be compatible with \"scp\".  If the path you need is of the format
+\"<user>@<host>\", be sure to include a '@' at the start of this
+variable's value."
+  :group 'pkg-remote
+  :type 'string)
+
+(defun pkg-customize ()
+  "Convenience function to customise pkg-build."
   (interactive)
-  (let ((package)
-	(packages))
+  (customize-group 'pkg-build))
+
+(defsubst pkg-call-process (command &optional buffer)
+  "Call a shell process executing COMMAND with output to BUFFER.
+
+Argument COMMAND is a string.
+Optional argument BUFFER if omitted will be the current buffer."
+  (apply 'call-process shell-file-name nil (or buffer t) nil
+	 shell-command-switch (list command)))
+
+;; Shush the byte-compiler.
+(eval-when-compile
+  (defvar copy-cmd)
+  (defvar cvs-cmd)
+  (defvar staging)
+  (defvar idx-file)
+  (defvar idx-file-signed)
+  (defvar win-file)
+  (defvar changelog)
+  (defvar log-entry)
+  (defvar ci-top-changelog)
+  (defvar log-msg)
+  (defvar tag-date)
+  (defvar tag)
+  (defvar tar-gzip)
+  (defvar tar-bzip)
+  (defvar sumo-build-directory))
+
+(defun pkg-make-bindist (pkg type)
+  "Build a binary distribution for package PKG.
+
+Argument TYPE is a string of either \"standard\" or \"mule\".
+
+This function is called from `pkg-release-packages'.  It copies the
+package's source files from the CVS checkout directory to a working
+directory.  And then does a \"make distclean\", \"make autoloads\",
+and a \"make bindist\".
+
+The output from the compilations is appended to `pkg-log-buffer'."
+  (let ((copy-to)
+	(copy-cmd (setq copy-cmd "cp -a ")))
+    ;; Mule or Standard.
+    (cond
+     ((string= type "standard")
+      (setq default-directory (concat pkg-std-directory pkg "/")
+	    copy-to (concat pkg-working-std-directory pkg "/")))
+     ((string= type "mule")
+      (setq default-directory (concat pkg-mule-packages pkg "/")
+	    copy-to (concat pkg-working-mule-directory pkg "/")))
+     (t
+      (error (format "Type: %s is not valid for package: %s" type pkg))))
+    ;; Copy the package to the working directory
+    (shell-command
+     (concat
+      copy-cmd default-directory "* " copy-to))
+    ;; Set the default directory to the working directory
+    (setq default-directory copy-to)
+    ;; make distclean.
+    (pkg-call-process "gmake distclean" pkg-log-buffer)
+    ;; make autoloads.
+    (pkg-call-process "gmake autoloads" pkg-log-buffer)
+    ;; make bindist.
+    (pkg-call-process "gmake bindist" pkg-log-buffer)))
+
+(defun pkg-commit-inc-ver (pkg type)
+  "Commit the ChangeLog & Makefile of package PKG.
+
+Argument TYPE is a string of either \"standard\" or \"mule\".
+
+Once $VERSION in Makefile has been incremented and a ChangeLog entry
+written, this function commits the Makefile & ChangeLog to CVS."
+  (let ((file-a)
+	(file-b)
+	(cvs-cmd (setq cvs-cmd "cvs commit -m ")))
+    ;; Mule or Standard.
+    (cond
+     ((string= type "standard")
+      (setq file-a "ChangeLog "
+	    file-b "Makefile"
+	    default-directory (concat pkg-std-directory pkg)))
+     ((string= type "mule")
+      (setq file-a "ChangeLog "
+	    file-b "Makefile"
+	    default-directory (concat pkg-mule-directory pkg)))
+     (t
+      (error (format "Type: %s is not valid for package: %s" type pkg))))
+    (pkg-call-process
+     (concat cvs-cmd pkg-log-entry-inc-ver file-a file-b)
+     pkg-log-buffer)))
+
+(defun pkg-tag-package (pkg version type)
+  "Run \"cvs tag package-x_xx\" for package PKG.
+
+Argument PKG is the name of the package to tag (a string).
+Argument VERSION is the version number of the package to tag.
+Argument TYPE is a string of either \"standard\" or \"mule\"."
+  (let ((tag-name))
+    (with-temp-buffer
+      (erase-buffer)
+      (insert (concat pkg "-" (number-to-string version)))
+      (while (re-search-backward "\\." nil t)
+	(replace-match "_" nil nil))
+      (goto-char (point-min))
+      (re-search-forward ".*$" (eolp) t)
+      (setq tag-name (match-string 0)))
+    (cond
+     ((string= type "standard")
+      (setq default-directory (concat pkg-std-directory pkg))
+      (pkg-call-process (concat "cvs tag " tag-name) pkg-log-buffer))
+     ((string= type "mule")
+      (setq default-directory (concat pkg-mule-directory pkg))
+      (pkg-call-process (concat "cvs tag " tag-name) pkg-log-buffer))
+     (t
+      (error (format "Type: %s is not valid for package: %s" type pkg))))))
+
+(defun pkg-upload-packages (pkgs)
+  "Upload compiled XEmacs packages to the FTP site.
+
+Argument PKGS is a list of filenames to upload."
+  (let* ((staging (setq staging (concat pkg-working-base-directory
+					"/../xemacs-packages/")))
+	 (idx-file (setq idx-file "package-index"))
+	 (idx-file-signed (setq idx-file-signed (concat idx-file ".gpg")))
+	 (win-file (setq win-file "setup-packages.ini"))
+	 (gpg-command-all-arglist (concat "--comment="
+					  pkg-pgp-default-comment)))
+    (setq default-directory staging)
+    (loop for each in '(idx-file
+			idx-file-signed)
+      do (find-file-noselect each))
+    (gpg-sign-cleartext idx-file idx-file-signed pkg-log-buffer)
+    (set-buffer idx-file-signed)
+    (save-buffer)
+    (loop for each in '(idx-file
+			idx-file-signed)
+      do (kill-buffer each))
+    (loop for each in '(idx-file
+			idx-file-signed
+			win-file)
+      do (setq pkgs (push each pkgs)))
+    (pkg-call-process (concat pkg-upload-command
+			      pkgs " "
+			      pkg-ftp-username
+			      pkg-remote-path)
+		      pkg-log-buffer)))
+
+(defun pkg-release-packages (&rest packages)
+  "Prepare PACKAGES for release.
+
+Argument PACKAGES is a list of one or more XEmacs packages to
+operate on.  They must be members of either `pkg-std-packages' or
+`pkg-mule-packages'.
+
+It increments $VERSION in the Makefile and writes a new ChangeLog
+entry, commits those changes to CVS, and start the ball rolling on
+tagging the CVS repository, building the binary distribution, and
+upload them to the FTP site."
+  (interactive)
+  (switch-to-buffer (get-buffer-create pkg-log-buffer))
+  (let* ((package)
+	 (packages)
+	 (type)
+	 (tarball-name)
+	 (all-tarballs)
+	 (changelog (setq changelog (concat pkg-base-directory "ChangeLog")))
+	 (log-entry (setq log-entry "\"Package release\""))
+	 (ci-top-changelog (setq ci-top-changelog
+				 (concat
+				  "cvs commit -m "
+				  log-entry " ChangeLog"))))
+    ;; Prompt for packages to build.
     (while (not (string= package ""))
       (setq package (read-string "Enter package: "))
       (if (not (string= package ""))
 	  (setq packages (push package packages))))
+    (insert
+     (format "Releasing the following packages:\n\t%s" packages))
+    (insert "\n===================================================\n")
+    ;; Add a ChangeLog entry in the top level ChangeLog and commit
+    ;; that to CVS if we're online.
+    (save-excursion
+      (find-file (expand-file-name changelog))
+      (add-change-log-entry nil nil nil t)
+      (insert
+       (format "Packages released: %s." packages))
+      (while (re-search-backward "(\\|)" nil t)
+	(replace-match "" nil nil))
+      (change-log-exit))
+    (if (file-readable-p pkg-online-status-file)
+	(progn
+	  (setq default-directory pkg-base-directory)
+	  (pkg-call-process ci-top-changelog pkg-log-buffer))
+      (save-excursion
+	(set-buffer pkg-log-buffer)
+	(insert-string "\n*** OFFLINE *** Commit toplevel ChangeLog manually.\n")))
+    ;; Increment $VERSION for each package and write a ChangeLog entry
+    ;; for it.
     (while packages
-      (cond 
+      ;; Standard or Mule.
+      (cond
        ((member (car packages) pkg-std-packages)
 	(set-buffer (find-file (concat pkg-std-directory
 				       (car packages)
-				       "/Makefile"))))
+				       "/Makefile")))
+	(setq type "standard"))
        ((member (car packages) pkg-mule-packages)
 	(set-buffer (find-file (concat pkg-mule-directory
 				       (car packages)
-				       "/Makefile"))))
+				       "/Makefile")))
+	(setq type "mule"))
        (t
-	(error (format "%s is not a valid package" (nth 0 packages)))))
+	(error (format "%s is not a valid package" (car packages)))))
       (goto-char (point-min))
-      (re-search-forward "VERSION = " nil t)
+      (re-search-forward "^VERSION = " nil t)
       (re-search-forward ".*$" (eolp) t)
       (let* ((oldver (match-string 0))
 	     (incver (+ 0.01 (string-to-number oldver))))
@@ -130,9 +463,125 @@ on."
 	(insert
 	 (format "XEmacs package %.2f released." incver))
 	(change-log-exit)
-	(kill-buffer (current-buffer)))
-      (setq packages (cdr packages)))))
+	(kill-buffer (current-buffer))
+	(pkg-make-bindist (car packages) type)
+	(setq tarball-name (concat (car packages) "-"
+				   (number-to-string incver)
+				   "-pkg.tar.gz"))
+	(setq all-tarballs (push tarball-name all-tarballs))
+	;; If online, commit the Makefile & ChangeLog, and tag CVS.
+	(if (file-readable-p pkg-online-status-file)
+	    (progn
+	      (pkg-commit-inc-ver (car packages) type)
+	      (pkg-tag-package (car packages) incver type))
+	  (save-excursion
+	    (set-buffer pkg-log-buffer)
+	    (insert
+	     (format
+	      "\n*** OFFLINE *** Commit changes and tag tree for %s manually.\n"
+	      (car packages)))))
+      (setq packages (cdr packages))))
+    ;; If online, upload the package tarballs.
+    (if (file-readable-p pkg-online-status-file)
+	(pkg-upload-packages all-tarballs)
+      (save-excursion
+	(set-buffer pkg-log-buffer)
+	(insert
+	 (format
+	  "\n*** OFFLINE *** Upload these packages manually:\n\t%s"
+	  (cl-prettyprint (symbol-value 'all-tarballs))))))))
   
+(defun pkg-release-sumo ()
+  "Builds the SUMO packages."
+  (interactive)
+  (switch-to-buffer (get-buffer-create pkg-log-buffer))
+  (let ((sumo-std (reverse pkg-std-packages))
+	(sumo-mule pkg-mule-packages)
+	(sumo-pkgs))
+    (while sumo-std
+      (setq sumo-pkgs (push (car sumo-std) sumo-mule))
+      (setq sumo-std (cdr sumo-std)))
+    ;; Do a 'make autoloads' just to be on the safe side.
+    (setq default-directory pkg-working-base-directory)
+    (pkg-call-process "gmake autoloads" pkg-log-buffer)
+    ;; Build each package.
+    (while sumo-pkgs
+      (unless (member (car sumo-pkgs) pkg-packages-omit-sumo)
+	(cond
+	 ((member (car sumo-pkgs) pkg-std-packages)
+	  (setq default-directory (concat pkg-working-std-directory
+					  (car sumo-pkgs)))
+	  (pkg-call-process (concat "gmake "
+				    pkg-std-sumo-build-flags
+				    " install")
+			    pkg-log-buffer))
+	 ((member (car sumo-pkgs) pkg-mule-packages)
+	  (setq default-directory (concat pkg-working-mule-directory
+					  (car sumo-pkgs)))
+	  (pkg-call-process (concat "gmake "
+				    pkg-mule-sumo-build-flags
+				    " install")
+			    pkg-log-buffer))
+	 (t
+	  (error (format "%s is not a valid package" (car sumo-pkgs)))))
+	(setq sumo-pkgs (cdr sumo-pkgs)))))
+  ;; Add a ChangeLog entry to say that a Sumo package has been released.
+  (save-excursion
+    (find-file (concat pkg-base-directory "/ChangeLog"))
+    (add-change-log-entry nil nil nil t)
+    (insert-string "Sumo packages released.")
+    (change-log-exit))
+  (let* ((log-msg (setq log-msg "\"Sumo packages released\""))
+	 (tag-date (setq tag-date (format-time-string "%Y-%m-%d")))
+	 (tag (setq tag (concat "sumo-" tag-date)))
+	 (tar-gzip (setq tar-gzip
+			 "tar --create --owner=0 --group=0 --gzip --file "))
+	 (tar-bzip (setq tar-bzip
+			 "tar --create --owner=0 --group=0 --bzip2 --file "))
+	 (sumo-build-directory
+	  (setq sumo-build-directory (concat pkg-working-base-directory
+					     "../../Sumo/"))))
+    ;; Commit the ChangeLog.
+    (setq default-directory pkg-base-directory)
+    (pkg-call-process (concat "cvs commit -m "
+			      log-msg
+			      " ChangeLog")
+		      pkg-log-buffer)
+    ;; Tag the tree.
+    (pkg-call-process (concat "cvs tag " tag) pkg-log-buffer)
+    (pkg-call-process "cvs tag -F sumo-current" pkg-log-buffer)
+    ;; Build the tarballs.
+    (setq default-directory sumo-build-directory)
+    (pkg-call-process (concat tar-gzip
+			      (format-time-string
+			       "./xemacs-sumo-%Y-%m-%d.tar.gz")
+			       " ./xemacs-packages/")
+		      pkg-log-buffer)
+    (pkg-call-process (concat tar-gzip
+			      (format-time-string
+			       "./xemacs-mule-sumo-%Y-%m-%d.tar.gz")
+			       " ./mule-packages/")
+		      pkg-log-buffer)
+    (pkg-call-process (concat tar-bzip
+			      (format-time-string
+			       "./xemacs-sumo-%Y-%m-%d.tar.bz2")
+			       " ./xemacs-packages/")
+		      pkg-log-buffer)
+    (pkg-call-process (concat tar-bzip
+			      (format-time-string
+			       "./xemacs-mule-sumo-%Y-%m-%d.tar.gz")
+			       " ./mule-packages/")
+		      pkg-log-buffer)
+    ;; Upload them if we're online.
+    (if (file-readable-p pkg-online-status-file)
+	(pkg-call-process (concat pkg-upload-command
+				  "*-sumo-*.tar.* "
+				  pkg-ftp-username
+				  pkg-remote-path)
+			  pkg-log-buffer)
+      (save-excursion
+	(set-buffer pkg-log-buffer)
+	(insert-string "\n*** OFFLINE *** Upload Sumo tarballs manually.\n")))))
 
 
 (provide 'pkg-build)

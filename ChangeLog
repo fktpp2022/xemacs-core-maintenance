@@ -1,3 +1,54 @@
+2002-05-21  Steve Youngs  <youngs@xemacs.org>
+
+	* youngs/BuildSumo: Rewrite from scratch using functions to
+	modularise. 
+	(MAKE): New.
+	(LOCAL_CVS_PACKAGE_ROOT): New.
+	(BUILD_PACKAGE_ROOT): New.
+	(STAGING_ROOT): New.
+	(STAGING): New.
+	(MULE_STAGING): New.
+	(XEMACS): New.
+	(SUMO_DATE): New.
+
+	* youngs/pkg-build.el: Major update, implementing lots of nifty
+	features.  Check "Currently Implemented Features" in the file's
+	commentary section.
+	(pkg-directory): New.
+	(pkg-remote): New.
+	(pkg-sumo): New.
+	(pkg-log-buffer): New.
+	(pkg-log-entry-inc-ver): New.
+	(pkg-pgp-default-comment): New.
+	(pkg-increment-version): Removed.
+	(pkg-working-base-directory): New.
+	(pkg-working-std-directory): New.
+	(pkg-working-mule-directory): New.
+	(pkg-packages-omit-sumo): New.
+	(pkg-std-sumo-build-flags): New.
+	(pkg-mule-sumo-build-flags): New.
+	(pkg-online-status-file): New.
+	(pkg-upload-command): New.
+	(pkg-ftp-username): New.
+	(pkg-remote-path): New.
+	(pkg-customize): New.
+	(pkg-call-process): New.
+	(pkg-make-bindist): New.
+	(pkg-commit-inc-ver): New.
+	(pkg-tag-package): New.
+	(pkg-upload-packages): New.
+	(pkg-release-packages): New.
+	(pkg-release-sumo): New.
+
+2002-05-20  Steve Youngs  <youngs@xemacs.org>
+
+	* BuildSumo: Move to ./youngs/
+
+	* youngs/BuildSumo: Moved here from ../
+	Re-written from scratch.
+
+	* youngs/README: New.
+
 2002-04-11  Steve Youngs  <youngs@xemacs.org>
 
 	* youngs/pkg-build.el: New.  Replace me with an elisp library. :-)
