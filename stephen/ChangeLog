@@ -1,3 +1,7 @@
+2003-08-19  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* msgid-to-url.el: New file, more or less working condition.
+
 2002-12-06  Stephen J. Turnbull  <stephen@xemacs.org>
 
 	* xre.py (Release.__init__):
