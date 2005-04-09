@@ -70,19 +70,19 @@
 (package-get-update-base-entry (quote
 (xwem
   (standards-version 1.1
-   version "1.20"
-   author-version "lg@xwem.org--2005/xwem--main--2.1--version-0"
-   date "2005-04-05"
-   build-date "2005-04-05"
+   version "1.21"
+   author-version "lg@xwem.org--2005/xwem--main--2.1--versionfix-1"
+   date "2005-04-09"
+   build-date "2005-04-09"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "X Emacs Window Manager."
-   filename "xwem-1.20-pkg.tar.gz"
-   md5sum "85a9ca21f5d19372d90a8a36df93c554"
-   size 672624
+   filename "xwem-1.21-pkg.tar.gz"
+   md5sum "766dbbfba485e1ed1d7a6d289d73ff21"
+   size 649651
    provides (ixwem xwem-appcollect xwem-battery xwem-clgen 
              xwem-clients xwem-clswi xwem-compat xwem-desktop 
              xwem-diagram xwem-edmacro xwem-edprops xwem-events 
@@ -150,19 +150,19 @@
 (package-get-update-base-entry (quote
 (erc
   (standards-version 1.0
-   version "0.12"
+   version "0.13"
    author-version "Version 4.0 Revision: 1.675"
-   date "2004-07-26"
-   build-date "2004-07-26"
+   date "2005-04-09"
+   build-date "2005-04-09"
    maintainer "Adrian Aichner <adrian@xemacs.org>"
    distribution stable
    priority low
    category "standard"
    dump nil
    description "ERC is an Emacs InternetRelayChat client."
-   filename "erc-0.12-pkg.tar.gz"
-   md5sum "b357d4c80ece393b772c73609bde9b14"
-   size 417927
+   filename "erc-0.13-pkg.tar.gz"
+   md5sum "c2653197e6116fa619b065d697deff71"
+   size 418869
    provides (erc)
    requires (edit-utils fsf-compat gnus pcomplete xemacs-base)
    type regular
@@ -2341,21 +2341,21 @@ semantic-sas
 (package-get-update-base-entry (quote
 (tm
   (standards-version 1.1
-   version "1.37"
+   version "1.38"
    author-version "No-Upstream-Ver"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2005-04-09"
+   build-date "2005-04-09"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs MIME support. Not needed for gnus >= 5.8.0"
-   filename "tm-1.37-pkg.tar.gz"
-   md5sum "9cd28b13243debe9a986dcbd332f1ccd"
-   size 334179
+   filename "tm-1.38-pkg.tar.gz"
+   md5sum "dcf814b84cbe6cae01153ba702ccd704"
+   size 333864
    provides (char-util cless gnus-art-mime gnus-charset gnus-mime gnus-sum-mime latex-math-symbol mel-b mel-g mel-q mel-u mel message-mime mime-setup mu-bbdb mu-cite range sc-setup signature texi-util tl-atype tl-list tl-misc tl-num tl-seq tl-str tm-bbdb tm-def tm-edit-mc tm-edit tm-ew-d tm-ew-e tm-file tm-ftp tm-html tm-image tm-latex tm-mail tm-mh-e tm-parse tm-partial tm-pgp tm-play tm-rmail tm-setup tm-tar tm-text tm-view tm-vm tmh-comp)
-   requires (gnus mh-e rmail vm mailcrypt mail-lib apel xemacs-base fsf-compat sh-script net-utils)
+   requires (gnus mh-e rmail vm mailcrypt mail-lib apel xemacs-base fsf-compat sh-script net-utils ecrypto)
    type regular
 ))
 ))
@@ -2473,19 +2473,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (gnats
   (standards-version 1.1
-   version "1.16"
+   version "1.17"
    author-version "3.101"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2005-04-09"
+   build-date "2005-04-09"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "XEmacs bug reports."
-   filename "gnats-1.16-pkg.tar.gz"
-   md5sum "678c190f7cd184426dcccc0f3a6d10b2"
-   size 188963
+   filename "gnats-1.17-pkg.tar.gz"
+   md5sum "f048ff33f8b6f724613bd63173b9d9ef"
+   size 188959
    provides (gnats gnats-admin send-pr)
    requires (mail-lib xemacs-base)
    type regular
