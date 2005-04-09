@@ -2805,19 +2805,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (dired
   (standards-version 1.0
-   version "1.16"
-   author-version "7.12"
-   date "2004-10-04"
-   build-date "2004-10-04"
+   version "1.17"
+   author-version "7.13"
+   date "2005-04-09"
+   build-date "2005-04-09"
    maintainer "Mike Sperber <sperber@informatik.uni-tuebingen.de>"
    distribution stable
    priority medium
    category "standard"
    dump nil
    description "Manage file systems."
-   filename "dired-1.16-pkg.tar.gz"
-   md5sum "200ea30795e447f2af1205aa59f1aa92"
-   size 198496
+   filename "dired-1.17-pkg.tar.gz"
+   md5sum "fc911843a2e768b657f61d4dc0137a6d"
+   size 201027
    provides (diff dired)
    requires (xemacs-base prog-modes)
    type regular
