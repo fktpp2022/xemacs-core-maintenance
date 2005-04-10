@@ -668,19 +668,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (latin-unity
   (standards-version 1.1
-   version "1.14"
-   author-version "1.14"
-   date "2005-02-28"
-   build-date "2005-02-28"
+   version "1.15"
+   author-version "1.15"
+   date "2005-04-10"
+   build-date "2005-04-10"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: find single ISO 8859 character set to encode a buffer."
-   filename "latin-unity-1.14-pkg.tar.gz"
-   md5sum "740e469fc485245a1051ee031bceb8f5"
-   size 104364
+   filename "latin-unity-1.15-pkg.tar.gz"
+   md5sum "77d4af6c1d02cf3a330e951464c330fc"
+   size 104497
    provides (latin-unity latin-unity-tables latin-unity-utils)
    requires (mule-base latin-euro-standards mule-ucs leim fsf-compat dired)
    type regular
