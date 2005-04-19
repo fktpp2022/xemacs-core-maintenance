@@ -524,19 +524,19 @@
 (package-get-update-base-entry (quote
 (ess
   (standards-version 1.1
-   version "1.12"
-   author-version "5.2.3"
-   date "2004-10-01"
-   build-date "2004-10-01"
+   version "1.13"
+   author-version "5.2.7"
+   date "2005-04-19"
+   build-date "2005-04-19"
    maintainer "Rodney Sparapani <rodney.sparapani@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "ESS: Emacs Speaks Statistics."
-   filename "ess-1.12-pkg.tar.gz"
-   md5sum "4463990948f8472a39633eedece223ae"
-   size 512827
+   filename "ess-1.13-pkg.tar.gz"
+   md5sum "15cbac0b2163931bf336dec17526a97c"
+   size 493783
    provides (essa-r
 essa-sas
 ess-comp
@@ -2099,19 +2099,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (c-support
   (standards-version 1.1
-   version "1.20"
+   version "1.21"
    author-version "No-Upstream-Ver"
-   date "2004-02-11"
-   build-date "2004-02-11"
+   date "2005-04-19"
+   build-date "2005-04-19"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Basic single-file add-ons for editing C code."
-   filename "c-support-1.20-pkg.tar.gz"
-   md5sum "97265a70bb6c3fd1abe8c61dc0733090"
-   size 78020
+   filename "c-support-1.21-pkg.tar.gz"
+   md5sum "5566a305023787874658042e58c81020"
+   size 78013
    provides (c-comment-edit cmacexp ctypes hideif hideshow)
    requires (cc-mode xemacs-base)
    type regular
