@@ -524,19 +524,19 @@
 (package-get-update-base-entry (quote
 (ess
   (standards-version 1.1
-   version "1.13"
+   version "1.14"
    author-version "5.2.7"
-   date "2005-04-19"
-   build-date "2005-04-19"
+   date "2005-04-23"
+   build-date "2005-04-23"
    maintainer "Rodney Sparapani <rodney.sparapani@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "ESS: Emacs Speaks Statistics."
-   filename "ess-1.13-pkg.tar.gz"
-   md5sum "15cbac0b2163931bf336dec17526a97c"
-   size 493783
+   filename "ess-1.14-pkg.tar.gz"
+   md5sum "fc8f96cc9c607a89d79fc07edd11c878"
+   size 506990
    provides (essa-r
 essa-sas
 ess-comp
