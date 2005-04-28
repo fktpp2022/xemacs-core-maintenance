@@ -304,19 +304,19 @@
 (package-get-update-base-entry (quote
 (perl-modes
   (standards-version 1.1
-   version "1.07"
+   version "1.08"
    author-version "No-Upstream-Ver"
-   date "2005-02-10"
-   build-date "2005-02-10"
+   date "2005-04-27"
+   build-date "2005-04-28"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Perl support."
-   filename "perl-modes-1.07-pkg.tar.gz"
-   md5sum "7771acd6a18576d006d19b2df098fbdf"
-   size 162570
+   filename "perl-modes-1.08-pkg.tar.gz"
+   md5sum "b35612e5ac120e2d875899f2314cfa85"
+   size 165731
    provides (cperl-mode perl-mode)
    requires (xemacs-base ispell ps-print edit-utils fsf-compat)
    type regular
