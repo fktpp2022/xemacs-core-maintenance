@@ -2539,19 +2539,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (net-utils
   (standards-version 1.1
-   version "1.45"
+   version "1.46"
    author-version "N/A"
-   date "2005-03-14"
-   build-date "2005-03-14"
+   date "2005-05-01"
+   build-date "2005-05-01"
    maintainer "Steve Youngs <steve@youngs.au.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Miscellaneous Networking Utilities."
-   filename "net-utils-1.45-pkg.tar.gz"
-   md5sum "0a1a1912ff1abe05136fa7408751e93a"
-   size 154290
+   filename "net-utils-1.46-pkg.tar.gz"
+   md5sum "e55710740032bb8c48f494c85468424a"
+   size 154903
    provides (ilisp-browse-cltl2 xemacsbug feedmail metamail
 	     net-utils rcompile shadowfile webjump webster-www
 	     dig dns dns-mode xml google-query mozmail)
