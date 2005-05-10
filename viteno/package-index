@@ -779,19 +779,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.87"
+   version "1.88"
    author-version "No-Upstream-Ver"
-   date "2005-04-17"
-   build-date "2005-04-17"
+   date "2005-05-10"
+   build-date "2005-05-10"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.87-pkg.tar.gz"
-   md5sum "8416f8a88f6835db4c82c3cdf461cb06"
-   size 438671
+   filename "text-modes-1.88-pkg.tar.gz"
+   md5sum "cd49b6c841fc288427c115f5fa1c8cfd"
+   size 441109
    provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode whitespace-visual-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
@@ -2143,19 +2143,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (cc-mode
   (standards-version 1.1
-   version "1.43"
+   version "1.44"
    author-version "5.30.9"
-   date "2004-08-12"
-   build-date "2004-08-12"
+   date "2005-05-10"
+   build-date "2005-05-10"
    maintainer "Martin Stjernholm <bug-cc-mode@gnu.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "C, C++, Objective-C, Java, CORBA IDL, Pike and AWK language support."
-   filename "cc-mode-1.43-pkg.tar.gz"
-   md5sum "6a8fdf248c2c62a4440eaedb1b5f873d"
-   size 521516
+   filename "cc-mode-1.44-pkg.tar.gz"
+   md5sum "561dc0face4d988eec8348e7b7b19b55"
+   size 521610
    provides (cc-align cc-awk cc-bytecomp cc-cmds cc-compat cc-defs cc-engine cc-fix cc-fonts cc-guess cc-langs cc-lobotomy cc-menus cc-mode cc-styles cc-vars)
    requires (xemacs-base mail-lib)
    type regular
@@ -2585,19 +2585,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (vm
   (standards-version 1.1
-   version "7.19"
+   version "7.20"
    author-version "7.17"
-   date "2005-04-04"
-   build-date "2005-04-04"
+   date "2005-05-10"
+   build-date "2005-05-10"
    maintainer "Kyle Jones <kyle_jones@wonderworks.com>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "An Emacs mailer."
-   filename "vm-7.19-pkg.tar.gz"
-   md5sum "5025f5145f9dba720945428e84df50eb"
-   size 821785
+   filename "vm-7.20-pkg.tar.gz"
+   md5sum "04cc2d6574d44ef7266963c87635c8a0"
+   size 821947
    provides (tapestry vm-byteopts vm-delete vm-digest vm-easymenu vm-edit vm-folder vm-imap vm-license vm-macro vm-mark vm-menu vm-message vm-mime vm-minibuf vm-misc vm-motion vm-mouse vm-page vm-pop vm-reply vm-save vm-search vm-sort vm-startup vm-summary vm-thread vm-toolbar vm-undo vm-user vm-vars vm vm-version vm-virtual vm-window)
    requires (mail-lib xemacs-base)
    type regular
