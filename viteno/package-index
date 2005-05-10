@@ -150,19 +150,19 @@
 (package-get-update-base-entry (quote
 (erc
   (standards-version 1.0
-   version "0.15"
+   version "0.16"
    author-version "Version 5.0 Revision: 1.752"
-   date "2005-04-26"
-   build-date "2005-04-26"
+   date "2005-05-10"
+   build-date "2005-05-10"
    maintainer "Adrian Aichner <adrian@xemacs.org>"
    distribution stable
    priority low
    category "standard"
    dump nil
    description "ERC is an Emacs InternetRelayChat client."
-   filename "erc-0.15-pkg.tar.gz"
-   md5sum "8b674f5f63d27dcf91f212ea2447fe58"
-   size 449460
+   filename "erc-0.16-pkg.tar.gz"
+   md5sum "729913249bef421c029e0d826dfe57db"
+   size 449567
    provides (erc)
    requires (edit-utils fsf-compat gnus pcomplete xemacs-base text-modes ispell viper)
    type regular
@@ -524,19 +524,19 @@
 (package-get-update-base-entry (quote
 (ess
   (standards-version 1.1
-   version "1.15"
+   version "1.16"
    author-version "5.2.7"
-   date "2005-05-07"
-   build-date "2005-05-07"
+   date "2005-05-10"
+   build-date "2005-05-10"
    maintainer "Rodney Sparapani <rodney.sparapani@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "ESS: Emacs Speaks Statistics."
-   filename "ess-1.15-pkg.tar.gz"
-   md5sum "fc86d94c510e186a51945aaf4fa26e42"
-   size 507043
+   filename "ess-1.16-pkg.tar.gz"
+   md5sum "15e384dae12d45a964b19db8180a5013"
+   size 507131
    provides (essa-r
 essa-sas
 ess-comp
@@ -646,19 +646,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (liece
   (standards-version 1.1
-   version "1.13"
+   version "1.14"
    author-version "1.4.9"
-   date "2004-01-17"
-   build-date "2004-01-17"
+   date "2005-05-10"
+   build-date "2005-05-10"
    maintainer "Daiki Ueno <ueno@unixuser.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "IRC (Internet Relay Chat) client for Emacs."
-   filename "liece-1.13-pkg.tar.gz"
-   md5sum "d3e000c7092967a60f5f8b2a3a6afa94"
-   size 199178
+   filename "liece-1.14-pkg.tar.gz"
+   md5sum "c8351a341a666ca8f0c172fd90de2d9f"
+   size 199310
    provides (liece-xemacs gettext liece-clfns liece-handler liece-compat liece-version liece-vars liece-globals liece-inlines liece-filter liece-coding liece-dcc liece-menu liece-000 liece-200 liece-300 liece-400 liece-500 liece-nick liece-channel liece-commands liece-ctcp liece-q-el liece-message liece-handle liece-hilit liece-intl liece-mail liece-minibuf liece-misc liece-tcp liece-url liece-x-face liece-window liece)
    requires (apel mail-lib fsf-compat xemacs-base)
    type regular
@@ -845,19 +845,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (jde
   (standards-version 1.1
-   version "1.46"
+   version "1.47"
    author-version "2.3.2"
-   date "2003-10-08"
-   build-date "2003-10-08"
+   date "2005-05-10"
+   build-date "2005-05-10"
    maintainer "Andy Piper <andy@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Integrated Development Environment for Java."
-   filename "jde-1.46-pkg.tar.gz"
-   md5sum "60f5d299a53be811f6ef6006f2566c20"
-   size 2403395
+   filename "jde-1.47-pkg.tar.gz"
+   md5sum "898b19d391f96d672b6a722fb31387a7"
+   size 2404899
    provides (beanshell efc jde-ant jde-bug jde-checkstyle jde-compat jde-compile jde-complete jde-db jde-dbo jde-dbs jde-ejb jde-gen jde-help jde-imenu jde-import jde-java-font-lock jde-java-grammar jde-javadoc-gen jde-javadoc jde-jdb jde-make jde-open-source jde-package jde-parse-class jde-parse jde-run jde-setnu jde-stat jde-util jde-which-method jde-widgets jde-wiz jde-xref jde tree-widget)
    requires (jde cc-mode semantic debug speedbar edit-utils eterm mail-lib xemacs-base xemacs-devel eieio elib sh-script fsf-compat)
    type regular
@@ -977,19 +977,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (mule-ucs
   (standards-version 1.1
-   version "1.12"
+   version "1.13"
    author-version "0.84"
-   date "2005-05-07"
-   build-date "2005-05-07"
+   date "2005-05-10"
+   build-date "2005-05-10"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Extended coding systems (including Unicode) for XEmacs."
-   filename "mule-ucs-1.12-pkg.tar.gz"
-   md5sum "0e3325e8012813480ab535c0f205e50f"
-   size 1300365
+   filename "mule-ucs-1.13-pkg.tar.gz"
+   md5sum "a7c5d735b43132db8b3fc1b20444a598"
+   size 1300667
    provides (mccl-font mucs-ccl mucs-error mucs-type mucs mule-uni tae tbl-mg trans-util txt-tbl un-data un-define un-supple un-tools un-trbase unicode unidata utf u-cns-1 u-cns-2 u-cns-3 u-cns-4 u-cns-5 u-cns-6 u-cns-7 uascii ubig5 uetiopic ugb2312 uipa uiscii uiso8859-1 uiso8859-14 uiso8859-15 uiso8859-2 uiso8859-3 uiso8859-4 uiso8859-5 uiso8859-6 uiso8859-7 uiso8859-8 uiso8859-9 ujisx0201 ujisx0208 ujisx0212 uksc5601 usisheng usupple utibetan utis620 uviscii)
    requires (mule-base latin-euro-standards)
    type regular
@@ -1021,19 +1021,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (dictionary
   (standards-version 1.1
-   version "1.15"
+   version "1.16"
    author-version "1.8"
-   date "2004-10-04"
-   build-date "2004-10-04"
+   date "2005-05-10"
+   build-date "2005-05-10"
    maintainer "Torsten Hilbrich <dictionary@myrkr.in-berlin.de>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Interface to RFC2229 dictionary servers."
-   filename "dictionary-1.15-pkg.tar.gz"
-   md5sum "e446c7f4825ce8e0fd1bc974b17111a5"
-   size 40098
+   filename "dictionary-1.16-pkg.tar.gz"
+   md5sum "83011986c60b22aecb5c1246f66c7744"
+   size 40085
    provides (dictionary connection link)
    requires (xemacs-base)
    type regular
@@ -1153,19 +1153,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (lookup
   (standards-version 1.1
-   version "1.14"
+   version "1.15"
    author-version "1.0"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2005-05-10"
+   build-date "2005-05-10"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Dictionary support"
-   filename "lookup-1.14-pkg.tar.gz"
-   md5sum "f48776563d7fbd0852ad73ac9c513260"
-   size 225996
+   filename "lookup-1.15-pkg.tar.gz"
+   md5sum "975f4d8435cae628e7c6338115a3a542"
+   size 225952
    provides (evi-mule evi lookup-content lookup-defs lookup-entry lookup-select lookup-package lookup-select lookup-types lookup-utils lookup-vars lookup-vse lookup ndcookie ndeb ndic ndict ndkks ndmisc ndnmz ndspell ndsrd ndtp sdicf stem)
    requires (mule-base cookie lookup)
    type regular
@@ -1219,19 +1219,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (mule-base
   (standards-version 1.1
-   version "1.46"
+   version "1.47"
    author-version "No-Upstream-Ver"
-   date "2004-01-27"
-   build-date "2004-01-27"
+   date "2005-05-10"
+   build-date "2005-05-10"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Basic Mule support."
-   filename "mule-base-1.46-pkg.tar.gz"
-   md5sum "7cdd7138ecce79c3d2c84546d39d1e50"
-   size 444839
+   filename "mule-base-1.47-pkg.tar.gz"
+   md5sum "f6f85c610f6bd604edcb252b20f32108"
+   size 444408
    provides (canna-leim canna char-table china-util cyril-util isearch-ext japan-util ccl can-n-egg mule-help)
    requires (fsf-compat xemacs-base apel)
    type regular
@@ -2275,19 +2275,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (bbdb
   (standards-version 1.1
-   version "1.25"
+   version "1.26"
    author-version "2.34"
-   date "2004-11-08"
-   build-date "2004-11-08"
+   date "2005-05-10"
+   build-date "2005-05-10"
    maintainer "Ronan Waide <waider@waider.ie>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "The Big Brother Data Base"
-   filename "bbdb-1.25-pkg.tar.gz"
-   md5sum "43a063e0e5a52597c53b8e1ef5329640"
-   size 371475
+   filename "bbdb-1.26-pkg.tar.gz"
+   md5sum "5754324bb517a1ab5d8a69e26048ae67"
+   size 371424
    provides (bbdb-com bbdb-ftp bbdb-gnus bbdb-gui bbdb-hooks bbdb-merge bbdb-mhe bbdb-migrate bbdb-print bbdb-reportmail bbdb-rmail bbdb-sc bbdb-snarf bbdb-srv bbdb-vm bbdb-w3 bbdb-whois bbdb-xemacs bbdb)
    requires (bbdb edit-utils gnus mh-e rmail supercite vm tm apel mail-lib xemacs-base w3 fsf-compat eterm sh-script net-utils os-utils ecrypto)
    type regular
@@ -2297,19 +2297,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (zenirc
   (standards-version 1.1
-   version "1.15"
+   version "1.16"
    author-version "2.112"
-   date "2004-01-20"
-   build-date "2004-01-20"
+   date "2005-05-10"
+   build-date "2005-05-10"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "ZENIRC IRC Client."
-   filename "zenirc-1.15-pkg.tar.gz"
-   md5sum "71b4ac4acf5be468b2ac9698caaf5d94"
-   size 277381
+   filename "zenirc-1.16-pkg.tar.gz"
+   md5sum "074e5d8aef2568e9e73bfb227faf61dd"
+   size 277377
    provides (zenirc-18 zenirc-8ball zenirc-away zenirc-bork zenirc-color zenirc-command-queue zenirc-complete zenirc-ctcp-flood zenirc-dcc zenirc-doto zenirc-fill zenirc-finnish zenirc-format zenirc-fortran zenirc-french zenirc-history zenirc-ignore zenirc-iwantop zenirc-klingon zenirc-latin zenirc-meditate zenirc-netsplit zenirc-notify zenirc-oink zenirc-ojnk zenirc-pjg zenirc-popup zenirc-random-away zenirc-random-nick zenirc-signal zenirc-stamp zenirc-swedish zenirc-trigger zenirc-yow-filter zenirc-yow zenirc)
    requires (zenirc)
    type regular
@@ -2319,19 +2319,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (mew
   (standards-version 1.1
-   version "1.18"
+   version "1.19"
    author-version "1.94.2"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2005-05-10"
+   build-date "2005-05-10"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Messaging in an Emacs World."
-   filename "mew-1.18-pkg.tar.gz"
-   md5sum "09533ddf67f0948c6b4a40b996d82fbd"
-   size 745829
+   filename "mew-1.19-pkg.tar.gz"
+   md5sum "c3bad6f65dfc096c707ed238b138c940"
+   size 745714
    provides (mew-addrbook mew-attach mew-bq mew-cache mew-complete mew-decode mew-demo mew-draft mew-encode mew-env mew-ext mew-fib mew-func mew-header mew-highlight mew-lang-jp mew-mark mew-message mew-mime mew-minibuf mew-mule mew-mule0 mew-mule2 mew-mule3 mew-os2 mew-pgp mew-pick mew-refile mew-scan mew-sort mew-summary mew-syntax mew-temacs mew-unix mew-vars mew-virtual mew-win32 mew-xemacs mew)
    requires (mew w3 efs mail-lib xemacs-base fsf-compat)
    type regular
@@ -2563,19 +2563,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (w3
   (standards-version 1.1
-   version "1.30"
+   version "1.31"
    author-version "4.0pre47"
-   date "2004-06-18"
-   build-date "2004-06-18"
+   date "2005-05-10"
+   build-date "2005-05-10"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "A Web browser."
-   filename "w3-1.30-pkg.tar.gz"
-   md5sum "06946030f8d7cc84b6b3c7cf9ba68e0a"
-   size 694189
+   filename "w3-1.31-pkg.tar.gz"
+   md5sum "7952c691275843c9bd7361ca2feb02de"
+   size 694094
    provides (css devices w3-auto dsssl-flow dsssl font images mm mule-sysdp socks ssl urlauth url-cache url-cookie url-file url-gopher url-gw url-http url-ldap url-mail url-misc url-news url-ns url-parse url-vars url w3-about w3-auto w3-cfg w3-cus w3-display w3-emacs19 w3-e19 w3-e20 w3-elisp w3-emulate w3-forms w3-hot w3-hotindex w3-imap w3-java w3-jscript w3-keyword w3-latex w3-menu w3-mouse w3-parse w3-print w3-props w3-script w3-structure w3-speak w3-style w3-sysdp w3-toolbar w3-vars w3-widget w3-xemacs w3-xemac w3)
    requires (w3 mail-lib xemacs-base ecrypto)
    type regular
