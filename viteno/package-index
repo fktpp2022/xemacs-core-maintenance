@@ -48,19 +48,19 @@
 (package-get-update-base-entry (quote
 (latin-euro-standards
   (standards-version 1.1
-   version "1.04"
-   author-version "1.04"
-   date "2005-04-03"
-   build-date "2005-04-03"
+   version "1.05"
+   author-version "1.05"
+   date "2005-05-24"
+   build-date "2005-05-24"
    maintainer "Aidan Kehoe <aidan@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Support for the Latin{7,8,9,10} character sets & coding systems."
-   filename "latin-euro-standards-1.04-pkg.tar.gz"
-   md5sum "17b04b4b2a6915273ac59fe0dc11fe0b"
-   size 11689
+   filename "latin-euro-standards-1.05-pkg.tar.gz"
+   md5sum "83ef323bdf6f58c83605c78b14b277be"
+   size 11833
    provides ()
    requires (mule-base)
    type regular
@@ -1549,19 +1549,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (eshell
   (standards-version 1.1
-   version "1.08"
+   version "1.09"
    author-version "2.4.1"
-   date "2005-01-17"
-   build-date "2005-01-17"
+   date "2005-05-24"
+   build-date "2005-05-24"
    maintainer "John Wiegley <johnw@gnu.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Command shell implemented entirely in Emacs Lisp"
-   filename "eshell-1.08-pkg.tar.gz"
-   md5sum "183d3138768cbf19b082972c97f47454"
-   size 232530
+   filename "eshell-1.09-pkg.tar.gz"
+   md5sum "ac34328ac1dc166d66657d2c28548b0e"
+   size 232545
    provides (em-alias em-banner em-basic em-cmpl em-dirs em-glob em-hist em-ls em-pred em-prompt em-rebind em-script em-smart em-term em-unix em-xtra esh-arg esh-cmd esh-ext esh-io esh-maint esh-mode esh-module esh-opt esh-proc esh-test esh-toggle esh-util esh-var eshell)
    requires (xemacs-base eterm)
    type regular
@@ -1659,19 +1659,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (eterm
   (standards-version 1.1
-   version "1.15"
+   version "1.16"
    author-version "No-Upstream-Ver"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2005-05-24"
+   build-date "2005-05-24"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Terminal emulation."
-   filename "eterm-1.15-pkg.tar.gz"
-   md5sum "4821611600abfb6f7e6d2d91b361e5dc"
-   size 109135
+   filename "eterm-1.16-pkg.tar.gz"
+   md5sum "1c13b532c72f06ea5f3a225a4c8558ea"
+   size 109194
    provides (eterm)
    requires (xemacs-base)
    type regular
@@ -2143,19 +2143,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (cc-mode
   (standards-version 1.1
-   version "1.44"
-   author-version "5.30.9"
-   date "2005-05-10"
-   build-date "2005-05-10"
+   version "1.45"
+   author-version "5.30.10"
+   date "2005-05-24"
+   build-date "2005-05-24"
    maintainer "Martin Stjernholm <bug-cc-mode@gnu.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "C, C++, Objective-C, Java, CORBA IDL, Pike and AWK language support."
-   filename "cc-mode-1.44-pkg.tar.gz"
-   md5sum "561dc0face4d988eec8348e7b7b19b55"
-   size 521610
+   filename "cc-mode-1.45-pkg.tar.gz"
+   md5sum "e1a2e251e57f29ce6e082181c13c7f04"
+   size 524116
    provides (cc-align cc-awk cc-bytecomp cc-cmds cc-compat cc-defs cc-engine cc-fix cc-fonts cc-guess cc-langs cc-lobotomy cc-menus cc-mode cc-styles cc-vars)
    requires (xemacs-base mail-lib)
    type regular
@@ -2585,19 +2585,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (vm
   (standards-version 1.1
-   version "7.20"
+   version "7.21"
    author-version "7.17"
-   date "2005-05-10"
-   build-date "2005-05-10"
+   date "2005-05-24"
+   build-date "2005-05-24"
    maintainer "Kyle Jones <kyle_jones@wonderworks.com>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "An Emacs mailer."
-   filename "vm-7.20-pkg.tar.gz"
-   md5sum "04cc2d6574d44ef7266963c87635c8a0"
-   size 821947
+   filename "vm-7.21-pkg.tar.gz"
+   md5sum "cb039bb5cede9b15e8cc331040ccd150"
+   size 822181
    provides (tapestry vm-byteopts vm-delete vm-digest vm-easymenu vm-edit vm-folder vm-imap vm-license vm-macro vm-mark vm-menu vm-message vm-mime vm-minibuf vm-misc vm-motion vm-mouse vm-page vm-pop vm-reply vm-save vm-search vm-sort vm-startup vm-summary vm-thread vm-toolbar vm-undo vm-user vm-vars vm vm-version vm-virtual vm-window)
    requires (mail-lib xemacs-base)
    type regular
@@ -2761,19 +2761,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (apel
   (standards-version 1.1
-   version "1.27"
+   version "1.28"
    author-version "10.2"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2005-05-24"
+   build-date "2005-05-24"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "A Portable Emacs Library.  Used by XEmacs MIME support."
-   filename "apel-1.27-pkg.tar.gz"
-   md5sum "2f35080836afe0730b2fe664f90b01be"
-   size 108585
+   filename "apel-1.28-pkg.tar.gz"
+   md5sum "1d5439404a2c11bccf0bc75d9277bc20"
+   size 108612
    provides (atype emu-20 emu-e19 emu-x20 emu-xemacs emu file-detect filename install mule-caesar path-util richtext std11-parse std11 tinyrich)
    requires (fsf-compat xemacs-base)
    type regular
