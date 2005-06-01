@@ -845,19 +845,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (jde
   (standards-version 1.1
-   version "1.47"
+   version "1.48"
    author-version "2.3.2"
-   date "2005-05-10"
-   build-date "2005-05-10"
+   date "2005-06-01"
+   build-date "2005-06-01"
    maintainer "Andy Piper <andy@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Integrated Development Environment for Java."
-   filename "jde-1.47-pkg.tar.gz"
-   md5sum "898b19d391f96d672b6a722fb31387a7"
-   size 2404899
+   filename "jde-1.48-pkg.tar.gz"
+   md5sum "26a98e47f6358b465f423dc9d597c6f6"
+   size 2404962
    provides (beanshell efc jde-ant jde-bug jde-checkstyle jde-compat jde-compile jde-complete jde-db jde-dbo jde-dbs jde-ejb jde-gen jde-help jde-imenu jde-import jde-java-font-lock jde-java-grammar jde-javadoc-gen jde-javadoc jde-jdb jde-make jde-open-source jde-package jde-parse-class jde-parse jde-run jde-setnu jde-stat jde-util jde-which-method jde-widgets jde-wiz jde-xref jde tree-widget)
    requires (jde cc-mode semantic debug speedbar edit-utils eterm mail-lib xemacs-base xemacs-devel eieio elib sh-script fsf-compat)
    type regular
