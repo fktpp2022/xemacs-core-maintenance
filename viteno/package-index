@@ -150,19 +150,19 @@
 (package-get-update-base-entry (quote
 (erc
   (standards-version 1.0
-   version "0.16"
-   author-version "Version 5.0 Revision: 1.752"
-   date "2005-05-10"
-   build-date "2005-05-10"
+   version "0.17"
+   author-version "Version 5.0 Revision: 1.757"
+   date "2005-06-05"
+   build-date "2005-06-05"
    maintainer "Adrian Aichner <adrian@xemacs.org>"
    distribution stable
    priority low
    category "standard"
    dump nil
    description "ERC is an Emacs InternetRelayChat client."
-   filename "erc-0.16-pkg.tar.gz"
-   md5sum "729913249bef421c029e0d826dfe57db"
-   size 449567
+   filename "erc-0.17-pkg.tar.gz"
+   md5sum "b0ca0c23ee5920d01b0c5e106947cfc5"
+   size 451952
    provides (erc)
    requires (edit-utils fsf-compat gnus pcomplete xemacs-base text-modes ispell viper)
    type regular
@@ -1901,19 +1901,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (vc
   (standards-version 1.1
-   version "1.40"
+   version "1.41"
    author-version "No-Upstream-Ver"
-   date "2004-12-22"
-   build-date "2004-12-22"
+   date "2005-06-05"
+   build-date "2005-06-05"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Version Control for Free systems."
-   filename "vc-1.40-pkg.tar.gz"
-   md5sum "4ddbf2faa52c8a9f46b2e9f93df246b2"
-   size 94317
+   filename "vc-1.41-pkg.tar.gz"
+   md5sum "78b4e9fefebd73d45e0953f719268d67"
+   size 94597
    provides (vc vc-hooks)
    requires (dired xemacs-base vc mail-lib ediff)
    type regular
