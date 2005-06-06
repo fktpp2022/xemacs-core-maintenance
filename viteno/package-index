@@ -2585,19 +2585,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (vm
   (standards-version 1.1
-   version "7.21"
+   version "7.22"
    author-version "7.17"
-   date "2005-05-24"
-   build-date "2005-05-24"
+   date "2005-06-06"
+   build-date "2005-06-06"
    maintainer "Kyle Jones <kyle_jones@wonderworks.com>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "An Emacs mailer."
-   filename "vm-7.21-pkg.tar.gz"
-   md5sum "cb039bb5cede9b15e8cc331040ccd150"
-   size 822181
+   filename "vm-7.22-pkg.tar.gz"
+   md5sum "067b3cac6c8b6ee68a5fd2abf1e0acea"
+   size 822094
    provides (tapestry vm-byteopts vm-delete vm-digest vm-easymenu vm-edit vm-folder vm-imap vm-license vm-macro vm-mark vm-menu vm-message vm-mime vm-minibuf vm-misc vm-motion vm-mouse vm-page vm-pop vm-reply vm-save vm-search vm-sort vm-startup vm-summary vm-thread vm-toolbar vm-undo vm-user vm-vars vm vm-version vm-virtual vm-window)
    requires (mail-lib xemacs-base)
    type regular
