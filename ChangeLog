@@ -1,3 +1,8 @@
+2005-06-18  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/package-info2table.pl (main): Add $produced_by
+	and include UTC timestamp.
+
 2004-10-07  Mats Lidell  <matsl@xemacs.org>
 
 	* matsl/package_smoketest/xemacs-smoketest.sh: New
