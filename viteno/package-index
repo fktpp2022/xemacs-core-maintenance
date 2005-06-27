@@ -1549,19 +1549,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (eshell
   (standards-version 1.1
-   version "1.09"
+   version "1.10"
    author-version "2.4.1"
-   date "2005-05-24"
-   build-date "2005-05-24"
+   date "2005-06-27"
+   build-date "2005-06-27"
    maintainer "John Wiegley <johnw@gnu.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Command shell implemented entirely in Emacs Lisp"
-   filename "eshell-1.09-pkg.tar.gz"
-   md5sum "ac34328ac1dc166d66657d2c28548b0e"
-   size 232545
+   filename "eshell-1.10-pkg.tar.gz"
+   md5sum "859fc15237a3d5177551614fecd88671"
+   size 232616
    provides (em-alias em-banner em-basic em-cmpl em-dirs em-glob em-hist em-ls em-pred em-prompt em-rebind em-script em-smart em-term em-unix em-xtra esh-arg esh-cmd esh-ext esh-io esh-maint esh-mode esh-module esh-opt esh-proc esh-test esh-toggle esh-util esh-var eshell)
    requires (xemacs-base eterm)
    type regular
@@ -1659,19 +1659,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (eterm
   (standards-version 1.1
-   version "1.16"
+   version "1.17"
    author-version "No-Upstream-Ver"
-   date "2005-05-24"
-   build-date "2005-05-24"
+   date "2005-06-27"
+   build-date "2005-06-27"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Terminal emulation."
-   filename "eterm-1.16-pkg.tar.gz"
-   md5sum "1c13b532c72f06ea5f3a225a4c8558ea"
-   size 109194
+   filename "eterm-1.17-pkg.tar.gz"
+   md5sum "3f0508fad96213912261afdc934e5ce8"
+   size 109229
    provides (eterm)
    requires (xemacs-base)
    type regular
@@ -2761,19 +2761,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (apel
   (standards-version 1.1
-   version "1.28"
+   version "1.29"
    author-version "10.2"
-   date "2005-05-24"
-   build-date "2005-05-24"
+   date "2005-06-27"
+   build-date "2005-06-27"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "A Portable Emacs Library.  Used by XEmacs MIME support."
-   filename "apel-1.28-pkg.tar.gz"
-   md5sum "1d5439404a2c11bccf0bc75d9277bc20"
-   size 108612
+   filename "apel-1.29-pkg.tar.gz"
+   md5sum "937021987555afb56e2891aaa8f72e32"
+   size 108638
    provides (atype emu-20 emu-e19 emu-x20 emu-xemacs emu file-detect filename install mule-caesar path-util richtext std11-parse std11 tinyrich)
    requires (fsf-compat xemacs-base)
    type regular
