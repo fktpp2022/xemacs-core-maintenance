@@ -48,19 +48,19 @@
 (package-get-update-base-entry (quote
 (latin-euro-standards
   (standards-version 1.1
-   version "1.05"
-   author-version "1.05"
-   date "2005-05-24"
-   build-date "2005-05-24"
+   version "1.06"
+   author-version "1.06"
+   date "2005-06-29"
+   build-date "2005-06-29"
    maintainer "Aidan Kehoe <aidan@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Support for the Latin{7,8,9,10} character sets & coding systems."
-   filename "latin-euro-standards-1.05-pkg.tar.gz"
-   md5sum "83ef323bdf6f58c83605c78b14b277be"
-   size 11833
+   filename "latin-euro-standards-1.06-pkg.tar.gz"
+   md5sum "ca2248b4b428521614a5c3cae14bcdf3"
+   size 13392
    provides ()
    requires (mule-base)
    type regular
