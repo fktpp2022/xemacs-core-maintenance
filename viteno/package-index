@@ -1505,19 +1505,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (speedbar
   (standards-version 1.1
-   version "1.27"
+   version "1.28"
    author-version "0.14beta4"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2005-07-19"
+   build-date "2005-07-19"
    maintainer "Eric M. Ludlam <zappo@gnu.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Provides a separate frame with convenient references."
-   filename "speedbar-1.27-pkg.tar.gz"
-   md5sum "4df8d109364493dca814ef7429d560d2"
-   size 163245
+   filename "speedbar-1.28-pkg.tar.gz"
+   md5sum "1b82aee8431f3c8083689f7a6c3a6a33"
+   size 163269
    provides (bigclock dframe rpm sb-ant sb-gud sb-html sb-image sb-info sb-rmail sb-texinfo sb-w3 speedbar)
    requires (xemacs-base edebug)
    type regular
@@ -1681,19 +1681,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (viper
   (standards-version 1.1
-   version "1.40"
+   version "1.41"
    author-version "3.09"
-   date "2005-07-10"
-   build-date "2005-07-10"
+   date "2005-07-19"
+   build-date "2005-07-19"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "VI emulation support."
-   filename "viper-1.40-pkg.tar.gz"
-   md5sum "3eeab9f6e5be3d6e4f21267ea51ab4b5"
-   size 332003
+   filename "viper-1.41-pkg.tar.gz"
+   md5sum "52ebac6c46c16269b2e5d02ddbfdbb4a"
+   size 332194
    provides (viper-cmd viper-ex viper-init viper-keym viper-macs viper-mous viper-util viper)
    requires (xemacs-base)
    type regular
@@ -2055,19 +2055,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (ediff
   (standards-version 1.1
-   version "1.53"
+   version "1.54"
    author-version "2.75"
-   date "2005-07-10"
-   build-date "2005-07-10"
+   date "2005-07-19"
+   build-date "2005-07-19"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Interface over GNU patch."
-   filename "ediff-1.53-pkg.tar.gz"
-   md5sum "2bd490a2999b96204ff404f6393e3e98"
-   size 311480
+   filename "ediff-1.54-pkg.tar.gz"
+   md5sum "ef40d264aa81a01d581d68f3fbeab02b"
+   size 311656
    provides (ediff-diff ediff-help ediff-hook ediff-init ediff-merg ediff-mult ediff-ptch ediff-tbar ediff-util ediff-vers ediff-wind ediff)
    requires (pcl-cvs elib dired xemacs-base edebug prog-modes)
    type regular
