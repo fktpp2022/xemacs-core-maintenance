@@ -734,19 +734,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "1.97"
+   version "1.98"
    author-version "No-Upstream-Ver"
-   date "2005-04-05"
-   build-date "2005-04-05"
+   date "2005-07-24"
+   build-date "2005-07-24"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-1.97-pkg.tar.gz"
-   md5sum "d51d8afe507a0bb17f08ef211f9f6f5a"
-   size 513045
+   filename "xemacs-base-1.98-pkg.tar.gz"
+   md5sum "219317e7f6d3bd4c2525feff2d0361f8"
+   size 513346
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -2275,19 +2275,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (bbdb
   (standards-version 1.1
-   version "1.26"
+   version "1.27"
    author-version "2.34"
-   date "2005-05-10"
-   build-date "2005-05-10"
+   date "2005-07-24"
+   build-date "2005-07-24"
    maintainer "Ronan Waide <waider@waider.ie>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "The Big Brother Data Base"
-   filename "bbdb-1.26-pkg.tar.gz"
-   md5sum "5754324bb517a1ab5d8a69e26048ae67"
-   size 371424
+   filename "bbdb-1.27-pkg.tar.gz"
+   md5sum "c3c450b2a802109fb0477c386a703b5a"
+   size 372966
    provides (bbdb-com bbdb-ftp bbdb-gnus bbdb-gui bbdb-hooks bbdb-merge bbdb-mhe bbdb-migrate bbdb-print bbdb-reportmail bbdb-rmail bbdb-sc bbdb-snarf bbdb-srv bbdb-vm bbdb-w3 bbdb-whois bbdb-xemacs bbdb)
    requires (bbdb edit-utils gnus mh-e rmail supercite vm tm apel mail-lib xemacs-base w3 fsf-compat eterm sh-script net-utils os-utils ecrypto)
    type regular
