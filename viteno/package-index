@@ -26,19 +26,19 @@
 (package-get-update-base-entry (quote
 (re-builder
   (standards-version 1.1
-   version "1.02"
+   version "1.03"
    author-version "1.20"
-   date "2005-03-14"
-   build-date "2005-03-14"
+   date "2005-07-27"
+   build-date "2005-07-27"
    maintainer "Aidan Kehoe <aidan@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Interactive development tool for regular expressions."
-   filename "re-builder-1.02-pkg.tar.gz"
-   md5sum "653281c32208465316c5f9a53c43d67f"
-   size 17058
+   filename "re-builder-1.03-pkg.tar.gz"
+   md5sum "a6a3ea0a36a3b4159e183d31d53e7333"
+   size 17531
    provides (re-builder)
    requires ()
    type regular
@@ -502,19 +502,19 @@
 (package-get-update-base-entry (quote
 (sml-mode
   (standards-version 1.1
-   version "0.11"
+   version "0.12"
    author-version "3.9.5"
-   date "2003-12-09"
-   build-date "2003-12-09"
+   date "2005-07-27"
+   build-date "2005-07-27"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "SML editing support."
-   filename "sml-mode-0.11-pkg.tar.gz"
-   md5sum "c83be3222a366fa3fa177d90ef751436"
-   size 81807
+   filename "sml-mode-0.12-pkg.tar.gz"
+   md5sum "017614793fe793e401911c0824356a37"
+   size 82366
    provides (sml-compat sml-defs sml-mode sml-move sml-proc sml-util)
    requires (xemacs-base edebug fsf-compat)
    type regular
@@ -1065,19 +1065,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xslt-process
   (standards-version 1.0
-   version "1.11"
+   version "1.12"
    author-version "1.2.1"
-   date "2002-10-08"
-   build-date "2002-10-08"
+   date "2005-07-27"
+   build-date "2005-07-27"
    maintainer "Ovidiu Predescu <ovidiu@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "XSLT processing support."
-   filename "xslt-process-1.11-pkg.tar.gz"
-   md5sum "30273cbe2e90ae703ea410879412e68b"
-   size 199873
+   filename "xslt-process-1.12-pkg.tar.gz"
+   md5sum "dde00a263877a3bb3a82c6fb96299aab"
+   size 59594
    provides (xslt-process)
    requires (jde cc-mode semantic debug speedbar edit-utils eterm mail-lib xemacs-base elib eieio sh-script fsf-compat xemacs-devel)
    type regular
@@ -2099,19 +2099,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (c-support
   (standards-version 1.1
-   version "1.21"
+   version "1.22"
    author-version "No-Upstream-Ver"
-   date "2005-04-19"
-   build-date "2005-04-19"
+   date "2005-07-27"
+   build-date "2005-07-27"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Basic single-file add-ons for editing C code."
-   filename "c-support-1.21-pkg.tar.gz"
-   md5sum "5566a305023787874658042e58c81020"
-   size 78013
+   filename "c-support-1.22-pkg.tar.gz"
+   md5sum "972b0abd7158053f28a2c66c62ce0270"
+   size 78027
    provides (c-comment-edit cmacexp ctypes hideif hideshow)
    requires (cc-mode xemacs-base)
    type regular
@@ -2275,19 +2275,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (bbdb
   (standards-version 1.1
-   version "1.27"
+   version "1.28"
    author-version "2.34"
-   date "2005-07-24"
-   build-date "2005-07-24"
+   date "2005-07-27"
+   build-date "2005-07-27"
    maintainer "Ronan Waide <waider@waider.ie>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "The Big Brother Data Base"
-   filename "bbdb-1.27-pkg.tar.gz"
-   md5sum "c3c450b2a802109fb0477c386a703b5a"
-   size 372966
+   filename "bbdb-1.28-pkg.tar.gz"
+   md5sum "ba21bcbe57356aad29c695d2fe84facd"
+   size 379937
    provides (bbdb-com bbdb-ftp bbdb-gnus bbdb-gui bbdb-hooks bbdb-merge bbdb-mhe bbdb-migrate bbdb-print bbdb-reportmail bbdb-rmail bbdb-sc bbdb-snarf bbdb-srv bbdb-vm bbdb-w3 bbdb-whois bbdb-xemacs bbdb)
    requires (bbdb edit-utils gnus mh-e rmail supercite vm tm apel mail-lib xemacs-base w3 fsf-compat eterm sh-script net-utils os-utils ecrypto)
    type regular
@@ -2651,19 +2651,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.70"
+   version "1.71"
    author-version "No-Upstream-Ver"
-   date "2004-12-07"
-   build-date "2004-12-07"
+   date "2005-07-27"
+   build-date "2005-07-27"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.70-pkg.tar.gz"
-   md5sum "fb6d3056dd58a24b7eedbcc623601663"
-   size 237102
+   filename "xemacs-devel-1.71-pkg.tar.gz"
+   md5sum "d1890d996032420ea3391129f9401b5b"
+   size 243272
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm ecrypto)
    type single
