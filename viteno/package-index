@@ -756,19 +756,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (tramp
   (standards-version 1.1
-   version "1.25"
-   author-version "2.0.49"
-   date "2005-06-26"
-   build-date "2005-06-26"
+   version "1.26"
+   author-version "2.0.50"
+   date "2005-08-08"
+   build-date "2005-08-08"
    maintainer "Kai Groﬂjohann <kai.grossjohann@gmx.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Remote shell-based file editing."
-   filename "tramp-1.25-pkg.tar.gz"
-   md5sum "7eb36493edef21c5c6fd3c21b27277a5"
-   size 289467
+   filename "tramp-1.26-pkg.tar.gz"
+   md5sum "61d8f760411f41c195023dde5ffd8329"
+   size 289342
    provides (tramp tramp-efs tramp-ftp tramp-smb tramp-util tramp-uu
              tramp-vc trampcache)
    requires (tramp xemacs-base vc fsf-compat efs dired mail-lib gnus ediff)
@@ -1681,19 +1681,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (viper
   (standards-version 1.1
-   version "1.41"
+   version "1.42"
    author-version "3.09"
-   date "2005-07-19"
-   build-date "2005-07-19"
+   date "2005-08-08"
+   build-date "2005-08-08"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "VI emulation support."
-   filename "viper-1.41-pkg.tar.gz"
-   md5sum "52ebac6c46c16269b2e5d02ddbfdbb4a"
-   size 332194
+   filename "viper-1.42-pkg.tar.gz"
+   md5sum "12d9605db95af764c32f5eb3158979d5"
+   size 333120
    provides (viper-cmd viper-ex viper-init viper-keym viper-macs viper-mous viper-util viper)
    requires (xemacs-base)
    type regular
