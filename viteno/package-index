@@ -26,19 +26,19 @@
 (package-get-update-base-entry (quote
 (re-builder
   (standards-version 1.1
-   version "1.04"
+   version "1.05"
    author-version "1.20"
-   date "2005-08-31"
-   build-date "2005-08-31"
+   date "2005-09-12"
+   build-date "2005-09-12"
    maintainer "Aidan Kehoe <aidan@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Interactive development tool for regular expressions."
-   filename "re-builder-1.04-pkg.tar.gz"
-   md5sum "77f08455ee5335b2534c6f6a5506ecfe"
-   size 21034
+   filename "re-builder-1.05-pkg.tar.gz"
+   md5sum "da77f41112a0f92416ca74fd26b23aee"
+   size 20729
    provides (re-builder)
    requires ()
    type regular
