@@ -1,12 +1,35 @@
-2004-03-22  Stephen J. Turnbull  <turnbull@sk.tsukuba.ac.jp>
+2005-09-15  Stephen J. Turnbull  <stephen@xemacs.org>
 
-	* xre.py (Release): "Declare" member showstoppers.
-	(Release.__init__): Initialize it.
-	(Release.parseChangesFile): Set it.
-	(Release.doit): Check it.
+	* xre_data.py (beta.intro): Add space at end.
 
-	* xre_data.py (xemacs): Update sourceSize.
-	(steve) Update my comment.
+	* xre.py (Release.validateVersionDictionary): Add logic to update
+	new version.sh fields.
+
+2005-05-27  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* xre.py: Update header comment.
+
+	Refactor announcement composer:
+	
+	(substituteHTMLEntities): New function.
+	(HTMLEntityDictionary): New variable, used by substituteHTMLEntities.
+	(formatNamedVariables): New function.
+	(Release.writeAnnouncements):  Merge writeDotContent and
+	writeAnnouncePost.  Allow boilerplate to vary with Release, and
+	substitute variable text by name globally.  Use the above.
+	(Release.writeDotContent,Release.writeAnnouncePost): Remove.
+	(Release.finalize): Use writeAnnouncements.
+	(Release.__init__): Initialize new members.
+
+2004-03-20  Stephen J. Turnbull  <stephen@xemacs.org>
+
+	* xre.py (Release.checkNoSpace): Handle exception if statvfs
+	not available.
+
+	* xre_data.py (test): Update for use on new host.
+	(tester): Update size estimates and data for testing Release.
+
+	* xre.texi:  Assorted small fixes and updates.
 
 2003-09-05  Stephen J. Turnbull  <stephen@xemacs.org>
 
