@@ -779,19 +779,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.88"
+   version "1.89"
    author-version "No-Upstream-Ver"
-   date "2005-05-10"
-   build-date "2005-05-10"
+   date "2005-09-21"
+   build-date "2005-09-21"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.88-pkg.tar.gz"
-   md5sum "cd49b6c841fc288427c115f5fa1c8cfd"
-   size 441109
+   filename "text-modes-1.89-pkg.tar.gz"
+   md5sum "7c1a22dece026f65e212524db334ff10"
+   size 440448
    provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode whitespace-visual-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
@@ -1681,19 +1681,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (viper
   (standards-version 1.1
-   version "1.42"
+   version "1.43"
    author-version "3.09"
-   date "2005-08-08"
-   build-date "2005-08-08"
+   date "2005-09-21"
+   build-date "2005-09-21"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "VI emulation support."
-   filename "viper-1.42-pkg.tar.gz"
-   md5sum "12d9605db95af764c32f5eb3158979d5"
-   size 333120
+   filename "viper-1.43-pkg.tar.gz"
+   md5sum "c6f749daf2e939e48e8a17363e11a5d4"
+   size 333757
    provides (viper-cmd viper-ex viper-init viper-keym viper-macs viper-mous viper-util viper)
    requires (xemacs-base)
    type regular
@@ -2055,19 +2055,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (ediff
   (standards-version 1.1
-   version "1.54"
+   version "1.55"
    author-version "2.75"
-   date "2005-07-19"
-   build-date "2005-07-19"
+   date "2005-09-21"
+   build-date "2005-09-21"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Interface over GNU patch."
-   filename "ediff-1.54-pkg.tar.gz"
-   md5sum "ef40d264aa81a01d581d68f3fbeab02b"
-   size 311656
+   filename "ediff-1.55-pkg.tar.gz"
+   md5sum "1c9fc56fef502400e92147f37e419d2a"
+   size 312501
    provides (ediff-diff ediff-help ediff-hook ediff-init ediff-merg ediff-mult ediff-ptch ediff-tbar ediff-util ediff-vers ediff-wind ediff)
    requires (pcl-cvs elib dired xemacs-base edebug prog-modes)
    type regular
