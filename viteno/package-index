@@ -282,19 +282,19 @@
 (package-get-update-base-entry (quote
 (pgg
   (standards-version 1.1
-   version "1.05"
+   version "1.06"
    author-version "0.1"
-   date "2004-09-16"
-   build-date "2004-09-16"
+   date "2005-09-26"
+   build-date "2005-09-26"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs interface to various PGP implementations."
-   filename "pgg-1.05-pkg.tar.gz"
-   md5sum "5cfc3e806955aae30b0b9a906fa4daec"
-   size 33364
+   filename "pgg-1.06-pkg.tar.gz"
+   md5sum "6cb9d38dfe23cdd8ff62291be5a8b03a"
+   size 33917
    provides (pgg pgg-def pgg-parse pgg-gpg pgg-pgp pgg-pgp5)
    requires (xemacs-base fsf-compat edebug ecrypto)
    type regular
@@ -436,19 +436,19 @@
 (package-get-update-base-entry (quote
 (ecrypto
   (standards-version 1.1
-   version "0.19"
+   version "0.20"
    author-version "2.0"
-   date "2004-11-30"
-   build-date "2004-11-30"
+   date "2005-09-26"
+   build-date "2005-09-26"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Crypto functionality in Emacs Lisp."
-   filename "ecrypto-0.19-pkg.tar.gz"
-   md5sum "48bcb5885e0102dff89ce39065a0ce07"
-   size 76283
+   filename "ecrypto-0.20-pkg.tar.gz"
+   md5sum "eb94f451a4d279cd92f8f2bcb9b9b79b"
+   size 76257
    provides (ascii-armor blowfish des hex-util md4 md5-dl md5-el md5 paranoid rander rc16 rijndael sha1-dl sha1-el sha1)
    requires (xemacs-base)
    type regular
@@ -480,19 +480,19 @@
 (package-get-update-base-entry (quote
 (sasl
   (standards-version 1.1
-   version "1.15"
+   version "1.16"
    author-version "1.14.4"
-   date "2004-09-16"
-   build-date "2004-09-16"
+   date "2005-09-26"
+   build-date "2005-09-26"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Simple Authentication and Security Layer (SASL) library."
-   filename "sasl-1.15-pkg.tar.gz"
-   md5sum "db2bf9631d223f662c4b5d022b62e89c"
-   size 27743
+   filename "sasl-1.16-pkg.tar.gz"
+   md5sum "2799ab3b97e3d3cd2fd5ca0385b04931"
+   size 27864
    provides (hmac-def hmac-md5 hmac-sha1 ntlm sasl sasl-cram sasl-digest sasl-ntlm sasl-plain sasl-login sasl-anonymous)
    requires (ecrypto)
    type regular
@@ -823,19 +823,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (mail-lib
   (standards-version 1.1
-   version "1.73"
+   version "1.74"
    author-version "No-Upstream-Ver"
-   date "2005-04-03"
-   build-date "2005-04-03"
+   date "2005-09-26"
+   build-date "2005-09-26"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Fundamental lisp files for providing email support."
-   filename "mail-lib-1.73-pkg.tar.gz"
-   md5sum "e4e198b52c3f89a34777d51aee2ea126"
-   size 210720
+   filename "mail-lib-1.74-pkg.tar.gz"
+   md5sum "5cee1009b7feb62887bd290b1a04dea9"
+   size 211172
    provides (base64 browse-url-xemacs browse-url highlight-headers mail-abbrevs mail-extr mail-utils mailheader netrc pop3 reporter rfc2104 rfc822 rmail rmail-mini rmailout sendmail smtpmail starttls tls)
    requires (eterm xemacs-base fsf-compat sh-script ecrypto)
    type regular
@@ -955,19 +955,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (sieve
   (standards-version 1.1
-   version "1.17"
+   version "1.18"
    author-version "No-Upstream-Ver"
-   date "2004-09-16"
-   build-date "2004-09-16"
+   date "2005-09-26"
+   build-date "2005-09-26"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Manage Sieve email filtering scripts."
-   filename "sieve-1.17-pkg.tar.gz"
-   md5sum "43824832e8bad443960793e5f54c2c7f"
-   size 26892
+   filename "sieve-1.18-pkg.tar.gz"
+   md5sum "254bfbb81e4204ab8e57066baee8e78f"
+   size 27387
    provides (sieve sieve-mode sieve-manage)
    requires (xemacs-base mail-lib cc-mode sasl ecrypto sh-script)
    type regular
@@ -1747,19 +1747,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (texinfo
   (standards-version 1.1
-   version "1.29"
+   version "1.30"
    author-version "No-Upstream-Ver"
-   date "2005-03-26"
-   build-date "2005-03-26"
+   date "2005-09-26"
+   build-date "2005-09-26"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "XEmacs TeXinfo support."
-   filename "texinfo-1.29-pkg.tar.gz"
-   md5sum "0844f60696d1bca22892efee687b45b4"
-   size 145067
+   filename "texinfo-1.30-pkg.tar.gz"
+   md5sum "afa4dfa82a93fc7d4b85096621b8acdf"
+   size 145763
    provides (makeinfo tex-mode texinfmt texinfo texnfo-tex texnfo-upd)
    requires (text-modes xemacs-base)
    type regular
