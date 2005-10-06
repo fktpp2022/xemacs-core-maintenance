@@ -1681,19 +1681,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (viper
   (standards-version 1.1
-   version "1.43"
+   version "1.44"
    author-version "3.09"
-   date "2005-09-21"
-   build-date "2005-09-21"
+   date "2005-10-06"
+   build-date "2005-10-06"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "VI emulation support."
-   filename "viper-1.43-pkg.tar.gz"
-   md5sum "c6f749daf2e939e48e8a17363e11a5d4"
-   size 333757
+   filename "viper-1.44-pkg.tar.gz"
+   md5sum "cbff3fd40428ef5e503240634048d28a"
+   size 333502
    provides (viper-cmd viper-ex viper-init viper-keym viper-macs viper-mous viper-util viper)
    requires (xemacs-base)
    type regular
@@ -2055,19 +2055,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (ediff
   (standards-version 1.1
-   version "1.55"
+   version "1.56"
    author-version "2.75"
-   date "2005-09-21"
-   build-date "2005-09-21"
+   date "2005-10-06"
+   build-date "2005-10-06"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Interface over GNU patch."
-   filename "ediff-1.55-pkg.tar.gz"
-   md5sum "1c9fc56fef502400e92147f37e419d2a"
-   size 312501
+   filename "ediff-1.56-pkg.tar.gz"
+   md5sum "3dd40c773f5dda8e09279f6074773af9"
+   size 312748
    provides (ediff-diff ediff-help ediff-hook ediff-init ediff-merg ediff-mult ediff-ptch ediff-tbar ediff-util ediff-vers ediff-wind ediff)
    requires (pcl-cvs elib dired xemacs-base edebug prog-modes)
    type regular
@@ -2539,19 +2539,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (net-utils
   (standards-version 1.1
-   version "1.46"
+   version "1.47"
    author-version "N/A"
-   date "2005-05-01"
-   build-date "2005-05-01"
+   date "2005-10-06"
+   build-date "2005-10-06"
    maintainer "Steve Youngs <steve@youngs.au.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Miscellaneous Networking Utilities."
-   filename "net-utils-1.46-pkg.tar.gz"
-   md5sum "e55710740032bb8c48f494c85468424a"
-   size 154903
+   filename "net-utils-1.47-pkg.tar.gz"
+   md5sum "4f8083dde740785750fa76e754afbfa1"
+   size 155082
    provides (ilisp-browse-cltl2 xemacsbug feedmail metamail
 	     net-utils rcompile shadowfile webjump webster-www
 	     dig dns dns-mode xml google-query mozmail)
