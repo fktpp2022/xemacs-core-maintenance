@@ -646,18 +646,18 @@ semantic-sas
 (package-get-update-base-entry (quote
 (liece
   (standards-version 1.1
-   version "1.14"
+   version "1.15"
    author-version "1.4.9"
-   date "2005-05-10"
-   build-date "2005-05-10"
+   date "2005-10-12"
+   build-date "2005-10-12"
    maintainer "Daiki Ueno <ueno@unixuser.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "IRC (Internet Relay Chat) client for Emacs."
-   filename "liece-1.14-pkg.tar.gz"
-   md5sum "c8351a341a666ca8f0c172fd90de2d9f"
+   filename "liece-1.15-pkg.tar.gz"
+   md5sum "1c7014b1435af04a86b536eab9c9b87f"
    size 199310
    provides (liece-xemacs gettext liece-clfns liece-handler liece-compat liece-version liece-vars liece-globals liece-inlines liece-filter liece-coding liece-dcc liece-menu liece-000 liece-200 liece-300 liece-400 liece-500 liece-nick liece-channel liece-commands liece-ctcp liece-q-el liece-message liece-handle liece-hilit liece-intl liece-mail liece-minibuf liece-misc liece-tcp liece-url liece-x-face liece-window liece)
    requires (apel mail-lib fsf-compat xemacs-base)
@@ -734,19 +734,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "1.98"
+   version "1.99"
    author-version "No-Upstream-Ver"
-   date "2005-07-24"
-   build-date "2005-07-24"
+   date "2005-10-12"
+   build-date "2005-10-12"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-1.98-pkg.tar.gz"
-   md5sum "219317e7f6d3bd4c2525feff2d0361f8"
-   size 513346
+   filename "xemacs-base-1.99-pkg.tar.gz"
+   md5sum "81071fe657e122bbf657de2ca6baac38"
+   size 513421
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -756,22 +756,22 @@ semantic-sas
 (package-get-update-base-entry (quote
 (tramp
   (standards-version 1.1
-   version "1.27"
+   version "1.28"
    author-version "2.0.51"
-   date "2005-10-09"
-   build-date "2005-10-09"
+   date "2005-10-12"
+   build-date "2005-10-12"
    maintainer "Kai Groﬂjohann <kai.grossjohann@gmx.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Remote shell-based file editing."
-   filename "tramp-1.27-pkg.tar.gz"
-   md5sum "494ee44ed5f7d38cfe05c218d5ab9536"
-   size 291354
+   filename "tramp-1.28-pkg.tar.gz"
+   md5sum "5ac2f914804150d00cba64c717182c59"
+   size 291435
    provides (tramp tramp-efs tramp-ftp tramp-smb tramp-util tramp-uu
              tramp-vc trampcache)
-   requires (tramp xemacs-base vc fsf-compat efs dired mail-lib gnus ediff)
+   requires (tramp xemacs-base vc efs dired mail-lib gnus ediff sh-script)
    type regular
 ))
 ))
@@ -2275,19 +2275,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (bbdb
   (standards-version 1.1
-   version "1.28"
+   version "1.29"
    author-version "2.34"
-   date "2005-07-27"
-   build-date "2005-07-27"
+   date "2005-10-12"
+   build-date "2005-10-12"
    maintainer "Ronan Waide <waider@waider.ie>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "The Big Brother Data Base"
-   filename "bbdb-1.28-pkg.tar.gz"
-   md5sum "ba21bcbe57356aad29c695d2fe84facd"
-   size 379937
+   filename "bbdb-1.29-pkg.tar.gz"
+   md5sum "c8314f305d41335ac91bf5a2ff10d635"
+   size 379982
    provides (bbdb-com bbdb-ftp bbdb-gnus bbdb-gui bbdb-hooks bbdb-merge bbdb-mhe bbdb-migrate bbdb-print bbdb-reportmail bbdb-rmail bbdb-sc bbdb-snarf bbdb-srv bbdb-vm bbdb-w3 bbdb-whois bbdb-xemacs bbdb)
    requires (bbdb edit-utils gnus mh-e rmail supercite vm tm apel mail-lib xemacs-base w3 fsf-compat eterm sh-script net-utils os-utils ecrypto)
    type regular
@@ -2363,19 +2363,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (gnus
   (standards-version 1.1
-   version "1.85"
+   version "1.86"
    author-version "5.10.7"
-   date "2005-04-03"
-   build-date "2005-04-03"
+   date "2005-10-12"
+   build-date "2005-10-12"
    maintainer "Steve Youngs <steve@youngs.au.com>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "The Gnus Newsreader and Mailreader."
-   filename "gnus-1.85-pkg.tar.gz"
-   md5sum "73c52306ef5a7a631d4f2b3f7251598c"
-   size 3392261
+   filename "gnus-1.86-pkg.tar.gz"
+   md5sum "b4bcc03487fd45a55589385e8536e618"
+   size 3390583
    provides (binhex canlock compface deuglify earcon flow-fill format-spec gnus-agent gnus-art gnus-async gnus-audio gnus-bcklg gnus-cache gnus-cite gnus-cus gnus-delay gnus-demon gnus-diary gnus-dired gnus-draft gnus-dup gnus-eform gnus-ems gnus-fun gnus-gl gnus-group gnus-int gnus-kill gnus-logic gnus-mh gnus-ml gnus-mlspl gnus-move gnus-msg gnus-nocem gnus-picon gnus-range gnus-registry gnus-salt gnus-score gnus-setup gnus-sieve gnus-soup gnus-spec gnus-srvr gnus-start gnus-sum gnus-topic gnus-undo gnus-util gnus-uu gnus-vm gnus-win gnus-xmas gnus ietf-drums imap mail-parse mail-prsvr mail-source mailcap message messagexmas messcompat mm-bodies mm-decode mm-encode mm-extern mm-partial mm-url mm-util mm-uu mm-view mml-sec mml-smime mml mml1991 mml2015 nnagent nnbabyl nndb nndiary nndir nndoc nndraft nneething nnfolder nngateway nnheader nnheaderxm nnimap nnkiboze nnlistserv nnmail nnmaildir nnmbox nnmh nnml nnnil nnoo nnrss nnslashdot nnsoup nnspool nntp nnultimate nnvirtual nnwarchive nnweb nnwfm parse-time qp rfc1843 rfc2045 rfc2047 rfc2231 score-mode smiley smime spam-report spam-stat spam time-date utf7 uudecode webmail yenc gnus-idna gpg-ring gpg hashcash vcard)
    requires (gnus mail-lib xemacs-base eterm sh-script net-utils os-utils dired mh-e sieve ps-print w3 pgg mailcrypt ecrypto sasl)
    type regular
@@ -2539,19 +2539,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (net-utils
   (standards-version 1.1
-   version "1.47"
+   version "1.48"
    author-version "N/A"
-   date "2005-10-06"
-   build-date "2005-10-06"
+   date "2005-10-12"
+   build-date "2005-10-12"
    maintainer "Steve Youngs <steve@youngs.au.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Miscellaneous Networking Utilities."
-   filename "net-utils-1.47-pkg.tar.gz"
-   md5sum "4f8083dde740785750fa76e754afbfa1"
-   size 155082
+   filename "net-utils-1.48-pkg.tar.gz"
+   md5sum "09cd58b37a72e17ff53c05ba1e67cf2f"
+   size 155120
    provides (ilisp-browse-cltl2 xemacsbug feedmail metamail
 	     net-utils rcompile shadowfile webjump webster-www
 	     dig dns dns-mode xml google-query mozmail)
@@ -2651,19 +2651,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.71"
+   version "1.72"
    author-version "No-Upstream-Ver"
-   date "2005-07-27"
-   build-date "2005-07-27"
+   date "2005-10-12"
+   build-date "2005-10-12"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.71-pkg.tar.gz"
-   md5sum "d1890d996032420ea3391129f9401b5b"
-   size 243272
+   filename "xemacs-devel-1.72-pkg.tar.gz"
+   md5sum "b11f75c8ab895518f9324c668cb5fd84"
+   size 243274
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm ecrypto)
    type single
@@ -2761,19 +2761,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (apel
   (standards-version 1.1
-   version "1.29"
+   version "1.30"
    author-version "10.2"
-   date "2005-06-27"
-   build-date "2005-06-27"
+   date "2005-10-12"
+   build-date "2005-10-12"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "A Portable Emacs Library.  Used by XEmacs MIME support."
-   filename "apel-1.29-pkg.tar.gz"
-   md5sum "937021987555afb56e2891aaa8f72e32"
-   size 108638
+   filename "apel-1.30-pkg.tar.gz"
+   md5sum "f18448c5477977434964d018b1d9313d"
+   size 108644
    provides (atype emu-20 emu-e19 emu-x20 emu-xemacs emu file-detect filename install mule-caesar path-util richtext std11-parse std11 tinyrich)
    requires (fsf-compat xemacs-base)
    type regular
