@@ -1,0 +1,28 @@
+#!/bin/sh
+
+conf_outtop=/xemacs
+workspace=package-src
+cd "$conf_outtop/$workspace"
+
+if [ "$ws_full_out" = "" ] ; then
+  ws_full_out="$conf_outtop/${workspace}-full.out"
+fi
+
+if [ "$ws_filtered_out" = "" ] ; then
+  ws_filtered_out="$conf_outtop/${workspace}-filtered.out"
+fi
+
+if [ -f "$ws_full_out" ] ; then
+  mv "$ws_full_out" "$ws_full_out"~
+fi
+
+if [ -f "$ws_filtered_out" ] ; then
+  mv "$ws_filtered_out" "$ws_filtered_out"~
+fi
+
+build_full_out="$ws_full_out"
+build_filtered_out="$ws_filtered_out"
+
+runcc --filter=packages --output="$build_full_out" -- make -k | tee $build_filtered_out
+#cat $build_full_out >> $ws_full_out
+#cat $build_filtered_out >> $ws_filtered_out

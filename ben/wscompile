@@ -6,10 +6,10 @@
 # identical, and the workspace should have had `doconfig' run first on
 # it.
 
-. config-inc
-
 dir=`generate-build-values $@`
-makeopts=`generate-build-values --mflags $@` 
-echo "Building in $conf_outtop/$dir"
-cd "$conf_outtop/$dir"
+makeopts=`generate-build-values --make $@` 
+echo "CONTINUE BUILD:"
+echo "CONTINUE BUILD: Building in $dir"
+echo "CONTINUE BUILD:"
+cd "$dir"
 make $makeopts MAKE="make $makeopts"

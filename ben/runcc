@@ -2,7 +2,7 @@
 
 ### runcc --- filter out compiler warning messages and output at end
 
-## Copyright (C) 2001, 2002, 2003, 2004 Ben Wing.
+## Copyright (C) 2001, 2002, 2003, 2004, 2005 Ben Wing.
 
 ## Author: Ben Wing <ben@xemacs.org>
 ## Maintainer: Ben Wing <ben@xemacs.org>
@@ -64,151 +64,176 @@ filtering or warning extraction.
 # hash table of regexps matching output to be converted into a nicer
 # format: takes precedence over filtering regexps below
 
-my %filter_replace =
-  ("^checking whether ln -s works\\.\\.\\." => "Configuring...\n",
-   "^gcc .* -o [tx]emacs " => "Linking...\n",
-   "^\\./[tx]emacs -nd -no-packages -batch -l .*/loadup.el dump" => "Dumping...\n",
-   "^\\./[tx]emacs -nd -no-packages -batch -l .*/update-elc.el" =>
-   "Updating elcs before dumping...\n",
-   "^Updating autoloads for directory .*" => "Updating autoloads...\n",
-   "^Recompiling updated \\.els in directory tree `.*'..." =>
-   "Updating elcs after dumping...\n",
-   "^(XEmacs: (fatal error: )?)?Static heap size adjusted, don't panic!  I will restart the `make'"
-   => "Adjusting static heap...\n",
-   "^cd .*/man && make -k info\$" => "Building info files...\n",
+my %filter_replace_core =
+  ("^checking whether ln -s works\\.\\.\\..*" => "BUILD: Configuring...\n",
+   "^gcc .* -o [tx]emacs .*" => "BUILD: Linking...\n",
+   "^\\./[tx]emacs(\\.exe)? -nd -no-packages -batch -l .*/loadup.el dump.*" => "BUILD: Dumping...\n",
+   "^\\./[tx]emacs(\\.exe)? -nd -no-packages -batch -l .*/update-elc.el.*" =>
+   "BUILD: Updating elcs before dumping...\n",
+   "^Updating autoloads for directory .*" => "BUILD: Updating autoloads...\n",
+   "^Recompiling updated \\.els in directory tree `.*'....*" =>
+   "BUILD: Updating elcs after dumping...\n",
+   "^(XEmacs: (fatal error: )?)?Static heap size adjusted, don't panic\!  I will restart the `make'.*"
+   => "BUILD: Adjusting static heap...\n",
+   "^cd .*/man && make -k +info\$" => "BUILD: Building info files...\n",
+   "^cd \\./(.*) && make .*" => 'BUILD: Building in $1...\n',
   );
 
 # regexps matching "normal output" to be filtered with --filter
 
-my @filter =
-  ("^ *\$", "^gcc ", "^g\\+\\+ ", "^ *Loading ", "^ *Requiring", "^checking ",
-   "^ +Setting ", "^ +Compiling in", "^ +Using ", "^Processing ",
-   "^ +Defining ", "^ +Prepending ", "^ +Appending ",
-   "^ +xemacs will be linked with ", "^rm -f ", "^Compiling ", "^[Dd]one\$",
-   "^Making symbolic link to ", "^lwlib/config.h is unchanged\$",
-   "^make[[](1|2)]: (Entering|Leaving) directory ",
-   "^creating ", "^No autoloads found in ", "^Wrote ",
-   "^cd ./(.*) && make -k all\$",
+my @filter_core =
+  ('^[ \t]*$',
+   '^[ \t]*gcc ', '^[ \t]*g\+\+ ',
+   '^[ \t]*Loading ', '^[ \t]*Requiring',
+   '^(configure: )?(checking|creating) ',
+   '^[ \t]*Setting ', '^[ \t]*Compiling ', '^[ \t]*Using ', '^Processing ',
+   '^[ \t]*Defining ', '^[ \t]*Prepending ', '^[ \t]*Appending ',
+   '^[ \t]*xemacs will be linked with ',
+   '^[ \t]*rm -f ', '^[Dd]one$',
+   '^Making symbolic link to ', '^lwlib/config.h is unchanged$',
+   '^make\[(1|2|3)]: (Entering|Leaving) directory ',
+   '^(config.status: )?(creating|executing) ',
+   '^No autoloads found in ',
+   '^Wrote ',
+   '^cd ./(.*) && make -k all$',
    # possibly dangerous?  Filter out config assignment outputs
-   "^[A-Za-z_]+ = '.*'\$",
+   '^[A-Za-z_]+ = \'.*\'$',
    # misc lines to handle one by one
    # IMPORTANT: Make sure every regexp is anchored at beginning of line!
    # That makes it much less likely you will filter a legitimate problem.
    # Also make your regexps as specific as possible.
-   "^Running configure with options",
-   "^You appear to be using GCC version 3 or above",
-   "^Compilation Environment and Installation Defaults:",
-   "^ *Compiler version:",
-   "^ *- GCC specs file:",
-   "^ *- Compiler command:",
-   "^ *Compiler version for lib-src:",
-   "^ *- Compiler command for lib-src:",
-   "^ *libc version:",
-   "^for d in lib-src ",
-   "^for f in gnudoit gnuattach rcs-checkin ",
-   'if test ! -r \$f; then ln -s .*/lib-src/\$f \$f;',
-   'if test ! -f ../lib-src/DOC ; then',
-   '^[ \t]+; fi$',
-   "^ +core temacs.exe sheap-adjust.h",
-   "^ *temacs puremacs quantmacs covmacs",
-   "^ *sheap-adjust.h dump-id.c ./NEEDTODUMP SATISFIED",
-   "^ *../lib-src/\\*.po ../lib-src/\\*.mo",
-   "^ */[^ ]+/auto-autoloads.el\\* /[^ ]+/custom-load.el\\*",
-   "^ *GNUmakefile Makefile Makefile.in TAGS xemacs",
-   "^ *xemacs.def xemacs.def.in",
-   "^Extracting information from the machine- and system-dependent headers...",
-   "^X11 compilation variables:",
-   "^ +Using X11\\.", "^ +- Using raw Xlib to provide XIM support",
-   "^ +No module support\\.",
-   "^XEmacs .* configured for .*",
-   "^ +(Source code location|Installation prefix|Additional header files|Additional libraries|Operating system description file|Machine description file|Compiler|Relocating allocator for buffers|GNU version of malloc):",
-   "^(Compilation / Installation|Window System):\$",
-   "^ +- (X Windows (headers|libraries) location|Athena headers location|Athena library to link):",
-   "^ +-  Drag'n'Drop prototype:",
-   "^ +Inhibiting IPv6 canonicalization at startup",
-   "^ +- Handling WM_COMMAND properly\\.\$",
-   "^(TTY|Images|Sound|Databases|Internationalization|Mail|Other Features):\$",
-   "^ +- Using PostgreSQL",
-   "^ +- User chose not to use GNU allocators",
+   '^Running configure with options',
+   '^You appear to be using GCC version 3 or above',
+   '^Compilation Environment and Installation Defaults:',
+   '^[ \t]*Compiler version:',
+   '^[ \t]*- GCC specs file:',
+   '^[ \t]*- Compiler command:',
+   '^[ \t]*Compiler version for lib-src:',
+   '^[ \t]*- Compiler command for lib-src:',
+   '^[ \t]*libc version:',
+   '^[ \t]*for d in lib-src ',
+   '^[ \t]*for f in gnudoit gnuattach rcs-checkin ',
+   '^[ \t]*if test ! -r \$f; then ln -s .*/lib-src/\$f \$f;',
+   '^[ \t]*if test ! -f ../lib-src/DOC ; then',
+   '^[ \t]*core temacs.exe sheap-adjust.h',
+   '^[ \t]*temacs puremacs quantmacs covmacs',
+   '^[ \t]*sheap-adjust.h dump-id.c ./NEEDTODUMP SATISFIED',
+   '^[ \t]*if (! )?test -f dump-size',
+   '^[ \t]*../lib-src/insert-data-in-exec temacs(\.exe)? xemacs.dmp',
+   '^[ \t]*ret=\$\? ;',
+   '^[ \t]*if test \${ret} -eq',
+   '^[ \t]*exit 1;',
+   '^[ \t]*chmod \+x xemacs ;',
+   '^[ \t]*(fi ;|else) \\\\$',
+   '^[ \t]*(; )?fi$',
+   '^[ \t]*dumped_data found at offset',
+   '^[ \t]*../lib-src/insert-data-in-exec -s xemacs.dmp > dump-size ;',
+   '^[ \t]*make -k +xemacs;',
+   '^[ \t]*../lib-src/\*.po ../lib-src/\*.mo',
+   '^[ \t]*/[^ ]+/auto-autoloads.el\* /[^ ]+/custom-load.el\*',
+   '^[ \t]*GNUmakefile Makefile Makefile.in TAGS xemacs',
+   '^[ \t]*xemacs.def xemacs.def.in',
+   '^Extracting information from the machine- and system-dependent headers...',
+   '^X11 compilation variables:',
+   '^[ \t]*Using X11\.', '^[ \t]*- Using raw Xlib to provide XIM support',
+   '^[ \t]*Xpm will be found in Motif',
+   '^[ \t]*No module support\.',
+   '^XEmacs .* configured for .*',
+   '^[ \t]*(Source code location|Installation prefix|Additional header files|Additional libraries|Operating system description file|Machine description file|Compiler|Relocating allocator for buffers|GNU version of malloc):',
+   '^(Compilation / Installation|Window System):$',
+   '^[ \t]*- (X Windows (headers|libraries) location|Athena headers location|Athena library to link):',
+   '^[ \t]*-  Drag\'n\'Drop prototype:',
+   '^[ \t]*Inhibiting IPv6 canonicalization at startup',
+   '^[ \t]*- Handling WM_COMMAND properly\.$',
+   '^(TTY|Images|Sound|Databases|Internationalization|Mail|Other Features):$',
+   '^[ \t]*- Using PostgreSQL',
+   '^[ \t]*- User chose not to use GNU allocators',
    # be very careful suppressing lines that explicitly say "warning" or "error"
-   "^ +WARNING: -+\$",
-   "^ +WARNING: Compiling in support for runtime error checking.\$",
-   "^ +WARNING: XEmacs will run noticeably more slowly as a result.\$",
-   "^ +WARNING: Error checking is on by default for XEmacs beta releases.\$",
-   "^ +WARNING: This tends to trigger compiler bugs, especially when\$",
-   "^ +WARNING: combined with MULE and ERROR_CHECKING.  Crashes have\$",
-   "^ +WARNING: been seen with various versions of GCC.*\$",
-   "^ +WARNING: .*with Visual C\\+\\+ as well.*\$",
-   "^ +WARNING: More recent versions may be safer, or not.\$",
-   "^ +WARNING: Use of the union type may cause crashes due to compiler bugs.\$",
-   "^ +WARNING: Compiling without XPM image support.\$",
-   "^ +WARNING: You should strongly consider installing XPM.\$",
-   "^ +WARNING: Otherwise toolbars and other graphics will look suboptimal.\$",
-   "^ +WARNING: Compiling without PNG image support.\$",
-   "^ +WARNING: You should strongly consider installing the PNG libraries.\$",
-   "^ +WARNING: Otherwise certain images and glyphs may not display.\$",
-   "^ +WARNING: \\(a copy may be found in ftp://ftp.xemacs.org/pub/xemacs/aux\\)\$",
-   "^configure: warning: Cannot currently build modules under Cygwin.\$",
-   "^Producing `.*' from `.*'\\.\$",
-   "^Resetting `.*'\\.\$",
-   "^Using (module)?-load-path",
-   "^found (bss|data)", "^writing .* header",
-   "^(padding|dumping) (\\.data|\\.bss|following)",
-   "^copying executable", "^writing rest of file",
-   "^-DINHIBIT_STRING_HEADER .*?/src/regex\\.c\$",
-   "^getopt.o getopt1.o  regex.o",
-   "^ar cq liblw.a lwlib.o lwlib-utils.o",
-   "^mv EmacsShell-sub.o ",
-   "^windres --include-dir ",
-   "^Spawning make-docfile ...",
-   "^[ \t]+abbrev.c alloc.c ",
-   "^Using (module-)?load-path ",
-   "^Finding pointers to doc strings",
-   "^Dumping under the name xemacs",
-   "^found (bss|data)", "^writing .* header",
-   "^(padding|dumping) (\\.data|\\.bss|following)",
-   "^copying executable", "^writing rest of file",
-   "^\\.data and \\.bss reversed",
-   "^new data size is [0-9a-f]+, >= [0-9a-f]+\$", # a normal message!
-   "^warning: new data size is < approx", # #### should we fix the problem?
-   "^Testing for Lisp shadows ",
-   "^Building finder database ",
-   "^Removing old or spurious .elcs in directory tree `.*'",
-   "^\\(No files need saving\\)",
-   "^\\(No changes need to be written\\)",
-   "^ *\\./[tx]emacs -nd -no-packages -batch -l .*/make-docfile.el",
-   "^ *\\./[tx]emacs -no-packages -batch -no-autoloads -l update-elc-2.el",
-   "^ *\\./[tx]emacs -no-packages -batch -eval '\\(setq finder-compile-keywords-quiet t\\)'",
-   "^[ \t]+-l finder -f finder-compile-keywords",
-   "^[ \t]+-o ../lib-src/DOC",
-   "^[ \t]+-l update-elc-2.el -f batch-update-elc-2 lisp",
-   "^\\.\\./lib-src/make-dump-id\$",
-#   "^\\.\\./\\.\\./lib-src/ellcc ",
-   "^eldap.o eldap_i.o ../../src/xemacs-import.a ",
-   "^ellcc driver version .* for EMODULES version .*",
-   "^ELLMAKEDOC=.* \\.\\./\\.\\./lib-src/ellcc ",
-   "^--mod-name=",
-   "^--mod-title=",
-   "^dlltool -D",
-   "^.*/src/xemacs -no-packages -batch \\\\\$",
-   "^Static heap usage:",
-   "^make\\[1]: \\[xemacs\\] Error 1 \\(ignored\\)\$",
-   "^Generating custom-load.el",
-   "^Generating autoloads for",
-   "^Computing custom-loads for",
-   "^No custom-loads for",
-   "^make\\[1]: Nothing to be done for `.*'",
-   "^DOC file is up to date",
-   "^touch NEEDTODUMP\$",
-   "^Saving file .*/auto-autoloads.el...\$",
-   "^Info: resolving .* by linking to .*",
+   '^[ \t]*WARNING: -+$',
+   '^[ \t]*WARNING: Compiling in support for runtime error checking.$',
+   '^[ \t]*WARNING: XEmacs will run noticeably more slowly as a result.$',
+   '^[ \t]*WARNING: Error checking is on by default for XEmacs beta releases.$',
+   '^[ \t]*WARNING: This tends to trigger compiler bugs, especially when$',
+   '^[ \t]*WARNING: combined with MULE and ERROR_CHECKING.  Crashes have$',
+   '^[ \t]*WARNING: been seen with various versions of GCC.*$',
+   '^[ \t]*WARNING: .*with Visual C\+\+ as well.*$',
+   '^[ \t]*WARNING: More recent versions may be safer, or not.$',
+   '^[ \t]*WARNING: Use of the union type may cause crashes due to compiler bugs.$',
+   '^[ \t]*WARNING: Compiling without XPM image support.$',
+   '^[ \t]*WARNING: You should strongly consider installing XPM.$',
+   '^[ \t]*WARNING: Otherwise toolbars and other graphics will look suboptimal.$',
+   '^[ \t]*WARNING: Compiling without PNG image support.$',
+   '^[ \t]*WARNING: You should strongly consider installing the PNG libraries.$',
+   '^[ \t]*WARNING: Otherwise certain images and glyphs may not display.$',
+   '^[ \t]*WARNING: \(a copy may be found in ftp://ftp.xemacs.org/pub/xemacs/aux\)$',
+   '^[ \t]*WARNING: The new algorithms are experimental. They are enabled by$',
+   '^[ \t]*WARNING: default for this release\. Use `--disable-kkcc\' to$',
+   '^[ \t]*WARNING: turn it off\.$',
+   '^[ \t]*WARNING: The new allocator is experimental. It is enabled by$',
+   '^[ \t]*WARNING: default for this release\. Use `--disable-mc-alloc\' to$',
+   '^configure: warning: Cannot currently build modules under Cygwin.$',
+   '^Producing `.*\' from `.*\'\.$',
+   '^Resetting `.*\'\.$',
+   '^Using (module)?-load-path',
+   '^found (bss|data)', '^writing .* header',
+   '^(padding|dumping) (\.data|\.bss|following)',
+   '^copying executable', '^writing rest of file',
+   '^-DINHIBIT_STRING_HEADER .*?/src/regex\.c$',
+   '^getopt.o getopt1.o  regex.o',
+   '^ar cq liblw.a lwlib.o lwlib-utils.o',
+   '^mv EmacsShell-sub.o ',
+   '^windres --include-dir ',
+   '^Spawning make-docfile ...',
+   '^[ \t]*abbrev.c alloc.c ',
+   '^[ \t]*emacs-widget-accessors.c ui-byhand.c *; fi',
+   '^Using (module-)?load-path ',
+   '^Finding pointers to doc strings',
+   '^Dumping under the name xemacs',
+   '^Dump file too big for available space',
+   '^found (bss|data)', '^writing .* header',
+   '^(padding|dumping) (\.data|\.bss|following)',
+   '^copying executable', '^writing rest of file',
+   '^\.data and \.bss reversed',
+   '^new data size is [0-9a-f]+, >= [0-9a-f]+$', # a normal message!
+   '^warning: new data size is < approx', # #### should we fix the problem?
+   '^Testing for Lisp shadows ',
+   '^Building finder database ',
+   '^Removing old or spurious .elcs in directory tree `.*\'',
+   '^\(No files need saving\)',
+   '^\(No changes need to be written\)',
+   '^[ \t]*\./[tx]emacs(\.exe)?( -nd)? -no-packages -batch[ \t]*(-l .*/make-docfile.el|-no-autoloads -l update-elc-2.el|-eval "\(setq finder-compile-keywords-quiet t\)")',
+   '^[ \t]*-l finder -f finder-compile-keywords',
+   '^[ \t]*-o ../lib-src/DOC',
+   '^[ \t]*-l update-elc-2.el -f batch-update-elc-2 lisp',
+   '^\.\./lib-src/make-dump-id$',
+   '^\.\./\.\./lib-src/ellcc ',
+   '^eldap.o eldap_i.o ../../src/xemacs-import.a ',
+   '^postgresql.o postgresql_i.o ../../src/xemacs-import.a ',
+   '^ellcc driver version .* for EMODULES version .*',
+   '^ELLMAKEDOC=.* \.\./\.\./lib-src/ellcc ',
+   '^--mod-name=',
+   '^--mod-title=',
+   '^dlltool -D',
+   '^.*/src/xemacs -no-packages -batch \\\\$',
+   '^Static heap usage:',
+   '^make\[1]: \[xemacs] Error 1 \(ignored\)$',
+   '^Generating custom-load.el',
+   '^Generating autoloads for',
+   '^Computing custom-loads for',
+   '^No custom-loads for',
+   '^make\[1]: Nothing to be done for `.*\'',
+   '^DOC file is up to date',
+   '^touch NEEDTODUMP$',
+   '^Saving file .*/auto-autoloads.el...$',
+   '^Info: resolving .* by linking to .*',
   );
+
 
 # regexps matching warnings to be ignored by --note-warnings:
 # Normally, all lines with the string "warning" in them are considered
 # to be warnings
 
-my @suppress_warnings =
+my @suppress_warnings_core =
   ("/usr/(local/)?include/.*: warning: declaration of `.*' shadows global declaration",
    "new data size is < approx",
    "Compiling in support for runtime error checking",
@@ -218,11 +243,98 @@ my @suppress_warnings =
 # Normally, all lines with the string "error" in them are considered
 # to be errors
 
-my @suppress_errors =
+my @suppress_errors_core =
   ("checking for perror",
    "checking for strerror",
    "Compiling in support for runtime error checking",
   );
+
+my %fcore;
+
+$fcore{"filter-replace"} = \%filter_replace_core;
+$fcore{"filter"} = \@filter_core;
+$fcore{"suppress-warnings"} = \@suppress_warnings_core;
+$fcore{"suppress-errors"} = \@suppress_errors_core;
+
+my %filter_replace_packages =
+  ('^\[ -d (xemacs-packages) \] && make( -k)? - --unix( -w?k?)? -C \1 autoloads$'
+   => 'BUILD: Updating autoloads... ',
+   '^\[ -d ([-0-9a-zA-Z_]+) \] && make( -k)? - --unix( -w?k?)? -C \1 autoloads'
+   => '$1 ',
+   '^\[ -d (xemacs-packages) \] && make( -k)? - --unix( -w?k?)? -C \1 bytecompile'
+   => '... Done.\n',
+   # We need the negative look-ahead assertion so that this rule doesn't
+   # match when the previous one should ...  remember that hash tables are
+   # unordered.
+   '^\[ -d ((?!xemacs-packages)[-0-9a-zA-Z_]+) \] && make( -k)? - --unix( -w?k?)? -C \1 bytecompile'
+   => 'BUILD: Compiling in $1...\n',
+  );
+
+my @filter_packages =
+  ('^[ \t]*$',
+   '^[ \t]*Loading ',
+   '^[ \t]*Requiring',
+   '^[ \t]*Compiling ',
+   '^[ \t]*Creating ',
+   # Often the "Done" appears directly before the next compile command,
+   # on the same line.  Race condition in XEmacs, or just the result of
+   # stderr/stdout mixing?
+   '^(Done)?(.*?)/src/\.\./lib-src/i \2/src/xemacs\.exe -no-autoloads -vanilla ',
+   '^[ \t]*-l autoload -f batch-update-directory-custom-defines ',
+   '^[ \t]*-l autoload -f batch-update-directory-(autoloads|custom-defines) ',
+   '^[ \t]*-f Custom-make-dependencies \.$',
+   '^[ \t]*rm -f ',
+   '^[Dd]one[ \t]*$',
+#   '^Processing ',
+   '^Generating custom-load.el',
+   '^Generating autoloads for',
+   '^Updating autoloads for directory',
+   '^Computing custom-loads for',
+   '^No custom-loads for',
+   '^Computing custom defines for',
+   '^No custom defines found in',
+   '^No autoloads found in ',
+   '^Saving file .*/auto-autoloads.el...$',
+   'Ignoring `eval:\' in the local variables list',
+   '^Wrote ',
+   '^Formatting: ',
+   '^Tagifying ',
+   '^(Splitting|Formatting) Info file',
+   '^Removing trailing whitespace from Info buffer',
+   '^Reading included file: ',
+   '^Converting \*scratch\* to Info format',
+   '^cd (.*) && makeinfo ',
+   '^cd (.*) && make -k all$',
+   '^\(No files need saving\)',
+   '^\(No changes need to be written\)',
+#   '^.*/src/xemacs -no-packages -batch \\\\$',
+   '^(Done)?make\[(1|2|3)]: (Entering|Leaving) directory ',
+   '^make\[(1|2|3)]: \[xemacs] Error 1 \(ignored\)$',
+   '^make\[(1|2|3)]: Nothing to be done for `.*\'',
+   '^make( -k)? - --unix( -w)? -C [-0-9a-zA-Z_]+ TARGET_BASE=\./ ',
+   '^[ \t]*pdepends.mk$',
+   '^\.\./iterate.rules:75: [-0-9a-zA-Z_]+/pdepends.mk: No such file or directory$',
+   '^make\[(1|2|3)]: Circular [-0-9a-zA-Z_/.]+ <- [-0-9a-zA-Z_/.]+ dependency dropped',
+  );
+
+my @suppress_warnings_packages =
+  ();
+
+# regexps matching errors to be ignored by --note-warnings:
+# Normally, all lines with the string "error" in them are considered
+# to be errors
+
+my @suppress_errors_packages =
+  ();
+
+my %fpackages;
+
+$fpackages{"filter-replace"} = \%filter_replace_packages;
+$fpackages{"filter"} = \@filter_packages;
+$fpackages{"suppress-warnings"} = \@suppress_warnings_packages;
+$fpackages{"suppress-errors"} = \@suppress_errors_packages;
+
+my $filter = undef;
 
 ######################################################################
 #                         Main part of program                       #
@@ -235,7 +347,7 @@ my %options;
 $Getopt::Long::ignorecase = 0;
 &GetOptions (
 	     \%options,
-	     'filter',
+	     'filter:s',
 	     'append',
 	     'note-warnings',
 	     'output=s',
@@ -243,6 +355,13 @@ $Getopt::Long::ignorecase = 0;
 	    );
 
 die $usage if $options{"help"};
+
+if (defined ($options{"filter"})) {
+  $options{"filter"} = "core" if !$options{"filter"};
+  if ($options{"filter"} eq "core") { $filter = \%fcore; }
+  elsif ($options{"filter"} eq "packages") { $filter = \%fpackages; }
+  else { die "Unrecognized filter type $options{\"filter\"}:\n$usage"; }
+}
 
 # ------------------ open full output file ------------------
 
@@ -272,33 +391,35 @@ my @warnings = ();
 my @errors = ();
 
 while (<PROG>) {
+  s/\r\n/\n/;
+  chomp;
   my $line = $_;
   my @replace;
   if ($options{"output"}) {
-    print OUTPUT $line;
+    print OUTPUT "$line\n";
   }
 
   if ($options{"filter"}) {
-    @replace = grep ($line =~m!$_!, keys %filter_replace);
+    @replace = grep ($line =~m@$_@, keys %{$filter->{"filter-replace"}});
     if (@replace) {
-      print $filter_replace{$replace[0]};
-    } elsif (!grep ($line =~ m!$_!, @filter)) {
-      print $line;
+      eval '$line =~ s!' . $replace[0] . '!' . $filter->{"filter-replace"}->{$replace[0]} . '!';
+      print "$line";
+      $line = $_;
+    } elsif (!grep ($line =~ m@$_@, @{$filter->{"filter"}})) {
+      print "$line\n";
     }
   } else {
-    print;
-    chomp;
+    print "$line\n";
   }
 
   if ($options{"note-warnings"}) {
-    $line = $_;
     if (/warning/i) {
-      if (!grep ($line =~ m!$_!, @suppress_warnings)) {
-	push @warnings, $line;
+      if (!grep ($line =~ m!$_!, @{$filter->{"suppress-warnings"}})) {
+	push @warnings, "$line\n";
       }
     }
     if (/error/i) {
-      push @errors, $_;
+      push @errors, "$line\n";
     }
   }
 }

@@ -2,8 +2,6 @@
 
 # Reconfigure and build $1/ from scratch
 
-. config-inc
-
 dir=`generate-build-values $@`
-outfile=$conf_outtop/$dir/makeout.txt
+outfile=$dir/makeout.txt
 runcc --filter --output=$outfile scratch-wscompile "$@"

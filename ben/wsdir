@@ -3,8 +3,6 @@
 # Output the build directory corresponding to a particular workspace
 # and build configuration
 
-. config-inc
-
 #### #### Not right!  Needs to use the configurations in allcrazy,
 #### #### which should be renamed. build -> dobuild, allcrazy ->
 #### #### build.  move the specific info in allcrazy into another

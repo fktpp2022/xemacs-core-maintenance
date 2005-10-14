@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Sample config.inc file.  This file gives the settings of the user's
+# environment.
+
 # This file gives specifics about the layout of the workspaces that
 # are to be compiled.  The file is included in each of the other scripts.
 
@@ -75,26 +78,26 @@ function config_options()
     b ) args="$mule" ;;
     bp ) args="$mule pdump" ;;
     # Maximal error catching, with KKCC
-    0 | 0p ) args="$mule union cpp pdump kkcc optimized" ;;
+    0 | 0p ) args="$mule union cpp pdump kkcc bignum optimized" ;;
     # Maximal error catching, sans union, which tends to screw things up
-    0a ) args="$mule cpp pdump kkcc optimized" ;;
+    0a ) args="$mule cpp pdump kkcc bignum optimized" ;;
     # Maximal error catching, sans union and pdump (recent pdump crashes
     # observed)
-    0b ) args="$mule cpp kkcc optimized" ;;
+    0b ) args="$mule cpp kkcc bignum optimized" ;;
     # Maximal difference with stuff still enabled
-    1 ) args="optimized noerror nodebug sysmalloc" ;;
-    1p ) args="optimized noerror nodebug sysmalloc pdump" ;;
+    1 ) args="optimized bignum noerror nodebug sysmalloc" ;;
+    1p ) args="optimized bignum noerror nodebug sysmalloc pdump" ;;
     1n ) args="noerror nodebug sysmalloc" ;;
     # All window systems, Mule, turn off all graphical features
     2 ) args="$mule nodebug nomenubars noscrollbars notoolbars nodialogs nowidgets nogif nojpeg nopng notiff noxface noxpm cpp" ;;
     2p ) args="$mule nodebug nomenubars noscrollbars notoolbars nodialogs nowidgets nogif nojpeg nopng notiff noxface noxpm cpp pdump" ;;
     # No window systems, no Mule, all graphical features
-    3 | 3p ) args="union pdump cpp noclash" ;;
+    3 | 3p ) args="union pdump bignum cpp noclash" ;;
     # Build a nicely optimized one
-    4 | 4p ) args="$mule noerror optimized pdump" ;;
+    4 | 4p ) args="$mule noerror bignum optimized pdump" ;;
     # Turn off half of the graphical features, some window systems
-    5 ) args="nox notty nomenubars notoolbars nowidgets nojpeg notiff noxpm" ;;
-    5p ) args="nox notty nomenubars notoolbars nowidgets nojpeg notiff noxpm pdump" ;;
+    5 ) args="bignum nox notty nomenubars notoolbars nowidgets nojpeg notiff noxpm" ;;
+    5p ) args="bignum nox notty nomenubars notoolbars nowidgets nojpeg notiff noxpm pdump" ;;
     # Turn off the other half, other window systems
     6 | 6p ) args="$mule union noerror nodebug cpp pdump nowin noscrollbars nodialogs nogif nopng noxface" ;;
     # Everything off

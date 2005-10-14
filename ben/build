@@ -25,6 +25,8 @@
 
 # All configuration information is contained in `config-inc'.
 
+# --packages means build a package workspace.
+
 # --no-mule-on-win indicates that in this workspace, Mule support doesn't
 # work on MS Windows. (Pre 21.5.)
 
@@ -56,6 +58,24 @@
 ##   build --keep-going $ws rebuild "$@"
 ## }
 ## 
+## # basic function to build a package workspace from scratch.  arguments are
+## # workspace name.
+## function bup()
+## {
+##   ws="$1"
+##   shift
+##   build --packages --keep-going $ws scratch "$@"
+## }
+## 
+## # basic function to rebuild an existing package workspace.  arguments are
+## # workspace name and configuration(s).
+## function rebup()
+## {
+##   ws="$1"
+##   shift
+##   build --packages --keep-going $ws rebuild "$@"
+## }
+## 
 ## # basic function to build a workspace from scratch for workspaces
 ## # where the Mule support doesn't work under Windows.  arguments are
 ## # workspace name and configuration(s).
@@ -80,6 +100,7 @@
 
 no_mule_on_win=
 filter="--filter"
+packages=
 keep_going=
 ws_full_out=
 ws_filtered_out=
@@ -96,6 +117,8 @@ while [ "$1" != "" ] && [ "$badoption" = "" ] ; do
     no_mule_on_win=t
   elif [ "$1" = "--no-filter" -o "$1" = "-nf" ] ; then
     filter=""
+  elif [ "$1" = "--packages" ] ; then
+    packages="--packages"
   elif [ "$1" = "--keep-going" -o "$1" = "-k" ] ; then
     keep_going="--keep-going"
   elif [ "$1" = "--full-output-file" ] ; then
@@ -112,6 +135,10 @@ while [ "$1" != "" ] && [ "$badoption" = "" ] ; do
     shift
   fi
 done
+
+if [ -n "$filter" ] && [ -n "$packages" ] ; then
+  filter="--filter=packages"
+fi
 
 workspace="$1"
 shift
@@ -144,16 +171,20 @@ fi
 function crazy()
 {
   args=`config_options "$2" "$4"`
-  dir=`generate-build-values "$3" $args`
-  build_full_out=$conf_outtop/$dir/$conf_fullout
-  build_filtered_out=$conf_outtop/$dir/$conf_filteredout
+  dir=`generate-build-values $packages "$3" $args`
+  build_full_out=$dir/$conf_fullout
+  build_filtered_out=$dir/$conf_filteredout
 
   if [ "$1" = "scratch" ] ; then
-    runcccmd=scratch-wscompile
+    if [ -n "$packages" ] ; then
+      runcccmd=scratch-wscompile-packages
+    else
+      runcccmd=scratch-wscompile
+    fi
   else
     runcccmd=wscompile
   fi
-  runcc $filter --output="$build_full_out" -- $runcccmd "$3" $keep_going $args | tee $build_filtered_out
+  runcc $filter --output="$build_full_out" -- $runcccmd $packages $keep_going "$3" $args | tee $build_filtered_out
   cat $build_full_out >> $ws_full_out
   cat $build_filtered_out >> $ws_filtered_out
 }

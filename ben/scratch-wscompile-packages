@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# Reconfigure and build package dir $1/ from scratch
+
+dir=`generate-build-values $@`
+makeopts=`generate-build-values --make $@` 
+echo "BEGIN BUILD:"
+echo "BEGIN BUILD: Building in $dir"
+echo "BEGIN BUILD:"
+(cd $dir && test -f Makefile && make distclean)
+cd $dir
+if make $makeopts MAKE="make $makeopts"; then
+echo "SUCCESS:"
+echo "SUCCESS: Done building in $dir"
+echo "SUCCESS:"
+else
+echo "FAILURE:"
+echo "FAILURE: Done building in $dir"
+echo "FAILURE:"
+fi
+

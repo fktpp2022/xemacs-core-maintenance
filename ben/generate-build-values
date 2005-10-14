@@ -1,115 +1,166 @@
-#!/bin/bash
+#!/usr/bin/perl -w
 
-# Generate various values used for building (the name of the output
-# directory, the options to be passed to configure, the flags to the C
-# compiler) given the workspace name and the specified configuration
-# characteristics.
+# Author: Ben Wing <ben@xemacs.org>
 
-. config-inc
+use strict;
 
-if [ "$1" = "--opts" ]; then
-  doopts=t
-  shift
-elif [ "$1" = "--cflags" ]; then
-  docflags=t
-  shift
-elif [ "$1" = "--mflags" ]; then
-  domflags=t
-  shift
-fi
+use Getopt::Long;
 
-dir=$1
-opts=
-cflags="-g"
-cpp=
-optimized=
-mflags=
+(my $myName = $0) =~ s@.*/@@; my $usage="
+Usage: $myName [--help|--opts|--cflags|--mflags|--keep-going|-k] WORKSPACE [CONFIG ...]
 
-shift
+Generate various values used for building (the name of the output
+directory, the options to be passed to configure, the flags to the C
+compiler) given the workspace name and the specified configuration
+characteristics.
 
-badoption=
+--srcdir means generate the top-level source directory for WORKSPACE.
+--configure means generate the options for `configure'.
+--make means generate the options for `make'.
+--packages means we are building the a package workspace.  This just controls
+  the output of the build directory, which (currently) is just the
+  source directory.
 
-if [ "$1" = "--keep-going" ] || [ "$1" = "-k" ] ; then
-  mflags="-k"
-  shift
-fi
+If none of the above, return the build directory given the workspace and
+configuration options.
 
-while [ "$1" != "" ] && [ "$badoption" = "" ] ; do
-  if [ "$1" = "mule" ] ; then
-    opts="$opts --with-mule=yes"
-  elif [ "$1" = "cpp" ] ; then
+--keep-going or -k sticks -k in mflags.
+
+Options to be passed to configure are appropriate for the version of
+configure in the workspace given.
+
+Retrieves options from `config-inc', which must be in the path.
+";
+
+my ($srcdir, $configure, $make, $keep_going, $packages, $help);
+
+&GetOptions ("srcdir", \$srcdir, "configure", \$configure, "make", \$make,
+	     "keep-going|k", \$keep_going, "packages", \$packages,
+	     "help", \$help) ||
+  die "$usage";
+die "$usage" if $help;
+
+my $conf_outtop = `bash -c '. config-inc; echo \$conf_outtop'`;
+chomp $conf_outtop;
+my $conf_wstop = `bash -c '. config-inc; echo \$conf_wstop'`;
+chomp $conf_wstop;
+my $conf_site_includes = `bash -c '. config-inc; echo \$conf_site_includes'`;
+chomp $conf_site_includes;
+my $conf_site_libraries = `bash -c '. config-inc; echo \$conf_site_libraries'`;
+chomp $conf_site_libraries;
+my $conf_package_path = `bash -c '. config-inc; echo \$conf_package_path'`;
+chomp $conf_package_path;
+
+my %oldopts = ('mule' => '--with-mule=yes',
     # Database code includes incomplete prototypes with no args; this
     # screws to all hell with C++
-    opts="$opts --compiler=gcc --xemacs-compiler=g++ --with-database=no"
-    cpp=t
-  elif [ "$1" = "union" ] ; then
-    opts="$opts --use-union-type=yes"
-  elif [ "$1" = "nodebug" ] ; then
-    opts="$opts --debug=no"
-  elif [ "$1" = "optimized" ] ; then
-    optimized=t
-  elif [ "$1" = "noerror" ] ; then
-    opts="$opts --error-checking=none"
-  elif [ "$1" = "pdump" ] ; then
-    opts="$opts --pdump=yes"
-  elif [ "$1" = "kkcc" ] ; then
-    opts="$opts --use-kkcc"
-  elif [ "$1" = "rel-alloc" ] ; then
-    opts="$opts --rel-alloc=yes"
-  elif [ "$1" = "nowin" ] ; then
-    opts="$opts --with-msw=no"
-  elif [ "$1" = "notty" ] ; then
-    opts="$opts --with-tty=no"
-  elif [ "$1" = "nox" ] ; then
-    opts="$opts --with-x=no"
-  elif [ "$1" = "noclash" ] ; then
-    opts="$opts --with-clash-detection=no"
-  elif [ "$1" = "sysmalloc" ] ; then
-    opts="$opts --with-system-malloc"
-  elif [ "$1" = "nomenubars" ] ; then
-    opts="$opts --with-menubars=no"
-  elif [ "$1" = "noscrollbars" ] ; then
-    opts="$opts --with-scrollbars=no"
-  elif [ "$1" = "notoolbars" ] ; then
-    opts="$opts --with-toolbars=no"
-  elif [ "$1" = "nodialogs" ] ; then
-    opts="$opts --with-dialogs=no"
-  elif [ "$1" = "nowidgets" ] ; then
-    opts="$opts --with-widgets=no"
-  elif [ "$1" = "nogif" ] ; then
-    opts="$opts --with-gif=no"
-  elif [ "$1" = "nojpeg" ] ; then
-    opts="$opts --with-jpeg=no"
-  elif [ "$1" = "nopng" ] ; then
-    opts="$opts --with-png=no"
-  elif [ "$1" = "notiff" ] ; then
-    opts="$opts --with-tiff=no"
-  elif [ "$1" = "noxface" ] ; then
-    opts="$opts --with-xface=no"
-  elif [ "$1" = "noxpm" ] ; then
-    opts="$opts --with-xpm=no"
-  else
-    badoption=t
-    echo "Unknown option: $1"
-  fi
-  if [ "$badoption" = "" ] ; then
-    dir="${dir}-$1"
-    shift
-  fi
-done
+	       'cpp' => '--compiler=gcc --xemacs-compiler=g++',
+	       'union' => '--use-union-type=yes',
+	       'nodebug' => '--debug=no',
+	       'optimized' => '',
+	       'noerror' => '--error-checking=none',
+	       'bignum' => '--use-number-lib=gmp',
+	       'nomodules' => '--with-modules=no',
+	       'pdump' => '--pdump=yes',
+	       'kkcc' => '--use-kkcc',
+	       'rel-alloc' => '--rel-alloc=yes',
+	       'nowin' => '--with-msw=no',
+	       'notty' => '--with-tty=no',
+	       'nox' => '--with-x=no',
+	       'noclash' => '--with-clash-detection=no',
+	       'sysmalloc' => '--with-system-malloc',
+	       'nomenubars' => '--with-menubars=no',
+	       'noscrollbars' => '--with-scrollbars=no',
+	       'notoolbars' => '--with-toolbars=no',
+	       'nodialogs' => '--with-dialogs=no',
+	       'nowidgets' => '--with-widgets=no',
+	       'nogif' => '--with-gif=no',
+	       'nojpeg' => '--with-jpeg=no',
+	       'nopng' => '--with-png=no',
+	       'notiff' => '--with-tiff=no',
+	       'noxface' => '--with-xface=no',
+	       'noxpm' => '--with-xpm=no');
 
-if [ "$optimized" != "" ] ; then
-  cflags="$cflags -O3"
-fi
+my %newopts = ('mule' => '--enable-mule',
+    # Database code includes incomplete prototypes with no args; this
+    # screws to all hell with C++
+	       'cpp' => '--with-compiler=gcc --with-xemacs-compiler=g++',
+	       'union' => '--enable-union-type',
+	       'nodebug' => '--enable-debug=no',
+	       'optimized' => '--with-optimization',
+	       'noerror' => '--enable-error-checking=none',
+	       'bignum' => '--enable-bignum=gmp',
+	       'nomodules' => '--enable-modules=no',
+	       'pdump' => '--enable-pdump',
+	       'kkcc' => '--enable-kkcc',
+	       'rel-alloc' => '--with-rel-alloc',
+	       'nowin' => '--with-msw=no',
+	       'notty' => '--with-tty=no',
+	       'nox' => '--with-x=no',
+	       'noclash' => '--enable-clash-detection=no',
+	       'sysmalloc' => '--with-system-malloc',
+	       'nomenubars' => '--enable-menubars=no',
+	       'noscrollbars' => '--enable-scrollbars=no',
+	       'notoolbars' => '--enable-toolbars=no',
+	       'nodialogs' => '--enable-dialogs=no',
+	       'nowidgets' => '--enable-widgets=no',
+	       'nogif' => '--with-gif=no',
+	       'nojpeg' => '--with-jpeg=no',
+	       'nopng' => '--with-png=no',
+	       'notiff' => '--with-tiff=no',
+	       'noxface' => '--with-xface=no',
+	       'noxpm' => '--with-xpm=no');
 
-if [ "$doopts" != "" ] ; then
-  echo $opts
-elif [ "$docflags" != "" ] ; then
-  echo $cflags
-elif [ "$domflags" != "" ] ; then
-  echo $mflags
-else
-  [ -d "$conf_outtop/$dir" ] || mkdir $conf_outtop/$dir
-  echo $dir
-fi
+my $dir=$ARGV[0]; shift;
+my $ws=$dir;
+my $opts = "";
 
+if (!$packages) { # currently, no configuration options for building packages
+  # Retrieve the version file from the workspace.
+  my $version_sh = `cat '$conf_wstop/$ws/version.sh'`;
+  my ($majorv, $minorv, $betav) =
+    $version_sh =~ m{ emacs_major_version=([0-9]+)
+		      .*
+		      emacs_minor_version=([0-9]+)
+		      .*
+		      emacs_beta_version=([0-9]+)
+		   }xs;
+  my $version = $majorv * 10000 + $minorv * 100 + $betav;
+
+  my $old_opts = $version < 210521;
+
+  my $opts = "--verbose --srcdir='$conf_wstop/$ws'";
+
+  if ($old_opts) {
+    $opts .= " --extra-verbose --debug --quick-build" .
+      " --site-includes='$conf_site_includes'" .
+	" --site-libraries='$conf_site_libraries'" .
+	  " --package-path='$conf_package_path'";
+  } else {
+    $opts .= " --enable-debug --enable-quick-build" .
+      " --with-site-includes='$conf_site_includes'" .
+	" --with-site-libraries='$conf_site_libraries'" .
+	  " --with-package-path='$conf_package_path'";
+  }
+
+  my $cflags = $old_opts ? "-g" : "";
+
+  for my $x (@ARGV) {
+    my $opt = $old_opts ? $oldopts{$x} : $newopts{$x};
+    die "Unknown option: $x" if !defined ($opt);
+    $cflags .= " -O3" if $x eq 'optimized' && $old_opts;
+    $opts .= " $opt";
+    $dir .= "-$x";
+  }
+
+  if ($old_opts) {
+    $opts .= " --cflags='$cflags'" if $cflags;
+  } else {
+    $opts .= " --with-cflags='$cflags'" if $cflags;
+  }
+}
+
+if ($configure) { print $opts; }
+elsif ($make) { print $keep_going ? "-k" : ""; }
+elsif ($srcdir || $packages) { print "$conf_wstop/$ws"; }
+else { print "$conf_outtop/$dir"; }

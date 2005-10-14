@@ -20,12 +20,25 @@ else
 fi
 # echo "Fullpath is $fullpath"
 
+# Find all files matching $1 (a shell-type wildcard) in the subdirectory
+# tree under .
 function fin()
 {
   if [ -z "$1" ] ; then
     find .
   else
     find . -name "$1"
+  fi
+}
+
+# Find all files matching $1 (a shell-type wildcard) in the curent
+# directory, but no subdirs.
+function nfin()
+{
+  if [ -z "$1" ] ; then
+    find . -name . -o -type d -prune -o -print
+  else
+    find . -name . -o -type d -prune -o -name "$1" -print
   fi
 }
 
@@ -39,6 +52,46 @@ function ov()
     fi
     dir=`dirname "$dir"`
   done
+}
+
+# cddn -- cd to the directory that $1 (a file) is in.
+
+function cddn()
+{
+  cd "$dirname($1)"
+}
+
+# cdwhich -- cd to the directory that a program is in.  Looks through
+# the path.
+
+function cdwhich()
+{
+  local cmd
+  local wh
+  local oldcmd
+  cmd=$1
+  wh=$(which $cmd)
+  
+  while echo "$wh" | perl -ne 'exit !/: aliased to /' ; do
+    oldcmd=$cmd
+    cmd=`echo $wh | perl -pe 's/^.*: aliased to ([^ ]+).*$/$1/'`
+    if [ "$oldcmd" = "$cmd" ] ; then
+      wh=$(which -p "$cmd")
+      if [ -d "$wh" ] ; then
+        cd "$(dirname $wh)"
+      else
+        echo $wh
+      fi
+    else
+      wh=$(which $cmd)
+    fi
+  done
+
+  if [ -f "$wh" ] ; then
+    cd "$(dirname $wh)"
+  else
+    echo $wh
+  fi
 }
 
 function dorec()
@@ -90,7 +143,60 @@ function rg()
  -name "image.0*" -o \
  -name "*.xpm" -o \
  -name ".\#*" -o \
- -type f -print0 | xargs -0 egrep "$@" | more
+ -type f -print0 | xargs -0 grep -P "$@" | more
+}
+
+# Print out non-binary files
+function printtext()
+{
+  find . \
+ -name "*.orig" -prune -o \
+ -name CVS -prune -o \
+ -name "temacs.bsc" -o \
+ -name "*.elc" -o \
+ -name "*.exe" -o \
+ -name "*.obj" -o \
+ -name "*.pdb" -o \
+ -name "*.a" -o \
+ -name "*.dll" -o \
+ -name "*.ncb" -o \
+ -name "*.mo" -o \
+ -name "image.0*" -o \
+ -name "*.xpm" -o \
+ -name "*.sbr" -o \
+ -name "*.o" -o \
+ -name "*.jpg" -o \
+ -name "*.png" -o \
+ -name "*.gif" -o \
+ -name "*.gz" -o \
+ -name "*.Z" -o \
+ -name "*.bz2" -o \
+ -name "*.tgz" -o \
+ -name "*.au" -o \
+ -name "*.ico" -o \
+ -name "*.bmp" -o \
+ -type f -print
+}
+
+# Like recursive grep, but look only in the current directory.
+function nrg()
+{
+  find . -name . -o -type d -prune -o \
+ -name "temacs.bsc" -o \
+ -name "*~" -o \
+ -name "*.elc" -o \
+ -name "*.exe" -o \
+ -name "*.obj" -o \
+ -name "TAGS" -o \
+ -name "*.pdb" -o \
+ -name "*.a" -o \
+ -name "*.dll" -o \
+ -name "*.ncb" -o \
+ -name "*.mo" -o \
+ -name "image.0*" -o \
+ -name "*.xpm" -o \
+ -name ".\#*" -o \
+ -type f -print0 | xargs -0 grep -P "$@" | more
 }
 
 # For use in XEmacs src directory.  Grep all important files.  For me
@@ -110,6 +216,19 @@ function gc()
 function gh()
 {
   egrep "$@" *.[hH] | more
+}
+
+##### Global Search/Replace
+
+# `grx FIND-EXPR REPLACE-EXPR [FILES ...]'.  For use in XEmacs src directory.
+#  Do a global search and replace over the source files in the XEmacs source
+#  directory, including all useful files.  Include also the files in
+#  FILES.  For me (under Cygwin), this is much faster than using `find'.
+function grx()
+{
+  f1="$1"; f2="$2"
+  shift 2
+  gr "$f1" "$f2" *.[chCH] s/*.[hH] m/*.[hH] *.in.in *.h.in ${1+"$@"}
 }
 
 ##### Diffing
@@ -240,8 +359,29 @@ function cldiff()
   cvs-merge-diff -from $val -to c "$@" | more
 }
 
+# `cdicom ARGS': Do a commit of a directory tree using cvs-commit, with the
+# ARGS collected together as the log message.  Before committing, do a
+# `cvs-diff' to get the changes you made, and send them to a temp file,
+# whose name is printed at the end of the commit output.
+
+function cdicom()
+{
+  tmp=$x/$$.txt
+  cvs-diff > $tmp
+  ccom -m "$*"
+  echo "output is $tmp"
+}
 
 ##### Tar functions
+
+function bzuntar()
+{
+  if [ -z "$1" ] ; then
+    tar xjf -
+  else
+    tar xjf $1
+  fi
+}
 
 function zuntar()
 {
@@ -258,6 +398,15 @@ function untar()
     tar xf -
   else
     tar xf $1
+  fi
+}
+
+function bztarls()
+{
+  if [ -z "$1" ] ; then
+    tar tjf -
+  else
+    tar tjf $1
   fi
 }
 
@@ -313,14 +462,6 @@ function nmgrep()
     echo $x;
     nm $x | egrep "$@"
   done
-}
-
-function cdicom()
-{
-  tmp=$x/$$.txt
-  cvs-diff > $tmp
-  ccom -m "$*"
-  echo "output is $tmp"
 }
 
 # now where is a real which, plus a `type' which does which plus
@@ -532,6 +673,24 @@ function rebunf()
   ws="$1"
   shift
   build --keep-going --no-filter $ws rebuild "$@"
+}
+
+# basic function to build a package workspace from scratch.  arguments are
+# workspace name.
+function bup()
+{
+  ws="$1"
+  shift
+  build --packages --keep-going $ws scratch "$@"
+}
+
+# basic function to rebuild an existing package workspace.  arguments are
+# workspace name and configuration(s).
+function rebup()
+{
+  ws="$1"
+  shift
+  build --packages --keep-going $ws rebuild "$@"
 }
 
 # basic function to build a workspace from scratch for workspaces

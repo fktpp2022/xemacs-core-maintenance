@@ -2,7 +2,7 @@
 
 ### cvs-update --- front end to `cvs update'
 
-## Copyright (C) 2001, 2002, 2003, 2004 Ben Wing.
+## Copyright (C) 2001, 2002, 2003, 2004, 2005 Ben Wing.
 
 ## Author: Ben Wing <ben@xemacs.org>
 ## Based on: Earlier version by Martin Buchholz <martin@xemacs.org>
@@ -97,6 +97,7 @@ my @merged = ();
 my @warnings = ();
 my @updated = ();
 my @locally_modified = ();
+my @locally_removed = ();
 my $print = grep (/^-p$/, @ARGV);
 my $current_merge;
 
@@ -148,6 +149,10 @@ while (<CVS>)
       {
 	push @added, $1;
       }
+    if (/^R (.*)$/)
+      {
+	push @locally_removed, $1;
+      }
     my ($code, $file) = split(' ');
     next unless defined ($code) and grep ($code eq $_, qw(U P M C));
     next unless defined ($file) and -r $file;
@@ -157,9 +162,8 @@ while (<CVS>)
       {
 	print "Automatically resolving conflict in $file\n";
 	my $contents = &FileContents ($file);
-	# Resolve conflicts in the obvious way...
 	if ($contents =~
-	    s/^<{7} \S+\n((?:.*\n)*?)={7}\n((?:.*\n)*?)>{7} \S+\n/$1$2/mg)
+	    s/^<<<<<<< \S+\n((?:.|\n)*?\n)=======\n((?:.|\n)*?\n)>>>>>>> \S+\n/$1$2/mg)
 	  {
 	    open (FILE, "> $file") or die "$file: $!\n";
 	    # the following was `sleep 1', but i still occasionally saw
@@ -229,6 +233,12 @@ print "\n";
 if (@locally_modified) {
   print "\nThe following files have been locally modified:\n\n  ";
   print (join "\n  ", @locally_modified);
+  print "\n\n";
+}
+
+if (@locally_removed) {
+  print "\nThe following files have been locally removed:\n\n  ";
+  print (join "\n  ", @locally_removed);
   print "\n\n";
 }
 
