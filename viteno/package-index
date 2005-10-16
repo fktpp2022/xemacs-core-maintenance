@@ -150,19 +150,19 @@
 (package-get-update-base-entry (quote
 (erc
   (standards-version 1.0
-   version "0.17"
-   author-version "Version 5.0 Revision: 1.757"
-   date "2005-06-05"
-   build-date "2005-06-05"
+   version "0.18"
+   author-version "Version 5.0 Revision: 1.774"
+   date "2005-10-16"
+   build-date "2005-10-16"
    maintainer "Adrian Aichner <adrian@xemacs.org>"
    distribution stable
    priority low
    category "standard"
    dump nil
    description "ERC is an Emacs InternetRelayChat client."
-   filename "erc-0.17-pkg.tar.gz"
-   md5sum "b0ca0c23ee5920d01b0c5e106947cfc5"
-   size 451952
+   filename "erc-0.18-pkg.tar.gz"
+   md5sum "7b241d6acd5de196dff8cee1b06646a6"
+   size 460416
    provides (erc)
    requires (edit-utils fsf-compat gnus pcomplete xemacs-base text-modes ispell viper)
    type regular
@@ -889,19 +889,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.25"
+   version "2.26"
    author-version "No-Upstream-Ver"
-   date "2005-08-31"
-   build-date "2005-08-31"
+   date "2005-10-16"
+   build-date "2005-10-16"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.25-pkg.tar.gz"
-   md5sum "51523510002be55c8c83ae0f3b870049"
-   size 930737
+   filename "edit-utils-2.26-pkg.tar.gz"
+   md5sum "b2ee8cdf5111834a627cc7dbb09c84ad"
+   size 930930
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack highline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
@@ -1373,19 +1373,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (ispell
   (standards-version 1.1
-   version "1.31"
+   version "1.32"
    author-version "3.6"
-   date "2005-02-13"
-   build-date "2005-02-13"
+   date "2005-10-16"
+   build-date "2005-10-16"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Spell-checking with GNU ispell."
-   filename "ispell-1.31-pkg.tar.gz"
-   md5sum "4858772a06211f63152912a110461983"
-   size 83350
+   filename "ispell-1.32-pkg.tar.gz"
+   md5sum "0eceb13fd90b388f744f04bbf83fe4a1"
+   size 83587
    provides (ispell)
    requires ()
    type regular
@@ -1945,19 +1945,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (sh-script
   (standards-version 1.1
-   version "1.19"
+   version "1.20"
    author-version "2.0e"
-   date "2005-10-15"
-   build-date "2005-10-15"
+   date "2005-10-16"
+   build-date "2005-10-16"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Support for editing shell scripts."
-   filename "sh-script-1.19-pkg.tar.gz"
-   md5sum "83a8c778414414aa8d058c94b7bb1812"
-   size 69831
+   filename "sh-script-1.20-pkg.tar.gz"
+   md5sum "0073c1a0fcf8bd891a2180b4de4136a5"
+   size 70318
    provides (sh-script executable)
    requires (xemacs-base)
    type regular
