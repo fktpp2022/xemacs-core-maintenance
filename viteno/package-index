@@ -1945,19 +1945,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (sh-script
   (standards-version 1.1
-   version "1.20"
-   author-version "2.0e"
-   date "2005-10-16"
-   build-date "2005-10-16"
+   version "1.21"
+   author-version "2.0f"
+   date "2005-10-18"
+   build-date "2005-10-18"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Support for editing shell scripts."
-   filename "sh-script-1.20-pkg.tar.gz"
-   md5sum "0073c1a0fcf8bd891a2180b4de4136a5"
-   size 70318
+   filename "sh-script-1.21-pkg.tar.gz"
+   md5sum "c3cd67259af1073985af3d5ad83f4d2e"
+   size 70351
    provides (sh-script executable)
    requires (xemacs-base)
    type regular
