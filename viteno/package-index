@@ -150,19 +150,19 @@
 (package-get-update-base-entry (quote
 (erc
   (standards-version 1.0
-   version "0.18"
-   author-version "Version 5.0 Revision: 1.774"
-   date "2005-10-16"
-   build-date "2005-10-16"
+   version "0.19"
+   author-version "Version 5.0 Revision: 1.776"
+   date "2005-10-21"
+   build-date "2005-10-21"
    maintainer "Adrian Aichner <adrian@xemacs.org>"
    distribution stable
    priority low
    category "standard"
    dump nil
    description "ERC is an Emacs InternetRelayChat client."
-   filename "erc-0.18-pkg.tar.gz"
-   md5sum "7b241d6acd5de196dff8cee1b06646a6"
-   size 460416
+   filename "erc-0.19-pkg.tar.gz"
+   md5sum "3ec5279835c74460981e76b169aab269"
+   size 461162
    provides (erc)
    requires (edit-utils fsf-compat gnus pcomplete xemacs-base text-modes ispell viper)
    type regular
