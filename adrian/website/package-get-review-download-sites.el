@@ -42,7 +42,7 @@
 
 
 ; 2005-10-23
-; /beta/experimental/packages Expections (only /xemacs-21.5/experimental/packages available!):
+; /beta/experimental/packages Exceptions (only /xemacs-21.5/experimental/packages available!):
 ; ftp://ftp.br.xemacs.org/pub/xemacs/xemacs-21.5/experimental/packages
 ; ftp://ftp.cz.xemacs.org/MIRRORS/ftp.xemacs.org/pub/xemacs/xemacs-21.5/experimental/packages
 ; http://sunsite.sut.ac.jp/pub/archives/packages/xemacs/xemacs-21.5/experimental/packages
