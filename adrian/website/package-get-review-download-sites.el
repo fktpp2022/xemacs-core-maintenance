@@ -6,8 +6,9 @@
 ; and
 ; xemacsweb/Releases/index.content
 
-; 2005-10-22
-
+; TODO:
+; Handle sites with missing beta directories (use xemacs-21.5 instead).
+; Substitution rule can take care of this.
 
 ; DONE: 2005-10-23
 ; xemacsweb/Download/index.content
@@ -25,17 +26,18 @@
 ; HTTP Exceptions (only ftp available!):
 (defconst package-get-review-ftp-only-regexp
   (regexp-opt
-   '("xemacs.xmundo.net"
-     "ftp.br.xemacs.org"
-     "ftp.nrc.ca"
-     "ftp.pasteur.fr"
-     "mirror.cict.fr"
+   '("ftp.br.xemacs.org"
      "ftp.crc.ca"
-     "ftp.stealth.net"
-     "ftp.pt.xemacs.org"
      "ftp.cz.xemacs.org"
      "ftp.jp.xemacs.org"
-     "ftp.nz.xemacs.org")
+     "ftp.nrc.ca"
+     "ftp.nz.xemacs.org"
+     "ftp.pasteur.fr"
+     "ftp.pt.xemacs.org"
+     "ftp.stealth.net"
+     "ftp.sunsite.utk.edu"
+     "mirror.cict.fr"
+     "xemacs.xmundo.net")
    'words))
 
 ; Missing from package-get.el:
