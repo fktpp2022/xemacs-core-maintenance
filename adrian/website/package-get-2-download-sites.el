@@ -123,6 +123,7 @@
   "Generate files in `' based on current values of
   `package-get-download-sites' and
   `package-get-pre-release-download-sites'."
+  (interactive)
   (package-get-2-download-sites-file "core-beta.txt"
                                      (package-get-2-download-sites-beta))
   (package-get-2-download-sites-file "packages-pre-release.txt"
