@@ -734,19 +734,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "1.99"
+   version "2.00"
    author-version "No-Upstream-Ver"
-   date "2005-10-12"
-   build-date "2005-10-12"
+   date "2005-10-28"
+   build-date "2005-10-28"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-1.99-pkg.tar.gz"
-   md5sum "81071fe657e122bbf657de2ca6baac38"
-   size 513421
+   filename "xemacs-base-2.00-pkg.tar.gz"
+   md5sum "270155f9c7d63905951d3445ac2ee027"
+   size 513581
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -823,19 +823,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (mail-lib
   (standards-version 1.1
-   version "1.74"
+   version "1.75"
    author-version "No-Upstream-Ver"
-   date "2005-09-26"
-   build-date "2005-09-26"
+   date "2005-10-28"
+   build-date "2005-10-28"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Fundamental lisp files for providing email support."
-   filename "mail-lib-1.74-pkg.tar.gz"
-   md5sum "5cee1009b7feb62887bd290b1a04dea9"
-   size 211172
+   filename "mail-lib-1.75-pkg.tar.gz"
+   md5sum "a8417567fe05e5baf884e1993bf13a44"
+   size 211214
    provides (base64 browse-url-xemacs browse-url highlight-headers mail-abbrevs mail-extr mail-utils mailheader netrc pop3 reporter rfc2104 rfc822 rmail rmail-mini rmailout sendmail smtpmail starttls tls)
    requires (eterm xemacs-base fsf-compat sh-script ecrypto)
    type regular
