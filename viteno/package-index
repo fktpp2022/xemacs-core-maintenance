@@ -2429,19 +2429,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (supercite
   (standards-version 1.1
-   version "1.20"
+   version "1.21"
    author-version "3.55x3"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2005-10-29"
+   build-date "2005-10-29"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "An Emacs citation tool for News & Mail messages."
-   filename "supercite-1.20-pkg.tar.gz"
-   md5sum "277fb688d3765c0434e34013e811e94d"
-   size 100553
+   filename "supercite-1.21-pkg.tar.gz"
+   md5sum "4fb516d03f2d95d9e0e092c994f79df7"
+   size 100802
    provides (supercite)
    requires (mail-lib xemacs-base)
    type regular
