@@ -779,19 +779,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.89"
+   version "1.90"
    author-version "No-Upstream-Ver"
-   date "2005-09-21"
-   build-date "2005-09-21"
+   date "2005-11-02"
+   build-date "2005-11-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.89-pkg.tar.gz"
-   md5sum "7c1a22dece026f65e212524db334ff10"
-   size 440448
+   filename "text-modes-1.90-pkg.tar.gz"
+   md5sum "f2d5111f6e561b595aead30333b704cf"
+   size 442526
    provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode whitespace-visual-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
@@ -889,19 +889,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.26"
+   version "2.27"
    author-version "No-Upstream-Ver"
-   date "2005-10-16"
-   build-date "2005-10-16"
+   date "2005-11-02"
+   build-date "2005-11-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.26-pkg.tar.gz"
-   md5sum "b2ee8cdf5111834a627cc7dbb09c84ad"
-   size 930930
+   filename "edit-utils-2.27-pkg.tar.gz"
+   md5sum "e711a2bd205f757e030f59e662465c5c"
+   size 934559
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack highline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
