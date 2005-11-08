@@ -1681,19 +1681,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (viper
   (standards-version 1.1
-   version "1.44"
+   version "1.45"
    author-version "3.09"
-   date "2005-10-06"
-   build-date "2005-10-06"
+   date " 1.44 rele"
+   build-date "2005-11-08"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "VI emulation support."
-   filename "viper-1.44-pkg.tar.gz"
-   md5sum "cbff3fd40428ef5e503240634048d28a"
-   size 333502
+   filename "viper-1.45-pkg.tar.gz"
+   md5sum "425f40c2fc70c9c2912427a2ae6709e4"
+   size 334614
    provides (viper-cmd viper-ex viper-init viper-keym viper-macs viper-mous viper-util viper)
    requires (xemacs-base)
    type regular
@@ -2055,19 +2055,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (ediff
   (standards-version 1.1
-   version "1.56"
+   version "1.57"
    author-version "2.75"
-   date "2005-10-06"
-   build-date "2005-10-06"
+   date " 1.56 rele"
+   build-date "2005-11-08"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Interface over GNU patch."
-   filename "ediff-1.56-pkg.tar.gz"
-   md5sum "3dd40c773f5dda8e09279f6074773af9"
-   size 312748
+   filename "ediff-1.57-pkg.tar.gz"
+   md5sum "41f8ab87168ee5a5ec11673ee2616e94"
+   size 313869
    provides (ediff-diff ediff-help ediff-hook ediff-init ediff-merg ediff-mult ediff-ptch ediff-tbar ediff-util ediff-vers ediff-wind ediff)
    requires (pcl-cvs elib dired xemacs-base edebug prog-modes)
    type regular
@@ -2231,19 +2231,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (games
   (standards-version 1.1
-   version "1.15"
+   version "1.16"
    author-version "1.04"
-   date "2003-10-31"
-   build-date "2003-10-31"
-   maintainer "Glynn Clements <glynn@sensei.co.uk>"
+   date "2005-11-07"
+   build-date "2005-11-08"
+   maintainer "Glynn Clements <glynn.clements@virgin.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Tetris, Sokoban, and Snake."
-   filename "games-1.15-pkg.tar.gz"
-   md5sum "e50c1cd9ae0e9d32a022f52e795119b4"
-   size 37242
+   filename "games-1.16-pkg.tar.gz"
+   md5sum "a292654de7490a9e57bd7e58471ae037"
+   size 37304
    provides (gamegrid snake tetris sokoban)
    requires (xemacs-base)
    type regular
