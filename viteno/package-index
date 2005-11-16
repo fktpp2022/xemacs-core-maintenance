@@ -1681,19 +1681,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (viper
   (standards-version 1.1
-   version "1.45"
+   version "1.46"
    author-version "3.09"
-   date " 1.44 rele"
-   build-date "2005-11-08"
+   date "2005-11-16"
+   build-date "2005-11-16"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "VI emulation support."
-   filename "viper-1.45-pkg.tar.gz"
-   md5sum "425f40c2fc70c9c2912427a2ae6709e4"
-   size 334614
+   filename "viper-1.46-pkg.tar.gz"
+   md5sum "e7f1ded79c43ee94ebb8c780572ba4f3"
+   size 334931
    provides (viper-cmd viper-ex viper-init viper-keym viper-macs viper-mous viper-util viper)
    requires (xemacs-base)
    type regular
@@ -2055,19 +2055,19 @@ semantic-sas
 (package-get-update-base-entry (quote
 (ediff
   (standards-version 1.1
-   version "1.57"
+   version "1.58"
    author-version "2.75"
-   date " 1.56 rele"
-   build-date "2005-11-08"
+   date "2005-11-16"
+   build-date "2005-11-16"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Interface over GNU patch."
-   filename "ediff-1.57-pkg.tar.gz"
-   md5sum "41f8ab87168ee5a5ec11673ee2616e94"
-   size 313869
+   filename "ediff-1.58-pkg.tar.gz"
+   md5sum "b5e6dfc0cab30974bc3686e136cf2cf3"
+   size 313930
    provides (ediff-diff ediff-help ediff-hook ediff-init ediff-merg ediff-mult ediff-ptch ediff-tbar ediff-util ediff-vers ediff-wind ediff)
    requires (pcl-cvs elib dired xemacs-base edebug prog-modes)
    type regular
