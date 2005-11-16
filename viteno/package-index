@@ -522,84 +522,6 @@
 ))
 ;;;@@@
 (package-get-update-base-entry (quote
-(ess
-  (standards-version 1.1
-   version "1.16"
-   author-version "5.2.7"
-   date "2005-05-10"
-   build-date "2005-05-10"
-   maintainer "Rodney Sparapani <rodney.sparapani@xemacs.org>"
-   distribution xemacs
-   priority medium
-   category "standard"
-   dump nil
-   description "ESS: Emacs Speaks Statistics."
-   filename "ess-1.16-pkg.tar.gz"
-   md5sum "15e384dae12d45a964b19db8180a5013"
-   size 507131
-   provides (essa-r
-essa-sas
-ess-comp
-ess-cust
-essd-arc
-essddr
-ess-debug
-essd-els
-essd-omg
-essd-r
-essd-s3
-essd-s4
-essd-sas
-essd-sp3
-essd-sp4
-essd-sp5
-essd-sp6
-essdsp6w
-essd-sta
-ess-dump
-essd-vst
-essd-xls
-ess
-ess-emcs
-ess-font-lock
-ess-help
-ess-inf
-ess-iw32b
-ess-iw32
-ess-latex
-essl-bug
-essl-lsp
-essl-omg
-essl-sas
-essl-s
-essl-sta
-ess-menu
-ess-mode
-ess-mous
-ess-noweb
-essnt204
-ess-rdired
-ess-send2
-ess-send
-ess-site
-ess-sysdp
-ess-toolbar
-ess-trns
-ess-utils
-make-regexp
-mouseme
-msdos
-noweb-font-lock-mode
-noweb-mode
-semantic-r
-semantic-sas
-)
-   requires (xemacs-base mail-lib fsf-compat edit-utils speedbar sh-script eterm)
-   type regular
-))
-))
-;;;@@@
-(package-get-update-base-entry (quote
 (haskell-mode
   (standards-version 1.1
    version "1.07"
@@ -639,28 +561,6 @@ semantic-sas
    size 39199
    provides (xslide-abbrev xslide-data xslide-font xslide-process xslide)
    requires (ispell mail-lib xemacs-base)
-   type regular
-))
-))
-;;;@@@
-(package-get-update-base-entry (quote
-(liece
-  (standards-version 1.1
-   version "1.15"
-   author-version "1.4.9"
-   date "2005-10-12"
-   build-date "2005-10-12"
-   maintainer "Daiki Ueno <ueno@unixuser.org>"
-   distribution xemacs
-   priority high
-   category "standard"
-   dump nil
-   description "IRC (Internet Relay Chat) client for Emacs."
-   filename "liece-1.15-pkg.tar.gz"
-   md5sum "1c7014b1435af04a86b536eab9c9b87f"
-   size 199310
-   provides (liece-xemacs gettext liece-clfns liece-handler liece-compat liece-version liece-vars liece-globals liece-inlines liece-filter liece-coding liece-dcc liece-menu liece-000 liece-200 liece-300 liece-400 liece-500 liece-nick liece-channel liece-commands liece-ctcp liece-q-el liece-message liece-handle liece-hilit liece-intl liece-mail liece-minibuf liece-misc liece-tcp liece-url liece-x-face liece-window liece)
-   requires (apel mail-lib fsf-compat xemacs-base)
    type regular
 ))
 ))
