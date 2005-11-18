@@ -184,18 +184,22 @@ function crazy()
   else
     runcccmd=wscompile
   fi
+  mkdir -p "$dir"
   runcc $filter --output="$build_full_out" -- $runcccmd $packages $keep_going "$3" $args | tee $build_filtered_out
   cat $build_full_out >> $ws_full_out
   cat $build_filtered_out >> $ws_filtered_out
 }
 
-if [ "$*" = "all" ] ; then
-  set $conf_all_steps
-fi
-
-if [ "$*" = "some" ] ; then
-  set $conf_some_steps
-fi
+case "$*" in
+  all ) set $conf_all_steps ;;
+  allui ) set $conf_allui_steps ;;
+  allm ) set $conf_allm_steps ;;
+  allnm ) set $conf_allnm_steps ;;
+  some ) set $conf_some_steps ;;
+  someui ) set $conf_someui_steps ;;
+  somem ) set $conf_somem_steps ;;
+  somenm ) set $conf_somenm_steps ;;
+esac
 
 for x in "$@"; do
   crazy "$command" "$x" "$workspace" "$no_mule_on_win"

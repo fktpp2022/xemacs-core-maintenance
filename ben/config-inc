@@ -68,41 +68,208 @@ conf_site_libraries=""
 function config_options()
 {
   if [ "$2" = "t" ] ; then
-    mule="mule nowin"
+    mule="mule"
+    #mule="mule nowin"
   else
     mule="mule"
   fi
 
+  nomodules=" nomodules"
+  #nomodules="" # if modules work
+
+  # The most basic build
+  args_0bnm=""
+  args_0bm="$args_0bnm $mule"
+  args_0bmui="$args_0bm unicode-internal"
+  args_0bnmp="$args_0bnm pdump"
+  args_0bmp="$args_0bm pdump"
+  args_0bmuip="$args_0bmui pdump"
+
+  args0b="$args_0bmp" # Mule and Pdump with #0b
+  args0bp="$args_0bmp"
+  args0bui="$args_0bmuip"
+  args0bm="$args_0bmp"
+  args0bnm="$args_0bnmp"
+
+  # The most basic build with C++
+  args_0cnm=""
+  args_0cm="$args_0cnm $mule"
+  args_0cmui="$args_0cm unicode-internal"
+  args_0cnmp="$args_0cnm pdump"
+  args_0cmp="$args_0cm pdump"
+  args_0cmuip="$args_0cmui pdump"
+
+  args0c="$args_0cmp" # Mule and Pdump with #c
+  args0cp="$args_0cmp"
+  args0cui="$args_0cmuip"
+  args0cm="$args_0cmp"
+  args0cnm="$args_0cnmp"
+
+  # 1a: Maximal error catching: C++, Mule, KKCC, MC-ALLOC, bignum, optimized
+  # 1b: add union, Pdump
+  #
+  # (1a exists because sometimes pdump crashes have been reported, esp. with
+  # union)
+  args_1anm="cpp kkcc mc-alloc bignum optimized"
+  args_1am="$args_1anm $mule"
+  args_1amui="$args_1am unicode-internal"
+  args_1anmp="$args_1anm pdump"
+  args_1amp="$args_1am pdump"
+  args_1amuip="$args_1amui pdump"
+
+  args1a="$args_1am" # Mule, no Pdump with #1a
+  args1ap="$args_1amp"
+  args1aui="$args_1amui"
+  args1am="$args_1am"
+  args1anm="$args_1anm"
+
+  args_1bnm="$args_1anm union"
+  args_1bm="$args_1bnm $mule"
+  args_1bmui="$args_1bm unicode-internal"
+  args_1bnmp="$args_1bnm pdump"
+  args_1bmp="$args_1bm pdump"
+  args_1bmuip="$args_1bmui pdump"
+
+  args1b="$args_1bmp" # Mule and Pdump with #1b
+  args1bp="$args_1bmp"
+  args1bui="$args_1bmuip"
+  args1bm="$args_1bmp"
+  args1bnm="$args_1bnmp"
+
+  args1="$args1b" # 1 is same as 1b
+  args1p="$args1bp"
+  args1ui="$args1bui"
+  args1m="$args1bm"
+  args1nm="$args1bnm"
+
+  # Maximal difference with stuff still enabled, no pdump
+  # 2a has no optimization or bignum; 2b has those
+  args_2anm="nokkcc nomc-alloc noerror nodebug sysmalloc"
+  args_2am="$args_2anm $mule"
+  args_2amui="$args_2am unicode-internal"
+  args_2anmp="$args_2anm pdump"
+  args_2amp="$args_2am pdump"
+  args_2amuip="$args_2amui pdump"
+
+  args2a="$args_2anm" # No Mule, No Pdump with #2a
+  args2ap="$args_2anmp"
+  args2aui="$args_2amui"
+  args2am="$args_2am"
+  args2anm="$args_2anm"
+
+  args_2bnm="$args_2anm optimized bignum"
+  args_2bm="$args_2bnm $mule"
+  args_2bmui="$args_2bm unicode-internal"
+  args_2bnmp="$args_2bnm pdump"
+  args_2bmp="$args_2bm pdump"
+  args_2bmuip="$args_2bmui pdump"
+
+  args2b="$args_2bnm" # No Mule, No Pdump with #2b
+  args2bp="$args_2bnmp"
+  args2bui="$args_2bmui"
+  args2bm="$args_2bm"
+  args2bnm="$args_2bnm"
+
+  args2="$args2b" # 2 is same as 2b
+  args2p="$args2bp"
+  args2ui="$args2bui"
+  args2m="$args2bm"
+  args2nm="$args2bnm"
+
+  # Graphical features to turn off
+  offargs_6="nomenubars notoolbars nowidgets nojpeg notiff noxpm"
+  offargs_7="noscrollbars nodialogs nogif nopng noxface"
+
+  # All window systems, Mule, turn off all graphical features, some other
+  # features
+  args_3nm="cpp nokkcc mc-alloc nodebug $offargs_6 $offargs_7 nobignum"
+  args_3m="$args_3nm $mule"
+  args_3mui="$args_3m unicode-internal"
+  args_3nmp="$args_3nm pdump"
+  args_3mp="$args_3m pdump"
+  args_3muip="$args_3mui pdump"
+
+  args3="$args_3m" # Mule, no Pdump with #3
+  args3p="$args_3mp"
+  args3ui="$args_3mui"
+  args3m="$args_3m"
+  args3nm="$args_3nm"
+
+  # Opposite settings for everything in #3: No window systems, no Mule,
+  # all graphical features, opposite settings for other features
+  args_4nm="union kkcc nomc-alloc bignum cpp noclash"
+  args_4m="$args_4nm $mule"
+  args_4mui="$args_4m unicode-internal"
+  args_4nmp="$args_4nm pdump"
+  args_4mp="$args_4m pdump"
+  args_4muip="$args_4mui pdump"
+
+  args4="$args_4m" # No Mule, yes Pdump with #4
+  args4p="$args_4mp"
+  args4ui="$args_4muip"
+  args4m="$args_4mp"
+  args4nm="$args_4nmp"
+
+  # Build a nicely optimized one
+  args_5nm="noerror bignum optimized"
+  args_5m="$args_5nm $mule"
+  args_5mui="$args_5m unicode-internal"
+  args_5nmp="$args_5nm pdump"
+  args_5mp="$args_5m pdump"
+  args_5muip="$args_5mui pdump"
+
+  args5="$args_5mp" # Mule and Pdump with #5
+  args5p="$args_5mp"
+  args5ui="$args_5muip"
+  args5m="$args_5mp"
+  args5nm="$args_5nmp"
+
+  # Turn off half of the graphical features, some window systems
+  args_6nm="nobignum kkcc nomc-alloc nox notty $offargs_6"
+  args_6m="$args_6nm $mule"
+  args_6mui="$args_6m unicode-internal"
+  args_6nmp="$args_6nm pdump"
+  args_6mp="$args_6m pdump"
+  args_6muip="$args_6mui pdump"
+
+  args6="$args_6nm" # No Mule, No Pdump with #6
+  args6p="$args_6nmp"
+  args6ui="$args_6mui"
+  args6m="$args_6m"
+  args6nm="$args_6nm"
+
+  # Turn off the other half, other window systems
+  args_7nm="bignum union nokkcc mc-alloc noerror nodebug cpp nowin $offargs_7"
+  args_7m="$args_7nm $mule"
+  args_7mui="$args_7m unicode-internal"
+  args_7mp="$args_7m pdump"
+  args_7muip="$args_7mui pdump"
+  args_7nmp="$args_7nm pdump"
+
+  args7="$args_7mp" # Mule and Pdump with #7
+  args7p="$args_7mp"
+  args7ui="$args_7muip"
+  args7m="$args_7mp"
+  args7nm="$args_7nmp"
+
+  # Everything off
+  args_8nm="union cpp noerror nodebug nobignum nokkcc nomc-alloc optimized nowin nox notty noclash $offargs_6 $offargs_7"
+  args_8m="$args_8nm $mule"
+  args_8mui="$args_8m unicode-internal"
+  args_8mp="$args_8m pdump"
+  args_8muip="$args_8mui pdump"
+  args_8nmp="$args_8nm pdump"
+
+  args8="$args_8nm" # No Mule, No Pdump with #8
+  args8p="$args_8nmp"
+  args8ui="$args_8mui"
+  args8m="$args_8m"
+  args8nm="$args_8nm"
+
   case $1 in
-    # The most basic build
-    b ) args="$mule" ;;
-    bp ) args="$mule pdump" ;;
-    # Maximal error catching, with KKCC
-    0 | 0p ) args="$mule union cpp pdump kkcc bignum optimized" ;;
-    # Maximal error catching, sans union, which tends to screw things up
-    0a ) args="$mule cpp pdump kkcc bignum optimized" ;;
-    # Maximal error catching, sans union and pdump (recent pdump crashes
-    # observed)
-    0b ) args="$mule cpp kkcc bignum optimized" ;;
-    # Maximal difference with stuff still enabled
-    1 ) args="optimized bignum noerror nodebug sysmalloc" ;;
-    1p ) args="optimized bignum noerror nodebug sysmalloc pdump" ;;
-    1n ) args="noerror nodebug sysmalloc" ;;
-    # All window systems, Mule, turn off all graphical features
-    2 ) args="$mule nodebug nomenubars noscrollbars notoolbars nodialogs nowidgets nogif nojpeg nopng notiff noxface noxpm cpp" ;;
-    2p ) args="$mule nodebug nomenubars noscrollbars notoolbars nodialogs nowidgets nogif nojpeg nopng notiff noxface noxpm cpp pdump" ;;
-    # No window systems, no Mule, all graphical features
-    3 | 3p ) args="union pdump bignum cpp noclash" ;;
-    # Build a nicely optimized one
-    4 | 4p ) args="$mule noerror bignum optimized pdump" ;;
-    # Turn off half of the graphical features, some window systems
-    5 ) args="bignum nox notty nomenubars notoolbars nowidgets nojpeg notiff noxpm" ;;
-    5p ) args="bignum nox notty nomenubars notoolbars nowidgets nojpeg notiff noxpm pdump" ;;
-    # Turn off the other half, other window systems
-    6 | 6p ) args="$mule union noerror nodebug cpp pdump nowin noscrollbars nodialogs nogif nopng noxface" ;;
-    # Everything off
-    7 ) args="union noerror nodebug optimized nowin nox notty noclash nomenubars noscrollbars notoolbars nodialogs nowidgets nogif nojpeg nopng notiff noxface noxpm cpp" ;;
-    7p ) args="union noerror nodebug optimized nowin nox notty noclash nomenubars noscrollbars notoolbars nodialogs nowidgets nogif nojpeg nopng notiff noxface noxpm cpp pdump" ;;
+    0* | 1* | 2* | 3* | 4* | 5* | 6* | 7* | 8* | 9* )
+      # We should probably check if the variable exists.
+      args="`eval echo '${'args$1'}'`"; args="$args$nomodules";;
     * ) args="$1" ;;
   esac
 
@@ -111,13 +278,22 @@ function config_options()
 
 # The name of the default configuration, when no configuration is
 # specified to `build'
-conf_default_config=0
+conf_default_config=1
 
 # The configurations to be built when `all' is given.
-conf_all_steps="0 1 2 3 0a b 4 5 6 7"
+# Likewise for `allui', `allm', `allnm', which build with Unicode-Internal,
+# old-Mule and no-Mule, respectively.
+conf_all_steps="1 2 3 4 1a 0b 5 6 7 8"
+conf_allui_steps="1ui 2ui 3ui 4ui 1aui 0bui 5ui 6ui 7ui 8ui"
+conf_allm_steps="1m 2m 3m 4m 1am 0bm 5m 6m 7m 8m"
+conf_allnm_steps="1nm 2nm 3nm 4nm 1anm 0bnm 5nm 6nm 7nm 8nm"
 
-# All valid configuration names.
-conf_all_config_names="b bp 0 0p 0a 0b 1 1p 1n 2 2p 3 3p 4 4p 5 5p 6 6p 7 7p"
+# All valid configuration names. FIXME -- Out of date
+conf_all_config_names="0b 0bp 1 1p 1a 1b 2 2p 2n 3 3p 4 4p 5 5p 6 6p 7 7p 8 8p"
 
 # The most useful configurations for testing quickly.
-conf_some_steps="0 1 2 3"
+# Same variations are for `all'.
+conf_some_steps="1 2 3 4"
+conf_someui_steps="1ui 2ui 3ui 4ui"
+conf_somem_steps="1m 2m 3m 4m"
+conf_somenm_steps="1nm 2nm 3nm 4nm"

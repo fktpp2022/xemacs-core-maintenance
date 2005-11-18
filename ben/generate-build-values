@@ -52,6 +52,7 @@ my $conf_package_path = `bash -c '. config-inc; echo \$conf_package_path'`;
 chomp $conf_package_path;
 
 my %oldopts = ('mule' => '--with-mule=yes',
+	       'unicode-internal' => '',
     # Database code includes incomplete prototypes with no args; this
     # screws to all hell with C++
 	       'cpp' => '--compiler=gcc --xemacs-compiler=g++',
@@ -60,9 +61,13 @@ my %oldopts = ('mule' => '--with-mule=yes',
 	       'optimized' => '',
 	       'noerror' => '--error-checking=none',
 	       'bignum' => '--use-number-lib=gmp',
+	       'nobignum' => '--use-number-lib=no',
 	       'nomodules' => '--with-modules=no',
 	       'pdump' => '--pdump=yes',
 	       'kkcc' => '--use-kkcc',
+	       'nokkcc' => '--use-kkcc=no',
+	       'mc-alloc' => '',
+	       'nomc-alloc' => '',
 	       'rel-alloc' => '--rel-alloc=yes',
 	       'nowin' => '--with-msw=no',
 	       'notty' => '--with-tty=no',
@@ -82,6 +87,7 @@ my %oldopts = ('mule' => '--with-mule=yes',
 	       'noxpm' => '--with-xpm=no');
 
 my %newopts = ('mule' => '--enable-mule',
+	       'unicode-internal' => '--with-unicode-internal',
     # Database code includes incomplete prototypes with no args; this
     # screws to all hell with C++
 	       'cpp' => '--with-compiler=gcc --with-xemacs-compiler=g++',
@@ -90,9 +96,14 @@ my %newopts = ('mule' => '--enable-mule',
 	       'optimized' => '--with-optimization',
 	       'noerror' => '--enable-error-checking=none',
 	       'bignum' => '--enable-bignum=gmp',
+	       'nobignum' => '--enable-bignum=no',
+#	       'nomodules' => '--enable-modules=no --with-postgresql=no --with-ldap=no',
 	       'nomodules' => '--enable-modules=no',
 	       'pdump' => '--enable-pdump',
 	       'kkcc' => '--enable-kkcc',
+	       'nokkcc' => '--enable-kkcc=no',
+	       'mc-alloc' => '--with-mc-alloc',
+	       'nomc-alloc' => '--with-mc-alloc=no',
 	       'rel-alloc' => '--with-rel-alloc',
 	       'nowin' => '--with-msw=no',
 	       'notty' => '--with-tty=no',
@@ -129,7 +140,7 @@ if (!$packages) { # currently, no configuration options for building packages
 
   my $old_opts = $version < 210521;
 
-  my $opts = "--verbose --srcdir='$conf_wstop/$ws'";
+  $opts = "--verbose --srcdir='$conf_wstop/$ws'";
 
   if ($old_opts) {
     $opts .= " --extra-verbose --debug --quick-build" .
@@ -164,3 +175,5 @@ if ($configure) { print $opts; }
 elsif ($make) { print $keep_going ? "-k" : ""; }
 elsif ($srcdir || $packages) { print "$conf_wstop/$ws"; }
 else { print "$conf_outtop/$dir"; }
+
+print "\n";
