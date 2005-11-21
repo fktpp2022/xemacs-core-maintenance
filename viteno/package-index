@@ -194,21 +194,21 @@
 (package-get-update-base-entry (quote
 (riece
   (standards-version 1.1
-   version "1.20"
-   author-version "2.0.0"
-   date "2005-08-31"
-   build-date "2005-08-31"
+   version "1.21"
+   author-version "2.0.2"
+   date "2005-11-21"
+   build-date "2005-11-21"
    maintainer "Daiki Ueno <ueno@unixuser.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "IRC (Internet Relay Chat) client for Emacs."
-   filename "riece-1.20-pkg.tar.gz"
-   md5sum "2d609f9b62ed05526bd43f3f83a6138c"
-   size 201699
-   provides (riece-compat riece-xemacs riece-globals riece-options riece-debug riece-version riece-coding riece-complete riece-addon-modules riece-addon riece-ruby riece-mode riece-identity riece-channel riece-user riece-misc riece-signal riece-layout riece-display riece-server riece-naming riece-message riece-filter riece-handle riece-000 riece-200 riece-300 riece-400 riece-500 riece-commands riece-irc riece riece-alias riece-async riece-biff riece-button riece-ctcp riece-ctlseq riece-doctor riece-eval-ruby riece-eval riece-foolproof riece-google riece-guess riece-hangman riece-highlight riece-history riece-icon riece-ignore riece-kakasi riece-keepalive riece-keyword riece-log riece-lsdb riece-menu riece-mini riece-rdcc riece-shrink-buffer riece-skk-kakutei riece-toolbar riece-unread riece-url riece-xface riece-yank)
-   requires (xemacs-base mail-lib)
+   filename "riece-1.21-pkg.tar.gz"
+   md5sum "69dad9e533297eb21313dde7b8ce0026"
+   size 198929
+   provides (riece-compat riece-xemacs riece-globals riece-options riece-debug riece-version riece-coding riece-complete riece-addon-modules riece-addon riece-ruby riece-cache riece-mode riece-identity riece-channel riece-user riece-misc riece-signal riece-layout riece-display riece-server riece-naming riece-message riece-filter riece-handle riece-000 riece-200 riece-300 riece-400 riece-500 riece-commands riece-irc riece riece-alias riece-async riece-biff riece-button riece-ctcp riece-ctlseq riece-doctor riece-eval-ruby riece-eval riece-foolproof riece-google riece-guess riece-hangman riece-highlight riece-history riece-icon riece-ignore riece-kakasi riece-keepalive riece-keyword riece-log riece-lsdb riece-menu riece-mini riece-rdcc riece-shrink-buffer riece-skk-kakutei riece-toolbar riece-unread riece-url riece-xface riece-xfaceb riece-yank)
+   requires (xemacs-base mail-lib bbdb)
    type regular
 ))
 ))
@@ -789,19 +789,19 @@
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.29"
+   version "2.30"
    author-version "No-Upstream-Ver"
-   date "2005-11-14"
-   build-date "2005-11-14"
+   date "2005-11-21"
+   build-date "2005-11-21"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.29-pkg.tar.gz"
-   md5sum "72482ee2b31c49871d6ba00a3230de8f"
-   size 934572
+   filename "edit-utils-2.30-pkg.tar.gz"
+   md5sum "2e80b10a989834108fbf5ef67472655d"
+   size 934695
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack highline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
