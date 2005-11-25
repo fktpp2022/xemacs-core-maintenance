@@ -789,19 +789,19 @@
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.30"
+   version "2.31"
    author-version "No-Upstream-Ver"
-   date "2005-11-21"
-   build-date "2005-11-21"
+   date "2005-11-25"
+   build-date "2005-11-25"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.30-pkg.tar.gz"
-   md5sum "2e80b10a989834108fbf5ef67472655d"
-   size 934695
+   filename "edit-utils-2.31-pkg.tar.gz"
+   md5sum "0ed9c6f5009d9606a4f9841dc3a4b30d"
+   size 944605
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack highline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
@@ -1581,19 +1581,19 @@
 (package-get-update-base-entry (quote
 (viper
   (standards-version 1.1
-   version "1.46"
+   version "1.47"
    author-version "3.09"
-   date "2005-11-16"
-   build-date "2005-11-16"
+   date "2005-11-25"
+   build-date "2005-11-25"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "VI emulation support."
-   filename "viper-1.46-pkg.tar.gz"
-   md5sum "e7f1ded79c43ee94ebb8c780572ba4f3"
-   size 334931
+   filename "viper-1.47-pkg.tar.gz"
+   md5sum "66e3556c2421cf81083406bc92ad9f88"
+   size 335017
    provides (viper-cmd viper-ex viper-init viper-keym viper-macs viper-mous viper-util viper)
    requires (xemacs-base)
    type regular
@@ -1738,7 +1738,7 @@
    version "1.46"
    author-version "11.55"
    date "2005-02-12"
-   build-date "2005-02-12"
+   build-date "2005-11-22"
    maintainer "Uwe Brauer <oub@mat.ucm.es>"
    distribution xemacs
    priority medium
@@ -1746,8 +1746,8 @@
    dump nil
    description "Basic TeX/LaTeX support."
    filename "auctex-1.46-pkg.tar.gz"
-   md5sum "63b795e9ee4773d4220bf7c84295ff5e"
-   size 709415
+   md5sum "5fd90caa65342e6afea5c50f46938fb5"
+   size 709284
    provides (auc-old auc-tex bib-cite font-latex latex multi-prompt tex-buf tex-info tex-jp tex-mik tex-site tex texmathp hilit-LaTeX tex-font tex-fptex)
    requires (xemacs-base)
    type regular
@@ -1955,19 +1955,19 @@
 (package-get-update-base-entry (quote
 (ediff
   (standards-version 1.1
-   version "1.58"
+   version "1.59"
    author-version "2.75"
-   date "2005-11-16"
-   build-date "2005-11-16"
+   date "2005-11-25"
+   build-date "2005-11-25"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Interface over GNU patch."
-   filename "ediff-1.58-pkg.tar.gz"
-   md5sum "b5e6dfc0cab30974bc3686e136cf2cf3"
-   size 313930
+   filename "ediff-1.59-pkg.tar.gz"
+   md5sum "01abed5a49c99c41cbcc22c5b9414afe"
+   size 313940
    provides (ediff-diff ediff-help ediff-hook ediff-init ediff-merg ediff-mult ediff-ptch ediff-tbar ediff-util ediff-vers ediff-wind ediff)
    requires (pcl-cvs elib dired xemacs-base edebug prog-modes)
    type regular
