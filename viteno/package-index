@@ -789,19 +789,19 @@
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.31"
+   version "2.32"
    author-version "No-Upstream-Ver"
-   date "2005-11-25"
-   build-date "2005-11-25"
+   date "2005-12-05"
+   build-date "2005-12-05"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.31-pkg.tar.gz"
-   md5sum "0ed9c6f5009d9606a4f9841dc3a4b30d"
-   size 944605
+   filename "edit-utils-2.32-pkg.tar.gz"
+   md5sum "c858e39c25478b3797a5859c991d7bc9"
+   size 944596
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack highline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
@@ -1537,19 +1537,19 @@
 (package-get-update-base-entry (quote
 (igrep
   (standards-version 1.1
-   version "1.13"
+   version "1.14"
    author-version "2.111"
-   date "2004-07-19"
-   build-date "2004-07-19"
+   date "2005-12-05"
+   build-date "2005-12-05"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Enhanced front-end for Grep."
-   filename "igrep-1.13-pkg.tar.gz"
-   md5sum "9cf5cfc9df0e04706f83fe3840e7b038"
-   size 20853
+   filename "igrep-1.14-pkg.tar.gz"
+   md5sum "c67cfd9d4fbb5356784898a54cf957d1"
+   size 20838
    provides (igrep)
    requires (dired xemacs-base efs)
    type regular
@@ -1889,19 +1889,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "2.05"
+   version "2.06"
    author-version "No-Upstream-Ver"
-   date "2005-07-10"
-   build-date "2005-07-10"
+   date "2005-12-05"
+   build-date "2005-12-05"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-2.05-pkg.tar.gz"
-   md5sum "b6950f25c011540ed7b12f450999c1ae"
-   size 776816
+   filename "prog-modes-2.06-pkg.tar.gz"
+   md5sum "bf0e6a8a0ba1ad529fd945bc358b00c1"
+   size 777078
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode lua-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
@@ -1955,19 +1955,19 @@
 (package-get-update-base-entry (quote
 (ediff
   (standards-version 1.1
-   version "1.59"
+   version "1.60"
    author-version "2.75"
-   date "2005-11-25"
-   build-date "2005-11-25"
+   date "2005-12-05"
+   build-date "2005-12-05"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Interface over GNU patch."
-   filename "ediff-1.59-pkg.tar.gz"
-   md5sum "01abed5a49c99c41cbcc22c5b9414afe"
-   size 313940
+   filename "ediff-1.60-pkg.tar.gz"
+   md5sum "1c33606ab5bce3bf0a8c5f8fe949e2ca"
+   size 313973
    provides (ediff-diff ediff-help ediff-hook ediff-init ediff-merg ediff-mult ediff-ptch ediff-tbar ediff-util ediff-vers ediff-wind ediff)
    requires (pcl-cvs elib dired xemacs-base edebug prog-modes)
    type regular
@@ -2661,19 +2661,19 @@
 (package-get-update-base-entry (quote
 (apel
   (standards-version 1.1
-   version "1.30"
+   version "1.31"
    author-version "10.2"
-   date "2005-10-12"
-   build-date "2005-10-12"
+   date "2005-12-05"
+   build-date "2005-12-05"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "A Portable Emacs Library.  Used by XEmacs MIME support."
-   filename "apel-1.30-pkg.tar.gz"
-   md5sum "f18448c5477977434964d018b1d9313d"
-   size 108644
+   filename "apel-1.31-pkg.tar.gz"
+   md5sum "6bdb62602280d3eece5d2d2a39a69da5"
+   size 108699
    provides (atype emu-20 emu-e19 emu-x20 emu-xemacs emu file-detect filename install mule-caesar path-util richtext std11-parse std11 tinyrich)
    requires (fsf-compat xemacs-base)
    type regular
