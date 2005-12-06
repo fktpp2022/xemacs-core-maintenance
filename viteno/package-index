@@ -2661,19 +2661,19 @@
 (package-get-update-base-entry (quote
 (apel
   (standards-version 1.1
-   version "1.31"
-   author-version "10.2"
-   date "2005-12-05"
-   build-date "2005-12-05"
+   version "1.32"
+   author-version "10.6"
+   date "2005-12-06"
+   build-date "2005-12-06"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "A Portable Emacs Library.  Used by XEmacs MIME support."
-   filename "apel-1.31-pkg.tar.gz"
-   md5sum "6bdb62602280d3eece5d2d2a39a69da5"
-   size 108699
+   filename "apel-1.32-pkg.tar.gz"
+   md5sum "0c3f9d60d3bdaf4a7f4eaf2bdf656e84"
+   size 121589
    provides (atype emu-20 emu-e19 emu-x20 emu-xemacs emu file-detect filename install mule-caesar path-util richtext std11-parse std11 tinyrich)
    requires (fsf-compat xemacs-base)
    type regular
