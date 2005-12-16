@@ -1,3 +1,12 @@
+2005-12-17  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-map-ftp-to-http): Support mapping of
+	host names as well.
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-file): Adjust use of
+	package-get-2-download-sites-map-ftp-to-http.
+
 2005-06-18  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/website/package-info2table.pl (main): Add $produced_by

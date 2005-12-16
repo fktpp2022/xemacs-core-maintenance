@@ -67,11 +67,15 @@
         "ftp.ch.xemacs.org"
         "ftp.us.xemacs.org")
       'words) host)
-    (concat "ftp/" path))
-   ((string-match "ftp.it.xemacs.org" host)
-    (substring path (length "unix/packages/XEMACS/")))
+    (concat host "/ftp/" path))
+   ((string-match "ftp\\.it\\.xemacs\\.org" host)
+    (concat host "/"
+            (substring path (length "unix/packages/XEMACS/"))))
+   ((string-match "ftp\\.hk\\.xemacs\\.org" host)
+    (concat "xemacsftp.hkmirror.org/"
+            (substring path (length "pub/xemacsftp/"))))
    (t
-    path)))
+    (concat host "/" path))))
 
 (defun package-get-2-download-sites-file (file site-list)
   (with-temp-file
@@ -88,8 +92,7 @@
             (format "    <li><a href=\"ftp://%s/%s\">%s</a></li>\n"
                     (second e) (third e) (first e)))
          (insert
-          (format "    <li><a href=\"http://%s/%s\">%s</a></li>\n"
-                  (second e)
+          (format "    <li><a href=\"http://%s\">%s</a></li>\n"
                   (package-get-2-download-sites-map-ftp-to-http (second e) (third e))
                   (first e)))))
      site-list)
