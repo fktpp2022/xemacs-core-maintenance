@@ -1,3 +1,25 @@
+2005-12-18  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/package-get-2-download-sites.el: Refactor to
+	support win32 install kit download link files.
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-output-directory): Change default to
+	xemacsweb top-level directory.
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-file): Add teaser support for
+	self-contained URL link files.
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-netinstall): New.
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-installshield): New.
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-innosetup): New.
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites): Call new functions.
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-generated-by-string): Provide more
+	information for generated files.
+
 2005-12-17  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/website/package-get-2-download-sites.el
