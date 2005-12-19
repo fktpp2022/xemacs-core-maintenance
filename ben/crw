@@ -9,9 +9,9 @@
 # OK for read-only stuff, but not good for writing (perhaps because
 # it little or no security).  Other systems will just use using the
 # :ext: system or something and it seems to work for everything.
-if [ -e CVS -a -e CVS/Root ] && cat CVS/Root | grep cvs.xemacs.org ; then
+if [ -e CVS -a -e CVS/Root ] && cat CVS/Root | grep cvs.xemacs.org > /dev/null ; then
   exec env CVS_RSH=ssh cvs -w -z3 -d :ext:xemacs@cvs.xemacs.org:/pack/xemacscvs ${1+"$@"}
 else
-  exec env CVS_RSH=ssh cvs -w -z3 {1+"$@"}
+  exec env CVS_RSH=ssh cvs -w -z3 ${1+"$@"}
 fi
 
