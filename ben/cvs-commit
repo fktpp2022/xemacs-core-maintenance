@@ -52,6 +52,7 @@ the top level and down below; this isn't handled right yet.
 ";
 
 my $debug = defined $ENV{VERBOSE} || defined $ENV{DEBUG};
+my $cvs = $ENV{CVS_COMMAND} || "cvs"; # might be 'crw'
 
 my @SAVE_ARGV = @ARGV;
 my %options;
@@ -75,16 +76,16 @@ select(STDOUT); $| = 1;
 
 if (@ARGV)
   {
-    system 'crw', 'commit', @SAVE_ARGV;
+    system $cvs, 'commit', @SAVE_ARGV;
   }
 else
   {
     chomp (my @fuckyou = `cvs-mods --no-recurse`);
-    system 'crw', 'commit', @SAVE_ARGV;
+    system $cvs, 'commit', @SAVE_ARGV;
     if (@fuckyou)
       {
 	print "Now forcibly handling files that this fucked-up CVS won't do itself.\n";
-	system 'crw', 'commit', @SAVE_ARGV, @fuckyou;
+	system $cvs, 'commit', @SAVE_ARGV, @fuckyou;
       }
   }
 
