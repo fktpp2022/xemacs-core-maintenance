@@ -370,19 +370,19 @@
 (package-get-update-base-entry (quote
 (fortran-modes
   (standards-version 1.1
-   version "1.04"
+   version "1.05"
    author-version "No-Upstream-Ver"
-   date "2004-02-11"
-   build-date "2004-02-11"
+   date "2005-12-20"
+   build-date "2005-12-20"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Fortran support."
-   filename "fortran-modes-1.04-pkg.tar.gz"
-   md5sum "0ffa638d8929a59b81f65394cf4a4ff5"
-   size 69002
+   filename "fortran-modes-1.05-pkg.tar.gz"
+   md5sum "2c2545602482660ad0d811b0574a3eed"
+   size 70602
    provides (f90 fortran)
    requires (xemacs-base)
    type regular
