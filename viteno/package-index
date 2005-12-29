@@ -3,20 +3,20 @@
 (package-get-update-base-entry (quote
 (xetla
   (standards-version 1.1
-   version "1.00"
-   author-version "steve@eicq.org--2005/xetla--main--1.0--version-0"
-   date "2005-04-04"
-   build-date "2005-04-04"
+   version "1.01"
+   author-version "steve@eicq.org--2005/xetla--main--1.1--version-0"
+   date "2005-12-29"
+   build-date "2005-12-29"
    maintainer "Steve Youngs <steve@youngs.au.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
-   description "Frontend to GNU/arch (tla)."
-   filename "xetla-1.00-pkg.tar.gz"
-   md5sum "307c4435ccc92fa52875a3ca66c09d0d"
-   size 295300
-   provides (ewoc smerge xetla-browse xetla-core
+   description "(S)XEmacs Frontend to GNU/arch (tla)."
+   filename "xetla-1.01-pkg.tar.gz"
+   md5sum "45c66a4429f53553fda1030e4f0d1e85"
+   size 294912
+   provides (ewoc xetla-browse xetla-core
              xetla-defs xetla-tips xetla-version xetla)
    requires (ediff xemacs-base jde mail-lib dired prog-modes)
    type regular
@@ -568,19 +568,19 @@
 (package-get-update-base-entry (quote
 (latin-unity
   (standards-version 1.1
-   version "1.15"
-   author-version "1.15"
-   date "2005-04-10"
-   build-date "2005-04-10"
+   version "1.16"
+   author-version "1.16"
+   date "2005-12-29"
+   build-date "2005-12-29"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: find single ISO 8859 character set to encode a buffer."
-   filename "latin-unity-1.15-pkg.tar.gz"
-   md5sum "77d4af6c1d02cf3a330e951464c330fc"
-   size 104497
+   filename "latin-unity-1.16-pkg.tar.gz"
+   md5sum "2591f33d4c1057c238efe124ff534c81"
+   size 104739
    provides (latin-unity latin-unity-tables latin-unity-utils)
    requires (mule-base latin-euro-standards mule-ucs leim fsf-compat dired)
    type regular
@@ -2463,19 +2463,19 @@
 (package-get-update-base-entry (quote
 (w3
   (standards-version 1.1
-   version "1.31"
+   version "1.32"
    author-version "4.0pre47"
-   date "2005-05-10"
-   build-date "2005-05-10"
+   date "2005-12-29"
+   build-date "2005-12-29"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "A Web browser."
-   filename "w3-1.31-pkg.tar.gz"
-   md5sum "7952c691275843c9bd7361ca2feb02de"
-   size 694094
+   filename "w3-1.32-pkg.tar.gz"
+   md5sum "92a3dcd5c51317ab8317fe6059491213"
+   size 695310
    provides (css devices w3-auto dsssl-flow dsssl font images mm mule-sysdp socks ssl urlauth url-cache url-cookie url-file url-gopher url-gw url-http url-ldap url-mail url-misc url-news url-ns url-parse url-vars url w3-about w3-auto w3-cfg w3-cus w3-display w3-emacs19 w3-e19 w3-e20 w3-elisp w3-emulate w3-forms w3-hot w3-hotindex w3-imap w3-java w3-jscript w3-keyword w3-latex w3-menu w3-mouse w3-parse w3-print w3-props w3-script w3-structure w3-speak w3-style w3-sysdp w3-toolbar w3-vars w3-widget w3-xemacs w3-xemac w3)
    requires (w3 mail-lib xemacs-base ecrypto)
    type regular
