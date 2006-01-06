@@ -33,7 +33,6 @@
      "ftp.nrc.ca"
      "ftp.nz.xemacs.org"
      "ftp.pasteur.fr"
-     "ftp.pt.xemacs.org"
      "ftp.ru.xemacs.org"
      "ftp.stealth.net"
      "ftp.sunsite.utk.edu"
@@ -71,6 +70,9 @@
    ((string-match "ftp\\.it\\.xemacs\\.org" host)
     (concat host "/"
             (substring path (length "unix/packages/XEMACS/"))))
+   ((string-match "ftp\\.pt\\.xemacs\\.org" host)
+    (concat host "/"
+            (substring path (length "pub/MIRRORS/ftp.xemacs.org/"))))
    ((string-match "ftp\\.hk\\.xemacs\\.org" host)
     (concat "xemacsftp.hkmirror.org/"
             (substring path (length "pub/xemacsftp/"))))
