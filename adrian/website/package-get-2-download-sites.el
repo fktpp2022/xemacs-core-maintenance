@@ -155,7 +155,7 @@
            (replace-in-string
             (third e)
             "/[^/]+/experimental/packages$"
-            "/binaries/win32/InnoSetup/XEmacs%20Setup%2021.4.18-1.exe")))
+            "/binaries/win32/InnoSetup/XEmacs%20Setup%2021.4.19.exe")))
    package-get-pre-release-download-sites))
 
 ; package-get-2-download-sites-gamma
