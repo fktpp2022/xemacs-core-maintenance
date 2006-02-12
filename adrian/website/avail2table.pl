@@ -2,8 +2,11 @@ use strict;
 
 use Getopt::Long;
 use Data::Dumper;
+my $ID = '$Id$';
 
-# Generate HTML table with users able to commit CVS repository directory.
+# Generate HTML table with users able to commit to CVS repository path
+# directly according to avail definitions provided as commend-line
+# argument.
 # I use this from ...\xemacs-builds\adrian\website as follows:
 # c:\Perl\bin\perl.exe -w "avail2table.pl" -path XEmacs/xemacsweb ../../../CVSROOT/avail
 
@@ -13,8 +16,10 @@ use vars qw(
            );
 
 sub main {
-    GetOptions('path=s');
-
+    my (@cmd_line) = ($0, @ARGV);
+    if (!GetOptions('path=s')) {
+        usage();
+    }
     unless (scalar @ARGV) {
         @ARGV = ("c:\\Hacking\\cvs.xemacs.org\\XEmacs\\CVSROOT\\avail");
     }
@@ -51,7 +56,10 @@ sub main {
     my $n = scalar(@authorized_users);
     my $int_sqrt_n = int(sqrt($n));
     # print "n=$n, int_sqrt_n=$int_sqrt_n\n";
-
+    $ID =~ s'\$''g;
+    my $produced_by = sprintf("  <!-- Produced by:\n  @cmd_line\n  $ID\n  at %s -->",
+                              gmtime() . " UTC");
+    print "$produced_by\n";
     printf("  <table border=\"1\">\n");
     printf("    <tbody>\n");
     for (my $i = 0; $i < $n; $i++) {
@@ -67,6 +75,22 @@ sub main {
     }
     printf("    </tbody>\n");
     printf("  </table>\n");
+}
+
+sub usage {
+        die( "Usage: perl $0 -path PATH [FILE ...]
+
+Generate HTML table with users able to commit to CVS repository path
+directly according to avail definitions provided as command-line
+argument.
+This table is suitable to be merged to xemacsweb/About/Website.content.
+
+-path PATH
+    The XEmacs CVS module path (starting with top-level module name)
+    to test availability for.
+
+" );
+
 }
 
 main();
