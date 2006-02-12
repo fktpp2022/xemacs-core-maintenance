@@ -1,5 +1,12 @@
 2006-02-12  Adrian Aichner  <adrian@xemacs.org>
 
+	* adrian/website/avail2table.pl: use POSIX to get access to
+	strftime to generate ISO 8601 date.
+	* adrian/website/avail2table.pl (main): Update date above commiter
+	table.
+
+2006-02-12  Adrian Aichner  <adrian@xemacs.org>
+
 	* adrian/website/avail2table.pl: Add usage message and production
 	note.
 	* adrian/website/avail2table.pl (main): Call usage, if

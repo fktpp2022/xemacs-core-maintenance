@@ -2,6 +2,7 @@ use strict;
 
 use Getopt::Long;
 use Data::Dumper;
+use POSIX qw(strftime);
 my $ID = '$Id$';
 
 # Generate HTML table with users able to commit to CVS repository path
@@ -60,6 +61,22 @@ sub main {
     my $produced_by = sprintf("  <!-- Produced by:\n  @cmd_line\n  $ID\n  at %s -->",
                               gmtime() . " UTC");
     print "$produced_by\n";
+    #
+    # Begin of section produced by:
+    # c:\Users\AichnerAd/pl/printfize.pl
+    # $Id$
+    #
+    printf("  <p>\n");
+    printf("    The repository at SunSITE.dk went live 2001-08-15.  As of\n");
+    printf("    %s, following users can commit their changes to\n",
+           strftime("%Y-%m-%d", gmtime));
+    printf("    the repository themselves.</p>\n");
+    printf("\n");
+    #
+    # End of section produced by:
+    # c:\Users\AichnerAd/pl/printfize.pl
+    # $Id$
+    #
     printf("  <table border=\"1\">\n");
     printf("    <tbody>\n");
     for (my $i = 0; $i < $n; $i++) {
