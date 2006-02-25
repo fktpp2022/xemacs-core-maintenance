@@ -76,7 +76,7 @@ steve = Developer (
     comment         = "XEmacs 21.5 Beta Engineer",
     projectAlias    = "stephen",
     mailingAddress  = "turnbull@sk.tsukuba.ac.jp",
-    stage           = "/home/stephen/Projects/XEmacs/Releases/staging",
+    stage           = "/Users/steve/Software/XEmacs/staging",
     autoconf        = "autoconf",
     # Project resource accesses
     cvsRW           = Access (),        # defaults
@@ -128,8 +128,15 @@ beta = Release(
     codenameFile = "etc/VEGETABLES",
     project = xemacs,
     engineer = steve,
-    cvsTag = None,
+    tipCVSTag = None,
 #    copySource = "/home/steve/Projects/XEmacs/xemacs-21.5",
+    configureFlags = "--enable-sound=none" \
+                     + " --with-ldap=no" \
+                     + " --enable-mule" \
+                     + " --enable-dialogs=athena" \
+                     + " --enable-widgets=athena" \
+                     + " --with-athena=xaw" \
+                     + " --enable-pdump",
     # the order of the first few fields is built into M-x build-report
     versionStandardFields = (
         "shebang", "emacs_is_beta", "emacs_major_version",
@@ -222,7 +229,7 @@ gamma = Release(
     ancestorVersion = (21,2,47),
     codenameFile = "etc/OXYMORONS",
     project = xemacs,
-    cvsTag = "release-21-4",
+    tipCVSTag = "release-21-4",
 #    copySource = "/home/steve/Projects/XEmacs/21.4-HEAD",
     engineer = steve,
     versionStandardFields = (
@@ -234,7 +241,14 @@ gamma = Release(
     versionRequiredFields = (
         "shebang", "emacs_is_beta", "emacs_major_version",
         "emacs_minor_version", "emacs_beta_version", 'xemacs_codename'
-        )
+        ),
+    configureFlags = "--with-sound=none" \
+                     + " --with-ldap=no" \
+                     + " --with-mule" \
+                     + " --with-dialogs=athena" \
+                     + " --with-widgets=athena" \
+                     + " --with-athena=xaw" \
+                     + " --pdump",
     )
 
 
@@ -242,7 +256,7 @@ candidate = copy(gamma)
 candidate.isBeta = 1
 # shouldn't need this
 # candidate.changesFile = "CHANGES-release"
-candidate.cvsTag = "candidate-21-4"
+candidate.tipCVSTag = "candidate-21-4"
 
 
 test = copy(beta)
@@ -250,7 +264,7 @@ test.engineer = tester
 
 
 windows = copy(gamma)
-windows.cvsTag = "windows-21-4"
+windows.tipCVSTag = "windows-21-4"
 windows.changesFile = "CHANGES.msw"
 windows.versionRequiredFields = (
     "shebang", "emacs_is_beta", "emacs_major_version", "emacs_minor_version",

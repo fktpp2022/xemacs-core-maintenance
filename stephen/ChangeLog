@@ -35,11 +35,11 @@
 
 	* xre.py:  Many small fixes.
 
-	xre_data.py:  Use None, not "TRUNK", to indicate head.
+	* xre_data.py:  Use None, not "TRUNK", to indicate head.
 
-	xre.texi:  Flesh out description of release procedure.
+	* xre.texi:  Flesh out description of release procedure.
 
-	xemacs-release.info:  New.  Compiled version of xre.texi.
+	* xemacs-release.info:  New.  Compiled version of xre.texi.
 
 2003-08-19  Stephen J. Turnbull  <stephen@xemacs.org>
 
