@@ -1493,19 +1493,19 @@
 (package-get-update-base-entry (quote
 (os-utils
   (standards-version 1.1
-   version "1.36"
+   version "1.37"
    author-version "No-Upstream-Ver"
-   date "2005-01-31"
-   build-date "2005-01-31"
+   date "2006-02-26"
+   build-date "2006-02-26"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Miscellaneous O/S utilities."
-   filename "os-utils-1.36-pkg.tar.gz"
-   md5sum "56d04bd914e392d03719206469964f20"
-   size 225865
+   filename "os-utils-1.37-pkg.tar.gz"
+   md5sum "60b905e6373bf9ada20b97a09e217ed6"
+   size 226225
    provides (archive-mode background crypt++ crypt ftelnet inf-lisp jka-compr mchat rlogin ssh tar-mode telnet terminal uncompress)
    requires (xemacs-base)
    type single
