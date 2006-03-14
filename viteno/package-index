@@ -745,19 +745,19 @@
 (package-get-update-base-entry (quote
 (jde
   (standards-version 1.1
-   version "1.50"
+   version "1.51"
    author-version "2.3.3"
-   date "2006-03-06"
-   build-date "2006-03-06"
+   date "2006-03-14"
+   build-date "2006-03-14"
    maintainer "Andy Piper <andy@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Integrated Development Environment for Java."
-   filename "jde-1.50-pkg.tar.gz"
-   md5sum "6e0bb40773e8264d00ee4c27f41a6192"
-   size 3508244
+   filename "jde-1.51-pkg.tar.gz"
+   md5sum "c65372ce1cb48a354c40b13d29d90a27"
+   size 3508064
    provides (beanshell efc efc-xemacs jde-ant jde-bug jde-checkstyle jde-class jde-compat jde-compile jde-complete jde-db jde-dbo jde-dbs jde-ejb jde-gen jde-help jde-imenu jde-import jde-java-font-lock jde-java-grammar jde-javadoc-gen jde-javadoc jde-jdb jde-make jde-open-source jde-package jde-parse-class jde-parse jde-plugins jde-run jde-setnu jde-stat jde-util jde-which-method jde-widgets jde-wiz jde-xemacs jde-xref jde tree-widget)
    requires (jde cc-mode semantic debug speedbar edit-utils eterm mail-lib xemacs-base xemacs-devel eieio elib sh-script fsf-compat)
    type regular
