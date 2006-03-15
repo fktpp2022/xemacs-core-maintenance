@@ -524,20 +524,20 @@
 (package-get-update-base-entry (quote
 (haskell-mode
   (standards-version 1.1
-   version "1.07"
-   author-version "1.45"
-   date "2004-06-16"
-   build-date "2004-06-16"
+   version "1.08"
+   author-version "2.1"
+   date "2006-03-15"
+   build-date "2006-03-15"
    maintainer "Jerry James <james@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Haskell editing support."
-   filename "haskell-mode-1.07-pkg.tar.gz"
-   md5sum "20d1ff41a4b753a276affd60850b08e7"
-   size 97642
-   provides (haskell-decl-scan haskell-doc haskell-font-lock haskell-indent haskell-mode haskell-simple-indent)
+   filename "haskell-mode-1.08-pkg.tar.gz"
+   md5sum "c82d384e06ddd0fe6ed4ffba7fb2208a"
+   size 109952
+   provides (haskell-decl-scan haskell-doc haskell-font-lock haskell-ghci haskell-hugs haskell-indent haskell-mode haskell-simple-indent inf-haskell)
    requires (dired mail-lib xemacs-base edit-utils)
    type regular
 ))
