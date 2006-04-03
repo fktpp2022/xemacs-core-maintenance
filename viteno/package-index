@@ -70,19 +70,19 @@
 (package-get-update-base-entry (quote
 (xwem
   (standards-version 1.1
-   version "1.21"
+   version "1.22"
    author-version "lg@xwem.org--2005/xwem--main--2.1--versionfix-1"
-   date "2005-04-09"
-   build-date "2005-04-09"
+   date "2006-04-03"
+   build-date "2006-04-03"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "X Emacs Window Manager."
-   filename "xwem-1.21-pkg.tar.gz"
-   md5sum "766dbbfba485e1ed1d7a6d289d73ff21"
-   size 649651
+   filename "xwem-1.22-pkg.tar.gz"
+   md5sum "30320d93c47ae18e2ecde757ce31856c"
+   size 649363
    provides (ixwem xwem-appcollect xwem-battery xwem-clgen 
              xwem-clients xwem-clswi xwem-compat xwem-desktop 
              xwem-diagram xwem-edmacro xwem-edprops xwem-events 
