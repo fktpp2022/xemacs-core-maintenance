@@ -304,19 +304,19 @@
 (package-get-update-base-entry (quote
 (perl-modes
   (standards-version 1.1
-   version "1.08"
+   version "1.09"
    author-version "No-Upstream-Ver"
-   date "2005-04-27"
-   build-date "2005-04-28"
+   date "2006-05-01"
+   build-date "2006-05-01"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Perl support."
-   filename "perl-modes-1.08-pkg.tar.gz"
-   md5sum "b35612e5ac120e2d875899f2314cfa85"
-   size 165731
+   filename "perl-modes-1.09-pkg.tar.gz"
+   md5sum "4728dc3f137191cc0adc18cb4ef5f3a9"
+   size 165762
    provides (cperl-mode perl-mode)
    requires (xemacs-base ispell ps-print edit-utils fsf-compat)
    type regular
@@ -656,19 +656,19 @@
 (package-get-update-base-entry (quote
 (tramp
   (standards-version 1.1
-   version "1.31"
+   version "1.32"
    author-version "2.0.53"
-   date "2006-04-18"
-   build-date "2006-04-18"
+   date "2006-05-01"
+   build-date "2006-05-01"
    maintainer "Kai Groﬂjohann <kai.grossjohann@gmx.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Remote shell-based file editing."
-   filename "tramp-1.31-pkg.tar.gz"
-   md5sum "364095bd737ac9297290516811ca5ac6"
-   size 294962
+   filename "tramp-1.32-pkg.tar.gz"
+   md5sum "a92227c141b9429548214105bae59a66"
+   size 294949
    provides (tramp tramp-efs tramp-ftp tramp-smb tramp-util tramp-uu
              tramp-vc trampcache)
    requires (tramp xemacs-base vc efs dired mail-lib gnus ediff sh-script)
