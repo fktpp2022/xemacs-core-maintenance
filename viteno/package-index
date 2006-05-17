@@ -458,19 +458,19 @@
 (package-get-update-base-entry (quote
 (ocaml
   (standards-version 1.1
-   version "0.05"
+   version "0.06"
    author-version "3.06"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2006-05-17"
+   build-date "2006-05-17"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Objective Caml editing support."
-   filename "ocaml-0.05-pkg.tar.gz"
-   md5sum "2ca033386cade4dbdb05abe2e6f324f4"
-   size 64887
+   filename "ocaml-0.06-pkg.tar.gz"
+   md5sum "c02043da318499362558c6a6849045a7"
+   size 65300
    provides (caml-compat camldebug caml caml-font caml-help inf-caml)
    requires (xemacs-base fsf-compat)
    type regular
@@ -524,19 +524,19 @@
 (package-get-update-base-entry (quote
 (haskell-mode
   (standards-version 1.1
-   version "1.08"
+   version "1.09"
    author-version "2.1"
-   date "2006-03-15"
-   build-date "2006-03-15"
+   date "2006-05-17"
+   build-date "2006-05-17"
    maintainer "Jerry James <james@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Haskell editing support."
-   filename "haskell-mode-1.08-pkg.tar.gz"
-   md5sum "c82d384e06ddd0fe6ed4ffba7fb2208a"
-   size 109952
+   filename "haskell-mode-1.09-pkg.tar.gz"
+   md5sum "e19d1dbbcf98685808d69ca63e6e0f38"
+   size 110119
    provides (haskell-decl-scan haskell-doc haskell-font-lock haskell-ghci haskell-hugs haskell-indent haskell-mode haskell-simple-indent inf-haskell)
    requires (dired mail-lib xemacs-base edit-utils)
    type regular
@@ -1493,19 +1493,19 @@
 (package-get-update-base-entry (quote
 (os-utils
   (standards-version 1.1
-   version "1.37"
+   version "1.38"
    author-version "No-Upstream-Ver"
-   date "2006-02-26"
-   build-date "2006-02-26"
+   date "2006-05-17"
+   build-date "2006-05-17"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Miscellaneous O/S utilities."
-   filename "os-utils-1.37-pkg.tar.gz"
-   md5sum "60b905e6373bf9ada20b97a09e217ed6"
-   size 226225
+   filename "os-utils-1.38-pkg.tar.gz"
+   md5sum "cdf33ea73893ba4e2ee8286fd6108060"
+   size 226393
    provides (archive-mode background crypt++ crypt ftelnet inf-lisp jka-compr mchat rlogin ssh tar-mode telnet terminal uncompress)
    requires (xemacs-base)
    type single
@@ -1515,19 +1515,19 @@
 (package-get-update-base-entry (quote
 (ilisp
   (standards-version 1.1
-   version "1.33"
+   version "1.34"
    author-version "5.12.0"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2006-05-17"
+   build-date "2006-05-17"
    maintainer "ilisp Maintainers <ilisp@cons.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Front-end for Inferior Lisp."
-   filename "ilisp-1.33-pkg.tar.gz"
-   md5sum "a0edbe80726e199f3cfc7a367c3fd772"
-   size 344245
+   filename "ilisp-1.34-pkg.tar.gz"
+   md5sum "9d430063daab33cdbbded3a6cc4bd7dd"
+   size 345867
    provides (bridge comint-ipc completer ilcompat compat-fsf18 compat-fsf-19 compat-fsf-20 ilisp-chs ilisp-cl-easy-menu ilisp-ext ilisp-lw ilisp-key ilisp-menu ilisp-mnb ilisp-scheme-easy-menu ilisp il-luc19 il-luc19)
    requires (xemacs-base mail-lib fsf-compat eterm sh-script)
    type regular
@@ -1889,19 +1889,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "2.07"
+   version "2.08"
    author-version "No-Upstream-Ver"
-   date "2006-05-08"
-   build-date "2006-05-08"
+   date "2006-05-17"
+   build-date "2006-05-17"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-2.07-pkg.tar.gz"
-   md5sum "2c01087b49d5ee94c4fde1a103068c15"
-   size 777497
+   filename "prog-modes-2.08-pkg.tar.gz"
+   md5sum "a5e4bf0f74777b0472e8b5abb0fcd27b"
+   size 777593
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode lua-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
@@ -1977,19 +1977,19 @@
 (package-get-update-base-entry (quote
 (debug
   (standards-version 1.1
-   version "1.17"
+   version "1.18"
    author-version "No-Upstream-Ver"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2006-05-17"
+   build-date "2006-05-17"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "GUD, gdb, dbx debugging support."
-   filename "debug-1.17-pkg.tar.gz"
-   md5sum "e45715132f64e4dbc7f14a22128b9279"
-   size 108073
+   filename "debug-1.18-pkg.tar.gz"
+   md5sum "870bec038627d006e9a255c9f3aa7310"
+   size 107997
    provides (dbx debug-toolbar gdb-highlight gdb gdbsrc gud history)
    requires (xemacs-base)
    type regular
@@ -2463,19 +2463,19 @@
 (package-get-update-base-entry (quote
 (w3
   (standards-version 1.1
-   version "1.32"
+   version "1.33"
    author-version "4.0pre47"
-   date "2005-12-29"
-   build-date "2005-12-29"
+   date "2006-05-17"
+   build-date "2006-05-17"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "A Web browser."
-   filename "w3-1.32-pkg.tar.gz"
-   md5sum "92a3dcd5c51317ab8317fe6059491213"
-   size 695310
+   filename "w3-1.33-pkg.tar.gz"
+   md5sum "3f1fc223413905860eafaeee075808f4"
+   size 695864
    provides (css devices w3-auto dsssl-flow dsssl font images mm mule-sysdp socks ssl urlauth url-cache url-cookie url-file url-gopher url-gw url-http url-ldap url-mail url-misc url-news url-ns url-parse url-vars url w3-about w3-auto w3-cfg w3-cus w3-display w3-emacs19 w3-e19 w3-e20 w3-elisp w3-emulate w3-forms w3-hot w3-hotindex w3-imap w3-java w3-jscript w3-keyword w3-latex w3-menu w3-mouse w3-parse w3-print w3-props w3-script w3-structure w3-speak w3-style w3-sysdp w3-toolbar w3-vars w3-widget w3-xemacs w3-xemac w3)
    requires (w3 mail-lib xemacs-base ecrypto)
    type regular
