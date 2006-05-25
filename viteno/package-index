@@ -326,19 +326,19 @@
 (package-get-update-base-entry (quote
 (python-modes
   (standards-version 1.1
-   version "1.07"
+   version "1.08"
    author-version "No-Upstream-Ver"
-   date "2005-12-19"
-   build-date "2005-12-19"
+   date "2006-05-25"
+   build-date "2006-05-25"
    maintainer "Skip Montanaro <skip@pobox.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Python support."
-   filename "python-modes-1.07-pkg.tar.gz"
-   md5sum "574cac0c86f8e19c684017989ea25801"
-   size 92924
+   filename "python-modes-1.08-pkg.tar.gz"
+   md5sum "991cf6d7e23823d3f6ce13b76527dc11"
+   size 93002
    provides (pydoc python-mode)
    requires (xemacs-base mail-lib edit-utils fsf-compat)
    type regular
@@ -524,19 +524,19 @@
 (package-get-update-base-entry (quote
 (haskell-mode
   (standards-version 1.1
-   version "1.09"
+   version "1.10"
    author-version "2.1"
-   date "2006-05-17"
-   build-date "2006-05-17"
+   date "2006-05-25"
+   build-date "2006-05-25"
    maintainer "Jerry James <james@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Haskell editing support."
-   filename "haskell-mode-1.09-pkg.tar.gz"
-   md5sum "e19d1dbbcf98685808d69ca63e6e0f38"
-   size 110119
+   filename "haskell-mode-1.10-pkg.tar.gz"
+   md5sum "1bdd8c6895b5465a02047d5e698e086a"
+   size 110342
    provides (haskell-decl-scan haskell-doc haskell-font-lock haskell-ghci haskell-hugs haskell-indent haskell-mode haskell-simple-indent inf-haskell)
    requires (dired mail-lib xemacs-base edit-utils)
    type regular
@@ -634,19 +634,19 @@
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "2.03"
+   version "2.04"
    author-version "No-Upstream-Ver"
-   date "2006-05-08"
-   build-date "2006-05-08"
+   date "2006-05-25"
+   build-date "2006-05-25"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-2.03-pkg.tar.gz"
-   md5sum "225ee3dbc1c5a15888e581a7dcb94191"
-   size 513848
+   filename "xemacs-base-2.04-pkg.tar.gz"
+   md5sum "8f52b99394d96f842f610ae2d3667f08"
+   size 538126
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
