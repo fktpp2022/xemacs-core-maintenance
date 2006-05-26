@@ -1,3 +1,9 @@
+2006-05-25  Adrian Aichner  <adrian@xemacs.org>
+
+	* xre.py (Release.writeAnnouncements): Use agreed-upon
+	r%d-%d-latest-beta in announcements.
+	* xre.py (tag): Ditto.
+
 2005-09-15  Stephen J. Turnbull  <stephen@xemacs.org>
 
 	* xre_data.py (beta.intro): Add space at end.

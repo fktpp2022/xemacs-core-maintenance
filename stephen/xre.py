@@ -1009,7 +1009,7 @@ to the Release object in order."""
         map['domain'] = self.project.mailDomain
         #### This won't work for 21.4!
         map['releaseSpec'] = "-r r%d-%d-%d" % self.version
-        map['currentSpec'] = "-r r%d-%d-current-beta" % self.version[:2]
+        map['currentSpec'] = "-r r%d-%d-latest-beta" % self.version[:2]
         map['branchSpec'] = "-A"
         ordinals = [ 'first', 'second', 'third', 'fourth', 'fifth', 'sixth',
                      'seventh', 'eighth', 'ninth', 'tenth', 'eleventh',
@@ -1512,7 +1512,7 @@ End:
         rtag.fragment = releaseTag
         # cvs rtag is currently broken; doesn't chase symlinks to Root
         rtag.query = "tag -F"
-        movingTag = "r%d-%d-current-beta" % self.version[:2]
+        movingTag = "r%d-%d-latest-beta" % self.version[:2]
 
         commit = copy(tag)
         commit.query = "commit -m'%s'" % (self.herald,)
