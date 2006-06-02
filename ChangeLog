@@ -1,3 +1,9 @@
+2006-06-03  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-map-ftp-to-http): Welcome
+	nl.xemacs.org and Thanks!
+
 2006-02-12  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/website/avail2table.pl: use POSIX to get access to

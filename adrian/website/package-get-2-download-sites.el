@@ -76,6 +76,8 @@
    ((string-match "ftp\\.hk\\.xemacs\\.org" host)
     (concat "xemacsftp.hkmirror.org/"
             (substring path (length "pub/xemacsftp/"))))
+   ((string-match "ftp\\.nl\\.xemacs\\.org" host)
+    (concat host "/" (replace-in-string path "/ftp/" "/")))
    (t
     (concat host "/" path))))
 
