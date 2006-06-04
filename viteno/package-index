@@ -1075,19 +1075,19 @@
 (package-get-update-base-entry (quote
 (leim
   (standards-version 1.1
-   version "1.22"
+   version "1.23"
    author-version "No-Upstream-Ver"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2006-06-04"
+   build-date "2006-06-04"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority medium
    category "mule"
    dump nil
    description "MULE: Quail.  All non-English and non-Japanese language support."
-   filename "leim-1.22-pkg.tar.gz"
-   md5sum "942fbcd4d56eb59529bbd15c3b6c0b3b"
-   size 1708319
+   filename "leim-1.23-pkg.tar.gz"
+   md5sum "7069e5bb013bbb3ad404b5729b848aee"
+   size 1708544
    provides ()
    requires (leim mule-base fsf-compat xemacs-base)
    type regular
