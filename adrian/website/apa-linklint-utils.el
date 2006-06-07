@@ -29,16 +29,14 @@
            (nth 1
                 (current-time-zone)))))
 
-(defun apa-linklint-were-ok-urlsum (directory)
+(defun apa-linklint-were-ok-urlsum ()
   "Search linklint urlsum.txt files for number of links that \"were ok, \".
 
-Files are searched recursively by `igrep-find'.
+Files are searched recursively in current directory by `igrep-find'.
 The resulting igrep buffer is sorted by number of failed links and
 offered to be saved by use of `apa-save-compilation'.
 "
-  (interactive
-   (list
-    (read-directory-name "linklint output directory")))
+  (interactive)
   (save-excursion
     (let ((compilation-mode-hook
            'apa-linklint-compilation-mode-hook))
