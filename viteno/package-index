@@ -634,19 +634,19 @@
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "2.05"
+   version "2.06"
    author-version "No-Upstream-Ver"
-   date "2006-06-02"
-   build-date "2006-06-02"
+   date "2006-06-16"
+   build-date "2006-06-16"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-2.05-pkg.tar.gz"
-   md5sum "b3c8c28d1fa879209658e5bd2ff0f16f"
-   size 537564
+   filename "xemacs-base-2.06-pkg.tar.gz"
+   md5sum "050f2d0454d93c61dbbaf6b4aab58da9"
+   size 537144
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -1889,19 +1889,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "2.08"
+   version "2.09"
    author-version "No-Upstream-Ver"
-   date "2006-05-17"
-   build-date "2006-05-17"
+   date "2006-06-16"
+   build-date "2006-06-16"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-2.08-pkg.tar.gz"
-   md5sum "a5e4bf0f74777b0472e8b5abb0fcd27b"
-   size 777593
+   filename "prog-modes-2.09-pkg.tar.gz"
+   md5sum "ad7999218ef6a40a70a1939451b2b3a3"
+   size 777643
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode lua-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
