@@ -41,3 +41,10 @@ offered to be saved by use of `apa-save-compilation'.
     (let ((compilation-mode-hook
            'apa-linklint-compilation-mode-hook))
       (igrep-find "grep" "were ok, " '("urlsum.txt") "-Pi"))))
+
+(defun apa-linklint-sort-paragraph-by-failed ()
+"Sort paragraphs in buffer by number of failed urls, in reverse order.
+
+Buffer is assumed to contain the contents of a urlfailF.txt linklint file."
+  (interactive)
+  (sort-regexp-fields-numerically t "^\\(.+\n\\)+[ ]+had \\([0-9]+\\) failed.+\n\\(.+\n\\)+" "\\2" (point-min) (point-max)))
