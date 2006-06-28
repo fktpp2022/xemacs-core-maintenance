@@ -568,19 +568,19 @@
 (package-get-update-base-entry (quote
 (latin-unity
   (standards-version 1.1
-   version "1.17"
-   author-version "1.17"
-   date "2006-05-03"
-   build-date "2006-05-03"
+   version "1.18"
+   author-version "1.18"
+   date "2006-06-28"
+   build-date "2006-06-28"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: find single ISO 8859 character set to encode a buffer."
-   filename "latin-unity-1.17-pkg.tar.gz"
-   md5sum "1d9ff80470406a8a8815e7f16077a7b3"
-   size 104880
+   filename "latin-unity-1.18-pkg.tar.gz"
+   md5sum "1980bf982388c3d2c8e0f358cae4ce71"
+   size 105102
    provides (latin-unity latin-unity-tables latin-unity-utils)
    requires (mule-base latin-euro-standards mule-ucs leim fsf-compat dired)
    type regular
@@ -789,19 +789,19 @@
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.34"
+   version "2.35"
    author-version "No-Upstream-Ver"
-   date "2006-03-07"
-   build-date "2006-03-07"
+   date "2006-06-28"
+   build-date "2006-06-28"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.34-pkg.tar.gz"
-   md5sum "2930417ce73250d17ca8c2ffaaa5ab91"
-   size 944599
+   filename "edit-utils-2.35-pkg.tar.gz"
+   md5sum "33850369da0a3bf086cfb11ab7537902"
+   size 944736
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack highline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
