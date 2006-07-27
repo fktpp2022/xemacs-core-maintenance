@@ -701,19 +701,19 @@
 (package-get-update-base-entry (quote
 (pcl-cvs
   (standards-version 1.1
-   version "1.66"
+   version "1.67"
    author-version "R-2_9_9"
-   date "2004-12-22"
-   build-date "2004-12-22"
+   date "2006-07-27"
+   build-date "2006-07-27"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "CVS frontend."
-   filename "pcl-cvs-1.66-pkg.tar.gz"
-   md5sum "04101b03e5d8e929471875b30e1a2c31"
-   size 161505
+   filename "pcl-cvs-1.67-pkg.tar.gz"
+   md5sum "96bd815a42048a0d4527736cc3020a85"
+   size 161871
    provides (cvs-compat cvs-edit cvs-log cvs-status pcl-cvs-defs pcl-cvs-info pcl-cvs-parse pcl-cvs-util pcl-cvs)
    requires (xemacs-base elib vc dired edebug ediff edit-utils mail-lib prog-modes)
    type regular
@@ -789,19 +789,19 @@
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.35"
+   version "2.36"
    author-version "No-Upstream-Ver"
-   date "2006-06-28"
-   build-date "2006-06-28"
+   date "2006-07-27"
+   build-date "2006-07-27"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.35-pkg.tar.gz"
-   md5sum "33850369da0a3bf086cfb11ab7537902"
-   size 944736
+   filename "edit-utils-2.36-pkg.tar.gz"
+   md5sum "9a7016d961396cf0e101b58e621dca4c"
+   size 945132
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack highline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
@@ -1361,19 +1361,19 @@
 (package-get-update-base-entry (quote
 (calendar
   (standards-version 1.1
-   version "1.23"
+   version "1.24"
    author-version "No-Upstream-Ver"
-   date "2004-01-27"
-   build-date "2004-01-27"
-   maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
+   date "2006-07-27"
+   build-date "2006-07-27"
+   maintainer "Jeff Miller <jeff.miller@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Calendar and diary support."
-   filename "calendar-1.23-pkg.tar.gz"
-   md5sum "de5fd826168913232c48aa88ec0f1d5c"
-   size 254025
+   filename "calendar-1.24-pkg.tar.gz"
+   md5sum "0c80178af78eebd59764118e68c3cd6a"
+   size 253788
    provides (appt cal-china cal-coptic cal-dst cal-french cal-hebrew cal-islam cal-iso cal-japanese cal-julian cal-mayan cal-move cal-persia cal-tex cal-x cal-xemacs calendar diary-lib holidays lunar solar)
    requires (xemacs-base)
    type regular
