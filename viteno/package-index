@@ -568,19 +568,19 @@
 (package-get-update-base-entry (quote
 (latin-unity
   (standards-version 1.1
-   version "1.18"
-   author-version "1.18"
-   date "2006-06-28"
-   build-date "2006-06-28"
+   version "1.19"
+   author-version "1.19"
+   date "2006-08-14"
+   build-date "2006-08-14"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: find single ISO 8859 character set to encode a buffer."
-   filename "latin-unity-1.18-pkg.tar.gz"
-   md5sum "1980bf982388c3d2c8e0f358cae4ce71"
-   size 105102
+   filename "latin-unity-1.19-pkg.tar.gz"
+   md5sum "c6fbaf0f8d3573d1d7724d8a817928aa"
+   size 105463
    provides (latin-unity latin-unity-tables latin-unity-utils)
    requires (mule-base latin-euro-standards mule-ucs leim fsf-compat dired)
    type regular
@@ -634,19 +634,19 @@
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "2.07"
+   version "2.08"
    author-version "No-Upstream-Ver"
-   date "2006-07-12"
-   build-date "2006-07-12"
+   date "2006-08-14"
+   build-date "2006-08-14"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-2.07-pkg.tar.gz"
-   md5sum "e336b6bc7f3ae716faecfb3f4868a24d"
-   size 537541
+   filename "xemacs-base-2.08-pkg.tar.gz"
+   md5sum "0cb5bfa17dab40ab16c4e7aec19ce2d4"
+   size 537716
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -1075,19 +1075,19 @@
 (package-get-update-base-entry (quote
 (leim
   (standards-version 1.1
-   version "1.23"
+   version "1.24"
    author-version "No-Upstream-Ver"
-   date "2006-06-04"
-   build-date "2006-06-04"
+   date "2006-08-14"
+   build-date "2006-08-14"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority medium
    category "mule"
    dump nil
    description "MULE: Quail.  All non-English and non-Japanese language support."
-   filename "leim-1.23-pkg.tar.gz"
-   md5sum "7069e5bb013bbb3ad404b5729b848aee"
-   size 1708544
+   filename "leim-1.24-pkg.tar.gz"
+   md5sum "847954f7397663eb22cfea1241d6879d"
+   size 1723174
    provides ()
    requires (leim mule-base fsf-compat xemacs-base)
    type regular
@@ -1361,20 +1361,20 @@
 (package-get-update-base-entry (quote
 (calendar
   (standards-version 1.1
-   version "1.24"
+   version "1.25"
    author-version "No-Upstream-Ver"
-   date "2006-07-27"
-   build-date "2006-07-27"
+   date "2006-08-14"
+   build-date "2006-08-14"
    maintainer "Jeff Miller <jeff.miller@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Calendar and diary support."
-   filename "calendar-1.24-pkg.tar.gz"
-   md5sum "0c80178af78eebd59764118e68c3cd6a"
-   size 253788
-   provides (appt cal-china cal-coptic cal-dst cal-french cal-hebrew cal-islam cal-iso cal-japanese cal-julian cal-mayan cal-move cal-persia cal-tex cal-x cal-xemacs calendar diary-lib holidays lunar solar)
+   filename "calendar-1.25-pkg.tar.gz"
+   md5sum "0e6447720fd75664340904c590fe96ca"
+   size 304088
+   provides (appt cal-china cal-coptic cal-dst cal-french cal-hebrew cal-islam cal-iso cal-japanese cal-julian cal-mayan cal-move cal-persia cal-tex cal-x cal-xemacs calendar diary-lib holidays lunar solar timeclock todo-mode)
    requires (xemacs-base)
    type regular
 ))
@@ -1757,19 +1757,19 @@
 (package-get-update-base-entry (quote
 (vhdl
   (standards-version 1.1
-   version "1.21"
-   author-version "3.33.8"
-   date "2006-04-19"
-   build-date "2006-04-19"
+   version "1.22"
+   author-version "3.33.12"
+   date "2006-08-14"
+   build-date "2006-08-14"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Support for VHDL."
-   filename "vhdl-1.21-pkg.tar.gz"
-   md5sum "54201bbd718fa5b2a8045a8de56b2564"
-   size 301747
+   filename "vhdl-1.22-pkg.tar.gz"
+   md5sum "0e5b0d091532895ad8e025cd73518835"
+   size 302693
    provides (vhdl-mode)
    requires (xemacs-base edit-utils c-support speedbar ps-print os-utils)
    type regular
@@ -2551,19 +2551,19 @@
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.74"
+   version "1.75"
    author-version "No-Upstream-Ver"
-   date "2006-07-11"
-   build-date "2006-07-11"
+   date "2006-08-14"
+   build-date "2006-08-14"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.74-pkg.tar.gz"
-   md5sum "a8ee8595ef171e28481e4b14b741538a"
-   size 246138
+   filename "xemacs-devel-1.75-pkg.tar.gz"
+   md5sum "c673fdcda5334e6e83bf694f5bf16d60"
+   size 246585
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm ecrypto)
    type single
