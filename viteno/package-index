@@ -1493,19 +1493,19 @@
 (package-get-update-base-entry (quote
 (os-utils
   (standards-version 1.1
-   version "1.38"
+   version "1.39"
    author-version "No-Upstream-Ver"
-   date "2006-05-17"
-   build-date "2006-05-17"
+   date "2006-09-04"
+   build-date "2006-09-04"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Miscellaneous O/S utilities."
-   filename "os-utils-1.38-pkg.tar.gz"
-   md5sum "cdf33ea73893ba4e2ee8286fd6108060"
-   size 226393
+   filename "os-utils-1.39-pkg.tar.gz"
+   md5sum "75769d942c456dff7a67e4c67b83bd85"
+   size 231532
    provides (archive-mode background crypt++ crypt ftelnet inf-lisp jka-compr mchat rlogin ssh tar-mode telnet terminal uncompress)
    requires (xemacs-base)
    type single
@@ -1581,19 +1581,19 @@
 (package-get-update-base-entry (quote
 (viper
   (standards-version 1.1
-   version "1.49"
+   version "1.50"
    author-version "3.09"
-   date "2006-08-26"
-   build-date "2006-08-26"
+   date "2006-09-04"
+   build-date "2006-09-04"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "VI emulation support."
-   filename "viper-1.49-pkg.tar.gz"
-   md5sum "86777e186f699c6b5f3829ec98ff4e8e"
-   size 336990
+   filename "viper-1.50-pkg.tar.gz"
+   md5sum "fb27969246e33becb85d10b8bd053e21"
+   size 337056
    provides (viper-cmd viper-ex viper-init viper-keym viper-macs viper-mous viper-util viper)
    requires (xemacs-base)
    type regular
