@@ -2439,19 +2439,19 @@
 (package-get-update-base-entry (quote
 (net-utils
   (standards-version 1.1
-   version "1.48"
+   version "1.49"
    author-version "N/A"
-   date "2005-10-12"
-   build-date "2005-10-12"
+   date "2006-09-25"
+   build-date "2006-09-25"
    maintainer "Steve Youngs <steve@youngs.au.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Miscellaneous Networking Utilities."
-   filename "net-utils-1.48-pkg.tar.gz"
-   md5sum "09cd58b37a72e17ff53c05ba1e67cf2f"
-   size 155120
+   filename "net-utils-1.49-pkg.tar.gz"
+   md5sum "d04ea42ef19a0c51fded09d8bc33eb79"
+   size 155051
    provides (ilisp-browse-cltl2 xemacsbug feedmail metamail
 	     net-utils rcompile shadowfile webjump webster-www
 	     dig dns dns-mode xml google-query mozmail)
