@@ -21,14 +21,44 @@ fi
 # echo "Fullpath is $fullpath"
 
 # Find all files matching $1 (a shell-type wildcard) in the subdirectory
-# tree under .
+# tree under the current directory (.).  Case is ignored.  Errors on stderr
+# are ignored.  If $1 empty, just find all files under current directly
+# (.).  Otherwise, if more args after $1, they become additional args
+# to find.
+
 function fin()
 {
   if [ -z "$1" ] ; then
-    find .
+    find . -print 2> /dev/null
   else
-    find . -name "$1"
+    find . -iname "$@" -print 2> /dev/null
   fi
+}
+
+# Like `fin' but print results with a NUL terminator instead of a CR.
+# Used with `xargs -0'; used when filenames can have anything in them
+# (e.g. spaces).
+function fin0()
+{
+  if [ -z "$1" ] ; then
+    find . -print0 2> /dev/null
+  else
+    find . -iname "$@" -print0 2> /dev/null
+  fi
+}
+
+# Like `fin' but copy all files found to the directory in "$2".
+# Uses `fin0' for proper handling of spaces.
+function fin-copy()
+{
+  fin0 "$1" | xargs -0 cp -t "$2"
+}
+
+# Like `fin' but only find directories
+
+function dfin{}
+{
+  fin "$@" -type d
 }
 
 # Find all files matching $1 (a shell-type wildcard) in the curent
@@ -38,7 +68,7 @@ function nfin()
   if [ -z "$1" ] ; then
     find . -name . -o -type d -prune -o -print
   else
-    find . -name . -o -type d -prune -o -name "$1" -print
+    find . -name . -o -type d -prune -o -iname "$1" -print
   fi
 }
 
@@ -110,30 +140,6 @@ function make-dir-alias()
   [ -n "$ZSH_NAME" ] || eval "alias $1='cd \"\$$1\"'"
 }
 
-# This generates text that can be pasted to easily generate functions
-# such as rg(), below.
-function makefind()
-{
-    sed "s/^\(.*\)\$/ -name \"\1\" -o \\\\/" <<'EOF'
-temacs.bsc
-*~
-*.orig
-*.elc
-*.exe
-*.obj
-*.class
-*.pyc
-TAGS
-temacs.pdb
-*.a
-*.dll
-*.mo
-image.0*
-*.xpm
-.\#*
-EOF
-}
-
 ##### Grepping
 
 # see if grep -P is supported
@@ -143,43 +149,21 @@ else
   grepopt="-E"
 fi
 
-# Recursive grep, excluding annoying files.
-function rg()
+# Run `find', excluding annoying files (binary, etc).
+function runfind()
 {
   find . \
+ -name "*~" -o \
  -name "*.orig" -prune -o \
  -name CVS -prune -o \
  -name "temacs.bsc" -o \
- -name "*~" -o \
  -name "*.elc" -o \
  -name "*.exe" -o \
  -name "*.obj" -o \
+ -name "*.o" -o \
  -name "*.class" -o \
  -name "*.pyc" -o \
  -name "TAGS" -o \
- -name "*.pdb" -o \
- -name "*.a" -o \
- -name "*.dll" -o \
- -name "*.ncb" -o \
- -name "*.mo" -o \
- -name "image.0*" -o \
- -name "*.xpm" -o \
- -name ".\#*" -o \
- -type f -print0 | xargs -0 grep $grepopt "$@" | more
-}
-
-# Print out non-binary files
-function printtext()
-{
-  find . \
- -name "*.orig" -prune -o \
- -name CVS -prune -o \
- -name "temacs.bsc" -o \
- -name "*.elc" -o \
- -name "*.exe" -o \
- -name "*.obj" -o \
- -name "*.class" -o \
- -name "*.pyc" -o \
  -name "*.pdb" -o \
  -name "*.a" -o \
  -name "*.dll" -o \
@@ -192,37 +176,33 @@ function printtext()
  -name "*.jpg" -o \
  -name "*.png" -o \
  -name "*.gif" -o \
- -name "*.gz" -o \
- -name "*.Z" -o \
- -name "*.bz2" -o \
- -name "*.tgz" -o \
  -name "*.au" -o \
  -name "*.ico" -o \
  -name "*.bmp" -o \
- -type f -print
+ -name ".\#*" -o \
+ "$@"
+}
+
+# Recursive grep, excluding annoying files (binary, etc).
+function rg()
+{
+  runfind -type f -print0 | xargs -0 grep $grepopt "$@" | more
 }
 
 # Like recursive grep, but look only in the current directory.
 function nrg()
 {
-  find . -name . -o -type d -prune -o \
- -name "temacs.bsc" -o \
- -name "*~" -o \
- -name "*.elc" -o \
- -name "*.exe" -o \
- -name "*.obj" -o \
- -name "*.class" -o \
- -name "*.pyc" -o \
- -name "TAGS" -o \
- -name "*.pdb" -o \
- -name "*.a" -o \
- -name "*.dll" -o \
- -name "*.ncb" -o \
- -name "*.mo" -o \
- -name "image.0*" -o \
- -name "*.xpm" -o \
- -name ".\#*" -o \
- -type f -print0 | xargs -0 grep $grepopt "$@" | more
+  runfind -type d -prune -o -type f -print0 | xargs -0 grep $grepopt "$@" | more
+}
+
+# Print out non-binary files
+function printtext()
+{
+  runfind -name "*.gz" -o \
+ -name "*.Z" -o \
+ -name "*.bz2" -o \
+ -name "*.tgz" -o \
+ -type f -print
 }
 
 # For use in XEmacs src directory.  Grep all important files.  For me
