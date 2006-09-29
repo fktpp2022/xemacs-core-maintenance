@@ -15,7 +15,7 @@ rm TAGS
 
 files=""
 
-for x in `find lisp -name CVS -prune -o -name backup.orig -o -name backup -o -type d -print` ; do
+for x in `find lisp -name CVS -prune -o -name backup.orig -o -name .backup.orig -o -name backup -o -type d -print` ; do
   files="$files $x/*.el"
 done
 echo "Generated Lisp directories: $files"

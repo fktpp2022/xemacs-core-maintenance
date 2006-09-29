@@ -2,15 +2,15 @@
 
 # Usage is like this:
 
-# grrec FROM TO FILES ...
+# grrec FROM TO FILE-SPEC ...
 
-# globally replace FROM with TO in FILES.  FROM and TO are regular expressions.
-# backup files are stored in the `backup' directory.  This is like `gr'
-# except that each of FILES should be a wildcard spec and is passed through
-# `find'.
+# globally replace FROM with TO in each of FILE-SPEC.  FROM and TO are
+# regular expressions.  backup files are stored in the `.backup.orig'
+# directory.  This is like `gr' except that each of FILE-SPEC should be
+# a wildcard spec and is passed through `find'.
 from="$1"
 to="$2"
 shift 2
 for x in ${1+"$@"} ; do
-  find . -name "$x" -print0 | xargs -0 global-replace "s/$from/$to/g"
+  find . -name "$x" -print0 | xargs -0 global-replace "s/$from/$to/mg"
 done

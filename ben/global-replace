@@ -34,7 +34,7 @@ use Getopt::Long;
 use File::Basename;
 
 (my $myName = $0) =~ s@.*/@@; my $usage="
-Usage: $myName [--help] [--backup-dir=DIR] [--line-mode] [--hunk-mode]
+Usage: $myName [--help] [--no-backup | -n] [--backup-dir=DIR] [--line-mode] [--hunk-mode]
        PERLEXPR FILE ...
 
 Globally modify a file, either line by line or in one big hunk.
@@ -58,21 +58,24 @@ text, including the terminating newline if there is one.  It should
 destructively modify the value there, storing the changed result in \$_.
 
 Files in which any modifications are made are backed up to the directory
-specified using --backup-dir, or to `backup.orig' by default.  To disable
-this, use --backup-dir= with no argument.
+specified using --backup-dir, or to `.backup.orig' by default.  The
+option --no-backup (or -n) disables backing up.
 
 Hunk mode is the default because it is MUCH MUCH faster than line-by-line.
 Use line-by-line only when it matters, e.g. you want to do a replacement
 only once per line (the default without the `g' argument).  Conversely,
 when using hunk mode, *ALWAYS* use `g'; otherwise, you will only make one
 replacement in the entire file!
+
+Also consider using the `m' substition option, so that '^' and '\$' have
+the expected effects in hunk mode.
 ";
 
 my %options = ();
 $Getopt::Long::ignorecase = 0;
 &GetOptions (
 	     \%options,
-	     'help', 'backup-dir=s', 'line-mode', 'hunk-mode',
+	     'help', 'no-backup', 'n', 'backup-dir=s', 'line-mode', 'hunk-mode',
 );
 
 
@@ -145,8 +148,8 @@ foreach my $file (@ARGV) {
 
   if ($changed_p) {
     my $backdir = $options{"backup-dir"};
-    $backdir = "backup.orig" if !defined ($backdir);
-    if ($backdir) {
+    $backdir = ".backup.orig" if !defined ($backdir);
+    if (!$options{"no-backup"} && !$options{"n"}) {
       my ($name, $path, $suffix) = fileparse ($file, "");
       my $backfulldir = $path . $backdir;
       my $backfile = "$backfulldir/$name";

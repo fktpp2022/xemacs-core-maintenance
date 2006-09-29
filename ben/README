@@ -241,7 +241,7 @@ applicable.  For the moment, the best-written and most-useful scripts are
 
 gr
   Global search and replace over files specified on the command line.
-  Store old files in `backup.orig/'.
+  Store old files in `.backup.orig/'.
 
 grrec
   Like `gr' but global search and replace recursively over wildcard
