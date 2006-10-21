@@ -656,19 +656,19 @@
 (package-get-update-base-entry (quote
 (tramp
   (standards-version 1.1
-   version "1.33"
+   version "1.34"
    author-version "2.0.54"
-   date "2006-08-29"
-   build-date "2006-08-29"
+   date "2006-10-21"
+   build-date "2006-10-21"
    maintainer "Kai Groﬂjohann <kai.grossjohann@gmx.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Remote shell-based file editing."
-   filename "tramp-1.33-pkg.tar.gz"
-   md5sum "ce90fd883c8c58efba067e1be81e85d8"
-   size 296749
+   filename "tramp-1.34-pkg.tar.gz"
+   md5sum "85a2f86484d7633cf9c404f50657060f"
+   size 296745
    provides (tramp tramp-efs tramp-ftp tramp-smb tramp-util tramp-uu
              tramp-vc trampcache)
    requires (tramp xemacs-base vc efs dired mail-lib gnus ediff sh-script)
@@ -723,19 +723,19 @@
 (package-get-update-base-entry (quote
 (mail-lib
   (standards-version 1.1
-   version "1.77"
+   version "1.78"
    author-version "No-Upstream-Ver"
-   date "2006-07-17"
-   build-date "2006-07-17"
+   date "2006-10-21"
+   build-date "2006-10-21"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Fundamental lisp files for providing email support."
-   filename "mail-lib-1.77-pkg.tar.gz"
-   md5sum "a0e5c75c585c74d9b156e9e5d70e8364"
-   size 213831
+   filename "mail-lib-1.78-pkg.tar.gz"
+   md5sum "12ade84be792348b9963a25df9b4bc92"
+   size 214709
    provides (base64 browse-url-xemacs browse-url highlight-headers mail-abbrevs mail-extr mail-utils mailheader netrc pop3 reporter rfc2104 rfc822 rmail rmail-mini rmailout sendmail smtpmail starttls tls)
    requires (eterm xemacs-base fsf-compat sh-script ecrypto)
    type regular
