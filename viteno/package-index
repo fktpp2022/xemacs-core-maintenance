@@ -679,19 +679,19 @@
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.90"
+   version "1.91"
    author-version "No-Upstream-Ver"
-   date "2005-11-02"
-   build-date "2005-11-02"
+   date "2006-11-02"
+   build-date "2006-11-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.90-pkg.tar.gz"
-   md5sum "f2d5111f6e561b595aead30333b704cf"
-   size 442526
+   filename "text-modes-1.91-pkg.tar.gz"
+   md5sum "ef96fa7572f82a418685c4bbaaf885fa"
+   size 442460
    provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode whitespace-visual-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
@@ -1361,19 +1361,19 @@
 (package-get-update-base-entry (quote
 (calendar
   (standards-version 1.1
-   version "1.26"
+   version "1.27"
    author-version "No-Upstream-Ver"
-   date "2006-08-21"
-   build-date "2006-08-21"
+   date "2006-10-31"
+   build-date "2006-10-31"
    maintainer "Jeff Miller <jeff.miller@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Calendar and diary support."
-   filename "calendar-1.26-pkg.tar.gz"
-   md5sum "40d323a18c5b961239eaacffca8cc8b8"
-   size 306141
+   filename "calendar-1.27-pkg.tar.gz"
+   md5sum "26e61acfcf3147f26f84af2267cb3e90"
+   size 396889
    provides (appt cal-china cal-coptic cal-dst cal-french cal-hebrew cal-islam cal-iso cal-japanese cal-julian cal-mayan cal-move cal-persia cal-tex cal-x cal-xemacs calendar diary-lib holidays lunar solar timeclock todo-mode)
    requires (xemacs-base)
    type regular
@@ -1581,19 +1581,19 @@
 (package-get-update-base-entry (quote
 (viper
   (standards-version 1.1
-   version "1.51"
+   version "1.52"
    author-version "3.09"
-   date "2006-09-23"
-   build-date "2006-09-23"
+   date "2006-10-31"
+   build-date "2006-10-31"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "VI emulation support."
-   filename "viper-1.51-pkg.tar.gz"
-   md5sum "efc3ef1f18fdfb87e5c60e41ca455cba"
-   size 337173
+   filename "viper-1.52-pkg.tar.gz"
+   md5sum "082c90488183aa16d84a1fbc3d52faaf"
+   size 337384
    provides (viper-cmd viper-ex viper-init viper-keym viper-macs viper-mous viper-util viper)
    requires (xemacs-base)
    type regular
@@ -1955,19 +1955,19 @@
 (package-get-update-base-entry (quote
 (ediff
   (standards-version 1.1
-   version "1.64"
+   version "1.65"
    author-version "2.75"
-   date "2006-09-23"
-   build-date "2006-09-23"
+   date "2006-10-31"
+   build-date "2006-10-31"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Interface over GNU patch."
-   filename "ediff-1.64-pkg.tar.gz"
-   md5sum "3f60b1d2b7cf57bc4c8078a9551226d5"
-   size 316939
+   filename "ediff-1.65-pkg.tar.gz"
+   md5sum "28d2f95cd0e8d6e8a7c483f4a9da25db"
+   size 317040
    provides (ediff-diff ediff-help ediff-hook ediff-init ediff-merg ediff-mult ediff-ptch ediff-tbar ediff-util ediff-vers ediff-wind ediff)
    requires (pcl-cvs elib dired xemacs-base edebug prog-modes)
    type regular
