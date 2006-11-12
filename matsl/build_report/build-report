@@ -1,0 +1,41 @@
+#! /bin/sh
+
+# build-report -- Build XEmacs and create a build report suitable for
+# sending to build-reports@xemacs.org.
+
+BASE=/src/xemacs
+
+create_report ()
+{
+    rm xemacs-build-report.err
+
+    cat Installation > xemacs-build-report.err
+
+    echo >> xemacs-build-report.err
+    $BASE/build-report-filter xemacs-make-all.err >> xemacs-build-report.err
+
+    echo >> xemacs-build-report.err
+    $BASE/build-report-filter xemacs-make-check.err >> xemacs-build-report.err
+
+    echo >> xemacs-build-report.err
+    $BASE/build-report-filter xemacs-make-check-temacs.err >> xemacs-build-report.err
+
+    echo >> xemacs-build-report.err
+    $BASE/build-report-filter xemacs-make-install.err >> xemacs-build-report.err
+}
+
+compile_et_al ()
+{
+    make distclean
+    sh CONFIG
+    make all 2>&1 | tee xemacs-make-all.err
+    make check 2>&1 | tee xemacs-make-check.err
+    make check-temacs 2>&1 | tee xemacs-make-check-temacs.err
+    make install 2>&1 | tee xemacs-make-install.err
+}
+
+
+compile_et_al
+
+# Uncomment to create a report
+create_report

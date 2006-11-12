@@ -1,0 +1,31 @@
+#! /usr/bin/python
+
+import re, sys
+
+"""FIXME: Special While compiling keeping. What about it? How to do it in a pipe"""
+
+pat_keep = '^--\[\[|\]\]$|^(cd|n?make)\s|errors?|warnings?|pure.*(space|size)|hides\b|strange|shadowings|^Compil(ing\s+in|ation)|^Using|not\s+found|^Note:|Installing|[Ff]ile\(s\) copied|\s+tests\s+|^[A-Z] [^ ]+$|^Wrong number of arguments:|^  \\*\\* |^(FAIL|SKIP):'
+
+pat_multiline = '^While\s+compiling.*(\n\s+.+)*'
+
+pat_delete = 'confl.*with.*auto-inlining|^Formatting:|^PASS:|\(100%\) tests successful'
+
+re_keep = re.compile(pat_keep)
+re_del = re.compile(pat_delete)
+
+print 'Contents of file ' + sys.argv[1]
+print 'Keeping lines matching (in python regexp syntax): "' + pat_keep + '"'
+print '... and then deleting lines matching (in python regexp syntax): "' + pat_delete + '"'
+print '-' * 78
+
+f = open(sys.argv[1])
+
+while 1:
+    line = f.readline()
+    if not line:
+        break
+    if re_keep.search(line) and not re_del.search(line):
+        print line[:-1]
+
+print '-' * 78
+f.close()

@@ -1,0 +1,10 @@
+Place your favorite configure variation in the file CONFIG in the
+build directory. The "build-report" script will build XEmacs saving
+all, or at least tries to get some, relevant details in the file
+"xemacs-build-report.err". The file is possible to use as a base for
+sending a build report to build-reports@xemacs.org.
+
+It isn't perfect. The filter scripts requires python and sh.  You may
+also need to edit the line pointing out where the filter script is
+placed. See "build-report" for details. It doesn't handle the multi
+line patterns that the build report XEmacs package support.
