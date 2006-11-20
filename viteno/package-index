@@ -679,19 +679,19 @@
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.91"
+   version "1.92"
    author-version "No-Upstream-Ver"
-   date "2006-11-02"
-   build-date "2006-11-02"
+   date "2006-11-20"
+   build-date "2006-11-20"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.91-pkg.tar.gz"
-   md5sum "ef96fa7572f82a418685c4bbaaf885fa"
-   size 442460
+   filename "text-modes-1.92-pkg.tar.gz"
+   md5sum "6614b4eec3600e6cafe6f24cfce41df8"
+   size 443017
    provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode whitespace-visual-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
@@ -1361,19 +1361,19 @@
 (package-get-update-base-entry (quote
 (calendar
   (standards-version 1.1
-   version "1.28"
+   version "1.29"
    author-version "No-Upstream-Ver"
-   date "2006-11-14"
-   build-date "2006-11-14"
+   date "2006-11-20"
+   build-date "2006-11-20"
    maintainer "Jeff Miller <jeff.miller@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Calendar and diary support."
-   filename "calendar-1.28-pkg.tar.gz"
-   md5sum "426ef387afc7673285468d840f3d737b"
-   size 406616
+   filename "calendar-1.29-pkg.tar.gz"
+   md5sum "6734b0328fba226e044f1831ba449dd7"
+   size 406755
    provides (appt cal-china cal-coptic cal-dst cal-french cal-hebrew cal-islam cal-iso cal-japanese cal-julian cal-mayan cal-move cal-persia cal-tex cal-x cal-xemacs calendar diary-lib holidays lunar solar timeclock todo-mode)
    requires (xemacs-base)
    type regular
@@ -2617,19 +2617,19 @@
 (package-get-update-base-entry (quote
 (edebug
   (standards-version 1.1
-   version "1.21"
+   version "1.22"
    author-version "No-Upstream-Ver"
-   date "2004-07-05"
-   build-date "2004-07-05"
+   date "2006-11-20"
+   build-date "2006-11-20"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "An Emacs Lisp debugger."
-   filename "edebug-1.21-pkg.tar.gz"
-   md5sum "c3807d0c7bf76758b81f4d1837861758"
-   size 115585
+   filename "edebug-1.22-pkg.tar.gz"
+   md5sum "6e09f822e66a8ce871b0cee68387e244"
+   size 115557
    provides (edebug cl-read cust-print eval-reg cl-specs)
    requires (xemacs-base xemacs-devel)
    type regular
