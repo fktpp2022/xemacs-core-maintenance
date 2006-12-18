@@ -1,20 +1,27 @@
 #!/usr/bin/perl
 
-# $Id$
-
 # use this time for all time stamps so that they remain the same all over
 my ($sec,$min,$hour,$mday,$mon,$year,$wday,$yday,$isdst) = gmtime(time);
 
 use Fcntl ':flock';
 
+# Ignore files that we don't want to start a rebuild just because they
+# were changed. Could be because they are textfiles only or that they
+# are generated and can't be trusted for real changes.
+$ignoreEntries = "(INSTALL|README|CHANGES|ChangeLog)";
+
 sub getentries {
     my @entries;
-    open(FIND, "find $dirs -name Entries|");
+    open(FIND, "find $dirs -name Entries | grep -v '/unsupported/' |");
 
     while (<FIND>) {
         chomp;
         open(SINGLE, "<$_");
         while(<SINGLE>) {
+	    if ($_ =~ m|^/$ignoreEntries/|) {
+		# print "Ignore entry: $_\n";
+		next;
+	    }
             push @entries, $_;
         }
         close(SINGLE);
@@ -23,6 +30,7 @@ sub getentries {
     return @entries;
 }
 
+# Deprecated: $ignoreEntries replaces this below.
 # Pattern for finding stuff that can be changed. Is generated but also
 # checked in. We ignore those for now.
 $generated = "INSTALL|README|CHANGES";
@@ -88,19 +96,19 @@ chdir $pwd;
 
 if ($difference) {
     print LOG $date, ": We should be building this. Do it!\n";
-    system "./xemacs-smoketest.sh";
+    system "./xemacs-smoketest.py";
 } else {
     print LOG $date, ": We need not build this. Nothing new.\n";
 }
 
 # clean old stuff
-system "find build/logs -name '*.log' -mtime +8 -exec rm '{}' ';'";
-system "find build/logs -name '*.tail' -mtime +8 -exec rm '{}' ';'";
-system "find build/logs -name '*_macro_err_*.txt' -mtime +8 -exec rm '{}' ';'";
-system "find build/logs -name '*.tgz' -mtime +8 -exec rm '{}' ';'";
+system "find build/logs -name '*.log' -mtime +30 -exec rm '{}' ';'";
+system "find build/logs -name '*.tail' -mtime +30 -exec rm '{}' ';'";
+system "find build/logs -name '*_macro_err_*.txt' -mtime +30 -exec rm '{}' ';'";
+system "find build/logs -name '*.tgz' -mtime +30 -exec rm '{}' ';'";
 
 # Make index page
-system "./showlogs.pl > build/logs/index.html";
+system "./showlogs.py > build/logs/index.html";
 
 # Make mail
 system "./showlogs.pl 1 > build/logs/nologs.html";

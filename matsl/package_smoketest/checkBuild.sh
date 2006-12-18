@@ -1,7 +1,5 @@
 #!/bin/sh
 
-# $Id$
-
 oldpidfile=$HOME/.xemacs_smoketest_pid
 
 newpid=`pgrep -u matsl xemacs-21`
@@ -17,7 +15,7 @@ oldpid=`cat $oldpidfile`
 if [ "$oldpid" == "$newpid" ]
 then
     echo "`date`: Same process ($oldpid). Try to kill it"
-    kill $oldpid
+    kill -9 $oldpid
     echo "no process" > $oldpidfile
 else
     echo "`date`: New process ($newpid). Continue."

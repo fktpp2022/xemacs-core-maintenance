@@ -1,2 +1,2 @@
-0 * * * * cd $HOME/work/smoketest; ./buildall.pl >$HOME/.buildlog 2>&1
+0 * * * * cd $HOME/work/smoketest; nice ./buildall.pl >$HOME/.buildlog 2>&1
 0-59/5 * * * * cd $HOME/work/smoketest; ./checkBuild.sh >>$HOME/.checkBuild.log 2>&1
