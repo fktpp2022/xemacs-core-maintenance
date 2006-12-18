@@ -1,8 +1,5 @@
 #!/bin/sh
 
-#### Note: This the packages-smoketest.sh modified for the package
-#### smoketest.
-
 ## packages-smoketest.sh -- Script for smoketesting XEmacs package builds.
 
 ## $Id$
@@ -33,8 +30,8 @@
 ## sure you're using a dir dedicated to this script there.
 
 # Setup PATHs for build
-export TEXMF=/home/matsl/work/smoketest/share/texmf
-PATH=$HOME/work/smoketest/bin:$HOME/work/smoketest/bin/i686-pc-linux-gnu:$PATH:/usr/X11R6/bin
+# PATH=$HOME/work/smoketest/bin:$PATH:/usr/X11R6/bin
+PATH=$PATH:/usr/X11R6/bin
 export PATH
 
 # The dir where we're doing the testing.  Will be created if it doesn't exist.
@@ -51,7 +48,7 @@ COMPRESS=
 MAKE="make"
 
 # The XEmacs executables with which the smoketests are run.
-XEMACSEN="$HOME/work/smoketest/bin/xemacs-21.4.15 $HOME/work/smoketest/bin/xemacs-21.5-b17 $HOME/work/smoketest/bin/xemacs-21.1.14 $HOME/work/smoketest/nomule/bin/xemacs-21.4.15 $HOME/work/smoketest/nomule/bin/xemacs-21.5-b17 $HOME/work/smoketest/nomule/bin/xemacs-21.1.14"
+XEMACSEN="$HOME/work/smoketest/bin/xemacs-21.4.16 $HOME/work/smoketest/bin/xemacs-21.5-b19 $HOME/work/smoketest/nomule/bin/xemacs-21.4.16 $HOME/work/smoketest/nomule/bin/xemacs-21.5-b19"
 
 # Global CVS options.
 # CVS_OPTS="-q -z3 -d:pserver:cvs@cvs.xemacs.org:2401/pack/xemacscvs"
@@ -111,7 +108,7 @@ buildAll ()
     echo "------ Packages build smoketest -- all from top level"
     getInfo $XEMACS
     echo "------ $MAKE $TOPLEVEL_TARGETS"
-    $MAKE XEMACS=$XEMACS XEMACS_21_5=$XEMACS_21_5 BUILD_WITHOUT_MULE=$BUILD_WITHOUT_MULE $TOPLEVEL_TARGETS
+    $MAKE XEMACS_BINARY=$XEMACS XEMACS_21_5=$XEMACS_21_5 BUILD_WITHOUT_MULE=$BUILD_WITHOUT_MULE $TOPLEVEL_TARGETS
     RETVAL=$?
     echo "------ End of build -- all from top level"
     return $RETVAL
@@ -141,7 +138,7 @@ buildOne ()
 cleanUp ()
 {
     echo "    Cleaning up..."
-    $MAKE distclean >/dev/null 2>&1
+    $MAKE extraclean >/dev/null 2>&1
     # [ -n "$1" ] && $MAKE -C $2 autoloads >/dev/null 2>&1
 }
 
