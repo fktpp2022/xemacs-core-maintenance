@@ -1,5 +1,6 @@
 #!/usr/bin/perl -w
 
+############## OLD ##############
 # Usage is something like
 #   perl-rename 's/\.c$/-old.c/' *.c
 # or optionally using find:
@@ -9,12 +10,181 @@
 # where EXPR is evaluated (with $_ set to the file) and should change it
 # to a new name.
 
-my $code = shift;
+# my $code = shift;
 
-# #### WARNING: Currently untested
+# # #### WARNING: Currently untested
 
-while ($_ = shift) {
-  my $old = $_;
-  eval $code;
-  rename $old, $_ unless $old eq $_;
+# while ($_ = shift) {
+#   my $old = $_;
+#   eval $code;
+#   rename $old, $_ unless $old eq $_;
+# }
+
+use strict;
+use Getopt::Long;
+
+(my $myName = $0) =~ s@.*/@@; my $usage="
+Usage: $myName [-v] [--full] [--help] [-n|--dry-run] [-f|--force] (--dotund | EXPR) [file ...]
+
+Rename files according to EXPR.  This allows multiple files to be renamed
+using a common specification.  Possible calling sequence is
+
+  $myName 's/\$/-old/' *.c
+
+to rename all *.c files to *-old.c.
+
+NOTE: Under normal operation, $myName strips off any extensions (up to two
+extensions per file) before evaluating the expression and later puts them on
+again; this makes it easier to make changes to the base (main) part of a
+filename without modifying the extension.  To suppress this, use --full, in
+which case full names are supplied to the EXPR.
+
+Note that EXPR is a standard Perl expression.  Normally it should be of the
+form s///, but any command that modifies $_ will do; so (e.g.) tr/// could
+be used to convert all uppercase to lowercase or remove excess spaces or
+whatever.
+
+A quick review of Perl substitution commands: In a command s/FROM/TO/FLAGS,
+FROM is a Perl-compatible regex, TO is the replacement text, FLAGS are
+possible modification flags, and /// are delimiters.  Most useful flags
+here are 'i' (case-insensitive matching in FROM), 'g' (apply substitution
+as many times as possible; otherwise, at most one substitution is made),
+'e' (evaluate replacement text as a perl expression).  Delimiters can be
+replaced by any printable, non-alphanumeric chars; if you use parens,
+brackets, braces or angle brackets as delimiters, the beginning and ending
+delimiter must form a matched pair, four delimiters occur instead of three,
+and matched- delimiter counting happens inside of the delimited text, e.g.
+
+  s[foo/([a-z]+)bar](foo=(($1))())i
+
+means FROM=foo/([a-z]+)bar, TO=foo=(($1))(), FLAGS=i, DELIMITERS=[]().
+
+As shown, parens for grouping (likewise | for alternations) do not require
+a preceding backslash, unlike in basic grep or in Emacs, and $1, $2,
+etc. are used in the replacement text instead of \1, \2, etc.  In general,
+any non-alphanumeric character that is backslashed represents that
+character itself.  Also, numerous Perl-specific features exist, e.g.
+non-capturing groups, specified with (?:......), and non-greedy matching, e.g.
+.*? (match as little as possible).
+
+Argument -n or --dry-run means \"don't actually do any renames; just print
+commands indicating what renames would be done.\"
+
+Argument --dotund means that names with dots or underscores in place of spaces
+will be renamed to use spaces.  The heuristics for how to do this are somewhat
+complicated and not expressible in a simple s/// expression.  When --dotund
+is used, EXPR must be omitted.
+
+Argument -v prints out extra information about extracted bases and extensions
+and munging used to avoid collisions.
+
+Normally, $myName will not rename a file onto an existing file (although that
+ can be changed using -f or --force).  Instead, it will add a number onto a
+file (e.g. foo-1.c or foo-2.c), starting at 1 and looping until a unique
+number is found.
+
+Note: $myName will stop processing a file if the computed name to rename to
+is the same as the original name.  During the loop above to find a
+non-existing numbered file name, processing will stop if the numbered file
+at any stage of the loop becomes the same as the original.  For example,
+attempting to rename foo-1.c to foo.c when foo.c already exists leaves
+foo-1.c as is rather than renaming it to foo-2.c.  This makes it easy to
+compress all numbered files to their minimal forms using something like
+
+  $myName 's/-[0-9]\$//' *
+
+(This only applies to files with a single digit after the dash for safety,
+so that files named something like 'myfile-10-9-98.txt' aren't affected.)
+
+An alternative way for running $myName is to use 'find', like this:
+
+  find . -name '*.c' -print0 | xargs -0 $myName 's/\$/-old/'
+
+
+";
+
+my %op;
+
+IMPLEMENT ME;
+
+&GetOptions (\%op, "help", "n|dry-run", "", "v", "no-recurse");
+
+die $usage if $op{"help"};
+
+my $printinput = 0;
+my $printinput_divided = 1;
+my $printnew = 1;
+my $rename = 0;
+my $rename_dry_run = 1;
+
+# FIXME:
+# TODO:
+# 1) Make a log of all renamings so we can go find original name if we
+#    end up not liking the new name.
+# 2) Count how many dots and underlines each name has, and make a note of
+#    cases with lots (e.g. 4 or more of each) but not translated; also,
+#    count places with few dots and/or underlines and note places where we
+#    did translate them
+# 3) Extend this to a general rename system, where I can say
+#
+#    perlrename 's/expr1/expr2/' where I give an expression to be run,
+#    and the new name may be munged as below to make sure it doesn't already
+#    exist.  Use this to create scripts to do many of the renames currently
+#    done by hand; note that we may need to run these multiple times as
+#    other transformations put more files into formats to be affected by
+#    previous transformations
+#
+#    General rename system should stop, as always, if planning on renaming
+#    a file to an existing name. (?) This relates especially to trying to
+#    rename a foo-1.bar file to foo.bar; if at any point in the checking
+#    to see if name doesn't already exist and adding a number if so,
+#    we get to a name identical to the original name, stop.  Otherwise,
+#    trying to rename foo-1.bar to foo.bar when foo.bar exists, we end up
+#    renaming to foo-2.bar when really we want it left at foo-1.bar.
+#
+# 4) Look for names where we have an extra -1 or whatever and try to get rid
+#    of it.  Given the caveat at the end of (3), might be enough to just
+#    rename (.*)-[0-9]+\.(EXT) to $1.$2, which will give it the lowest
+#    possible -# extension, or none if not necessary.  Before this, handle
+#    extensions of (#) by renaming to -#.
+#
+# 5) Use foo(5).c instead of foo-5.c when doing numbers, to reduce likelihood
+#    of conflicts with numbering for other uses.
+
+while (<>) {
+  chomp;
+  my $origname = "$_";
+  print "input: $_\n" if $printinput;
+  my ($base, $ext) = /^(.*?)((\.[a-zA-Z0-9_][a-zA-Z0-9_][a-zA-Z0-9_]?[a-zA-Z0-9_]?)?(\.[a-zA-Z0-9_][a-zA-Z0-9_]?[a-zA-Z0-9_]?[a-zA-Z0-9_]?[a-zA-Z0-9_]?[a-zA-Z0-9_]?[a-zA-Z0-9_]?[a-zA-Z0-9_]?[a-zA-Z0-9_]?)?)$/;
+  print "base=$base, ext=$ext\n" if $printinput_divided;
+  if (!$base || !$ext) {
+    $base = $_;
+    $ext = "";
+  }
+  $_ = $base;
+  my $hasnospace = !/ /;
+  my $hasdot = /([-]|[A-Za-z][^ .][^ .]+)\.+([-]|[A-Za-z][^ .][^ .]+)\.+([-]|[A-Za-z][^ .][^ .]+)/;
+  if (/_/) {
+    s/__/ - /g;
+    s/_/ /g;
+  }
+  if ($hasnospace || $hasdot) {
+    s/\./ /g;
+  }
+  $base = $_;
+  if ($origname eq "$base$ext") { next; }
+  print "$base$ext before munging\n" if $printnew;
+  if (-e "$base$ext") {
+    my $origbase = $base;
+    for (my $count = 1;; $count++) {
+      $base = "$origbase-$count";
+      if (! -e "$base$ext") {
+        print "$base$ext after munging\n" if $printnew;
+        last;
+      }
+    }
+  }
+  print "mv '$origname' to '$base$ext'\n" if $rename_dry_run;
+  rename($origname, "$base$ext") if $rename;
 }
+

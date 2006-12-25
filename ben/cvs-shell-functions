@@ -1,0 +1,103 @@
+##### cvs-bash-functions  -*- Shell-script -*-
+
+##################### CVS
+
+alias ccom='cvs-commit'
+alias cup='cvs-update'
+alias cdin='cvs-diff'
+alias lcvs='cvs -d /usr/local/cvsroot'
+
+function cmdi()
+{
+  cvs-merge-diff "$@" | more
+}
+
+alias cvsfc='cvs-fix-chlogs'
+
+# `cthis FILE ...' or `cs FILE ...': when merging: what change did I make
+# that led to the merge?
+
+# A merge happens happens when you make a change to a file while meanwhile
+# someone else makes a change to the same file.  The second one who checks
+# in has to merge the other one's changes into his version.  CVS tries to
+# automate the merge, but merge conflicts can arise, esp. when you and the
+# other guy are both modifying the same part of the code.  In this case,
+# your working version is the (broken) merged file, and your file in its
+# state before merging is difficult to locate.  `cthis' tells you what
+# changes you had made at the point you checked the file in and begun to
+# merge.  `cthat' similarly tells you the changes the other guy made.  The
+# merge is the process of combining these two.  Take a look at the comments
+# in `cvs-merge-diff' for full info about the merging process and what
+# exactly is going on.
+
+# when merging: what change did I make that led to the merge?
+function cthis()
+{
+  cvs-merge-diff -from a -to b "$@" | more
+}
+
+alias cs=cthis
+
+# `cthat FILE ...' or `ct FILE ...': when merging: what change did the
+# other guy make that led to the merge?
+
+# See comments near `cthis' for more info.
+function cthat()
+{
+  cvs-merge-diff -from a -to c "$@" | more
+}
+
+alias ct=cthat
+
+# `cdi FILE ...': front-end onto `cvs diff' that does lots of nice things.
+
+function cdi()
+{
+  cvs-diff "$@" | more
+}
+
+# `clog FILE ...': front-end onto `cvs log' that does lots of nice things.
+#
+# At this point, this just means piping through `more'.
+
+function clog()
+{
+  cvs log "$@" | more
+}
+
+# `cfix FILE ...': nuke the file and retrieve from cvs again.
+# BE VERY CAREFUL DOING THIS!!!!!
+
+function cfix()
+{
+  rm "$@"
+  cvs update "$@"
+}
+
+# `cldiff [NUM] FILE ...':Diff most-recently checked in version and its
+# parent or ancestor.
+
+# Do a diff between the most-recently checked in version of a file and its
+# parent, telling you what changes were put in by the most-recently checked
+# in version.  With a number, diff with the n'th most recent parent.
+function cldiff()
+{
+  val=1
+  case "$1" in
+    [0-9]* ) val=$1 ; shift ;;
+  esac
+  cvs-merge-diff -from $val -to c "$@" | more
+}
+
+# `cdicom ARGS': Do a commit of a directory tree using cvs-commit, with the
+# ARGS collected together as the log message.  Before committing, do a
+# `cvs-diff' to get the changes you made, and send them to a temp file,
+# whose name is printed at the end of the commit output.
+
+function cdicom()
+{
+  tmp=$x/$$.txt
+  cvs-diff > $tmp
+  ccom -m "$*"
+  echo "output is $tmp"
+}

@@ -1,0 +1,277 @@
+##### xemacs-bash-functions  -*- Shell-script -*-
+
+##################### 
+##### for use with the XEmacs build/code scripts written by Ben Wing.
+##################### 
+
+##################### Various XEmacs-related functions
+
+# alias cvs='cvs -d :pserver:xemacs@cvs.xemacs.org:/usr/CVSroot'
+
+# For use in XEmacs src directory.  Grep all important files.  For me
+# (under Cygwin), this is much faster than `rg'.
+function gx()
+{
+  grep $grepopt "$@" *.[chCH] s/*.[hH] m/*.[hH] *.in.in *.h.in | more
+}
+
+# `grx FIND-EXPR REPLACE-EXPR [FILES ...]'.  For use in XEmacs src directory.
+#  Do a global search and replace over the source files in the XEmacs source
+#  directory, including all useful files.  Include also the files in
+#  FILES.  For me (under Cygwin), this is much faster than using `find'.
+function grx()
+{
+  f1="$1"; f2="$2"
+  shift 2
+  gr "$f1" "$f2" *.[chCH] s/*.[hH] m/*.[hH] *.in.in *.h.in ${1+"$@"}
+}
+
+function diff-between-workspaces()
+{
+  file=$1 ; shift
+  while [ ! -z "$1" ] ; do
+    if [ -d $1 -a -f $1/$file ]; then
+      mdiff $1/$file $2/$file
+      break
+    fi
+  shift 2
+  done
+}
+
+#do diff between two versions of a file in two different workspaces.
+function difwms()
+{
+  diff-between-workspaces $1 $xw $xms $xwl $xmsl $xws $xmss
+}
+
+function rdiffx()
+{
+  diff -r -x '*.info' -x '*.info-*' -x DOC -X /src/diff.xcl "$@"
+}
+
+alias nmk='nmake -f xemacs.mak'
+alias nmkun='nmake -f xemacs.mak unicode-encapsulate'
+alias rm-msvc-temp='rm xemacs.ncb xemacs.opt xemacs.plg'
+
+alias xxemacs='DISPLAY=localhost:0 xemacs'
+
+function dotags2()
+{
+  PATH=lib-src:$PATH
+  cd nt; nmake -f xemacs.mak tags
+}
+
+function dodepend()
+{
+  PATH=lib-src:$PATH
+  cd nt; nmake -f xemacs.mak depend
+}
+
+####################################################
+##### Getting to various commonly-used paths  ######
+####################################################
+
+. $xbin/config-inc
+
+x="$conf_wstop"
+alias x="cd $x"
+
+xc="$conf_outtop"
+
+# look under $xc for a directory matching $1 and cd to it.  words separated
+# by dashes can be abbreviated, e.g. `w-m-c' for `working-mule-cpp'.
+
+function xc()
+{
+  if [ -z "$1" ] ; then
+    cd $xc
+  else
+    cd $(find $xc -type d -name "$(echo $1 | sed 's/-/*-/g')*")
+  fi
+}
+
+# same as xc() but go to the src/ directory underneath the (first)
+# found directory.
+
+function xcs()
+{
+  if [ -z "$1" ] ; then
+    cd $xc
+  else
+    cd $(echo $(find $xc -type d -name "$(echo $1 | sed 's/-/*-/g')*") | sed 's/ .*//')/src
+  fi
+}
+
+if [ -n "$ZSH_NAME" ] ; then
+  # zsh does not automatically split var references on whitespace,
+  # so tell it to do so.
+  conf_all_config_names=($=conf_all_config_names)
+fi
+
+for y in $conf_all_config_names ; do
+  eval "dir$y=`config_options $y | sed 's/ /-/'g`"
+done
+
+function make-ws-aliases()
+{
+  make-dir-alias x$1 "$x/$2"
+  make-dir-alias x${1}s   "\$x$1/src"
+  make-dir-alias x${1}ss  "\$x$1/src/s"
+  make-dir-alias x${1}sm  "\$x$1/src/m"
+  make-dir-alias x${1}l   "\$x$1/lisp"
+  make-dir-alias x${1}lm  "\$x$1/lisp/mule"
+  make-dir-alias x${1}n   "\$x$1/nt"
+  make-dir-alias x${1}e   "\$x$1/etc"
+  make-dir-alias x${1}ls  "\$x$1/lib-src"
+  make-dir-alias x${1}m   "\$x$1/man"
+
+  make-dir-alias x${1}c   "$x/cygbuild/$2-$dir0"
+  make-dir-alias x${1}cs  "\$x${1}c/src"
+
+  for y in $conf_all_config_names ; do
+    make-dir-alias x${1}c$y    "$x/cygbuild/$2-\$dir$y"
+    make-dir-alias x${1}c${y}s "\$x${1}c${y}/src"
+  done
+
+  eval "alias x${1}cr='rebu $2'"
+  eval "alias x${1}cb='bu $2'"
+}
+
+function make-emacs-aliases()
+{
+  make-dir-alias $1 "$2"
+  make-dir-alias ${1}s   "\$$1/src"
+  make-dir-alias ${1}ss  "\$$1/src/s"
+  make-dir-alias ${1}sm  "\$$1/src/m"
+  make-dir-alias ${1}l   "\$$1/lisp"
+  make-dir-alias ${1}e   "\$$1/etc"
+  make-dir-alias ${1}ls  "\$$1/lib-src"
+  make-dir-alias ${1}m   "\$$1/man"
+}
+
+make-dir-alias xbin "$xbin"
+
+function xps()
+{
+  if [ -z "$1" ] ; then
+    cd $xps
+  else
+    # local -a declares an array, and the line
+    # after it accesses the first element.
+    # the //-/*- replaces - with *- within the
+    # parameter, so you can use `e-u' to mean
+    # `edit-utils'.
+    if [ -z "$ZSH_NAME" ] ; then
+      local -a arg=($xps/xemacs-packages/${1//-/*-}*)
+    else
+      # zsh naturally does it differently.  For one, the `local' command
+      # doesn't allow initialization.  For another, the order of filename
+      # expansion vs. parameter expansion is different in such a way that
+      # we need to insert the extra ~ below to get the meaning we want.
+      local -a arg
+      arg=($xps/xemacs-packages/${~1//-/*-}*)
+    fi
+    # at this point arg has an array of all matches.  Pick the first one.
+    cd ${arg[0]}
+  fi
+}
+
+function xps2()
+{
+  if [ -z "$1" ] ; then
+    cd $xps2
+  else
+    # local -a declares an array, and the line
+    # after it accesses the first element.
+    # the //-/*- replaces - with *- within the
+    # parameter, so you can use `e-u' to mean
+    # `edit-utils'.
+    if [ -z "$ZSH_NAME" ] ; then
+      local -a arg=($xps2/xemacs-packages/${1//-/*-}*)
+    else
+      # zsh naturally does it differently.  For one, the `local' command
+      # doesn't allow initialization.  For another, the order of filename
+      # expansion vs. parameter expansion is different in such a way that
+      # we need to insert the extra ~ below to get the meaning we want.
+      local -a arg
+      arg=($xps2/xemacs-packages/${~1//-/*-}*)
+    fi
+    # at this point arg has an array of all matches.  Pick the first one.
+    cd ${arg[0]}
+  fi
+}
+
+
+# basic function to build a package workspace from scratch.  arguments are
+# workspace name.
+function bup()
+{
+  ws="$1"
+  shift
+  build --packages --keep-going $ws scratch "$@"
+}
+
+# basic function to rebuild an existing package workspace.  arguments are
+# workspace name and configuration(s).
+function rebup()
+{
+  ws="$1"
+  shift
+  build --packages --keep-going $ws rebuild "$@"
+}
+
+# Basic function to build a workspace from scratch.  Arguments are
+# workspace name and configuration(s).
+function bu()
+{
+  ws="$1"
+  shift
+  build --keep-going $ws scratch "$@"
+}
+
+# Basic function to build a workspace from scratch.  No filtering of output.
+# Arguments are workspace name and configuration(s).
+function bunf()
+{
+  ws="$1"
+  shift
+  build --keep-going --no-filter $ws scratch "$@"
+}
+
+# Basic function to rebuild an existing workspace.  Arguments are
+# workspace name and configuration(s).
+function rebu()
+{
+  ws="$1"
+  shift
+  build --keep-going $ws rebuild "$@"
+}
+
+# Basic function to rebuild an existing workspace.   No filtering of output.
+# Arguments are workspace name and configuration(s).
+function rebunf()
+{
+  ws="$1"
+  shift
+  build --keep-going --no-filter $ws rebuild "$@"
+}
+
+# basic function to build a workspace from scratch for workspaces
+# where the Mule support doesn't work under Windows.  arguments are
+# workspace name and configuration(s).
+function bunm()
+{
+  ws="$1"
+  shift
+  build --no-mule-on-win --keep-going $ws scratch "$@"
+}
+
+# basic function to rebuild an existing workspace for workspaces where
+# the Mule support doesn't work under Windows.  arguments are
+# workspace name and configuration(s).
+function rebunm()
+{
+  ws="$1"
+  shift
+  build --no-mule-on-win --keep-going $ws rebuild "$@"
+}

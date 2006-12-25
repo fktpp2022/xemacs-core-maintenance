@@ -1,0 +1,3 @@
+#!/bin/sh
+
+ps auxww | grep ${1+"$@"} | grep -v 'psgrep ' | grep -v ' grep '
