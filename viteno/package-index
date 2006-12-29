@@ -2087,19 +2087,19 @@
 (package-get-update-base-entry (quote
 (misc-games
   (standards-version 1.1
-   version "1.18"
+   version "1.19"
    author-version "No-Upstream-Ver"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2006-12-29"
+   build-date "2006-12-29"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Other amusements and diversions."
-   filename "misc-games-1.18-pkg.tar.gz"
-   md5sum "c68c91ee7eb296669388645c467fdede"
-   size 166817
+   filename "misc-games-1.19-pkg.tar.gz"
+   md5sum "0c74e61179b6a1c589c240e70f9cd43d"
+   size 170091
    provides (decipher gomoku hanoi life morse rot13)
    requires (xemacs-base)
    type single
@@ -2439,19 +2439,19 @@
 (package-get-update-base-entry (quote
 (net-utils
   (standards-version 1.1
-   version "1.49"
+   version "1.50"
    author-version "N/A"
-   date "2006-09-25"
-   build-date "2006-09-25"
+   date "2006-12-29"
+   build-date "2006-12-29"
    maintainer "Steve Youngs <steve@youngs.au.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Miscellaneous Networking Utilities."
-   filename "net-utils-1.49-pkg.tar.gz"
-   md5sum "d04ea42ef19a0c51fded09d8bc33eb79"
-   size 155051
+   filename "net-utils-1.50-pkg.tar.gz"
+   md5sum "98caa21655fd4fb3a9daa22acd9dfe20"
+   size 163070
    provides (ilisp-browse-cltl2 xemacsbug feedmail metamail
 	     net-utils rcompile shadowfile webjump webster-www
 	     dig dns dns-mode xml google-query mozmail)
