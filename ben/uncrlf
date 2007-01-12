@@ -1,0 +1,5 @@
+#!/bin/sh
+
+# Change LF's to CR-LF's in all files specified.
+
+global-replace 's/\n/\r\n/g' ${1+"$@"}
