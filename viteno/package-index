@@ -414,19 +414,19 @@
 (package-get-update-base-entry (quote
 (docbookide
   (standards-version 1.1
-   version "0.07"
+   version "0.08"
    author-version "0.1"
-   date "2003-10-28"
-   build-date "2003-10-28"
+   date "2007-01-14"
+   build-date "2007-01-14"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "DocBook editing support."
-   filename "docbookide-0.07-pkg.tar.gz"
-   md5sum "2e83cb54d4c0d9fd4b22a81d8792e9e6"
-   size 32091
+   filename "docbookide-0.08-pkg.tar.gz"
+   md5sum "144aa8910ca639ceca16753ab5328c57"
+   size 32061
    provides (dbide-abbrev dbide-data dbide-font dbide-process docbookide)
    requires (xemacs-base ispell mail-lib)
    type regular
