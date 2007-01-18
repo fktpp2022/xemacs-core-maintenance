@@ -262,8 +262,8 @@ else
   grepopt="-E"
 fi
 
-# Run `find', excluding annoying files (binary, etc).
-function runfind()
+# Recursive grep, excluding annoying files (binary, etc).
+function rg()
 {
   find . \
  -name CVS -prune -o \
