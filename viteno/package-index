@@ -1845,19 +1845,19 @@
 (package-get-update-base-entry (quote
 (sh-script
   (standards-version 1.1
-   version "1.21"
+   version "1.22"
    author-version "2.0f"
-   date "2005-10-18"
-   build-date "2005-10-18"
+   date "2007-02-07"
+   build-date "2007-02-07"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Support for editing shell scripts."
-   filename "sh-script-1.21-pkg.tar.gz"
-   md5sum "c3cd67259af1073985af3d5ad83f4d2e"
-   size 70351
+   filename "sh-script-1.22-pkg.tar.gz"
+   md5sum "9bb45d33ef1045fafdb9d7c2e1265aa6"
+   size 70396
    provides (sh-script executable)
    requires (xemacs-base)
    type regular
@@ -1889,19 +1889,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "2.09"
+   version "2.10"
    author-version "No-Upstream-Ver"
-   date "2006-06-16"
-   build-date "2006-06-16"
+   date "2007-02-07"
+   build-date "2007-02-07"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-2.09-pkg.tar.gz"
-   md5sum "ad7999218ef6a40a70a1939451b2b3a3"
-   size 777643
+   filename "prog-modes-2.10-pkg.tar.gz"
+   md5sum "c33ede8d40ed209f90871004b3a1125a"
+   size 777434
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode lua-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
