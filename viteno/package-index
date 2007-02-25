@@ -524,19 +524,19 @@
 (package-get-update-base-entry (quote
 (haskell-mode
   (standards-version 1.1
-   version "1.10"
+   version "1.11"
    author-version "2.1"
-   date "2006-05-25"
-   build-date "2006-05-25"
+   date "2007-02-25"
+   build-date "2007-02-25"
    maintainer "Jerry James <james@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Haskell editing support."
-   filename "haskell-mode-1.10-pkg.tar.gz"
-   md5sum "1bdd8c6895b5465a02047d5e698e086a"
-   size 110342
+   filename "haskell-mode-1.11-pkg.tar.gz"
+   md5sum "7c14804de9b47791f4075367fe3837e8"
+   size 110350
    provides (haskell-decl-scan haskell-doc haskell-font-lock haskell-ghci haskell-hugs haskell-indent haskell-mode haskell-simple-indent inf-haskell)
    requires (dired mail-lib xemacs-base edit-utils)
    type regular
@@ -568,19 +568,19 @@
 (package-get-update-base-entry (quote
 (latin-unity
   (standards-version 1.1
-   version "1.19"
-   author-version "1.19"
-   date "2006-08-14"
-   build-date "2006-08-14"
+   version "1.20"
+   author-version "1.20"
+   date "2007-02-25"
+   build-date "2007-02-25"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: find single ISO 8859 character set to encode a buffer."
-   filename "latin-unity-1.19-pkg.tar.gz"
-   md5sum "c6fbaf0f8d3573d1d7724d8a817928aa"
-   size 105463
+   filename "latin-unity-1.20-pkg.tar.gz"
+   md5sum "119a4342d1b70cd06c412bb80e69088e"
+   size 106399
    provides (latin-unity latin-unity-tables latin-unity-utils)
    requires (mule-base latin-euro-standards mule-ucs leim fsf-compat dired)
    type regular
