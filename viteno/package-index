@@ -2175,19 +2175,19 @@
 (package-get-update-base-entry (quote
 (bbdb
   (standards-version 1.1
-   version "1.31"
+   version "1.32"
    author-version "2.35"
-   date "2007-02-08"
-   build-date "2007-02-08"
+   date "2007-02-27"
+   build-date "2007-02-27"
    maintainer "Robert Widhopf-Fenk <bbdb@robf.de>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "The Big Brother Data Base"
-   filename "bbdb-1.31-pkg.tar.gz"
-   md5sum "8caf74eb2fdeeefc8b53ae304c088267"
-   size 380818
+   filename "bbdb-1.32-pkg.tar.gz"
+   md5sum "43b247335800cfe4bd8bb207725abbbb"
+   size 380002
    provides (bbdb-com bbdb-ftp bbdb-gnus bbdb-gui bbdb-hooks bbdb-merge bbdb-mhe bbdb-migrate bbdb-print bbdb-reportmail bbdb-rmail bbdb-sc bbdb-snarf bbdb-srv bbdb-vm bbdb-w3 bbdb-whois bbdb-xemacs bbdb)
    requires (bbdb edit-utils gnus mh-e rmail supercite vm tm apel mail-lib xemacs-base w3 fsf-compat eterm sh-script net-utils os-utils ecrypto)
    type regular
