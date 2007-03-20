@@ -194,19 +194,19 @@
 (package-get-update-base-entry (quote
 (riece
   (standards-version 1.1
-   version "1.22"
-   author-version "2.0.2"
-   date "2006-01-13"
-   build-date "2006-01-13"
+   version "1.23"
+   author-version "3.1.2"
+   date "2007-03-20"
+   build-date "2007-03-20"
    maintainer "Daiki Ueno <ueno@unixuser.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "IRC (Internet Relay Chat) client for Emacs."
-   filename "riece-1.22-pkg.tar.gz"
-   md5sum "b7123f6ec1ce8e09ec77d9b24a1c4e19"
-   size 208168
+   filename "riece-1.23-pkg.tar.gz"
+   md5sum "d60a513327fb82f489dac46ab2017caf"
+   size 221779
    provides (riece-compat riece-xemacs riece-globals riece-options riece-debug riece-version riece-coding riece-complete riece-addon-modules riece-addon riece-ruby riece-cache riece-mode riece-identity riece-channel riece-user riece-misc riece-signal riece-layout riece-display riece-server riece-naming riece-message riece-filter riece-handle riece-000 riece-200 riece-300 riece-400 riece-500 riece-commands riece-irc riece riece-alias riece-async riece-biff riece-button riece-ctcp riece-ctlseq riece-doctor riece-eval-ruby riece-eval riece-foolproof riece-google riece-guess riece-hangman riece-highlight riece-history riece-icon riece-ignore riece-kakasi riece-keepalive riece-keyword riece-log riece-lsdb riece-menu riece-mini riece-rdcc riece-shrink-buffer riece-skk-kakutei riece-toolbar riece-unread riece-url riece-xface riece-xfaceb riece-yank)
    requires (xemacs-base mail-lib bbdb)
    type regular
