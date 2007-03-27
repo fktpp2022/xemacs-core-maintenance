@@ -1867,19 +1867,19 @@
 (package-get-update-base-entry (quote
 (scheme
   (standards-version 1.1
-   version "1.14"
+   version "1.15"
    author-version "No-Upstream-Ver"
-   date "2003-10-28"
-   build-date "2003-10-28"
+   date "2007-03-27"
+   build-date "2007-03-27"
    maintainer "Karl M. Hegbloom <karlheg@bittersweet.inetarena.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Front-end support for Inferior Scheme."
-   filename "scheme-1.14-pkg.tar.gz"
-   md5sum "0d64efd541819d9ba12cdafa9036edc7"
-   size 37770
+   filename "scheme-1.15-pkg.tar.gz"
+   md5sum "a46198c66c11653e70af8ecd6bc1ad36"
+   size 38055
    provides (scheme xscheme cmuscheme cmuscheme48)
    requires (xemacs-base)
    type regular
