@@ -656,19 +656,19 @@
 (package-get-update-base-entry (quote
 (tramp
   (standards-version 1.1
-   version "1.36"
+   version "1.37"
    author-version "2.0.55"
-   date "2007-03-22"
-   build-date "2007-03-22"
+   date "2007-04-01"
+   build-date "2007-04-01"
    maintainer "Kai Groﬂjohann <kai.grossjohann@gmx.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Remote shell-based file editing."
-   filename "tramp-1.36-pkg.tar.gz"
-   md5sum "70bea6731f81e9d2968f514a184aca3a"
-   size 298550
+   filename "tramp-1.37-pkg.tar.gz"
+   md5sum "d3406c0df44ede7b434a0f3c70e7dde7"
+   size 298584
    provides (tramp tramp-efs tramp-ftp tramp-smb tramp-util tramp-uu
              tramp-vc trampcache)
    requires (tramp xemacs-base vc efs dired mail-lib gnus ediff sh-script)
