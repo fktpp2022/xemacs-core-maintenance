@@ -1,6 +1,28 @@
 ;; Package Index file -- Do not edit manually.
 ;;;@@@
 (package-get-update-base-entry (quote
+(guided-tour
+  (standards-version 1.1
+   version "0.51"
+   author-version "No-Upstream-Ver"
+   date "2007-05-07"
+   build-date "2007-05-07"
+   maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
+   distribution xemacs
+   priority high
+   category "standard"
+   dump nil
+   description "Phil Sung's Guided Tour of Emacs."
+   filename "guided-tour-0.51-pkg.tar.gz"
+   md5sum "e12bb2802bf6beb9ef1072b48471d98e"
+   size 1450590
+   provides (guided-tour)
+   requires ()
+   type regular
+))
+))
+;;;@@@
+(package-get-update-base-entry (quote
 (xetla
   (standards-version 1.1
    version "1.01"
