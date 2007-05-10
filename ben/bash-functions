@@ -340,6 +340,12 @@ function gh()
   grep $grepopt "$@" *.[hH] | more
 }
 
+# Grep .java files in the current directory.
+function gj()
+{
+  grep $grepopt "$@" *.java | more
+}
+
 ##################### Diffing
 
 alias diff='diff -u'

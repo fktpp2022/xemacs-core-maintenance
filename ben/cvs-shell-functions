@@ -1,5 +1,14 @@
 ##### cvs-bash-functions  -*- Shell-script -*-
 
+##################### SVN
+
+alias sup='svn update'
+alias scom='svn commit'
+function sdi()
+{
+  svn diff "$@" | more
+}
+
 ##################### CVS
 
 alias ccom='cvs-commit'
