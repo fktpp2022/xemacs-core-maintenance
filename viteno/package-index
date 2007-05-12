@@ -6,7 +6,7 @@
    version "0.51"
    author-version "No-Upstream-Ver"
    date "2007-05-07"
-   build-date "2007-05-07"
+   build-date "2007-05-12"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
@@ -14,8 +14,8 @@
    dump nil
    description "Phil Sung's Guided Tour of Emacs."
    filename "guided-tour-0.51-pkg.tar.gz"
-   md5sum "e12bb2802bf6beb9ef1072b48471d98e"
-   size 1450590
+   md5sum "820cf7c71b756d2785a0b0605f3a117d"
+   size 1450602
    provides (guided-tour)
    requires ()
    type regular
@@ -1119,19 +1119,19 @@
 (package-get-update-base-entry (quote
 (locale
   (standards-version 1.1
-   version "1.24"
+   version "1.25"
    author-version "No-Upstream-Ver"
-   date "2006-11-17"
-   build-date "2006-11-17"
+   date "2007-05-12"
+   build-date "2007-05-12"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Localized menubars and localized splash screens."
-   filename "locale-1.24-pkg.tar.gz"
-   md5sum "db715b9a934e325966ce5b727a8d27ec"
-   size 46421
+   filename "locale-1.25-pkg.tar.gz"
+   md5sum "528c3162c4918db3553d6d3353f8608d"
+   size 46544
    provides ()
    requires (mule-base)
    type regular
@@ -1911,19 +1911,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "2.10"
+   version "2.12"
    author-version "No-Upstream-Ver"
-   date "2007-02-07"
-   build-date "2007-02-07"
+   date "2007-05-09"
+   build-date "2007-05-12"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-2.10-pkg.tar.gz"
-   md5sum "c33ede8d40ed209f90871004b3a1125a"
-   size 777434
+   filename "prog-modes-2.12-pkg.tar.gz"
+   md5sum "40797012fbe6c38105f7361863cf8e29"
+   size 778365
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode lua-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
