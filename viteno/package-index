@@ -194,19 +194,19 @@
 (package-get-update-base-entry (quote
 (general-docs
   (standards-version 1.1
-   version "1.04"
+   version "1.05"
    author-version "No-Upstream-Ver"
-   date "2005-05-07"
-   build-date "2005-05-07"
+   date "2007-05-13"
+   build-date "2007-05-13"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "General XEmacs documentation."
-   filename "general-docs-1.04-pkg.tar.gz"
-   md5sum "0d55fe74b8cc9a5a1d34e27e2d096ec1"
-   size 43374
+   filename "general-docs-1.05-pkg.tar.gz"
+   md5sum "6bf1b1f3c91637993b6d2b4362745abc"
+   size 143993
    provides ()
    requires ()
    type regular
