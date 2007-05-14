@@ -1471,19 +1471,19 @@
 (package-get-update-base-entry (quote
 (eshell
   (standards-version 1.1
-   version "1.10"
+   version "1.11"
    author-version "2.4.1"
-   date "2005-06-27"
-   build-date "2005-06-27"
+   date "2007-05-14"
+   build-date "2007-05-14"
    maintainer "John Wiegley <johnw@gnu.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Command shell implemented entirely in Emacs Lisp"
-   filename "eshell-1.10-pkg.tar.gz"
-   md5sum "859fc15237a3d5177551614fecd88671"
-   size 232616
+   filename "eshell-1.11-pkg.tar.gz"
+   md5sum "a147c4e82445d6c147a4f4743cac6358"
+   size 232620
    provides (em-alias em-banner em-basic em-cmpl em-dirs em-glob em-hist em-ls em-pred em-prompt em-rebind em-script em-smart em-term em-unix em-xtra esh-arg esh-cmd esh-ext esh-io esh-maint esh-mode esh-module esh-opt esh-proc esh-test esh-toggle esh-util esh-var eshell)
    requires (xemacs-base eterm)
    type regular
