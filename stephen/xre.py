@@ -129,8 +129,9 @@ in the source code."""
 # 92.  Do diffs and tarballs as early as possible to avoid creating garbage.
 # 99.  Should build directory be sibling instead of subdirectory?
 # 103. Provide for comments in CHANGES-beta.
-# 105. 
+# 106.
 ### DONE
+# 105. "cvs tag" does not take a module argument, and fails if one is given.
 # 104. Provide trace output for locating news file.  Ensure we look in the
 #      right directory.  Add trace output for locating CHANGES file.
 # 102. Fix bug in finalize, expect wrong value from validateVersionDictionary.
@@ -1511,6 +1512,8 @@ End:
         rtag = copy(tag)
         rtag.fragment = releaseTag
         # cvs rtag is currently broken; doesn't chase symlinks to Root
+        # if/when this changes back to rtag, need to add module=p.cvsModule
+        # as an argument to the rtag.cvs() calls below
         rtag.query = "tag -F"
         movingTag = "r%d-%d-latest-beta" % self.version[:2]
 
@@ -1532,7 +1535,7 @@ Run the beta version of this function with `release.tag(flags={'dryRun':0})'.
 """ \
             % (commit.cvs(target="file"),
                tag.cvs(target=releaseTag),
-               rtag.cvs(target=movingTag,module=p.cvsModule)))
+               rtag.cvs(target=movingTag)))
 
         os.chdir(e.stage + "/" + self.stem)
         
@@ -1545,7 +1548,7 @@ Run the beta version of this function with `release.tag(flags={'dryRun':0})'.
             commitCarefully(commit.cvs(target=file), dryRun, verbose)
         execAndTrace(tag.cvs(target=releaseTag), dryRun, verbose)
         if self.isBeta:
-            execAndTrace(rtag.cvs(target=movingTag,module=p.cvsModule),
+            execAndTrace(rtag.cvs(target=movingTag),
                          dryRun, verbose)
         if dryRun and verbose:
             print self.warnings[-1]
