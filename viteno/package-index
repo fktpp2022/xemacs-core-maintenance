@@ -1119,19 +1119,19 @@
 (package-get-update-base-entry (quote
 (locale
   (standards-version 1.1
-   version "1.25"
+   version "1.26"
    author-version "No-Upstream-Ver"
-   date "2007-05-12"
-   build-date "2007-05-12"
+   date "2007-05-21"
+   build-date "2007-05-21"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Localized menubars and localized splash screens."
-   filename "locale-1.25-pkg.tar.gz"
-   md5sum "528c3162c4918db3553d6d3353f8608d"
-   size 46544
+   filename "locale-1.26-pkg.tar.gz"
+   md5sum "b48e4cbdfa137e148623fa9dddf0a5ea"
+   size 47133
    provides ()
    requires (mule-base)
    type regular
