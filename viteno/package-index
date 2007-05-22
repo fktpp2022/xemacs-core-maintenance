@@ -348,19 +348,19 @@
 (package-get-update-base-entry (quote
 (python-modes
   (standards-version 1.1
-   version "1.08"
+   version "1.09"
    author-version "No-Upstream-Ver"
-   date "2006-05-25"
-   build-date "2006-05-25"
+   date "2007-05-22"
+   build-date "2007-05-22"
    maintainer "Skip Montanaro <skip@pobox.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Python support."
-   filename "python-modes-1.08-pkg.tar.gz"
-   md5sum "991cf6d7e23823d3f6ce13b76527dc11"
-   size 93002
+   filename "python-modes-1.09-pkg.tar.gz"
+   md5sum "97e51ad5c2297601a517e0ba232eedb8"
+   size 93427
    provides (pydoc python-mode)
    requires (xemacs-base mail-lib edit-utils fsf-compat)
    type regular
@@ -656,19 +656,19 @@
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "2.10"
+   version "2.11"
    author-version "No-Upstream-Ver"
-   date "2007-04-16"
-   build-date "2007-04-16"
+   date "2007-05-22"
+   build-date "2007-05-22"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-2.10-pkg.tar.gz"
-   md5sum "aeb02471310ce01a438a7409435410ad"
-   size 538066
+   filename "xemacs-base-2.11-pkg.tar.gz"
+   md5sum "8c4e074b711a1a6d0892828dc9f680e3"
+   size 517027
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -1141,19 +1141,19 @@
 (package-get-update-base-entry (quote
 (mule-base
   (standards-version 1.1
-   version "1.49"
+   version "1.50"
    author-version "No-Upstream-Ver"
-   date "2006-12-01"
-   build-date "2006-12-01"
+   date "2007-05-22"
+   build-date "2007-05-22"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Basic Mule support."
-   filename "mule-base-1.49-pkg.tar.gz"
-   md5sum "36076d218b81c248fcd79ade302faf26"
-   size 446628
+   filename "mule-base-1.50-pkg.tar.gz"
+   md5sum "44b54089929ddfc59c59d322a29e9a38"
+   size 446932
    provides (canna-leim canna char-table china-util cyril-util isearch-ext japan-util ccl can-n-egg mule-help)
    requires (fsf-compat xemacs-base apel)
    type regular
