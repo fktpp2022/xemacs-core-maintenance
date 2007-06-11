@@ -326,19 +326,19 @@
 (package-get-update-base-entry (quote
 (perl-modes
   (standards-version 1.1
-   version "1.09"
+   version "1.10"
    author-version "No-Upstream-Ver"
-   date "2006-05-01"
-   build-date "2006-05-01"
+   date "2007-06-11"
+   build-date "2007-06-11"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Perl support."
-   filename "perl-modes-1.09-pkg.tar.gz"
-   md5sum "4728dc3f137191cc0adc18cb4ef5f3a9"
-   size 165762
+   filename "perl-modes-1.10-pkg.tar.gz"
+   md5sum "504c341050c2e109a7aa2d616cc95b45"
+   size 200511
    provides (cperl-mode perl-mode)
    requires (xemacs-base ispell ps-print edit-utils fsf-compat)
    type regular
@@ -678,19 +678,19 @@
 (package-get-update-base-entry (quote
 (tramp
   (standards-version 1.1
-   version "1.37"
-   author-version "2.0.55"
-   date "2007-04-01"
-   build-date "2007-04-01"
+   version "1.38"
+   author-version "2.0.56"
+   date "2007-06-11"
+   build-date "2007-06-11"
    maintainer "Kai Groﬂjohann <kai.grossjohann@gmx.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Remote shell-based file editing."
-   filename "tramp-1.37-pkg.tar.gz"
-   md5sum "d3406c0df44ede7b434a0f3c70e7dde7"
-   size 298584
+   filename "tramp-1.38-pkg.tar.gz"
+   md5sum "9997f770c0cb86a9733d232fd9f2130d"
+   size 304648
    provides (tramp tramp-efs tramp-ftp tramp-smb tramp-util tramp-uu
              tramp-vc trampcache)
    requires (tramp xemacs-base vc efs dired mail-lib gnus ediff sh-script)
@@ -1251,20 +1251,20 @@
 (package-get-update-base-entry (quote
 (psgml
   (standards-version 1.1
-   version "1.44"
-   author-version "1.3.1"
-   date "2005-04-05"
-   build-date "2005-04-05"
+   version "1.45"
+   author-version "1.3.2"
+   date "2007-06-11"
+   build-date "2007-06-11"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Validated HTML/SGML editing."
-   filename "psgml-1.44-pkg.tar.gz"
-   md5sum "9edbc1b72754f45d23cf73b287b6a2aa"
-   size 302065
-   provides (iso-sgml psgml-api psgml-charent psgml-debug psgml-dtd psgml-edit psgml-fs psgml-html psgml-info psgml-parse psgml-sysdep psgml-xemacs psgml sgml-mode)
+   filename "psgml-1.45-pkg.tar.gz"
+   md5sum "c399c8fe6df74743e230f0d4b2f9abe9"
+   size 307383
+   provides (iso-sgml psgml-api psgml-charent psgml-debug psgml-dtd psgml-edit psgml-fs psgml-html psgml-ids psgml-info psgml-parse psgml-sysdep psgml-xemacs psgml sgml-mode)
    requires (xemacs-base edit-utils edebug xemacs-devel mail-lib fsf-compat eterm sh-script ps-print)
    type regular
 ))
@@ -1911,19 +1911,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "2.12"
+   version "2.13"
    author-version "No-Upstream-Ver"
-   date "2007-05-09"
-   build-date "2007-05-12"
+   date "2007-06-11"
+   build-date "2007-06-11"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-2.12-pkg.tar.gz"
-   md5sum "40797012fbe6c38105f7361863cf8e29"
-   size 778365
+   filename "prog-modes-2.13-pkg.tar.gz"
+   md5sum "54c9caf1ca0c9bef27c07e036e960306"
+   size 781618
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode lua-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
