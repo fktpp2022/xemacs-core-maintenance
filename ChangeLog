@@ -1,3 +1,17 @@
+2007-06-12  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-output-directory): Removed.
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-output-root-directory): New.
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-map-ftp-to-http): Add sa.xemacs.org.
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-file): Use
+	`package-get-2-download-sites-output-root-directory'.
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites): Update docstring.
+
 2006-06-03  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/website/package-get-2-download-sites.el

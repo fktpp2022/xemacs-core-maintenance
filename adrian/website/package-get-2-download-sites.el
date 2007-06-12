@@ -40,9 +40,9 @@
      "xemacs.xmundo.net")
    'words))
 
-(defconst package-get-2-download-sites-output-directory
+(defconst package-get-2-download-sites-output-root-directory
   "c:\\Hacking\\cvs.xemacs.org\\XEmacs\\xemacsweb\\"
-  "Put output files of `package-get-2-download-sites' in this directory.")
+  "Put output files of `package-get-2-download-sites' in hierarchy under this directory.")
 
 ; Missing from package-get.el:
 ; ftp://ftp.planetmirror.com/pub/xemacs/beta/experimental/packages/
@@ -67,6 +67,9 @@
         "ftp.us.xemacs.org")
       'words) host)
     (concat host "/ftp/" path))
+   ((string-match "ftp\\.sa\\.xemacs\\.org" host)
+    (concat host "/"
+            (substring path (length "pub/xemacs.org/"))))
    ((string-match "ftp\\.it\\.xemacs\\.org" host)
     (concat host "/"
             (substring path (length "unix/packages/XEMACS/"))))
@@ -83,7 +86,7 @@
 
 (defun package-get-2-download-sites-file (file site-list teaser)
   (with-temp-file
-      (expand-file-name file package-get-2-download-sites-output-directory)
+      (expand-file-name file package-get-2-download-sites-output-root-directory)
     ;; Automatically buffer-local when set in any fashion:
     (setq buffer-file-coding-system 'no-conversion-unix)
     (insert
@@ -164,7 +167,7 @@
 
 (defun package-get-2-download-sites ()
   "Generate files under
-  `package-get-2-download-sites-output-directory' based on current
+  `package-get-2-download-sites-output-root-directory' based on current
   values of `package-get-download-sites' and
   `package-get-pre-release-download-sites'."
   (interactive)
