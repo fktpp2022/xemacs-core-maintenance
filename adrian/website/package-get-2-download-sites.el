@@ -60,6 +60,8 @@
 ; HTTP path exceptions (see xemacsweb\Download\index.content):
 (defun package-get-2-download-sites-map-ftp-to-http (host path)
   (cond
+   ;; http path needs /ftp/ inserted between host name and ftp path
+   ;; component
    ((string-match
      (regexp-opt
       '("ftp.be.xemacs.org"
@@ -67,6 +69,11 @@
         "ftp.us.xemacs.org")
       'words) host)
     (concat host "/ftp/" path))
+   ;; http path needs initial substring removed from ftp path
+   ;; (multiple variants)
+   ((string-match "ftp\\.gr\\.xemacs\\.org" host)
+    (concat host "/"
+            (substring path (length "mirrors/XEmacs/"))))
    ((string-match "ftp\\.sa\\.xemacs\\.org" host)
     (concat host "/"
             (substring path (length "pub/xemacs.org/"))))
@@ -79,8 +86,10 @@
    ((string-match "ftp\\.hk\\.xemacs\\.org" host)
     (concat "xemacsftp.hkmirror.org/"
             (substring path (length "pub/xemacsftp/"))))
+   ;; http path needs component stripped out of ftp path
    ((string-match "ftp\\.nl\\.xemacs\\.org" host)
     (concat host "/" (replace-in-string path "/ftp/" "/")))
+   ;; http path is same as ftp path
    (t
     (concat host "/" path))))
 
