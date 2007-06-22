@@ -238,21 +238,21 @@
 (package-get-update-base-entry (quote
 (oo-browser
   (standards-version 1.1
-   version "1.04"
+   version "1.05"
    author-version "4.08"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2007-06-22"
+   build-date "2007-06-22"
    maintainer "Jake Colman <jake.colman@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "OO-Browser: The Multi-Language Object-Oriented Code Browser"
-   filename "oo-browser-1.04-pkg.tar.gz"
-   md5sum "72cb3bbfbe985d8989c564ca53cffe3c"
-   size 515713
+   filename "oo-browser-1.05-pkg.tar.gz"
+   md5sum "0d64623fb29aeca39ce1bdf4d2043997"
+   size 517598
    provides (c++-browse clos-browse eif-browse hasht hmouse-br info-browse java-brows objc-brows pyth-brows smt-browse)
-   requires (xemacs-base hyperbole)
+   requires (xemacs-base hyperbole gnus sh-script)
    type regular
 ))
 ))
@@ -2461,19 +2461,19 @@
 (package-get-update-base-entry (quote
 (net-utils
   (standards-version 1.1
-   version "1.52"
+   version "1.53"
    author-version "N/A"
-   date "2007-03-06"
-   build-date "2007-03-06"
+   date "2007-06-22"
+   build-date "2007-06-22"
    maintainer "Steve Youngs <steve@youngs.au.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Miscellaneous Networking Utilities."
-   filename "net-utils-1.52-pkg.tar.gz"
-   md5sum "a14b86b4e30eda7e744de55de087fbea"
-   size 155813
+   filename "net-utils-1.53-pkg.tar.gz"
+   md5sum "f6cc2fd6432affca0be14dbef8719058"
+   size 158341
    provides (ilisp-browse-cltl2 xemacsbug feedmail metamail
 	     net-utils rcompile shadowfile webjump webster-www
 	     dig dns dns-mode xml google-query mozmail)
