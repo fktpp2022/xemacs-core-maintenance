@@ -260,21 +260,21 @@
 (package-get-update-base-entry (quote
 (hyperbole
   (standards-version 1.0
-   version "1.16"
-   author-version "4.18"
-   date "2004-06-13"
-   build-date "2004-06-13"
+   version "1.17"
+   author-version "5.0"
+   date "2007-06-27"
+   build-date "2007-06-27"
    maintainer "Mats Lidell <matsl@xemacs.org>"
    distribution stable
    priority high
    category "standard"
    dump nil
    description "Hyperbole: The Everyday Info Manager"
-   filename "hyperbole-1.16-pkg.tar.gz"
-   md5sum "64be21a91b7ef00696b19478ccef90f6"
-   size 636211
+   filename "hyperbole-1.17-pkg.tar.gz"
+   md5sum "5e0cb017aa39683ef4b912b8e4f4497d"
+   size 555380
    provides (hact hactypes hargs hbdata hbmap hbut hgnus hhist hib-doc-id hib-kbd hibtypes hinit hlvar hmail hmh hmoccur hmous-info hmouse-drv hmouse-key hmouse-mod hmouse-tag hpath hrmail hsite hsmail hsys-w3 hsys-wais htz hui-menu hui-mini hui-mouse hui-window hui-xe-but hui hvar hversion hvm hypb hyperbole set wconfig wrolo-logic wrolo-menu wrolo)
-   requires (xemacs-base mail-lib calendar vm text-modes gnus mh-e rmail apel tm sh-script net-utils)
+   requires (xemacs-base mail-lib calendar vm text-modes gnus mh-e rmail apel tm sh-script net-utils ecrypto)
    type regular
 ))
 ))
