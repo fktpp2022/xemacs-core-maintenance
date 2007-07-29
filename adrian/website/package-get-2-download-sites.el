@@ -44,6 +44,10 @@
   "c:\\Hacking\\cvs.xemacs.org\\XEmacs\\xemacsweb\\"
   "Put output files of `package-get-2-download-sites' in hierarchy under this directory.")
 
+(defconst package-get-2-download-sites-experimental-packages-regex
+"[^/]+/experimental/packages$"
+"Regular expression matching package pre-release path.")
+
 ; Missing from package-get.el:
 ; ftp://ftp.planetmirror.com/pub/xemacs/beta/experimental/packages/
 ; ** Ping ** ping ** ftp.au.xemacs.org
@@ -146,8 +150,8 @@
            (second e)
            (replace-in-string
             (third e)
-            "/[^/]+/experimental/packages$"
-            "/binaries/win32/netinstall/xemacs-i586-pc-win32-21.4.13.tar.gz")))
+            package-get-2-download-sites-experimental-packages-regex
+            "binaries/win32/netinstall/xemacs-i586-pc-win32-21.4.13.tar.gz")))
    package-get-pre-release-download-sites))
 
 (defun package-get-2-download-sites-installshield ()
@@ -157,8 +161,8 @@
            (second e)
            (replace-in-string
             (third e)
-            "/[^/]+/experimental/packages$"
-            "/binaries/win32/installshield/xemacs-21.5.17.exe")))
+            package-get-2-download-sites-experimental-packages-regex
+            "binaries/win32/installshield/xemacs-21.5.17.exe")))
    package-get-pre-release-download-sites))
 
 (defun package-get-2-download-sites-innosetup ()
@@ -168,8 +172,8 @@
            (second e)
            (replace-in-string
             (third e)
-            "/[^/]+/experimental/packages$"
-            "/binaries/win32/InnoSetup/XEmacs%20Setup%2021.4.19.exe")))
+            package-get-2-download-sites-experimental-packages-regex
+            "binaries/win32/InnoSetup/XEmacs_Setup_21.4.20.exe")))
    package-get-pre-release-download-sites))
 
 ; package-get-2-download-sites-gamma

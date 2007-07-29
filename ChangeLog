@@ -1,3 +1,19 @@
+2007-07-29  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/package-get-2-download-sites.el:
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-experimental-packages-regex): New.
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-netinstall): Use
+	`package-get-2-download-sites-experimental-packages-regex'.
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-installshield): Use
+	`package-get-2-download-sites-experimental-packages-regex'.
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-innosetup): Use
+	`package-get-2-download-sites-experimental-packages-regex'.
+	Update for 21.4.20 kit.
+
 2007-06-23  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/website/package-get-2-download-sites.el
