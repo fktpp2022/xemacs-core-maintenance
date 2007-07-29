@@ -1141,19 +1141,19 @@
 (package-get-update-base-entry (quote
 (mule-base
   (standards-version 1.1
-   version "1.51"
+   version "1.52"
    author-version "No-Upstream-Ver"
-   date "2007-07-24"
-   build-date "2007-07-24"
+   date "2007-07-29"
+   build-date "2007-07-29"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Basic Mule support."
-   filename "mule-base-1.51-pkg.tar.gz"
-   md5sum "0044c4de1626bd84840c332640742238"
-   size 446905
+   filename "mule-base-1.52-pkg.tar.gz"
+   md5sum "82c05c3cff7a8ccc0f315a4e29be0224"
+   size 447096
    provides (canna-leim canna char-table china-util cyril-util isearch-ext japan-util ccl can-n-egg mule-help)
    requires (fsf-compat xemacs-base apel)
    type regular
