@@ -899,19 +899,19 @@
 (package-get-update-base-entry (quote
 (mule-ucs
   (standards-version 1.1
-   version "1.14"
+   version "1.15"
    author-version "0.84"
-   date "2005-06-21"
-   build-date "2005-06-21"
+   date "2007-08-14"
+   build-date "2007-08-14"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Extended coding systems (including Unicode) for XEmacs."
-   filename "mule-ucs-1.14-pkg.tar.gz"
-   md5sum "b1e0eb84dc1675400b867a57d38ffb36"
-   size 1300714
+   filename "mule-ucs-1.15-pkg.tar.gz"
+   md5sum "0f057c137f9dd6f646fdac7111594317"
+   size 1300704
    provides (mccl-font mucs-ccl mucs-error mucs-type mucs mule-uni tae tbl-mg trans-util txt-tbl un-data un-define un-supple un-tools un-trbase unicode unidata utf u-cns-1 u-cns-2 u-cns-3 u-cns-4 u-cns-5 u-cns-6 u-cns-7 uascii ubig5 uetiopic ugb2312 uipa uiscii uiso8859-1 uiso8859-14 uiso8859-15 uiso8859-2 uiso8859-3 uiso8859-4 uiso8859-5 uiso8859-6 uiso8859-7 uiso8859-8 uiso8859-9 ujisx0201 ujisx0208 ujisx0212 uksc5601 usisheng usupple utibetan utis620 uviscii)
    requires (mule-base latin-euro-standards)
    type regular
