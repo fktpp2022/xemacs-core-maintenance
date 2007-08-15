@@ -1119,19 +1119,19 @@
 (package-get-update-base-entry (quote
 (locale
   (standards-version 1.1
-   version "1.26"
+   version "1.27"
    author-version "No-Upstream-Ver"
-   date "2007-05-21"
-   build-date "2007-05-21"
+   date "2007-08-15"
+   build-date "2007-08-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Localized menubars and localized splash screens."
-   filename "locale-1.26-pkg.tar.gz"
-   md5sum "b48e4cbdfa137e148623fa9dddf0a5ea"
-   size 47133
+   filename "locale-1.27-pkg.tar.gz"
+   md5sum "700558e6768f3c10e35b000badfc31b3"
+   size 60106
    provides ()
    requires (mule-base)
    type regular
@@ -1713,19 +1713,19 @@
 (package-get-update-base-entry (quote
 (edt
   (standards-version 1.1
-   version "1.13"
+   version "1.14"
    author-version "No-Upstream-Ver"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2007-08-15"
+   build-date "2007-08-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "DEC EDIT/EDT emulation."
-   filename "edt-1.13-pkg.tar.gz"
-   md5sum "1ca337b8b41799394068717d8d716516"
-   size 62754
+   filename "edt-1.14-pkg.tar.gz"
+   md5sum "39475ea90ad75c0c64e7ebf2948dfc0a"
+   size 62824
    provides (edt)
    requires (xemacs-base)
    type regular
@@ -2683,19 +2683,19 @@
 (package-get-update-base-entry (quote
 (apel
   (standards-version 1.1
-   version "1.32"
+   version "1.33"
    author-version "10.6"
-   date "2005-12-06"
-   build-date "2005-12-06"
+   date "2007-08-15"
+   build-date "2007-08-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "A Portable Emacs Library.  Used by XEmacs MIME support."
-   filename "apel-1.32-pkg.tar.gz"
-   md5sum "0c3f9d60d3bdaf4a7f4eaf2bdf656e84"
-   size 121589
+   filename "apel-1.33-pkg.tar.gz"
+   md5sum "c58491a8929e210e503531dfd4e4c7a2"
+   size 121007
    provides (atype emu-20 emu-e19 emu-x20 emu-xemacs emu file-detect filename install mule-caesar path-util richtext std11-parse std11 tinyrich)
    requires (fsf-compat xemacs-base)
    type regular
