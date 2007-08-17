@@ -1,3 +1,9 @@
+2007-08-17  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-map-ftp-to-http): Remove ftp.us from
+	exceptions.
+
 2007-07-29  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/website/package-get-2-download-sites.el:

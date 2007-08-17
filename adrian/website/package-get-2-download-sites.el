@@ -69,8 +69,7 @@
    ((string-match
      (regexp-opt
       '("ftp.be.xemacs.org"
-        "ftp.ch.xemacs.org"
-        "ftp.us.xemacs.org")
+        "ftp.ch.xemacs.org")
       'words) host)
     (concat host "/ftp/" path))
    ;; http path needs initial substring removed from ftp path
