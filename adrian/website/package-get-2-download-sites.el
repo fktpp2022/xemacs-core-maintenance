@@ -27,11 +27,6 @@
 (defconst package-get-2-download-sites-ftp-only-regexp
   (regexp-opt
    '(
-     "ftp.jp.xemacs.org"                ; currently no content and
-					; ftp-only; contacted
-					; ring.aist.go.jp requesting
-					; permission to delegate
-					; jp.xemacs.org.
      "ftp.nrc.ca"
      "ftp.pasteur.fr"
      "mirror.cict.fr"
