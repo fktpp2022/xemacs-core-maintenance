@@ -1823,21 +1823,21 @@
 (package-get-update-base-entry (quote
 (vc
   (standards-version 1.1
-   version "1.41"
+   version "1.42"
    author-version "No-Upstream-Ver"
-   date "2005-06-05"
-   build-date "2005-06-05"
+   date "2007-08-28"
+   build-date "2007-08-28"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Version Control for Free systems."
-   filename "vc-1.41-pkg.tar.gz"
-   md5sum "78b4e9fefebd73d45e0953f719268d67"
-   size 94597
-   provides (vc vc-hooks)
-   requires (dired xemacs-base vc mail-lib ediff)
+   filename "vc-1.42-pkg.tar.gz"
+   md5sum "d217544fcf4cb8a66748b36ca7d8baf1"
+   size 229770
+   provides (vc vc-hooks vc-arch vc-cvs vc-git vc-mcvs vc-rcs vc-sccs vc-svn mercurial vc-xemacs log-edit)
+   requires (dired xemacs-base vc mail-lib ediff sh-script pcl-cvs tramp prog-modes elib edebug gnus)
    type regular
 ))
 ))
@@ -1911,19 +1911,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "2.13"
+   version "2.14"
    author-version "No-Upstream-Ver"
-   date "2007-06-11"
-   build-date "2007-06-11"
+   date "2007-08-28"
+   build-date "2007-08-28"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-2.13-pkg.tar.gz"
-   md5sum "54c9caf1ca0c9bef27c07e036e960306"
-   size 781618
+   filename "prog-modes-2.14-pkg.tar.gz"
+   md5sum "8b5315a3a181089d9b1eb853c200afc9"
+   size 777998
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode lua-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
@@ -1977,19 +1977,19 @@
 (package-get-update-base-entry (quote
 (ediff
   (standards-version 1.1
-   version "1.70"
+   version "1.71"
    author-version "2.75"
-   date "2007-08-19"
-   build-date "2007-08-19"
+   date "2007-08-28"
+   build-date "2007-08-28"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Interface over GNU patch."
-   filename "ediff-1.70-pkg.tar.gz"
-   md5sum "f43113e2aae13d6d4c6c025466441052"
-   size 318140
+   filename "ediff-1.71-pkg.tar.gz"
+   md5sum "8801dc25037a24e6d86d468648a451f4"
+   size 318168
    provides (ediff-diff ediff-help ediff-hook ediff-init ediff-merg ediff-mult ediff-ptch ediff-tbar ediff-util ediff-vers ediff-wind ediff)
    requires (pcl-cvs elib dired xemacs-base edebug prog-modes)
    type regular
