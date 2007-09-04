@@ -1317,19 +1317,19 @@
 (package-get-update-base-entry (quote
 (hm--html-menus
   (standards-version 1.1
-   version "1.23"
+   version "1.24"
    author-version "5.9"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2007-09-04"
+   build-date "2007-09-04"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "HTML editing."
-   filename "hm--html-menus-1.23-pkg.tar.gz"
-   md5sum "c625e8070a7abfed6fb1f13d04a38e51"
-   size 179091
+   filename "hm--html-menus-1.24-pkg.tar.gz"
+   md5sum "70ece9ee7dcc6c2bf9147c0bf4729d08"
+   size 179443
    provides (adapt hm--date hm--html-configuration hm--html-drag-and-drop hm--html-indentation hm--html-keys hm--html-menu hm--html-mode hm--html-not-standard hm--html html-view internal-drag-and-drop tmpl-minor-mode)
    requires (dired xemacs-base)
    type regular
@@ -1471,19 +1471,19 @@
 (package-get-update-base-entry (quote
 (eshell
   (standards-version 1.1
-   version "1.11"
+   version "1.12"
    author-version "2.4.1"
-   date "2007-05-14"
-   build-date "2007-05-14"
+   date "2007-09-04"
+   build-date "2007-09-04"
    maintainer "John Wiegley <johnw@gnu.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Command shell implemented entirely in Emacs Lisp"
-   filename "eshell-1.11-pkg.tar.gz"
-   md5sum "a147c4e82445d6c147a4f4743cac6358"
-   size 232620
+   filename "eshell-1.12-pkg.tar.gz"
+   md5sum "4e3561c512b04049956e51f8194fbbb1"
+   size 232715
    provides (em-alias em-banner em-basic em-cmpl em-dirs em-glob em-hist em-ls em-pred em-prompt em-rebind em-script em-smart em-term em-unix em-xtra esh-arg esh-cmd esh-ext esh-io esh-maint esh-mode esh-module esh-opt esh-proc esh-test esh-toggle esh-util esh-var eshell)
    requires (xemacs-base eterm)
    type regular
@@ -2485,19 +2485,19 @@
 (package-get-update-base-entry (quote
 (w3
   (standards-version 1.1
-   version "1.33"
+   version "1.34"
    author-version "4.0pre47"
-   date "2006-05-17"
-   build-date "2006-05-17"
+   date "2007-09-04"
+   build-date "2007-09-04"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "A Web browser."
-   filename "w3-1.33-pkg.tar.gz"
-   md5sum "3f1fc223413905860eafaeee075808f4"
-   size 695864
+   filename "w3-1.34-pkg.tar.gz"
+   md5sum "699820c9e6939f8067ef27bd86deded6"
+   size 696389
    provides (css devices w3-auto dsssl-flow dsssl font images mm mule-sysdp socks ssl urlauth url-cache url-cookie url-file url-gopher url-gw url-http url-ldap url-mail url-misc url-news url-ns url-parse url-vars url w3-about w3-auto w3-cfg w3-cus w3-display w3-emacs19 w3-e19 w3-e20 w3-elisp w3-emulate w3-forms w3-hot w3-hotindex w3-imap w3-java w3-jscript w3-keyword w3-latex w3-menu w3-mouse w3-parse w3-print w3-props w3-script w3-structure w3-speak w3-style w3-sysdp w3-toolbar w3-vars w3-widget w3-xemacs w3-xemac w3)
    requires (w3 mail-lib xemacs-base ecrypto)
    type regular
@@ -2507,19 +2507,19 @@
 (package-get-update-base-entry (quote
 (vm
   (standards-version 1.1
-   version "7.22"
+   version "7.23"
    author-version "7.17"
-   date "2005-06-06"
-   build-date "2005-06-06"
+   date "2007-09-04"
+   build-date "2007-09-04"
    maintainer "Kyle Jones <kyle_jones@wonderworks.com>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "An Emacs mailer."
-   filename "vm-7.22-pkg.tar.gz"
-   md5sum "067b3cac6c8b6ee68a5fd2abf1e0acea"
-   size 822094
+   filename "vm-7.23-pkg.tar.gz"
+   md5sum "731b3067786f0dfd74083141bdb52176"
+   size 822753
    provides (tapestry vm-byteopts vm-delete vm-digest vm-easymenu vm-edit vm-folder vm-imap vm-license vm-macro vm-mark vm-menu vm-message vm-mime vm-minibuf vm-misc vm-motion vm-mouse vm-page vm-pop vm-reply vm-save vm-search vm-sort vm-startup vm-summary vm-thread vm-toolbar vm-undo vm-user vm-vars vm vm-version vm-virtual vm-window)
    requires (mail-lib xemacs-base)
    type regular
