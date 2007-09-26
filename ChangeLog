@@ -1,3 +1,9 @@
+2007-09-26  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites-ftp-only-regexp): Change
+	ftp.cn.postgresql.org to ftp.cn.xemacs.org.
+
 2007-09-25  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/website/package-get-2-download-sites.el

@@ -27,7 +27,7 @@
 (defconst package-get-2-download-sites-ftp-only-regexp
   (regexp-opt
    '(
-     "ftp.cn.postgresql.org"
+     "ftp.cn.xemacs.org"
      "ftp.nrc.ca"
      "ftp.pasteur.fr"
      "mirror.cict.fr"
