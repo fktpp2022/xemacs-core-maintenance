@@ -1,3 +1,16 @@
+2007-10-07  Adrian Aichner  <adrian@xemacs.org>
+
+	* adrian/website/package-get-2-download-sites.el: Remove
+	InstallShield and Netinstall information, add Beta XEmacs and
+	Gnuclient InnoSetup kits.
+	* adrian/website/package-get-2-download-sites.el (package-get-2-download-sites-netinstall): Removed.
+	* adrian/website/package-get-2-download-sites.el (package-get-2-download-sites-installshield): Removed.
+	* adrian/website/package-get-2-download-sites.el (package-get-2-download-sites-innosetup): Refactor to handle Stable, Beta, and Gnuclient kits.
+	* adrian/website/package-get-2-download-sites.el
+	(package-get-2-download-sites): Generate download site files for
+	InnoSetup Beta and Gnuclient kits.  No longer generate Netinstall
+	and InstallShield files.
+
 2007-09-26  Adrian Aichner  <adrian@xemacs.org>
 
 	* adrian/website/package-get-2-download-sites.el

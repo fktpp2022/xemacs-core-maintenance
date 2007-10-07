@@ -138,29 +138,29 @@
            (replace-in-string (third e) "/packages$" "/stable")))
    package-get-download-sites))
 
-(defun package-get-2-download-sites-netinstall ()
-  (mapcar
-   (lambda (e)
-     (list (replace-in-string (first e) " Pre-Releases" "")
-           (second e)
-           (replace-in-string
-            (third e)
-            package-get-2-download-sites-experimental-packages-regex
-            "binaries/win32/netinstall/xemacs-i586-pc-win32-21.4.13.tar.gz")))
-   package-get-pre-release-download-sites))
+; (defun package-get-2-download-sites-netinstall ()
+;   (mapcar
+;    (lambda (e)
+;      (list (replace-in-string (first e) " Pre-Releases" "")
+;            (second e)
+;            (replace-in-string
+;             (third e)
+;             package-get-2-download-sites-experimental-packages-regex
+;             "binaries/win32/netinstall/xemacs-i586-pc-win32-21.4.13.tar.gz")))
+;    package-get-pre-release-download-sites))
 
-(defun package-get-2-download-sites-installshield ()
-  (mapcar
-   (lambda (e)
-     (list (replace-in-string (first e) " Pre-Releases" "")
-           (second e)
-           (replace-in-string
-            (third e)
-            package-get-2-download-sites-experimental-packages-regex
-            "binaries/win32/installshield/xemacs-21.5.17.exe")))
-   package-get-pre-release-download-sites))
+; (defun package-get-2-download-sites-installshield ()
+;   (mapcar
+;    (lambda (e)
+;      (list (replace-in-string (first e) " Pre-Releases" "")
+;            (second e)
+;            (replace-in-string
+;             (third e)
+;             package-get-2-download-sites-experimental-packages-regex
+;             "binaries/win32/installshield/xemacs-21.5.17.exe")))
+;    package-get-pre-release-download-sites))
 
-(defun package-get-2-download-sites-innosetup ()
+(defun package-get-2-download-sites-innosetup (kit)
   (mapcar
    (lambda (e)
      (list (replace-in-string (first e) " Pre-Releases" "")
@@ -168,7 +168,7 @@
            (replace-in-string
             (third e)
             package-get-2-download-sites-experimental-packages-regex
-            "binaries/win32/InnoSetup/XEmacs_Setup_21.4.20.exe")))
+            (concat "binaries/win32/InnoSetup/" kit))))
    package-get-pre-release-download-sites))
 
 ; package-get-2-download-sites-gamma
@@ -229,45 +229,70 @@
   <p><a href=\"#index\">Goto</a> Index</p>
 
 ")
+;   (package-get-2-download-sites-file
+;    "Download/win32/netinstall-win32.txt"
+;    (package-get-2-download-sites-netinstall)
+;    "
+;   <a id=\"Netinstall-Download\" name=\"Netinstall-Download\">Download</a>
+;   an outdated Windows installkit from <a
+;   href=\"http://ftp.xemacs.org/xemacs/binaries/win32/netinstall/\">ftp.xemacs.org</a>
+;   or a mirror in your country, if you need to use a release not
+;   available in form of the recommended <a
+;   href=\"#InnoSetup-Download\">InnoSetup</a> install kit for some
+;   reason:
+
+;   <p><a href=\"#index\">Goto</a> Index</p>
+; ")
+;   (package-get-2-download-sites-file
+;    "Download/win32/installshield-win32.txt"
+;    (package-get-2-download-sites-installshield)
+;    "  <a id=\"InstallShield-Download\"
+;   name=\"InstallShield-Download\">Download</a> an outdated Windows
+;   installkit from <a
+;   href=\"http://ftp.xemacs.org/xemacs/binaries/win32/installshield/\">ftp.xemacs.org</a>
+;   or a mirror in your country, if you don't want to use the if you
+;   need to use a release not available in form of the recommended <a
+;   href=\"#InnoSetup-Download\">InnoSetup</a> install kit for some
+;   reason:
+
+;   <p><a href=\"#index\">Goto</a> Index</p>
+
+; ")
   (package-get-2-download-sites-file
-   "Download/win32/netinstall-win32.txt"
-   (package-get-2-download-sites-netinstall)
+   "Download/win32/innosetup-stable-win32.txt"
+   (package-get-2-download-sites-innosetup "XEmacs_Setup_21.4.20.exe")
    "
-  <a id=\"Netinstall-Download\" name=\"Netinstall-Download\">Download</a>
-  an outdated Windows installkit from <a
-  href=\"http://ftp.xemacs.org/xemacs/binaries/win32/netinstall/\">ftp.xemacs.org</a>
-  or a mirror in your country, if you need to use a release not
-  available in form of the recommended <a
-  href=\"#InnoSetup-Download\">InnoSetup</a> install kit for some
-  reason:
-
-  <p><a href=\"#index\">Goto</a> Index</p>
-")
-  (package-get-2-download-sites-file
-   "Download/win32/installshield-win32.txt"
-   (package-get-2-download-sites-installshield)
-   "  <a id=\"InstallShield-Download\"
-  name=\"InstallShield-Download\">Download</a> an outdated Windows
-  installkit from <a
-  href=\"http://ftp.xemacs.org/xemacs/binaries/win32/installshield/\">ftp.xemacs.org</a>
-  or a mirror in your country, if you don't want to use the if you
-  need to use a release not available in form of the recommended <a
-  href=\"#InnoSetup-Download\">InnoSetup</a> install kit for some
-  reason:
-
-  <p><a href=\"#index\">Goto</a> Index</p>
-
-")
-  (package-get-2-download-sites-file
-   "Download/win32/innosetup-win32.txt"
-   (package-get-2-download-sites-innosetup)
-   "
-  <a id=\"InnoSetup-Download\" name=\"InnoSetup-Download\">Download</a>
+  <a id=\"InnoSetup-Stable-Download\" name=\"InnoSetup-Stable-Download\">Download</a>
   the recommended stable native Windows installkit from <a
   href=\"http://ftp.xemacs.org/xemacs/binaries/win32/InnoSetup/\">ftp.xemacs.org</a>
   or a mirror in your country:
 
   <p><a href=\"#index\">Goto</a> Index</p>
+
+")
+  (package-get-2-download-sites-file
+   "Download/win32/innosetup-beta-win32.txt"
+   (package-get-2-download-sites-innosetup "XEmacs_Setup_21.5-b28.exe")
+   "
+  <a id=\"InnoSetup-Beta-Download\" name=\"InnoSetup-Beta-Download\">Download</a>
+  the recommended beta native Windows installkit from <a
+  href=\"http://ftp.xemacs.org/xemacs/binaries/win32/InnoSetup/\">ftp.xemacs.org</a>
+  or a mirror in your country:
+
+  <p><a href=\"#index\">Goto</a> Index</p>
+
+")
+  (package-get-2-download-sites-file
+   "Download/win32/innosetup-gnuclient-win32.txt"
+   (package-get-2-download-sites-innosetup "gnuclient_setup.exe")
+   "
+  <a id=\"InnoSetup-Gnuclient-Download\" name=\"InnoSetup-Gnuclient-Download\">Download</a>
+  the recommended gnuclient Windows installkit from <a
+  href=\"http://ftp.xemacs.org/xemacs/binaries/win32/InnoSetup/\">ftp.xemacs.org</a>
+  or a mirror in your country:
+
+  <p><a href=\"#index\">Goto</a> Index</p>
+
 "))
 
 (defun package-get-2-download-sites-generated-by-string ()
