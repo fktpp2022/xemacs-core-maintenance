@@ -260,7 +260,7 @@
 ; ")
   (package-get-2-download-sites-file
    "Download/win32/innosetup-stable-win32.txt"
-   (package-get-2-download-sites-innosetup "XEmacs_Setup_21.4.20.exe")
+   (package-get-2-download-sites-innosetup "XEmacs_Setup_21.4.21.exe")
    "
   <a id=\"InnoSetup-Stable-Download\" name=\"InnoSetup-Stable-Download\">Download</a>
   the recommended stable native Windows installkit from <a
@@ -272,7 +272,7 @@
 ")
   (package-get-2-download-sites-file
    "Download/win32/innosetup-beta-win32.txt"
-   (package-get-2-download-sites-innosetup "XEmacs_Setup_21.5-b28.exe")
+   (package-get-2-download-sites-innosetup "XEmacs_Setup_21.5-b28-2007-09-26.exe")
    "
   <a id=\"InnoSetup-Beta-Download\" name=\"InnoSetup-Beta-Download\">Download</a>
   the recommended beta native Windows installkit from <a
