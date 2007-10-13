@@ -1,6 +1,28 @@
 ;; Package Index file -- Do not edit manually.
 ;;;@@@
 (package-get-update-base-entry (quote
+(easypg
+  (standards-version 1.1
+   version "1.01"
+   author-version "0.0.15"
+   date "2007-09-06"
+   build-date "2007-09-06"
+   maintainer "Daiki Ueno <ueno@unixuser.org>"
+   distribution xemacs
+   priority high
+   category "standard"
+   dump nil
+   description "GnuPG interface for Emacs."
+   filename "easypg-1.01-pkg.tar.gz"
+   md5sum "2fad20af5ccad90924a5206bb69dbc88"
+   size 72851
+   provides (epg-package-info epg-config epg epa epa-dired epa-file epa-mail epa-setup)
+   requires (xemacs-base dired mail-lib)
+   type regular
+))
+))
+;;;@@@
+(package-get-update-base-entry (quote
 (guided-tour
   (standards-version 1.1
    version "0.51"
@@ -678,19 +700,19 @@
 (package-get-update-base-entry (quote
 (tramp
   (standards-version 1.1
-   version "1.38"
+   version "1.39"
    author-version "2.0.56"
-   date "2007-06-11"
-   build-date "2007-06-11"
+   date "2007-09-16"
+   build-date "2007-09-16"
    maintainer "Kai Groﬂjohann <kai.grossjohann@gmx.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Remote shell-based file editing."
-   filename "tramp-1.38-pkg.tar.gz"
-   md5sum "9997f770c0cb86a9733d232fd9f2130d"
-   size 304648
+   filename "tramp-1.39-pkg.tar.gz"
+   md5sum "a0b68b4e9bf2080fbe164c5dd98b3180"
+   size 304287
    provides (tramp tramp-efs tramp-ftp tramp-smb tramp-util tramp-uu
              tramp-vc trampcache)
    requires (tramp xemacs-base vc efs dired mail-lib gnus ediff sh-script)
@@ -833,19 +855,19 @@
 (package-get-update-base-entry (quote
 (skk
   (standards-version 1.1
-   version "1.23"
+   version "1.24"
    author-version "10.62a"
-   date "2002-09-25"
-   build-date "2002-09-25"
+   date "2007-10-02"
+   build-date "2007-10-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority medium
    category "mule"
    dump nil
    description "MULE: Japanese Language Input Method."
-   filename "skk-1.23-pkg.tar.gz"
-   md5sum "dc35f20896a56c8cf2e7ba16b15e453b"
-   size 1506691
+   filename "skk-1.24-pkg.tar.gz"
+   md5sum "8735a78a15e7a9d00ec59784a16418ab"
+   size 1464019
    provides (skk-auto skk-comp skk-cursor skk-develop skk-foreword skk-gadget skk-isearch skk-kakasi skk-kcode skk-leim skk-look skk-num skk-obsolete skk-server skk-tut skk-vars skk-viper skk vip)
    requires (viper mule-base elib xemacs-base apel)
    type regular
@@ -899,19 +921,19 @@
 (package-get-update-base-entry (quote
 (mule-ucs
   (standards-version 1.1
-   version "1.15"
+   version "1.16"
    author-version "0.84"
-   date "2007-08-14"
-   build-date "2007-08-14"
+   date "2007-09-30"
+   build-date "2007-09-30"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Extended coding systems (including Unicode) for XEmacs."
-   filename "mule-ucs-1.15-pkg.tar.gz"
-   md5sum "0f057c137f9dd6f646fdac7111594317"
-   size 1300704
+   filename "mule-ucs-1.16-pkg.tar.gz"
+   md5sum "827bb32d4258247363ac07d49a9d0e83"
+   size 1300766
    provides (mccl-font mucs-ccl mucs-error mucs-type mucs mule-uni tae tbl-mg trans-util txt-tbl un-data un-define un-supple un-tools un-trbase unicode unidata utf u-cns-1 u-cns-2 u-cns-3 u-cns-4 u-cns-5 u-cns-6 u-cns-7 uascii ubig5 uetiopic ugb2312 uipa uiscii uiso8859-1 uiso8859-14 uiso8859-15 uiso8859-2 uiso8859-3 uiso8859-4 uiso8859-5 uiso8859-6 uiso8859-7 uiso8859-8 uiso8859-9 ujisx0201 ujisx0208 ujisx0212 uksc5601 usisheng usupple utibetan utis620 uviscii)
    requires (mule-base latin-euro-standards)
    type regular
@@ -1097,19 +1119,19 @@
 (package-get-update-base-entry (quote
 (leim
   (standards-version 1.1
-   version "1.25"
+   version "1.26"
    author-version "No-Upstream-Ver"
-   date "2007-05-20"
-   build-date "2007-05-20"
+   date "2007-10-08"
+   build-date "2007-10-08"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority medium
    category "mule"
    dump nil
    description "MULE: Quail.  All non-English and non-Japanese language support."
-   filename "leim-1.25-pkg.tar.gz"
-   md5sum "3fcd7cb1fc808a5d70e2d6a5e6d8781c"
-   size 1736479
+   filename "leim-1.26-pkg.tar.gz"
+   md5sum "e63c195ad16ebf733dd028009ad1d6b0"
+   size 1802729
    provides ()
    requires (leim mule-base fsf-compat xemacs-base latin-euro-standards)
    type regular
@@ -1383,19 +1405,19 @@
 (package-get-update-base-entry (quote
 (calendar
   (standards-version 1.1
-   version "1.33"
+   version "1.34"
    author-version "No-Upstream-Ver"
-   date "2007-07-11"
-   build-date "2007-07-11"
+   date "2007-09-21"
+   build-date "2007-09-21"
    maintainer "Jeff Miller <jeff.miller@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Calendar and diary support."
-   filename "calendar-1.33-pkg.tar.gz"
-   md5sum "ab2b1da03ccc1bb8e059f2b8768fc6bc"
-   size 411206
+   filename "calendar-1.34-pkg.tar.gz"
+   md5sum "2a0db4abd77bab0709fa9e02125e9871"
+   size 411381
    provides (appt cal-china cal-coptic cal-dst cal-french cal-hebrew cal-islam cal-iso cal-japanese cal-julian cal-mayan cal-move cal-persia cal-tex cal-x cal-xemacs calendar diary-lib holidays lunar solar timeclock todo-mode)
    requires (xemacs-base)
    type regular
@@ -1515,19 +1537,19 @@
 (package-get-update-base-entry (quote
 (os-utils
   (standards-version 1.1
-   version "1.39"
+   version "1.40"
    author-version "No-Upstream-Ver"
-   date "2006-09-04"
-   build-date "2006-09-04"
+   date "2007-10-02"
+   build-date "2007-10-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Miscellaneous O/S utilities."
-   filename "os-utils-1.39-pkg.tar.gz"
-   md5sum "75769d942c456dff7a67e4c67b83bd85"
-   size 231532
+   filename "os-utils-1.40-pkg.tar.gz"
+   md5sum "026d78a9ed48f2b66acafdd46309a596"
+   size 233154
    provides (archive-mode background crypt++ crypt ftelnet inf-lisp jka-compr mchat rlogin ssh tar-mode telnet terminal uncompress)
    requires (xemacs-base)
    type single
@@ -1823,19 +1845,19 @@
 (package-get-update-base-entry (quote
 (vc
   (standards-version 1.1
-   version "1.42"
+   version "1.44"
    author-version "No-Upstream-Ver"
-   date "2007-08-28"
-   build-date "2007-08-28"
+   date "2007-09-29"
+   build-date "2007-09-29"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Version Control for Free systems."
-   filename "vc-1.42-pkg.tar.gz"
-   md5sum "d217544fcf4cb8a66748b36ca7d8baf1"
-   size 229770
+   filename "vc-1.44-pkg.tar.gz"
+   md5sum "1a042ee615c24c0ef184196c67e3cc4d"
+   size 231181
    provides (vc vc-hooks vc-arch vc-cvs vc-git vc-mcvs vc-rcs vc-sccs vc-svn mercurial vc-xemacs log-edit)
    requires (dired xemacs-base vc mail-lib ediff sh-script pcl-cvs tramp prog-modes elib edebug gnus)
    type regular
@@ -2373,19 +2395,19 @@
 (package-get-update-base-entry (quote
 (mh-e
   (standards-version 1.1
-   version "1.29"
+   version "1.30"
    author-version "7.4.2"
-   date "2005-03-14"
-   build-date "2005-03-14"
+   date "2007-10-13"
+   build-date "2007-10-13"
    maintainer "XEmacs Beta <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "The XEmacs Interface to the MH Mail System."
-   filename "mh-e-1.29-pkg.tar.gz"
-   md5sum "c4009dbf4aa47d505dd8cb025e326ca3"
-   size 578385
+   filename "mh-e-1.30-pkg.tar.gz"
+   md5sum "62ef7e7e7dca08e06022201d7295d082"
+   size 579896
    provides (mh-alias mh-comp mh-customize mh-e mh-funcs mh-gnus mh-identity mh-inc mh-index mh-junk mh-loaddefs mh-mime mh-pick mh-seq mh-speed mh-unit mh-utils mh-xemacs-compat mh-xemacs-icons)
    requires (gnus mail-lib xemacs-base speedbar rmail tm apel sh-script fsf-compat xemacs-devel net-utils eterm os-utils ecrypto)
    type regular
@@ -2439,21 +2461,21 @@
 (package-get-update-base-entry (quote
 (eudc
   (standards-version 1.1
-   version "1.39"
+   version "1.40"
    author-version "1.32"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2007-10-13"
+   build-date "2007-10-13"
    maintainer "Oscar Figueiredo <oscar@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs Unified Directory Client (LDAP, PH)."
-   filename "eudc-1.39-pkg.tar.gz"
-   md5sum "1c725e74136dc51c02f4e7b7642140a7"
-   size 79488
+   filename "eudc-1.40-pkg.tar.gz"
+   md5sum "a317b05180614b108479b72df63ce3d0"
+   size 79675
    provides (eudc eudc-vars eudc-hotlist eudc-export eudc-bob eudcb-ldap eudcb-ph eudcb-bbdb)
-   requires (fsf-compat xemacs-base bbdb mail-lib gnus rmail tm apel eterm sh-script net-utils)
+   requires (fsf-compat xemacs-base bbdb mail-lib gnus rmail tm apel eterm sh-script net-utils ecrypto)
    type regular
 ))
 ))
@@ -2507,19 +2529,19 @@
 (package-get-update-base-entry (quote
 (vm
   (standards-version 1.1
-   version "7.23"
-   author-version "7.17"
-   date "2007-09-04"
-   build-date "2007-09-04"
+   version "7.26"
+   author-version "7.19"
+   date "2007-10-13"
+   build-date "2007-10-13"
    maintainer "Kyle Jones <kyle_jones@wonderworks.com>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "An Emacs mailer."
-   filename "vm-7.23-pkg.tar.gz"
-   md5sum "731b3067786f0dfd74083141bdb52176"
-   size 822753
+   filename "vm-7.26-pkg.tar.gz"
+   md5sum "6c19e45a8627996049d6c5753c523f5b"
+   size 827558
    provides (tapestry vm-byteopts vm-delete vm-digest vm-easymenu vm-edit vm-folder vm-imap vm-license vm-macro vm-mark vm-menu vm-message vm-mime vm-minibuf vm-misc vm-motion vm-mouse vm-page vm-pop vm-reply vm-save vm-search vm-sort vm-startup vm-summary vm-thread vm-toolbar vm-undo vm-user vm-vars vm vm-version vm-virtual vm-window)
    requires (mail-lib xemacs-base)
    type regular
@@ -2573,19 +2595,19 @@
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.75"
+   version "1.76"
    author-version "No-Upstream-Ver"
-   date "2006-08-14"
-   build-date "2006-08-14"
+   date "2007-09-17"
+   build-date "2007-09-17"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.75-pkg.tar.gz"
-   md5sum "c673fdcda5334e6e83bf694f5bf16d60"
-   size 246585
+   filename "xemacs-devel-1.76-pkg.tar.gz"
+   md5sum "83c7cf07829bc0f953c24cf636b6522c"
+   size 246486
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm ecrypto)
    type single
@@ -2705,19 +2727,19 @@
 (package-get-update-base-entry (quote
 (efs
   (standards-version 1.0
-   version "1.33"
-   author-version "1.23"
-   date "2004-10-04"
-   build-date "2004-10-04"
+   version "1.34"
+   author-version "1.24"
+   date "2007-10-13"
+   build-date "2007-10-13"
    maintainer "Mike Sperber <sperber@informatik.uni-tuebingen.de>"
    distribution stable
    priority medium
    category "standard"
    dump nil
    description "Treat files on remote systems the same as local files."
-   filename "efs-1.33-pkg.tar.gz"
-   md5sum "d0e7badb65439e1ac144aa4588be4db1"
-   size 375842
+   filename "efs-1.34-pkg.tar.gz"
+   md5sum "1f424efc4a55b8da53a7d01136793c9d"
+   size 376920
    provides (efs)
    requires (xemacs-base dired)
    type regular
