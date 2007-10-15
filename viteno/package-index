@@ -2395,19 +2395,19 @@
 (package-get-update-base-entry (quote
 (mh-e
   (standards-version 1.1
-   version "1.30"
+   version "1.31"
    author-version "7.4.2"
-   date "2007-10-13"
-   build-date "2007-10-13"
-   maintainer "XEmacs Beta <xemacs-beta@xemacs.org>"
+   date "2007-10-15"
+   build-date "2007-10-15"
+   maintainer "Mike Kupfer <mike.kupfer@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "The XEmacs Interface to the MH Mail System."
-   filename "mh-e-1.30-pkg.tar.gz"
-   md5sum "62ef7e7e7dca08e06022201d7295d082"
-   size 579896
+   filename "mh-e-1.31-pkg.tar.gz"
+   md5sum "c719416447300950ab3f953b88c0c64d"
+   size 579950
    provides (mh-alias mh-comp mh-customize mh-e mh-funcs mh-gnus mh-identity mh-inc mh-index mh-junk mh-loaddefs mh-mime mh-pick mh-seq mh-speed mh-unit mh-utils mh-xemacs-compat mh-xemacs-icons)
    requires (gnus mail-lib xemacs-base speedbar rmail tm apel sh-script fsf-compat xemacs-devel net-utils eterm os-utils ecrypto)
    type regular
