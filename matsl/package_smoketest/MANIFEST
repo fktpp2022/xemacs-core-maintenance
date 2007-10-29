@@ -3,7 +3,9 @@ buildall.pl             - Controls the build process. The top script.
 xemacs-smoketest.py     - Performs all the builds.
 showlogs.py             - Generates the webpage.
 checkBuild.sh           - Simple minded guard for killing hung xemacs processes.
-report-urls		- Produce html for the table head links
+
+---DATA----
+xemacsBinBuilds.py      - The URLs to the xemacs binaries build reports.
 
 --- EXECUTION ---
 crontab                 - Crontab entries for running the smoketest.
@@ -11,3 +13,4 @@ crontab                 - Crontab entries for running the smoketest.
 --- OLD - NOT USED ---
 xemacs-smoketest.sh     - Performs all the builds. Replaced by xemacs-smoketest.py.
 showlogs.pl             - Generates the webpage. Replaced by showlogs.py.
+report-urls		- Produce html for the table head links

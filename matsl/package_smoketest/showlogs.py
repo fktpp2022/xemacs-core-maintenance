@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+# $Id$
 
 # Generate The XEmacs Package Smoketest Report
 
@@ -6,6 +7,8 @@ import sys
 import os
 import re
 import time
+
+from xemacsBinBuilds import urls
 
 # Output
 IP = None
@@ -120,8 +123,16 @@ print >> IP, """<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
     <!-- Produced by:  \$Id$ -->
 """
     
-# Call python function for doing this.
-os.system("./report-urls")
+print >> IP, "<table border=2 width=\"100%\"><tr><th>Builds</th>" + \
+      "<th><a href=" + urls['21.4-mule'] + ">21.4 mule</a></th>" + \
+      "<th><a href=" + urls['21.5-mule'] + ">21.5 mule</a></th>" + \
+      "<th><a href=" + urls['21.4-nomule'] + ">21.4 NO mule</a></th>" + \
+      "<th><a href=" + urls['21.5-nomule'] + ">21.5 NO mule</a></th>" + \
+      "\n"
+
+## Disabled builds
+## "<th><a href=" + urls['21.1-mule'] + ">21.1 mule</a></th>" + \
+## "<th><a href=" + urls['21.1-nomule'] + ">21.1 NO mule</a></th>\n" + \
 
 # Generate table one row at a time ...
 rows=[]

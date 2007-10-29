@@ -1,4 +1,5 @@
 #!/usr/bin/perl
+# $Id$
 
 # use this time for all time stamps so that they remain the same all over
 my ($sec,$min,$hour,$mday,$mon,$year,$wday,$yday,$isdst) = gmtime(time);
@@ -111,7 +112,7 @@ system "find build/logs -name '*.tgz' -mtime +30 -exec rm '{}' ';'";
 system "./showlogs.py > build/logs/index.html";
 
 # Make mail
-system "./showlogs.pl 1 > build/logs/nologs.html";
+# system "./showlogs.pl 1 > build/logs/nologs.html";
 
 close(LOG);
 flock(LOG, LOCK_UN);

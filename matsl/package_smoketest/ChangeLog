@@ -1,0 +1,14 @@
+2007-10-30  Mats Lidell  <matsl@xemacs.org>
+
+	* MANIFEST: Updated.
+
+	* buildall.pl: Disabled old page generation without links to the
+	build logs. It was never in use.
+
+	* showlogs.py: Generate a better html-page. Earlier versions were
+	terribly bogus (but worked anyway!?). Thanks to Ville Skyttä for
+	telling me about it.
+ 
+	* xemacsBinBuilds.py: Created.
+
+	* xemacs-smoketest.py: Synced with version in use.
