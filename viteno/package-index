@@ -745,21 +745,21 @@
 (package-get-update-base-entry (quote
 (pcl-cvs
   (standards-version 1.1
-   version "1.67"
+   version "1.68"
    author-version "R-2_9_9"
-   date "2006-07-27"
-   build-date "2006-07-27"
+   date "2007-10-30"
+   build-date "2007-10-30"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "CVS frontend."
-   filename "pcl-cvs-1.67-pkg.tar.gz"
-   md5sum "96bd815a42048a0d4527736cc3020a85"
-   size 161871
+   filename "pcl-cvs-1.68-pkg.tar.gz"
+   md5sum "ee343659958ab4abbad5c57a3d07b054"
+   size 162363
    provides (cvs-compat cvs-edit cvs-log cvs-status pcl-cvs-defs pcl-cvs-info pcl-cvs-parse pcl-cvs-util pcl-cvs)
-   requires (xemacs-base elib vc dired edebug ediff edit-utils mail-lib prog-modes)
+   requires (xemacs-base elib vc dired edebug ediff edit-utils mail-lib prog-modes tramp gnus)
    type regular
 ))
 ))
@@ -1845,19 +1845,19 @@
 (package-get-update-base-entry (quote
 (vc
   (standards-version 1.1
-   version "1.44"
+   version "1.45"
    author-version "No-Upstream-Ver"
-   date "2007-09-29"
-   build-date "2007-09-29"
+   date "2007-10-30"
+   build-date "2007-10-30"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Version Control for Free systems."
-   filename "vc-1.44-pkg.tar.gz"
-   md5sum "1a042ee615c24c0ef184196c67e3cc4d"
-   size 231181
+   filename "vc-1.45-pkg.tar.gz"
+   md5sum "643c1b587999f579a21c6bc5a22324e2"
+   size 232529
    provides (vc vc-hooks vc-arch vc-cvs vc-git vc-mcvs vc-rcs vc-sccs vc-svn mercurial vc-xemacs log-edit)
    requires (dired xemacs-base vc mail-lib ediff sh-script pcl-cvs tramp prog-modes elib edebug gnus)
    type regular
