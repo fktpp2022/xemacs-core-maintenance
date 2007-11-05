@@ -1625,19 +1625,19 @@
 (package-get-update-base-entry (quote
 (viper
   (standards-version 1.1
-   version "1.58"
+   version "1.59"
    author-version "3.09"
-   date "2007-08-19"
-   build-date "2007-08-19"
+   date "2007-11-05"
+   build-date "2007-11-05"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "VI emulation support."
-   filename "viper-1.58-pkg.tar.gz"
-   md5sum "3b1bac8ade775fd0826344efc9d7a0f4"
-   size 338630
+   filename "viper-1.59-pkg.tar.gz"
+   md5sum "4f9b6e0a6ce39399573a3ced44fbafc0"
+   size 338779
    provides (viper-cmd viper-ex viper-init viper-keym viper-macs viper-mous viper-util viper)
    requires (xemacs-base)
    type regular
@@ -1933,19 +1933,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "2.14"
+   version "2.15"
    author-version "No-Upstream-Ver"
-   date "2007-08-28"
-   build-date "2007-08-28"
+   date "2007-11-05"
+   build-date "2007-11-05"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-2.14-pkg.tar.gz"
-   md5sum "8b5315a3a181089d9b1eb853c200afc9"
-   size 777998
+   filename "prog-modes-2.15-pkg.tar.gz"
+   md5sum "fe0bab9f80b8bae9f1bafbdfa25b6a30"
+   size 778124
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode lua-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script)
    type regular
@@ -1999,21 +1999,21 @@
 (package-get-update-base-entry (quote
 (ediff
   (standards-version 1.1
-   version "1.71"
+   version "1.72"
    author-version "2.75"
-   date "2007-08-28"
-   build-date "2007-08-28"
+   date "2007-11-05"
+   build-date "2007-11-05"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Interface over GNU patch."
-   filename "ediff-1.71-pkg.tar.gz"
-   md5sum "8801dc25037a24e6d86d468648a451f4"
-   size 318168
+   filename "ediff-1.72-pkg.tar.gz"
+   md5sum "6059b21d8107727cb4d794ca86e0c9e4"
+   size 315934
    provides (ediff-diff ediff-help ediff-hook ediff-init ediff-merg ediff-mult ediff-ptch ediff-tbar ediff-util ediff-vers ediff-wind ediff)
-   requires (pcl-cvs elib dired xemacs-base edebug prog-modes)
+   requires (pcl-cvs elib dired xemacs-base edebug prog-modes gnus tramp vc)
    type regular
 ))
 ))
