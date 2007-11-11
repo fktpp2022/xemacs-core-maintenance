@@ -2749,19 +2749,19 @@
 (package-get-update-base-entry (quote
 (dired
   (standards-version 1.0
-   version "1.17"
-   author-version "7.13"
-   date "2005-04-09"
-   build-date "2005-04-09"
-   maintainer "Mike Sperber <sperber@informatik.uni-tuebingen.de>"
+   version "1.18"
+   author-version "7.14"
+   date "2007-11-11"
+   build-date "2007-11-11"
+   maintainer "Mike Sperber <sperber@deinprogramm.de>"
    distribution stable
    priority medium
    category "standard"
    dump nil
    description "Manage file systems."
-   filename "dired-1.17-pkg.tar.gz"
-   md5sum "fc911843a2e768b657f61d4dc0137a6d"
-   size 201027
+   filename "dired-1.18-pkg.tar.gz"
+   md5sum "5fe2be176b5bb0429849a1d2780920ee"
+   size 202478
    provides (diff dired)
    requires (xemacs-base prog-modes)
    type regular
