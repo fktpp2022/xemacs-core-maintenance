@@ -63,7 +63,7 @@ def log2html(row):
             td = '<td class="buildok">ok<br>'
         else:
             td = '<td class="buildfail">FAIL<br>'
-        print >> IP, td + '<a href=' + log + '>Full</a> | <a href="' + log + '.tail">Tail</a> | <a href="' + macros + '">Macros</a></td>'
+        print >> IP, td + '<a href="' + log + '">Full</a> | <a href="' + log + '.tail">Tail</a> | <a href="' + macros + '">Macros</a></td>'
     print >> IP, '</tr>'
 
 # Generate RSS
@@ -123,12 +123,12 @@ print >> IP, """<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
     <!-- Produced by:  \$Id$ -->
 """
     
-print >> IP, "<table border=2 width=\"100%\"><tr><th>Builds</th>" + \
-      "<th><a href=" + urls['21.4-mule'] + ">21.4 mule</a></th>" + \
-      "<th><a href=" + urls['21.5-mule'] + ">21.5 mule</a></th>" + \
-      "<th><a href=" + urls['21.4-nomule'] + ">21.4 NO mule</a></th>" + \
-      "<th><a href=" + urls['21.5-nomule'] + ">21.5 NO mule</a></th>" + \
-      "\n"
+print >> IP, '<table border=2 width=\"100%\"><tr><th>Builds</th>' + \
+      '<th><a href="' + urls['21.4-mule'] + '">21.4 mule</a></th>' + \
+      '<th><a href="' + urls['21.5-mule'] + '">21.5 mule</a></th>' + \
+      '<th><a href="' + urls['21.4-nomule'] + '">21.4 NO mule</a></th>' + \
+      '<th><a href="' + urls['21.5-nomule'] + '">21.5 NO mule</a></th>' + \
+      '\n'
 
 ## Disabled builds
 ## "<th><a href=" + urls['21.1-mule'] + ">21.1 mule</a></th>" + \
@@ -142,7 +142,7 @@ for r in rows:
     log2html(r)
     
 print >> IP, """</table>
-<p><a href=build-logs>Build history</a></p>
+<p><a href="build-logs">Build history</a></p>
 """
 
 # Add on news ...
