@@ -1,3 +1,11 @@
+2007-11-30  Mats Lidell  <matsl@contactor.se>
+
+	* showlogs.py: Fix bad hrefs with no quotes.
+
+2007-11-11  Mats Lidell  <matsl@xemacs.org>
+
+	* xemacsBinBuilds.py (urls): New XEmacs binaries installed.
+
 2007-10-30  Mats Lidell  <matsl@xemacs.org>
 
 	* MANIFEST: Updated.
