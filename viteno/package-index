@@ -1581,19 +1581,19 @@
 (package-get-update-base-entry (quote
 (igrep
   (standards-version 1.1
-   version "1.15"
+   version "1.16"
    author-version "2.111"
-   date "2007-08-22"
-   build-date "2007-08-22"
+   date "2007-12-17"
+   build-date "2007-12-17"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Enhanced front-end for Grep."
-   filename "igrep-1.15-pkg.tar.gz"
-   md5sum "03b741d339dc63faff49ac8fc33b3a3f"
-   size 21904
+   filename "igrep-1.16-pkg.tar.gz"
+   md5sum "f99d18275def445bf752f71b30687581"
+   size 21993
    provides (igrep)
    requires (dired xemacs-base efs)
    type regular
