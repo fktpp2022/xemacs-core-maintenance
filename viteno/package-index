@@ -2750,9 +2750,9 @@
 (dired
   (standards-version 1.0
    version "1.18"
-   author-version "7.14"
-   date "2007-11-11"
-   build-date "2007-11-11"
+   author-version "7.15"
+   date "2007-12-17"
+   build-date "2007-12-17"
    maintainer "Mike Sperber <sperber@deinprogramm.de>"
    distribution stable
    priority medium
@@ -2760,8 +2760,8 @@
    dump nil
    description "Manage file systems."
    filename "dired-1.18-pkg.tar.gz"
-   md5sum "5fe2be176b5bb0429849a1d2780920ee"
-   size 202478
+   md5sum "1051673c603d73db71aff907957ebba4"
+   size 202628
    provides (diff dired)
    requires (xemacs-base prog-modes)
    type regular
