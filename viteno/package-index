@@ -92,19 +92,19 @@
 (package-get-update-base-entry (quote
 (latin-euro-standards
   (standards-version 1.1
-   version "1.07"
-   author-version "1.07"
-   date "2005-06-29"
-   build-date "2005-06-29"
+   version "1.08"
+   author-version "1.08"
+   date "2007-12-25"
+   build-date "2007-12-25"
    maintainer "Aidan Kehoe <aidan@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Support for the Latin{7,8,9,10} character sets & coding systems."
-   filename "latin-euro-standards-1.07-pkg.tar.gz"
-   md5sum "1557507199aa08bb8b292e02af543f9d"
-   size 13887
+   filename "latin-euro-standards-1.08-pkg.tar.gz"
+   md5sum "1b4a720d12fe2c2f10c17b7e225a379d"
+   size 14049
    provides ()
    requires (mule-base)
    type regular
@@ -678,19 +678,19 @@
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "2.12"
+   version "2.13"
    author-version "No-Upstream-Ver"
-   date "2007-12-18"
-   build-date "2007-12-18"
+   date "2007-12-25"
+   build-date "2007-12-25"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-2.12-pkg.tar.gz"
-   md5sum "47cb6886d1435ad0a651139d2557cb59"
-   size 515425
+   filename "xemacs-base-2.13-pkg.tar.gz"
+   md5sum "33ee670458cfb02bd83b3bacaeae593e"
+   size 515744
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
