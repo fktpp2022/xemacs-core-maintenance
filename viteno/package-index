@@ -2595,19 +2595,19 @@
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.76"
+   version "1.77"
    author-version "No-Upstream-Ver"
-   date "2007-09-17"
-   build-date "2007-09-17"
+   date "2007-12-31"
+   build-date "2007-12-31"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.76-pkg.tar.gz"
-   md5sum "83c7cf07829bc0f953c24cf636b6522c"
-   size 246486
+   filename "xemacs-devel-1.77-pkg.tar.gz"
+   md5sum "86a6427ca5c662360f9ea684b2042186"
+   size 246243
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm ecrypto)
    type single
