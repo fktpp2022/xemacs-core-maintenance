@@ -2639,21 +2639,21 @@
 (package-get-update-base-entry (quote
 (elib
   (standards-version 1.1
-   version "1.12"
+   version "1.13"
    author-version "1.0"
-   date "2007-12-10"
-   build-date "2007-12-10"
+   date "2008-01-01"
+   build-date "2008-01-01"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Portable Emacs Lisp utilities library."
-   filename "elib-1.12-pkg.tar.gz"
-   md5sum "e9de8e1d441af24cf0aa4029544bf6a7"
-   size 74124
+   filename "elib-1.13-pkg.tar.gz"
+   md5sum "807f100587ae43cea8cb399119413147"
+   size 80235
    provides (avltree bintree cookie dll elib-node queue-f queue-m read stack-f stack-m string)
-   requires ()
+   requires (xemacs-base )
    type single
 ))
 ))
