@@ -700,22 +700,22 @@
 (package-get-update-base-entry (quote
 (tramp
   (standards-version 1.1
-   version "1.39"
+   version "1.40"
    author-version "2.0.56"
-   date "2007-09-16"
-   build-date "2007-09-16"
+   date "2008-01-03"
+   build-date "2008-01-03"
    maintainer "Kai Groﬂjohann <kai.grossjohann@gmx.net>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Remote shell-based file editing."
-   filename "tramp-1.39-pkg.tar.gz"
-   md5sum "a0b68b4e9bf2080fbe164c5dd98b3180"
-   size 304287
+   filename "tramp-1.40-pkg.tar.gz"
+   md5sum "a73a6080fdcf4cb7c98d3c7e59c52d5f"
+   size 304372
    provides (tramp tramp-efs tramp-ftp tramp-smb tramp-util tramp-uu
              tramp-vc trampcache)
-   requires (tramp xemacs-base vc efs dired mail-lib gnus ediff sh-script)
+   requires (tramp xemacs-base vc efs dired mail-lib gnus ediff sh-script edebug)
    type regular
 ))
 ))
