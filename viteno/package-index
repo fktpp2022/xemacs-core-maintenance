@@ -678,19 +678,19 @@
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "2.14"
+   version "2.15"
    author-version "No-Upstream-Ver"
-   date "2008-01-04"
-   build-date "2008-01-04"
+   date "2008-01-13"
+   build-date "2008-01-13"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-2.14-pkg.tar.gz"
-   md5sum "193c8ec83572d90134ba1c33ca054e0c"
-   size 515794
+   filename "xemacs-base-2.15-pkg.tar.gz"
+   md5sum "978137d5b998ea6890217741f6654d3f"
+   size 517365
    provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -2749,19 +2749,19 @@
 (package-get-update-base-entry (quote
 (dired
   (standards-version 1.0
-   version "1.18"
-   author-version "7.15"
-   date "2007-12-17"
-   build-date "2007-12-17"
+   version "1.19"
+   author-version "7.16"
+   date "2008-01-13"
+   build-date "2008-01-13"
    maintainer "Mike Sperber <sperber@deinprogramm.de>"
    distribution stable
    priority medium
    category "standard"
    dump nil
    description "Manage file systems."
-   filename "dired-1.18-pkg.tar.gz"
-   md5sum "1051673c603d73db71aff907957ebba4"
-   size 202628
+   filename "dired-1.19-pkg.tar.gz"
+   md5sum "69c51192cd7379bc9bb0de123295daa0"
+   size 203355
    provides (diff dired)
    requires (xemacs-base prog-modes)
    type regular
