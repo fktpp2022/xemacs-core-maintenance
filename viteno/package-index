@@ -348,19 +348,19 @@
 (package-get-update-base-entry (quote
 (perl-modes
   (standards-version 1.1
-   version "1.10"
+   version "1.11"
    author-version "No-Upstream-Ver"
-   date "2007-06-11"
-   build-date "2007-06-11"
+   date "2008-01-20"
+   build-date "2008-01-20"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Perl support."
-   filename "perl-modes-1.10-pkg.tar.gz"
-   md5sum "504c341050c2e109a7aa2d616cc95b45"
-   size 200511
+   filename "perl-modes-1.11-pkg.tar.gz"
+   md5sum "89bb9613b7659aafec13eb6fa7ac3b14"
+   size 200708
    provides (cperl-mode perl-mode)
    requires (xemacs-base ispell ps-print edit-utils fsf-compat)
    type regular
@@ -370,21 +370,21 @@
 (package-get-update-base-entry (quote
 (python-modes
   (standards-version 1.1
-   version "1.09"
-   author-version "No-Upstream-Ver"
-   date "2007-05-22"
-   build-date "2007-05-22"
+   version "1.10"
+   author-version "426"
+   date "2008-01-20"
+   build-date "2008-01-20"
    maintainer "Skip Montanaro <skip@pobox.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Python support."
-   filename "python-modes-1.09-pkg.tar.gz"
-   md5sum "97e51ad5c2297601a517e0ba232eedb8"
-   size 93427
+   filename "python-modes-1.10-pkg.tar.gz"
+   md5sum "45f387b7aab3e35a5114d70f89086395"
+   size 94925
    provides (pydoc python-mode)
-   requires (xemacs-base mail-lib edit-utils fsf-compat)
+   requires (xemacs-base mail-lib edit-utils fsf-compat text-modes)
    type regular
 ))
 ))
