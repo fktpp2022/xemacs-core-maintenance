@@ -3,19 +3,19 @@
 (package-get-update-base-entry (quote
 (easypg
   (standards-version 1.1
-   version "1.01"
-   author-version "0.0.15"
-   date "2007-09-06"
-   build-date "2007-09-06"
+   version "1.02"
+   author-version "0.0.16"
+   date "2008-02-07"
+   build-date "2008-02-07"
    maintainer "Daiki Ueno <ueno@unixuser.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "GnuPG interface for Emacs."
-   filename "easypg-1.01-pkg.tar.gz"
-   md5sum "2fad20af5ccad90924a5206bb69dbc88"
-   size 72851
+   filename "easypg-1.02-pkg.tar.gz"
+   md5sum "a7d105a8d8a043ce235f47ac082e6ef7"
+   size 73462
    provides (epg-package-info epg-config epg epa epa-dired epa-file epa-mail epa-setup)
    requires (xemacs-base dired mail-lib)
    type regular
