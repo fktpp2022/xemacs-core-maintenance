@@ -1889,19 +1889,19 @@
 (package-get-update-base-entry (quote
 (sh-script
   (standards-version 1.1
-   version "1.22"
+   version "1.23"
    author-version "2.0f"
-   date "2007-02-07"
-   build-date "2007-02-07"
+   date "2008-02-10"
+   build-date "2008-02-10"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Support for editing shell scripts."
-   filename "sh-script-1.22-pkg.tar.gz"
-   md5sum "9bb45d33ef1045fafdb9d7c2e1265aa6"
-   size 70396
+   filename "sh-script-1.23-pkg.tar.gz"
+   md5sum "0fa96a4484416289723b27ef47fd6e1b"
+   size 70543
    provides (sh-script executable)
    requires (xemacs-base)
    type regular
