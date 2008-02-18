@@ -1,6 +1,28 @@
 ;; Package Index file -- Do not edit manually.
 ;;;@@@
 (package-get-update-base-entry (quote
+(cedet-common
+  (standards-version 1.1
+   version "1.01"
+   author-version "1.0pre4"
+   date "2008-02-18"
+   build-date "2008-02-18"
+   maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
+   distribution xemacs
+   priority low
+   category "standard"
+   dump nil
+   description "Common files for CEDET development environment."
+   filename "cedet-common-1.01-pkg.tar.gz"
+   md5sum "2cb64f5be2fd6cc3fa748dd00a9239fa"
+   size 73699
+   provides (cedet cedet-compat cedet-autogen cedet-compat cedet-edebug cedet-files cedet-load ezimage fame inversion mode-local pprint sformat working)
+   requires (xemacs-base edebug)
+   type regular
+))
+))
+;;;@@@
+(package-get-update-base-entry (quote
 (easypg
   (standards-version 1.1
    version "1.02"
