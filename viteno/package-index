@@ -833,19 +833,19 @@
 (package-get-update-base-entry (quote
 (fsf-compat
   (standards-version 1.1
-   version "1.15"
+   version "1.16"
    author-version "No-Upstream-Ver"
-   date "2004-10-22"
-   build-date "2004-10-22"
+   date "2008-02-19"
+   build-date "2008-02-19"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "FSF Emacs compatibility files."
-   filename "fsf-compat-1.15-pkg.tar.gz"
-   md5sum "a68d000cf16b054b20a56e917d57e712"
-   size 18912
+   filename "fsf-compat-1.16-pkg.tar.gz"
+   md5sum "8e005c636b3754185d3b92e302f7d5c1"
+   size 18982
    provides (overlay thingatpt timer x-popup-menu goto-addr)
    requires (xemacs-base)
    type single
@@ -899,21 +899,21 @@
 (package-get-update-base-entry (quote
 (ps-print
   (standards-version 1.1
-   version "1.11"
+   version "1.12"
    author-version "6.5.6"
-   date "2004-08-10"
-   build-date "2004-08-10"
+   date "2008-02-19"
+   build-date "2008-02-19"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Printing functions and utilities"
-   filename "ps-print-1.11-pkg.tar.gz"
-   md5sum "a9460da8906bbbcbec37f28625b2bbad"
-   size 156222
+   filename "ps-print-1.12-pkg.tar.gz"
+   md5sum "d7bb6f68d4f2d00b233c5c28a44ff3d0"
+   size 156197
    provides (lpr ps-bdf ps-mule ps-print)
-   requires (text-modes)
+   requires (text-modes xemacs-base)
    type regular
 ))
 ))
@@ -1053,21 +1053,21 @@
 (package-get-update-base-entry (quote
 (eieio
   (standards-version 1.1
-   version "1.05"
-   author-version "0.17"
-   date "2003-10-31"
-   build-date "2003-10-31"
-   maintainer "Eric Ludlam <zappo@gnu.org>"
+   version "1.06"
+   author-version "1.0pre4"
+   date "2008-02-19"
+   build-date "2008-02-19"
+   maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Enhanced Implementation of Emacs Interpreted Objects"
-   filename "eieio-1.05-pkg.tar.gz"
-   md5sum "b31f8f71fc5afa41196954f04f955654"
-   size 165803
-   provides (call-tree chart compare-strings eieio-base eieio-comp eieio-custom eieio-doc eieio-opt eieio-speedbar eieio-tests eieio linemark tree)
-   requires (speedbar xemacs-base edebug)
+   filename "eieio-1.06-pkg.tar.gz"
+   md5sum "6e5f87863faabb3ace391bf1ad40dab2"
+   size 177634
+   provides (eieio-comp eieio eieio-opt eieio-custom eieio-doc eieio-base tree call-tree chart eieio-speedbar linemark eieio-load lmcompile)
+   requires (xemacs-base edebug cedet-common speedbar)
    type regular
 ))
 ))
@@ -1471,21 +1471,21 @@
 (package-get-update-base-entry (quote
 (speedbar
   (standards-version 1.1
-   version "1.28"
-   author-version "0.14beta4"
-   date "2005-07-19"
-   build-date "2005-07-19"
-   maintainer "Eric M. Ludlam <zappo@gnu.org>"
+   version "1.29"
+   author-version "1.0pre4"
+   date "2008-02-19"
+   build-date "2008-02-19"
+   maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Provides a separate frame with convenient references."
-   filename "speedbar-1.28-pkg.tar.gz"
-   md5sum "1b82aee8431f3c8083689f7a6c3a6a33"
-   size 163269
-   provides (bigclock dframe rpm sb-ant sb-gud sb-html sb-image sb-info sb-rmail sb-texinfo sb-w3 speedbar)
-   requires (xemacs-base edebug)
+   filename "speedbar-1.29-pkg.tar.gz"
+   md5sum "91a138f04668fad527c7213369f31e95"
+   size 153300
+   provides (bigclock.el dframe.el rpm.el sb-ant.el sb-gud.el sb-html.el sb-image.el sb-info.el sb-rmail.el sb-texinfo.el sb-w3.el speedbar.el)
+   requires (xemacs-base edebug cedet-common)
    type regular
 ))
 ))
@@ -2153,19 +2153,19 @@
 (package-get-update-base-entry (quote
 (misc-games
   (standards-version 1.1
-   version "1.19"
+   version "1.20"
    author-version "No-Upstream-Ver"
-   date "2006-12-29"
-   build-date "2006-12-29"
+   date "2008-02-19"
+   build-date "2008-02-19"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Other amusements and diversions."
-   filename "misc-games-1.19-pkg.tar.gz"
-   md5sum "0c74e61179b6a1c589c240e70f9cd43d"
-   size 170091
+   filename "misc-games-1.20-pkg.tar.gz"
+   md5sum "af2ce569e7e51dfec6eab47f9920110e"
+   size 170535
    provides (decipher gomoku hanoi life morse rot13)
    requires (xemacs-base)
    type single
