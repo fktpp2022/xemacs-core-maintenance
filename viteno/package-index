@@ -47,19 +47,19 @@
 (package-get-update-base-entry (quote
 (guided-tour
   (standards-version 1.1
-   version "0.51"
+   version "0.52"
    author-version "No-Upstream-Ver"
-   date "2007-05-07"
-   build-date "2007-05-12"
+   date "2008-03-25"
+   build-date "2008-03-25"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Phil Sung's Guided Tour of Emacs."
-   filename "guided-tour-0.51-pkg.tar.gz"
-   md5sum "820cf7c71b756d2785a0b0605f3a117d"
-   size 1450602
+   filename "guided-tour-0.52-pkg.tar.gz"
+   md5sum "a4d2ec049bc99ed1be02982b75e9bfc0"
+   size 1450982
    provides (guided-tour)
    requires ()
    type regular
@@ -1911,19 +1911,19 @@
 (package-get-update-base-entry (quote
 (sh-script
   (standards-version 1.1
-   version "1.23"
+   version "1.24"
    author-version "2.0f"
-   date "2008-02-10"
-   build-date "2008-02-10"
+   date "2008-03-25"
+   build-date "2008-03-25"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Support for editing shell scripts."
-   filename "sh-script-1.23-pkg.tar.gz"
-   md5sum "0fa96a4484416289723b27ef47fd6e1b"
-   size 70543
+   filename "sh-script-1.24-pkg.tar.gz"
+   md5sum "08e200726d9d36a5a810f71d67af2a3f"
+   size 70667
    provides (sh-script executable)
    requires (xemacs-base)
    type regular
@@ -2329,19 +2329,19 @@
 (package-get-update-base-entry (quote
 (gnus
   (standards-version 1.1
-   version "1.92"
+   version "1.93"
    author-version "5.10.8"
-   date "2008-01-02"
-   build-date "2008-01-02"
+   date "2008-03-25"
+   build-date "2008-03-25"
    maintainer "Mike Kupfer <mike.kupfer@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "The Gnus Newsreader and Mailreader."
-   filename "gnus-1.92-pkg.tar.gz"
-   md5sum "adaafa7604a0e9d07e7a3ada83f42b22"
-   size 3496744
+   filename "gnus-1.93-pkg.tar.gz"
+   md5sum "23eeed0587f88fc9f624c7534b93d071"
+   size 3496721
    provides (binhex canlock compface deuglify earcon flow-fill format-spec gnus-agent gnus-art gnus-async gnus-audio gnus-bcklg gnus-cache gnus-cite gnus-cus gnus-delay gnus-demon gnus-diary gnus-dired gnus-draft gnus-dup gnus-eform gnus-ems gnus-fun gnus-gl gnus-group gnus-int gnus-kill gnus-logic gnus-mh gnus-ml gnus-mlspl gnus-move gnus-msg gnus-nocem gnus-picon gnus-range gnus-registry gnus-salt gnus-score gnus-setup gnus-sieve gnus-soup gnus-spec gnus-srvr gnus-start gnus-sum gnus-topic gnus-undo gnus-util gnus-uu gnus-vm gnus-win gnus-xmas gnus ietf-drums imap mail-parse mail-prsvr mail-source mailcap message messagexmas messcompat mm-bodies mm-decode mm-encode mm-extern mm-partial mm-url mm-util mm-uu mm-view mml-sec mml-smime mml mml1991 mml2015 nnagent nnbabyl nndb nndiary nndir nndoc nndraft nneething nnfolder nngateway nnheader nnheaderxm nnimap nnkiboze nnlistserv nnmail nnmaildir nnmbox nnmh nnml nnnil nnoo nnrss nnslashdot nnsoup nnspool nntp nnultimate nnvirtual nnwarchive nnweb nnwfm parse-time qp rfc1843 rfc2045 rfc2047 rfc2231 score-mode smiley smime spam-report spam-stat spam time-date utf7 uudecode webmail yenc gnus-idna gpg-ring gpg hashcash vcard)
    requires (gnus mail-lib xemacs-base eterm sh-script net-utils os-utils dired mh-e sieve ps-print w3 pgg mailcrypt ecrypto sasl)
    type regular
