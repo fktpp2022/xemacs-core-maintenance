@@ -1427,19 +1427,19 @@
 (package-get-update-base-entry (quote
 (calendar
   (standards-version 1.1
-   version "1.34"
+   version "1.35"
    author-version "No-Upstream-Ver"
-   date "2007-09-21"
-   build-date "2007-09-21"
+   date "2008-03-29"
+   build-date "2008-03-29"
    maintainer "Jeff Miller <jeff.miller@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Calendar and diary support."
-   filename "calendar-1.34-pkg.tar.gz"
-   md5sum "2a0db4abd77bab0709fa9e02125e9871"
-   size 411381
+   filename "calendar-1.35-pkg.tar.gz"
+   md5sum "84f5dc2c4e13ee5e888e1d373aa1b7ef"
+   size 411351
    provides (appt cal-china cal-coptic cal-dst cal-french cal-hebrew cal-islam cal-iso cal-japanese cal-julian cal-mayan cal-move cal-persia cal-tex cal-x cal-xemacs calendar diary-lib holidays lunar solar timeclock todo-mode)
    requires (xemacs-base)
    type regular
