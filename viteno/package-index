@@ -370,19 +370,19 @@
 (package-get-update-base-entry (quote
 (perl-modes
   (standards-version 1.1
-   version "1.12"
+   version "1.13"
    author-version "No-Upstream-Ver"
-   date "2008-04-01"
-   build-date "2008-04-01"
+   date "2008-04-04"
+   build-date "2008-04-04"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Perl support."
-   filename "perl-modes-1.12-pkg.tar.gz"
-   md5sum "831f0d0d510a162e4943a04dc7199efe"
-   size 202455
+   filename "perl-modes-1.13-pkg.tar.gz"
+   md5sum "e67acdac42885095b744da8d82a0156b"
+   size 202712
    provides (cperl-mode perl-mode)
    requires (xemacs-base ispell ps-print edit-utils fsf-compat)
    type regular
@@ -1647,19 +1647,19 @@
 (package-get-update-base-entry (quote
 (viper
   (standards-version 1.1
-   version "1.61"
+   version "1.62"
    author-version "3.09"
-   date "2008-01-10"
-   build-date "2008-01-10"
+   date "2008-04-04"
+   build-date "2008-04-04"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "VI emulation support."
-   filename "viper-1.61-pkg.tar.gz"
-   md5sum "bbbe7da995ffa5a238d0fee744e2c8c2"
-   size 339103
+   filename "viper-1.62-pkg.tar.gz"
+   md5sum "fed7819dd5d3db50a180ac7225f4e681"
+   size 340571
    provides (viper-cmd viper-ex viper-init viper-keym viper-macs viper-mous viper-util viper)
    requires (xemacs-base)
    type regular
