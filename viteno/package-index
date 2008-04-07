@@ -1427,19 +1427,19 @@
 (package-get-update-base-entry (quote
 (calendar
   (standards-version 1.1
-   version "1.35"
+   version "1.36"
    author-version "No-Upstream-Ver"
-   date "2008-03-29"
-   build-date "2008-03-29"
+   date "2008-04-07"
+   build-date "2008-04-07"
    maintainer "Jeff Miller <jeff.miller@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Calendar and diary support."
-   filename "calendar-1.35-pkg.tar.gz"
-   md5sum "84f5dc2c4e13ee5e888e1d373aa1b7ef"
-   size 411351
+   filename "calendar-1.36-pkg.tar.gz"
+   md5sum "9065bb27061787605d51fd8ba8b613d6"
+   size 411549
    provides (appt cal-china cal-coptic cal-dst cal-french cal-hebrew cal-islam cal-iso cal-japanese cal-julian cal-mayan cal-move cal-persia cal-tex cal-x cal-xemacs calendar diary-lib holidays lunar solar timeclock todo-mode)
    requires (xemacs-base)
    type regular
@@ -1647,19 +1647,19 @@
 (package-get-update-base-entry (quote
 (viper
   (standards-version 1.1
-   version "1.62"
+   version "1.63"
    author-version "3.09"
-   date "2008-04-04"
-   build-date "2008-04-04"
+   date "2008-04-07"
+   build-date "2008-04-07"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "VI emulation support."
-   filename "viper-1.62-pkg.tar.gz"
-   md5sum "fed7819dd5d3db50a180ac7225f4e681"
-   size 340571
+   filename "viper-1.63-pkg.tar.gz"
+   md5sum "e4e7efe98928f05ec259f0907a0b9660"
+   size 340643
    provides (viper-cmd viper-ex viper-init viper-keym viper-macs viper-mous viper-util viper)
    requires (xemacs-base)
    type regular
@@ -2021,19 +2021,19 @@
 (package-get-update-base-entry (quote
 (ediff
   (standards-version 1.1
-   version "1.74"
+   version "1.75"
    author-version "2.75"
-   date "2008-01-10"
-   build-date "2008-01-10"
+   date "2008-04-07"
+   build-date "2008-04-07"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Interface over GNU patch."
-   filename "ediff-1.74-pkg.tar.gz"
-   md5sum "2638bfcb349d6af34c3d045f1f2fbc1b"
-   size 316328
+   filename "ediff-1.75-pkg.tar.gz"
+   md5sum "ee9d128a58fb73d94612704c8f692adf"
+   size 316747
    provides (ediff-diff ediff-help ediff-hook ediff-init ediff-merg ediff-mult ediff-ptch ediff-tbar ediff-util ediff-vers ediff-wind ediff)
    requires (pcl-cvs elib dired xemacs-base edebug prog-modes gnus tramp vc)
    type regular
@@ -2505,19 +2505,19 @@
 (package-get-update-base-entry (quote
 (net-utils
   (standards-version 1.1
-   version "1.55"
+   version "1.56"
    author-version "N/A"
-   date "2008-03-03"
-   build-date "2008-03-03"
+   date "2008-04-07"
+   build-date "2008-04-07"
    maintainer "Steve Youngs <steve@youngs.au.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Miscellaneous Networking Utilities."
-   filename "net-utils-1.55-pkg.tar.gz"
-   md5sum "db8be82608a0d01fce769c3742cb3f66"
-   size 157273
+   filename "net-utils-1.56-pkg.tar.gz"
+   md5sum "7ed355cf5afbf288e6e0442a4acd0e76"
+   size 157356
    provides (ilisp-browse-cltl2 xemacsbug feedmail metamail
 	     net-utils rcompile shadowfile webjump webster-www
 	     dig dns dns-mode xml google-query mozmail)
