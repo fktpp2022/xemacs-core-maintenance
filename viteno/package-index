@@ -833,19 +833,19 @@
 (package-get-update-base-entry (quote
 (fsf-compat
   (standards-version 1.1
-   version "1.16"
+   version "1.17"
    author-version "No-Upstream-Ver"
-   date "2008-02-19"
-   build-date "2008-02-19"
+   date "2008-04-14"
+   build-date "2008-04-14"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "FSF Emacs compatibility files."
-   filename "fsf-compat-1.16-pkg.tar.gz"
-   md5sum "8e005c636b3754185d3b92e302f7d5c1"
-   size 18982
+   filename "fsf-compat-1.17-pkg.tar.gz"
+   md5sum "b2f4186280f0ee0fd0bbd3f0bdf5ef7e"
+   size 20238
    provides (overlay thingatpt timer x-popup-menu goto-addr)
    requires (xemacs-base)
    type single
