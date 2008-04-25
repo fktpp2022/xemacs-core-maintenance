@@ -2307,19 +2307,19 @@
 (package-get-update-base-entry (quote
 (tm
   (standards-version 1.1
-   version "1.38"
+   version "1.39"
    author-version "No-Upstream-Ver"
-   date "2005-04-09"
-   build-date "2005-04-09"
+   date "2008-04-25"
+   build-date "2008-04-25"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs MIME support. Not needed for gnus >= 5.8.0"
-   filename "tm-1.38-pkg.tar.gz"
-   md5sum "dcf814b84cbe6cae01153ba702ccd704"
-   size 333864
+   filename "tm-1.39-pkg.tar.gz"
+   md5sum "dd747c6f21e7e28b7facb546b4fa231f"
+   size 335103
    provides (char-util cless gnus-art-mime gnus-charset gnus-mime gnus-sum-mime latex-math-symbol mel-b mel-g mel-q mel-u mel message-mime mime-setup mu-bbdb mu-cite range sc-setup signature texi-util tl-atype tl-list tl-misc tl-num tl-seq tl-str tm-bbdb tm-def tm-edit-mc tm-edit tm-ew-d tm-ew-e tm-file tm-ftp tm-html tm-image tm-latex tm-mail tm-mh-e tm-parse tm-partial tm-pgp tm-play tm-rmail tm-setup tm-tar tm-text tm-view tm-vm tmh-comp)
    requires (gnus mh-e rmail vm mailcrypt mail-lib apel xemacs-base fsf-compat sh-script net-utils ecrypto)
    type regular
