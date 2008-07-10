@@ -1493,19 +1493,19 @@
 (package-get-update-base-entry (quote
 (pcomplete
   (standards-version 1.1
-   version "1.04"
+   version "1.05"
    author-version "1.1.6"
-   date "2005-01-23"
-   build-date "2005-01-23"
-   maintainer "John Wiegley <johnw@gnu.org>"
+   date "2008-07-10"
+   build-date "2008-07-10"
+   maintainer "XEmacs Dev Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Provides programmatic completion."
-   filename "pcomplete-1.04-pkg.tar.gz"
-   md5sum "f8631085f1355707234110c9ab043a53"
-   size 37573
+   filename "pcomplete-1.05-pkg.tar.gz"
+   md5sum "cc03e33466f85763e0c2a738c64c63cb"
+   size 37577
    provides (pcomplete)
    requires (sh-script xemacs-base)
    type regular
@@ -1515,19 +1515,19 @@
 (package-get-update-base-entry (quote
 (eshell
   (standards-version 1.1
-   version "1.12"
+   version "1.13"
    author-version "2.4.1"
-   date "2007-09-04"
-   build-date "2007-09-04"
-   maintainer "John Wiegley <johnw@gnu.org>"
+   date "2008-07-10"
+   build-date "2008-07-10"
+   maintainer "XEmacs Dev Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Command shell implemented entirely in Emacs Lisp"
-   filename "eshell-1.12-pkg.tar.gz"
-   md5sum "4e3561c512b04049956e51f8194fbbb1"
-   size 232715
+   filename "eshell-1.13-pkg.tar.gz"
+   md5sum "7310a26b27d1afcc0546053504006b9c"
+   size 232875
    provides (em-alias em-banner em-basic em-cmpl em-dirs em-glob em-hist em-ls em-pred em-prompt em-rebind em-script em-smart em-term em-unix em-xtra esh-arg esh-cmd esh-ext esh-io esh-maint esh-mode esh-module esh-opt esh-proc esh-test esh-toggle esh-util esh-var eshell)
    requires (xemacs-base eterm)
    type regular
