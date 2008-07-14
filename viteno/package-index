@@ -1427,19 +1427,19 @@
 (package-get-update-base-entry (quote
 (calendar
   (standards-version 1.1
-   version "1.36"
+   version "1.37"
    author-version "No-Upstream-Ver"
-   date "2008-04-07"
-   build-date "2008-04-07"
+   date "2008-07-14"
+   build-date "2008-07-14"
    maintainer "Jeff Miller <jeff.miller@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Calendar and diary support."
-   filename "calendar-1.36-pkg.tar.gz"
-   md5sum "9065bb27061787605d51fd8ba8b613d6"
-   size 411549
+   filename "calendar-1.37-pkg.tar.gz"
+   md5sum "936741a963b2b6f888dd0eff130d722d"
+   size 411626
    provides (appt cal-china cal-coptic cal-dst cal-french cal-hebrew cal-islam cal-iso cal-japanese cal-julian cal-mayan cal-move cal-persia cal-tex cal-x cal-xemacs calendar diary-lib holidays lunar solar timeclock todo-mode)
    requires (xemacs-base)
    type regular
@@ -1845,19 +1845,19 @@
 (package-get-update-base-entry (quote
 (x-symbol
   (standards-version 1.1
-   version "1.10"
+   version "1.11"
    author-version "4.5.1"
-   date "2004-02-16"
-   build-date "2004-02-16"
+   date "2008-07-14"
+   build-date "2008-07-14"
    maintainer "Uwe Brauer <oub@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Semi WYSIWYG for LaTeX, HTML, etc, using additional fonts."
-   filename "x-symbol-1.10-pkg.tar.gz"
-   md5sum "f213f93f156cc9eb511094292caf6f51"
-   size 680100
+   filename "x-symbol-1.11-pkg.tar.gz"
+   md5sum "daea66a8a86f8fc7ba8c14c6257f9ebc"
+   size 684579
    provides (x-symbol-bib x-symbol-hooks x-symbol-image x-symbol-macs x-symbol-mule x-symbol-nomule x-symbol-sgml x-symbol-tex x-symbol-texi x-symbol-vars x-symbol-xmacs x-symbol)
    requires (x-symbol xemacs-base auctex mail-lib)
    type regular
@@ -2197,19 +2197,19 @@
 (package-get-update-base-entry (quote
 (games
   (standards-version 1.1
-   version "1.17"
+   version "1.18"
    author-version "1.04"
-   date "2005-11-14"
-   build-date "2005-11-14"
+   date "2008-07-14"
+   build-date "2008-07-14"
    maintainer "Glynn Clements <glynn@gclements.plus.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Tetris, Sokoban, and Snake."
-   filename "games-1.17-pkg.tar.gz"
-   md5sum "42032b4568b5b46e588a6ffc63efd487"
-   size 37489
+   filename "games-1.18-pkg.tar.gz"
+   md5sum "e4ed961bd8a5619d9c932d8410d1be2c"
+   size 37887
    provides (gamegrid snake tetris sokoban)
    requires (xemacs-base)
    type regular
