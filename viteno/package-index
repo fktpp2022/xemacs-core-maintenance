@@ -5,6 +5,28 @@
   (standards-version 1.1
    version "1.01"
    author-version "1.0pre4"
+   date "2008-07-23"
+   build-date "2008-07-23"
+   maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
+   distribution xemacs
+   priority low
+   category "standard"
+   dump nil
+   description "Emacs Development Environment."
+   filename "ede-1.01-pkg.tar.gz"
+   md5sum "5b3b412e7c406ea6420f9282a1f44a0c"
+   size 126478
+  provides (autoconf-compat autoconf-edit ede-dired ede-pconf ede-pmake ede-proj-archive ede-proj-aux ede-proj-comp ede-proj-elisp ede-proj-info ede-proj-misc ede-proj-obj ede-proj-prog ede-proj-scheme ede-proj-shared ede-proj ede-simple ede-source ede-speedbar ede-system ede-util ede project-am)
+   requires (xemacs-base prog-modes edebug eieio dired cedet-common speedbar edit-utils)
+   type regular
+))
+))
+;;;@@@
+(package-get-update-base-entry (quote
+(cedet-common
+  (standards-version 1.1
+   version "1.01"
+   author-version "1.0pre4"
    date "2008-02-18"
    build-date "2008-02-18"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
@@ -216,19 +238,19 @@
 (package-get-update-base-entry (quote
 (erc
   (standards-version 1.0
-   version "0.21"
+   version "0.22"
    author-version "Version 5.1.2 Revision: 1.796.2.6"
-   date "2006-05-02"
-   build-date "2006-05-02"
+   date "2008-07-23"
+   build-date "2008-07-23"
    maintainer "Adrian Aichner <adrian@xemacs.org>"
    distribution stable
    priority low
    category "standard"
    dump nil
    description "ERC is an Emacs InternetRelayChat client."
-   filename "erc-0.21-pkg.tar.gz"
-   md5sum "760f4baa3fb0995be08d529b484e4748"
-   size 516214
+   filename "erc-0.22-pkg.tar.gz"
+   md5sum "0141592d326aa33a287d040fd1e9076d"
+   size 516437
    provides (erc)
    requires (edit-utils fsf-compat gnus pcomplete xemacs-base text-modes ispell viper)
    type regular
@@ -700,20 +722,20 @@
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "2.17"
+   version "2.18"
    author-version "No-Upstream-Ver"
-   date "2008-04-22"
-   build-date "2008-04-22"
+   date "2008-07-23"
+   build-date "2008-07-23"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-2.17-pkg.tar.gz"
-   md5sum "beaafac577735c86e1330e579283ddc5"
-   size 519338
-   provides (add-log advice-preload advice annotations assoc case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
+   filename "xemacs-base-2.18-pkg.tar.gz"
+   md5sum "eeaa75a263427827937acd57ec2bf58f"
+   size 524388
+   provides (add-log advice-preload advice annotations assoc bytedecl case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
 ))
@@ -789,19 +811,19 @@
 (package-get-update-base-entry (quote
 (mail-lib
   (standards-version 1.1
-   version "1.79"
+   version "1.80"
    author-version "No-Upstream-Ver"
-   date "2007-01-21"
-   build-date "2007-01-21"
+   date "2008-07-23"
+   build-date "2008-07-23"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Fundamental lisp files for providing email support."
-   filename "mail-lib-1.79-pkg.tar.gz"
-   md5sum "54587968d5d0898802424530bb78cc00"
-   size 215370
+   filename "mail-lib-1.80-pkg.tar.gz"
+   md5sum "140150e7db98d9ce602693f486badea8"
+   size 215436
    provides (base64 browse-url-xemacs browse-url highlight-headers mail-abbrevs mail-extr mail-utils mailheader netrc pop3 reporter rfc2104 rfc822 rmail rmail-mini rmailout sendmail smtpmail starttls tls)
    requires (eterm xemacs-base fsf-compat sh-script ecrypto)
    type regular
@@ -1801,19 +1823,19 @@
 (package-get-update-base-entry (quote
 (auctex
   (standards-version 1.1
-   version "1.48"
+   version "1.49"
    author-version "11.55"
-   date "2007-05-22"
-   build-date "2007-05-22"
+   date "2008-07-23"
+   build-date "2008-07-23"
    maintainer "Uwe Brauer <oub@mat.ucm.es>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Basic TeX/LaTeX support."
-   filename "auctex-1.48-pkg.tar.gz"
-   md5sum "256f038da28ee1ca29f378d6357514f4"
-   size 731579
+   filename "auctex-1.49-pkg.tar.gz"
+   md5sum "243356415e9da8eca6e847dc1cf7f6d8"
+   size 728641
    provides (auc-old auc-tex bib-cite font-latex latex multi-prompt tex-buf tex-info tex-jp tex-mik tex-site tex texmathp hilit-LaTeX tex-font tex-fptex)
    requires (xemacs-base)
    type regular
@@ -2529,19 +2551,19 @@
 (package-get-update-base-entry (quote
 (w3
   (standards-version 1.1
-   version "1.34"
+   version "1.35"
    author-version "4.0pre47"
-   date "2007-09-04"
-   build-date "2007-09-04"
+   date "2008-07-23"
+   build-date "2008-07-23"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "A Web browser."
-   filename "w3-1.34-pkg.tar.gz"
-   md5sum "699820c9e6939f8067ef27bd86deded6"
-   size 696389
+   filename "w3-1.35-pkg.tar.gz"
+   md5sum "d2e8b670e32462bb778fd32e12e16af6"
+   size 696392
    provides (css devices w3-auto dsssl-flow dsssl font images mm mule-sysdp socks ssl urlauth url-cache url-cookie url-file url-gopher url-gw url-http url-ldap url-mail url-misc url-news url-ns url-parse url-vars url w3-about w3-auto w3-cfg w3-cus w3-display w3-emacs19 w3-e19 w3-e20 w3-elisp w3-emulate w3-forms w3-hot w3-hotindex w3-imap w3-java w3-jscript w3-keyword w3-latex w3-menu w3-mouse w3-parse w3-print w3-props w3-script w3-structure w3-speak w3-style w3-sysdp w3-toolbar w3-vars w3-widget w3-xemacs w3-xemac w3)
    requires (w3 mail-lib xemacs-base ecrypto)
    type regular
@@ -2551,19 +2573,19 @@
 (package-get-update-base-entry (quote
 (vm
   (standards-version 1.1
-   version "8.03"
+   version "8.04"
    author-version "8.0.10-devo"
-   date "2008-04-29"
-   build-date "2008-04-29"
+   date "2008-07-23"
+   build-date "2008-07-23"
    maintainer "Robert Widhopf-Fenk <hack@robf.de>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "An Emacs mailer."
-   filename "vm-8.03-pkg.tar.gz"
-   md5sum "20e364afec31b048945373dda08d3104"
-   size 823329
+   filename "vm-8.04-pkg.tar.gz"
+   md5sum "b61c9e07dd3614f8eed9bfa70be90ee8"
+   size 823275
    provides (tapestry vm-autoload vm-avirtual vm-biff vm-build vm-crypto
                       vm-delete vm-digest vm-edit vm vm-folder vm-grepmail
                       vm-imap vm-license vm-macro vm-mark vm-menu vm-message
