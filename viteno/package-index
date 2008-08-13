@@ -2573,19 +2573,19 @@
 (package-get-update-base-entry (quote
 (vm
   (standards-version 1.1
-   version "8.04"
+   version "8.05"
    author-version "8.0.10-devo"
-   date "2008-07-23"
-   build-date "2008-07-23"
+   date "2008-08-13"
+   build-date "2008-08-13"
    maintainer "Robert Widhopf-Fenk <hack@robf.de>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "An Emacs mailer."
-   filename "vm-8.04-pkg.tar.gz"
-   md5sum "b61c9e07dd3614f8eed9bfa70be90ee8"
-   size 823275
+   filename "vm-8.05-pkg.tar.gz"
+   md5sum "7ad2cb3d82cdb07094454785347d1b8e"
+   size 824271
    provides (tapestry vm-autoload vm-avirtual vm-biff vm-build vm-crypto
                       vm-delete vm-digest vm-edit vm vm-folder vm-grepmail
                       vm-imap vm-license vm-macro vm-mark vm-menu vm-message
