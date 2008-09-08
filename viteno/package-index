@@ -1537,19 +1537,19 @@
 (package-get-update-base-entry (quote
 (eshell
   (standards-version 1.1
-   version "1.15"
-   author-version "2.4.1"
-   date "2008-09-04"
-   build-date "2008-09-04"
+   version "1.16"
+   author-version "0fc80a3f6bb3bb59f42e9ff83cc8b89bf90fe658"
+   date "2008-09-08"
+   build-date "2008-09-08"
    maintainer "XEmacs Dev Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Command shell implemented entirely in Emacs Lisp"
-   filename "eshell-1.15-pkg.tar.gz"
-   md5sum "5d4928618279eba8e5aa0752f87ab5e9"
-   size 237513
+   filename "eshell-1.16-pkg.tar.gz"
+   md5sum "0ab6296d0c693d333ace8a20ad79bb84"
+   size 238581
    provides (em-alias em-banner em-basic em-cmpl em-dirs em-glob em-hist em-ls em-pred em-prompt em-rebind em-script em-smart em-term em-unix em-xtra esh-arg esh-cmd esh-ext esh-io esh-maint esh-mode esh-module esh-opt esh-proc esh-test esh-toggle esh-util esh-var eshell)
    requires (xemacs-base eterm)
    type regular
