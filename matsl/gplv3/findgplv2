@@ -10,6 +10,7 @@
 import sys
 import os
 import re
+import getopt
 
 maxSearchLines = 200
 
@@ -19,7 +20,7 @@ ignoreDirNames = re.compile('\.|\.\.|\.hg|CVS')
 # Don't bother with these files at all.
 ignoreFiles = re.compile('.*\.(bmp|gpg|ico|png|ps\.gz|xbm|xpm)$|\.(cvs|hg)(ignore|tags)|README.*|.*(~|ChangeLog|NEWS)|depend|dir|install-sh|COPYING')
 
-gplv2 = re.compile('GNU General Public License as published by the Free Software Foundation; either version 2(| of the License), or \(at your option\) any later version\.')
+gplv2 = re.compile('GNU General Public License as published by the Free Software Foundation; either version(|s) 2(| of the License), or \(at your option\) any later version\.')
 lgplv2 = re.compile('GNU Library General Public License as published by the Free Software Foundation; either version 2(| of the License), or \(at your option\) any later version\.')
 
 # Leading comment remover
@@ -49,10 +50,13 @@ def fileToStr(f):
 def checkGPLv2(f):
     fstr = fileToStr(f)
     if gplv2.search(fstr):
+        if verbose: print "gplv2:\t", f
         pass
     elif lgplv2.search(fstr):
+        if verbose: print "gplv3:\t", f
         pass
     else:
+        if verbose: print "?:\t",
         print f
 
 def findFiles(p):
@@ -69,4 +73,37 @@ def findFiles(p):
 
         checkGPLv2(fn)
 
-findFiles('.')
+def checkFile(f):
+    checkGPLv2(f)
+    print fileToStr(f)
+
+def usage():
+    print os.path.basename(sys.argv[0]) + " [-h|--help] [-v|--verbose] [file]"
+    print " - With file dumps stringified version of it to stdout for inspection"
+
+def main():
+    global verbose
+    try:
+        opts, args = getopt.getopt(sys.argv[1:], "hv", ["help", "verbose"])
+    except getopt.GetoptError, err:
+        print str(err)
+        usage()
+        sys.exit(2)
+    verbose = False
+    for o, a in opts:
+        if o in ["-v", "--verbose"]:
+            verbose = True
+        elif o in ("-h", "--help"):
+            usage()
+            sys.exit()
+        else:
+            assert False, "unhandled option"
+
+    if len(args) == 1:
+        verbose = True
+        checkFile(args[0])
+    else:
+        findFiles('.')
+
+if __name__ == "__main__":
+    main()
