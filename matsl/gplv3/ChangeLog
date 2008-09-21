@@ -1,3 +1,9 @@
+2008-09-21  Mats Lidell  <matsl@xemacs.org>
+
+	* findgplv2 (main): Added handling of options and debug support.
+	(checkFile): Dumps the one-line-str-file to stdout for inspection.
+	(gplv2): Accepts "versions", plural!
+
 2008-01-09  Mats Lidell  <matsl@xemacs.org>
 
 	* findgplv2: Checked in for easier referens.
