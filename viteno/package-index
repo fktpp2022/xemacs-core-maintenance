@@ -1449,19 +1449,19 @@
 (package-get-update-base-entry (quote
 (calendar
   (standards-version 1.1
-   version "1.37"
+   version "1.38"
    author-version "No-Upstream-Ver"
-   date "2008-07-14"
-   build-date "2008-07-14"
+   date "2008-09-29"
+   build-date "2008-09-29"
    maintainer "Jeff Miller <jeff.miller@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Calendar and diary support."
-   filename "calendar-1.37-pkg.tar.gz"
-   md5sum "936741a963b2b6f888dd0eff130d722d"
-   size 411626
+   filename "calendar-1.38-pkg.tar.gz"
+   md5sum "58bb8539f0983d1824ecacd402326301"
+   size 411386
    provides (appt cal-china cal-coptic cal-dst cal-french cal-hebrew cal-islam cal-iso cal-japanese cal-julian cal-mayan cal-move cal-persia cal-tex cal-x cal-xemacs calendar diary-lib holidays lunar solar timeclock todo-mode)
    requires (xemacs-base)
    type regular
@@ -1823,21 +1823,21 @@
 (package-get-update-base-entry (quote
 (auctex
   (standards-version 1.1
-   version "1.49"
-   author-version "11.55"
-   date "2008-07-23"
-   build-date "2008-07-23"
+   version "1.50"
+   author-version "11.84"
+   date "2008-09-29"
+   build-date "2008-09-29"
    maintainer "Uwe Brauer <oub@mat.ucm.es>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Basic TeX/LaTeX support."
-   filename "auctex-1.49-pkg.tar.gz"
-   md5sum "243356415e9da8eca6e847dc1cf7f6d8"
-   size 728641
+   filename "auctex-1.50-pkg.tar.gz"
+   md5sum "2f2e00a71cdbc016b63c11e48319bd53"
+   size 1002581
    provides (auc-old auc-tex bib-cite font-latex latex multi-prompt tex-buf tex-info tex-jp tex-mik tex-site tex texmathp hilit-LaTeX tex-font tex-fptex)
-   requires (xemacs-base)
+   requires (xemacs-base texinfo fsf-compat mail-lib edit-utils)
    type regular
 ))
 ))
