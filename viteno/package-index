@@ -1273,19 +1273,19 @@
 (package-get-update-base-entry (quote
 (slider
   (standards-version 1.1
-   version "1.15"
+   version "1.16"
    author-version "0.3x1"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2008-11-20"
+   build-date "2008-11-20"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "User interface tool."
-   filename "slider-1.15-pkg.tar.gz"
-   md5sum "00bb43e4f3997c0c493cb7f29a75494b"
-   size 12516
+   filename "slider-1.16-pkg.tar.gz"
+   md5sum "023100ab8df27f606c8532c5c9ab2f9f"
+   size 12857
    provides (slider color-selector)
    requires ()
    type regular
