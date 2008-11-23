@@ -1669,19 +1669,19 @@
 (package-get-update-base-entry (quote
 (viper
   (standards-version 1.1
-   version "1.64"
+   version "1.65"
    author-version "3.09"
-   date "2008-11-19"
-   build-date "2008-11-19"
+   date "2008-11-23"
+   build-date "2008-11-23"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "VI emulation support."
-   filename "viper-1.64-pkg.tar.gz"
-   md5sum "bb8d2751e820571ffb29f4c8821d52d5"
-   size 338733
+   filename "viper-1.65-pkg.tar.gz"
+   md5sum "79d3add39758782b9027499679642b19"
+   size 337639
    provides (viper-cmd viper-ex viper-init viper-keym viper-macs viper-mous viper-util viper)
    requires (xemacs-base)
    type regular
