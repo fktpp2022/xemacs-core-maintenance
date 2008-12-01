@@ -414,8 +414,8 @@
 (package-get-update-base-entry (quote
 (python-modes
   (standards-version 1.1
-   version "1.11"
-   author-version "426"
+   version "1.12"
+   author-version "5.0.0"
    date "2008-12-01"
    build-date "2008-12-01"
    maintainer "Skip Montanaro <skip@pobox.com>"
@@ -424,9 +424,9 @@
    category "standard"
    dump nil
    description "Python support."
-   filename "python-modes-1.11-pkg.tar.gz"
-   md5sum "c38fa3aecdbdc1013141af9f86ed0791"
-   size 96402
+   filename "python-modes-1.12-pkg.tar.gz"
+   md5sum "8a9e994a760b853e1f4e28b134882b10"
+   size 96408
    provides (pydoc python-mode)
    requires (xemacs-base mail-lib edit-utils fsf-compat text-modes)
    type regular
