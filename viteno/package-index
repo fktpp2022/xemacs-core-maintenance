@@ -678,19 +678,19 @@
 (package-get-update-base-entry (quote
 (mmm-mode
   (standards-version 1.1
-   version "1.02"
-   author-version "0.4.7"
-   date "2004-03-02"
-   build-date "2004-03-02"
-   maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
+   version "1.03"
+   author-version "0.4.8"
+   date "2008-12-27"
+   build-date "2008-12-27"
+   maintainer "Marcus Harnisch <marcus.harnisch@gmx.net>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Multiple major modes in a single buffer"
-   filename "mmm-mode-1.02-pkg.tar.gz"
-   md5sum "f68f90fb1b870f7a8e89c83e9b6c3973"
-   size 176072
+   filename "mmm-mode-1.03-pkg.tar.gz"
+   md5sum "bef9953ff9820faef9d8af54bdc3a3a1"
+   size 204740
    provides (mmm-auto mmm-class mmm-cmds mmm-compat mmm-mason mmm-mode mmm-region mmm-rpm mmm-sample mmm-univ mmm-utils mmm-vars)
    requires (xemacs-base fsf-compat )
    type regular
@@ -2649,19 +2649,19 @@
 (package-get-update-base-entry (quote
 (xemacs-devel
   (standards-version 1.1
-   version "1.78"
+   version "1.79"
    author-version "No-Upstream-Ver"
-   date "2008-02-27"
-   build-date "2008-02-27"
+   date "2008-12-27"
+   build-date "2008-12-27"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Emacs Lisp developer support."
-   filename "xemacs-devel-1.78-pkg.tar.gz"
-   md5sum "aa9e8e85be43d6a97c39b73a2259e79d"
-   size 250175
+   filename "xemacs-devel-1.79-pkg.tar.gz"
+   md5sum "b90a2af860891042e048bc4439a0567d"
+   size 250368
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm ecrypto)
    type single
