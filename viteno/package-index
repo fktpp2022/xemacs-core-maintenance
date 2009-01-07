@@ -767,19 +767,19 @@
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.95"
+   version "1.96"
    author-version "No-Upstream-Ver"
-   date "2007-06-30"
-   build-date "2007-06-30"
+   date "2009-01-07"
+   build-date "2009-01-07"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.95-pkg.tar.gz"
-   md5sum "c0b0274886a7a8123bfa0c376e473d2d"
-   size 446912
+   filename "text-modes-1.96-pkg.tar.gz"
+   md5sum "2d66028098b28548cebb5299b9b6167c"
+   size 449291
    provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode whitespace-visual-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
@@ -1977,19 +1977,19 @@
 (package-get-update-base-entry (quote
 (prog-modes
   (standards-version 1.1
-   version "2.18"
+   version "2.19"
    author-version "No-Upstream-Ver"
-   date "2008-12-01"
-   build-date "2008-12-01"
+   date "2009-01-07"
+   build-date "2009-01-07"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Support for various programming languages."
-   filename "prog-modes-2.18-pkg.tar.gz"
-   md5sum "c77b0ee08110f19e00bcc9a8c90a9bc3"
-   size 779054
+   filename "prog-modes-2.19-pkg.tar.gz"
+   md5sum "52da78562f7e3cacf02e0e55e20d9fc5"
+   size 821743
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode lua-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script cedet-common)
    type regular
