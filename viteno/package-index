@@ -722,19 +722,19 @@
 (package-get-update-base-entry (quote
 (xemacs-base
   (standards-version 1.1
-   version "2.18"
+   version "2.19"
    author-version "No-Upstream-Ver"
-   date "2008-07-23"
-   build-date "2008-07-23"
+   date "2009-01-13"
+   build-date "2009-01-13"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
-   filename "xemacs-base-2.18-pkg.tar.gz"
-   md5sum "eeaa75a263427827937acd57ec2bf58f"
-   size 524388
+   filename "xemacs-base-2.19-pkg.tar.gz"
+   md5sum "b11cf876d7719567d624ab8f331df50a"
+   size 524297
    provides (add-log advice-preload advice annotations assoc bytedecl case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -2175,19 +2175,19 @@
 (package-get-update-base-entry (quote
 (misc-games
   (standards-version 1.1
-   version "1.21"
+   version "1.22"
    author-version "No-Upstream-Ver"
-   date "2008-12-01"
-   build-date "2008-12-01"
+   date "2009-01-13"
+   build-date "2009-01-13"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Other amusements and diversions."
-   filename "misc-games-1.21-pkg.tar.gz"
-   md5sum "e9762193b2d336144fd5fce0f452002b"
-   size 170571
+   filename "misc-games-1.22-pkg.tar.gz"
+   md5sum "a81005a3d0d4c640003f39fed2be4a7c"
+   size 170609
    provides (decipher gomoku hanoi life morse rot13)
    requires (xemacs-base)
    type single
