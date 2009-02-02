@@ -370,19 +370,19 @@
 (package-get-update-base-entry (quote
 (pgg
   (standards-version 1.1
-   version "1.06"
+   version "1.07"
    author-version "0.1"
-   date "2005-09-26"
-   build-date "2005-09-26"
+   date "2009-02-02"
+   build-date "2009-02-02"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Emacs interface to various PGP implementations."
-   filename "pgg-1.06-pkg.tar.gz"
-   md5sum "6cb9d38dfe23cdd8ff62291be5a8b03a"
-   size 33917
+   filename "pgg-1.07-pkg.tar.gz"
+   md5sum "916c08c56471f04bdce588ac943ae14e"
+   size 34293
    provides (pgg pgg-def pgg-parse pgg-gpg pgg-pgp pgg-pgp5)
    requires (xemacs-base fsf-compat edebug ecrypto)
    type regular
@@ -1537,19 +1537,19 @@
 (package-get-update-base-entry (quote
 (eshell
   (standards-version 1.1
-   version "1.16"
+   version "1.17"
    author-version "0fc80a3f6bb3bb59f42e9ff83cc8b89bf90fe658"
-   date "2008-09-08"
-   build-date "2008-09-08"
+   date "2009-02-02"
+   build-date "2009-02-02"
    maintainer "XEmacs Dev Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Command shell implemented entirely in Emacs Lisp"
-   filename "eshell-1.16-pkg.tar.gz"
-   md5sum "0ab6296d0c693d333ace8a20ad79bb84"
-   size 238581
+   filename "eshell-1.17-pkg.tar.gz"
+   md5sum "0847f5a40a7243d045e891e3a1efac5e"
+   size 238677
    provides (em-alias em-banner em-basic em-cmpl em-dirs em-glob em-hist em-ls em-pred em-prompt em-rebind em-script em-smart em-term em-unix em-xtra esh-arg esh-cmd esh-ext esh-io esh-maint esh-mode esh-module esh-opt esh-proc esh-test esh-toggle esh-util esh-var eshell)
    requires (xemacs-base eterm)
    type regular
