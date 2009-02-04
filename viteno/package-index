@@ -1,11 +1,11 @@
 ;; Package Index file -- Do not edit manually.
 ;;;@@@
 (package-get-update-base-entry (quote
-(cedet-common
+(cogre
   (standards-version 1.1
-   version "1.01"
+   version "1.02"
    author-version "0.5"
-   date "2009-02-03"
+   date "2009-02-04"
    build-date "2009-02-04"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
@@ -13,9 +13,9 @@
    category "standard"
    dump nil
    description "Graph editing mode."
-   filename "cogre-1.01-pkg.tar.gz"
-   md5sum "54a3e447b39009ffb1d535311b9894ab"
-   size 47558
+   filename "cogre-1.02-pkg.tar.gz"
+   md5sum "5444aa5f4b3002da479f3a4d99ce6ec3"
+   size 47588
    provides (cogre-mode cogre-uml cogre picture-hack uml-create wisent-dot-wy wisent-dot)
    requires (xemacs-base edebug xemacs-devel cedet-common eieio semantic)
    type regular
@@ -27,30 +27,8 @@
   (standards-version 1.1
    version "1.01"
    author-version "1.0pre4"
-   date "2008-07-23"
-   build-date "2008-07-23"
-   maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
-   distribution xemacs
-   priority low
-   category "standard"
-   dump nil
-   description "Emacs Development Environment."
-   filename "ede-1.01-pkg.tar.gz"
-   md5sum "5b3b412e7c406ea6420f9282a1f44a0c"
-   size 126478
-  provides (autoconf-compat autoconf-edit ede-dired ede-pconf ede-pmake ede-proj-archive ede-proj-aux ede-proj-comp ede-proj-elisp ede-proj-info ede-proj-misc ede-proj-obj ede-proj-prog ede-proj-scheme ede-proj-shared ede-proj ede-simple ede-source ede-speedbar ede-system ede-util ede project-am)
-   requires (xemacs-base prog-modes edebug eieio dired cedet-common speedbar edit-utils)
-   type regular
-))
-))
-;;;@@@
-(package-get-update-base-entry (quote
-(cedet-common
-  (standards-version 1.1
-   version "1.01"
-   author-version "1.0pre4"
    date "2008-02-18"
-   build-date "2008-02-18"
+   build-date "2009-02-04"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -58,8 +36,8 @@
    dump nil
    description "Common files for CEDET development environment."
    filename "cedet-common-1.01-pkg.tar.gz"
-   md5sum "2cb64f5be2fd6cc3fa748dd00a9239fa"
-   size 73699
+   md5sum "3cdcdc05bec3a52a5ce47541c5765aea"
+   size 73671
    provides (cedet cedet-compat cedet-autogen cedet-compat cedet-edebug cedet-files cedet-load ezimage fame inversion mode-local pprint sformat working)
    requires (xemacs-base edebug)
    type regular
