@@ -4,6 +4,28 @@
 (cedet-common
   (standards-version 1.1
    version "1.01"
+   author-version "0.5"
+   date "2009-02-03"
+   build-date "2009-02-04"
+   maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
+   distribution xemacs
+   priority low
+   category "standard"
+   dump nil
+   description "Graph editing mode."
+   filename "cogre-1.01-pkg.tar.gz"
+   md5sum "54a3e447b39009ffb1d535311b9894ab"
+   size 47558
+   provides (cogre-mode cogre-uml cogre picture-hack uml-create wisent-dot-wy wisent-dot)
+   requires (xemacs-base edebug xemacs-devel cedet-common eieio semantic)
+   type regular
+))
+))
+;;;@@@
+(package-get-update-base-entry (quote
+(cedet-common
+  (standards-version 1.1
+   version "1.01"
    author-version "1.0pre4"
    date "2008-07-23"
    build-date "2008-07-23"
@@ -833,21 +855,21 @@
 (package-get-update-base-entry (quote
 (jde
   (standards-version 1.1
-   version "1.51"
-   author-version "2.3.3"
-   date "2006-03-14"
-   build-date "2006-03-14"
-   maintainer "Andy Piper <andy@xemacs.org>"
+   version "1.52"
+   author-version "2.3.5.1"
+   date "2009-02-04"
+   build-date "2009-02-04"
+   maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Integrated Development Environment for Java."
-   filename "jde-1.51-pkg.tar.gz"
-   md5sum "c65372ce1cb48a354c40b13d29d90a27"
-   size 3508064
-   provides (beanshell efc efc-xemacs jde-ant jde-bug jde-checkstyle jde-class jde-compat jde-compile jde-complete jde-db jde-dbo jde-dbs jde-ejb jde-gen jde-help jde-imenu jde-import jde-java-font-lock jde-java-grammar jde-javadoc-gen jde-javadoc jde-jdb jde-make jde-open-source jde-package jde-parse-class jde-parse jde-plugins jde-run jde-setnu jde-stat jde-util jde-which-method jde-widgets jde-wiz jde-xemacs jde-xref jde tree-widget)
-   requires (jde cc-mode semantic debug speedbar edit-utils eterm mail-lib xemacs-base xemacs-devel eieio elib sh-script fsf-compat)
+   filename "jde-1.52-pkg.tar.gz"
+   md5sum "12354d90495bdb14ebc39b71ae7c088c"
+   size 3767445
+   provides (beanshell efc efc-xemacs jde-parse jde-db jde-dbo jde-dbs jde-ant jde-bug jde-checkstyle jde-class jde-compile jde-complete jde-gen jde-help jde-imenu jde-import jde-java-font-lock jde-java-grammar jde-javadoc-gen jde-javadoc jde-jdb jde-make jde-open-source jde-package jde-plugins jde-parse-class jde-run jde-stat jde-util jde-which-method jde-widgets jde-wiz jde-ejb jde-xemacs jde-annotations jde-custom.el jde-junit jde-xref jde-project-file jde-sregex jde-tree-widget regress jde)
+   requires (jde cc-mode semantic debug speedbar edit-utils eterm mail-lib xemacs-base xemacs-devel cedet-common eieio elib sh-script fsf-compat os-utils)
    type regular
 ))
 ))
@@ -2153,21 +2175,21 @@
 (package-get-update-base-entry (quote
 (semantic
   (standards-version 1.1
-   version "1.20"
-   author-version "1.4.4"
-   date "2006-02-28"
-   build-date "2006-02-28"
-   maintainer "Eric M. Ludlam <zappo@gnu.org>"
+   version "1.21"
+   author-version "2.0pre4"
+   date "2009-02-04"
+   build-date "2009-02-04"
+   maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Semantic bovinator (Yacc/Lex for XEmacs). Includes Senator."
-   filename "semantic-1.20-pkg.tar.gz"
-   md5sum "500bcb03c2f8769debd6d01b2e70318e"
-   size 455896
-   provides (document-vars document semantic-analyze semantic-bnf semantic-c semantic-cb semantic-chart semantic-ctxt semantic-el semantic-example semantic-ia-sb semantic-ia semantic-imenu semantic-java semantic-load semantic-make semantic-sb semantic-scm semantic-skel semantic-texi semantic-util-modes semantic-util semantic semanticdb senator sformat working)
-   requires (eieio xemacs-base xemacs-devel edit-utils speedbar texinfo fsf-compat cc-mode edebug)
+   filename "semantic-1.21-pkg.tar.gz"
+   md5sum "2f1b44bf608b5abdf9a481466aa2132c"
+   size 1367279
+   provides (semantic-alias semantic-adebug-eieio semantic-adebug semantic-analyze semantic-ast semantic-bnf semantic-cb semantic-chart semantic-complete semantic-ctxt semantic-debug semantic-decorate-mode semantic-decorate semantic-dep semantic-doc semantic-ede-grammar semantic-edit semantic-example semantic-find semantic-format semantic-fw semantic-grammar-wy semantic-grammar semantic-html semantic-ia-sb semantic-ia semantic-idle semantic-imenu semantic-lex-spp semantic-lex semantic-load semantic-make semantic-mru-bookmark semantic-regtest semantic-sb semantic-sort semantic-tag-file semantic-tag-ls semantic-tag semantic-texi semantic-utest semantic-util-modes semantic-util semantic semanticdb-ebrowse semanticdb-el semanticdb-file semanticdb-find semanticdb-mk semanticdb-search semanticdb-skel semanticdb-system semanticdb senator sformat bison-wisent semantic-wisent bovine-debug bovine-grammar-macros bovine-grammar erlang-edoc semantic-bovine semantic-c-by semantic-c semantic-el semantic-erlang-by semantic-erlang semantic-java semantic-make-by semantic-make semantic-scm-by semantic-scm document-vars document wisent-awk-wy wisent-calc-wy wisent-calc wisent-cim-wy wisent-comp wisent-debug wisent-expr wisent-grammar-macros wisent-grammar wisent-java-tags-wy wisent-java-tags wisent-java-wy wisent-java wisent-python-wy wisent-python wisent working)
+   requires (ede cedet-common eieio xemacs-base xemacs-devel edit-utils speedbar texinfo fsf-compat cc-mode edebug sgml)
    type regular
 ))
 ))
