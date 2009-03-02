@@ -1889,19 +1889,19 @@
 (package-get-update-base-entry (quote
 (vc
   (standards-version 1.1
-   version "1.45"
+   version "1.46"
    author-version "No-Upstream-Ver"
-   date "2007-10-30"
-   build-date "2007-10-30"
+   date "2009-03-02"
+   build-date "2009-03-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Version Control for Free systems."
-   filename "vc-1.45-pkg.tar.gz"
-   md5sum "643c1b587999f579a21c6bc5a22324e2"
-   size 232529
+   filename "vc-1.46-pkg.tar.gz"
+   md5sum "918c5587c34577319abde6956a0efe05"
+   size 230720
    provides (vc vc-hooks vc-arch vc-cvs vc-git vc-mcvs vc-rcs vc-sccs vc-svn mercurial vc-xemacs log-edit)
    requires (dired xemacs-base vc mail-lib ediff sh-script pcl-cvs tramp prog-modes elib edebug gnus)
    type regular
