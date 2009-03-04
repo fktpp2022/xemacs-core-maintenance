@@ -53,7 +53,7 @@ def checkGPLv2(f):
         if verbose: print "gplv2:\t", f
         pass
     elif lgplv2.search(fstr):
-        if verbose: print "gplv3:\t", f
+        if verbose: print "lgplv2:\t", f
         pass
     else:
         if verbose: print "?:\t",
@@ -65,6 +65,7 @@ def findFiles(p):
         isdir = os.path.isdir(fn)
 
         if (not isdir and ignoreFiles.match(f)) or (isdir and ignoreDirNames.match(f)):
+            if verbose: print "no(C):\t", f
             continue
 
         if isdir:

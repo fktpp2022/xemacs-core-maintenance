@@ -1,3 +1,8 @@
+2009-03-05  Mats Lidell  <mats.lidell@cag.se>
+
+	* findgplv2 (checkGPLv2): Verbose on lgplv2 should say just that. 
+	(findFiles): Be verbose on ignored files as well.
+
 2008-09-21  Mats Lidell  <matsl@xemacs.org>
 
 	* findgplv2 (main): Added handling of options and debug support.
