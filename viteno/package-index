@@ -1,12 +1,34 @@
 ;; Package Index file -- Do not edit manually.
 ;;;@@@
 (package-get-update-base-entry (quote
+(cedet-common
+  (standards-version 1.1
+   version "1.01"
+   author-version "1.0pre4"
+   date "2008-07-23"
+   build-date "2009-04-02"
+   maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
+   distribution xemacs
+   priority low
+   category "standard"
+   dump nil
+   description "Emacs Development Environment."
+   filename "ede-1.01-pkg.tar.gz"
+   md5sum "6402b3f49112046a3dad18fabfeef2b9"
+   size 124676
+  provides (autoconf-compat autoconf-edit ede-dired ede-pconf ede-pmake ede-proj-archive ede-proj-aux ede-proj-comp ede-proj-elisp ede-proj-info ede-proj-misc ede-proj-obj ede-proj-prog ede-proj-scheme ede-proj-shared ede-proj ede-simple ede-source ede-speedbar ede-system ede-util ede project-am)
+   requires (xemacs-base prog-modes edebug eieio dired cedet-common speedbar edit-utils)
+   type regular
+))
+))
+;;;@@@
+(package-get-update-base-entry (quote
 (cogre
   (standards-version 1.1
    version "1.02"
    author-version "0.5"
    date "2009-02-04"
-   build-date "2009-02-04"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -14,8 +36,8 @@
    dump nil
    description "Graph editing mode."
    filename "cogre-1.02-pkg.tar.gz"
-   md5sum "5444aa5f4b3002da479f3a4d99ce6ec3"
-   size 47588
+   md5sum "dfa7a0927f2a965a17f183501787b610"
+   size 47667
    provides (cogre-mode cogre-uml cogre picture-hack uml-create wisent-dot-wy wisent-dot)
    requires (xemacs-base edebug xemacs-devel cedet-common eieio semantic)
    type regular
@@ -28,7 +50,7 @@
    version "1.01"
    author-version "1.0pre4"
    date "2008-02-18"
-   build-date "2009-02-04"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -36,8 +58,8 @@
    dump nil
    description "Common files for CEDET development environment."
    filename "cedet-common-1.01-pkg.tar.gz"
-   md5sum "3cdcdc05bec3a52a5ce47541c5765aea"
-   size 73671
+   md5sum "a8256a5f21cb45e0bf9eac4680584b09"
+   size 73677
    provides (cedet cedet-compat cedet-autogen cedet-compat cedet-edebug cedet-files cedet-load ezimage fame inversion mode-local pprint sformat working)
    requires (xemacs-base edebug)
    type regular
@@ -50,7 +72,7 @@
    version "1.03"
    author-version "0.0.16"
    date "2009-02-20"
-   build-date "2009-02-20"
+   build-date "2009-04-02"
    maintainer "Daiki Ueno <ueno@unixuser.org>"
    distribution xemacs
    priority high
@@ -58,8 +80,8 @@
    dump nil
    description "GnuPG interface for Emacs."
    filename "easypg-1.03-pkg.tar.gz"
-   md5sum "36e5c5b0089782bcbfa340644477efc3"
-   size 78192
+   md5sum "2dd2ef66de2ce1d30bf6b86dede7d421"
+   size 78229
    provides (epg-package-info epg-config epg epa epa-dired epa-file epa-mail epa-setup)
    requires (xemacs-base dired mail-lib)
    type regular
@@ -72,7 +94,7 @@
    version "0.52"
    author-version "No-Upstream-Ver"
    date "2008-03-25"
-   build-date "2008-03-25"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
@@ -80,8 +102,8 @@
    dump nil
    description "Phil Sung's Guided Tour of Emacs."
    filename "guided-tour-0.52-pkg.tar.gz"
-   md5sum "a4d2ec049bc99ed1be02982b75e9bfc0"
-   size 1450982
+   md5sum "99ffcb2b2645b6257b44185c0d1a2b2f"
+   size 1451027
    provides (guided-tour)
    requires ()
    type regular
@@ -94,7 +116,7 @@
    version "1.02"
    author-version "steve@eicq.org--2005/xetla--main--1.1--version-0"
    date "2008-02-11"
-   build-date "2008-02-11"
+   build-date "2009-04-02"
    maintainer "Steve Youngs <steve@youngs.au.com>"
    distribution xemacs
    priority low
@@ -102,8 +124,8 @@
    dump nil
    description "(S)XEmacs Frontend to GNU/arch (tla)."
    filename "xetla-1.02-pkg.tar.gz"
-   md5sum "4d4319bff40be10ad72e727903d54839"
-   size 294986
+   md5sum "66da7ca64317374debb1baf4170d2136"
+   size 294963
    provides (ewoc xetla-browse xetla-core
              xetla-defs xetla-tips xetla-version xetla)
    requires (ediff xemacs-base jde mail-lib dired prog-modes)
@@ -117,7 +139,7 @@
    version "1.05"
    author-version "1.20"
    date "2005-09-12"
-   build-date "2005-09-12"
+   build-date "2009-04-02"
    maintainer "Aidan Kehoe <aidan@xemacs.org>"
    distribution xemacs
    priority medium
@@ -125,8 +147,8 @@
    dump nil
    description "Interactive development tool for regular expressions."
    filename "re-builder-1.05-pkg.tar.gz"
-   md5sum "da77f41112a0f92416ca74fd26b23aee"
-   size 20729
+   md5sum "f3a294392614a7eb4c8faabd2ef89937"
+   size 20691
    provides (re-builder)
    requires ()
    type regular
@@ -139,7 +161,7 @@
    version "1.08"
    author-version "1.08"
    date "2007-12-25"
-   build-date "2007-12-25"
+   build-date "2009-04-02"
    maintainer "Aidan Kehoe <aidan@xemacs.org>"
    distribution mule
    priority high
@@ -147,8 +169,8 @@
    dump nil
    description "MULE: Support for the Latin{7,8,9,10} character sets & coding systems."
    filename "latin-euro-standards-1.08-pkg.tar.gz"
-   md5sum "1b4a720d12fe2c2f10c17b7e225a379d"
-   size 14049
+   md5sum "8d9d2ecd91c44e1c2a58530bb57e8926"
+   size 14016
    provides ()
    requires (mule-base)
    type regular
@@ -161,7 +183,7 @@
    version "1.22"
    author-version "lg@xwem.org--2005/xwem--main--2.1--versionfix-1"
    date "2006-04-03"
-   build-date "2006-04-03"
+   build-date "2009-04-02"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
@@ -169,8 +191,8 @@
    dump nil
    description "X Emacs Window Manager."
    filename "xwem-1.22-pkg.tar.gz"
-   md5sum "30320d93c47ae18e2ecde757ce31856c"
-   size 649363
+   md5sum "52c531037d31b27dc9f33b706a4f2cf1"
+   size 648409
    provides (ixwem xwem-appcollect xwem-battery xwem-clgen 
              xwem-clients xwem-clswi xwem-compat xwem-desktop 
              xwem-diagram xwem-edmacro xwem-edprops xwem-events 
@@ -197,16 +219,16 @@
    version "1.01"
    author-version "1.16"
    date "2004-03-15"
-   build-date "2004-03-15"
+   build-date "2009-04-02"
    maintainer "Jan Rychter <jan@rychter.com>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
-   description "Multiple editing sessions withing a single frame (like screen)."
+   description "Multiple editing sessions within a single frame (like screen)."
    filename "escreen-1.01-pkg.tar.gz"
-   md5sum "2998cd0d7a90b89a3c3860549c43622a"
-   size 14639
+   md5sum "b2529825336eb1336864f1e8a48506c0"
+   size 14614
    provides (escreen)
    requires (xemacs-base)
    type regular
@@ -219,7 +241,7 @@
    version "1.14"
    author-version "lg@xwem.org--2005/xlib--main--2.1--version-0"
    date "2005-04-05"
-   build-date "2005-04-05"
+   build-date "2009-04-02"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
@@ -227,8 +249,8 @@
    dump nil
    description "Emacs interface to X server."
    filename "xlib-1.14-pkg.tar.gz"
-   md5sum "0d3adfa462bebb9009d20b0623d23664"
-   size 205806
+   md5sum "b125774feb62c84606587a77689a6135"
+   size 205542
    provides (xlib-composer xlib-const xlib-hello xlib-img xlib-keysymdb xlib-math xlib-testing xlib-tray xlib-version xlib-vidmode xlib-xc xlib-xdpms xlib-xinerama xlib-xlib xlib-xpm xlib-xr xlib-xrecord xlib-xshape xlib-xtest xlib-xwin)
    requires (xlib xemacs-base)
    type regular
@@ -241,7 +263,7 @@
    version "0.22"
    author-version "Version 5.1.2 Revision: 1.796.2.6"
    date "2008-07-23"
-   build-date "2008-07-23"
+   build-date "2009-04-02"
    maintainer "Adrian Aichner <adrian@xemacs.org>"
    distribution stable
    priority low
@@ -249,8 +271,8 @@
    dump nil
    description "ERC is an Emacs InternetRelayChat client."
    filename "erc-0.22-pkg.tar.gz"
-   md5sum "0141592d326aa33a287d040fd1e9076d"
-   size 516437
+   md5sum "aab3f853560adafa1f8880c2592953c2"
+   size 516392
    provides (erc)
    requires (edit-utils fsf-compat gnus pcomplete xemacs-base text-modes ispell viper)
    type regular
@@ -263,7 +285,7 @@
    version "1.06"
    author-version "No-Upstream-Ver"
    date "2009-02-24"
-   build-date "2009-02-24"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
@@ -271,8 +293,8 @@
    dump nil
    description "General XEmacs documentation."
    filename "general-docs-1.06-pkg.tar.gz"
-   md5sum "21e7049179bee6f4419df85d995c4aaa"
-   size 146305
+   md5sum "dbfac4880aed3d80b2c60db8b58a9988"
+   size 146318
    provides ()
    requires ()
    type regular
@@ -285,7 +307,7 @@
    version "1.23"
    author-version "3.1.2"
    date "2007-03-20"
-   build-date "2007-03-20"
+   build-date "2009-04-02"
    maintainer "Daiki Ueno <ueno@unixuser.org>"
    distribution xemacs
    priority high
@@ -293,8 +315,8 @@
    dump nil
    description "IRC (Internet Relay Chat) client for Emacs."
    filename "riece-1.23-pkg.tar.gz"
-   md5sum "d60a513327fb82f489dac46ab2017caf"
-   size 221779
+   md5sum "44499c731e440a979bf6982dfc39c38b"
+   size 221765
    provides (riece-compat riece-xemacs riece-globals riece-options riece-debug riece-version riece-coding riece-complete riece-addon-modules riece-addon riece-ruby riece-cache riece-mode riece-identity riece-channel riece-user riece-misc riece-signal riece-layout riece-display riece-server riece-naming riece-message riece-filter riece-handle riece-000 riece-200 riece-300 riece-400 riece-500 riece-commands riece-irc riece riece-alias riece-async riece-biff riece-button riece-ctcp riece-ctlseq riece-doctor riece-eval-ruby riece-eval riece-foolproof riece-google riece-guess riece-hangman riece-highlight riece-history riece-icon riece-ignore riece-kakasi riece-keepalive riece-keyword riece-log riece-lsdb riece-menu riece-mini riece-rdcc riece-shrink-buffer riece-skk-kakutei riece-toolbar riece-unread riece-url riece-xface riece-xfaceb riece-yank)
    requires (xemacs-base mail-lib bbdb)
    type regular
@@ -307,7 +329,7 @@
    version "1.05"
    author-version "4.08"
    date "2007-06-22"
-   build-date "2007-06-22"
+   build-date "2009-04-02"
    maintainer "Jake Colman <jake.colman@xemacs.org>"
    distribution xemacs
    priority high
@@ -315,8 +337,8 @@
    dump nil
    description "OO-Browser: The Multi-Language Object-Oriented Code Browser"
    filename "oo-browser-1.05-pkg.tar.gz"
-   md5sum "0d64623fb29aeca39ce1bdf4d2043997"
-   size 517598
+   md5sum "eb545d491215e93fe55756995e489e15"
+   size 516772
    provides (c++-browse clos-browse eif-browse hasht hmouse-br info-browse java-brows objc-brows pyth-brows smt-browse)
    requires (xemacs-base hyperbole gnus sh-script)
    type regular
@@ -329,7 +351,7 @@
    version "1.17"
    author-version "5.0"
    date "2007-06-27"
-   build-date "2007-06-27"
+   build-date "2009-04-02"
    maintainer "Mats Lidell <matsl@xemacs.org>"
    distribution stable
    priority high
@@ -337,8 +359,8 @@
    dump nil
    description "Hyperbole: The Everyday Info Manager"
    filename "hyperbole-1.17-pkg.tar.gz"
-   md5sum "5e0cb017aa39683ef4b912b8e4f4497d"
-   size 555380
+   md5sum "b334ac15775b303b359efcd582f6812d"
+   size 553344
    provides (hact hactypes hargs hbdata hbmap hbut hgnus hhist hib-doc-id hib-kbd hibtypes hinit hlvar hmail hmh hmoccur hmous-info hmouse-drv hmouse-key hmouse-mod hmouse-tag hpath hrmail hsite hsmail hsys-w3 hsys-wais htz hui-menu hui-mini hui-mouse hui-window hui-xe-but hui hvar hversion hvm hypb hyperbole set wconfig wrolo-logic wrolo-menu wrolo)
    requires (xemacs-base mail-lib calendar vm text-modes gnus mh-e rmail apel tm sh-script net-utils ecrypto)
    type regular
@@ -351,7 +373,7 @@
    version "1.22"
    author-version "2.31"
    date "2004-12-22"
-   build-date "2004-12-22"
+   build-date "2009-04-02"
    maintainer "Klaus Berndl <klaus.berndl@sdm.de>"
    distribution xemacs
    priority low
@@ -359,10 +381,10 @@
    dump nil
    description "Emacs source code browser."
    filename "ecb-1.22-pkg.tar.gz"
-   md5sum "ebce6137e59c2792b3960bce293f0ec1"
-   size 887270
+   md5sum "11bd2cb2eead0fae4ad3b9d461eb6677"
+   size 871452
    provides (ecb-buffertab ecb-compilation ecb-create-layout ecb-cycle ecb ecb-eshell ecb-examples ecb-face ecb-file-browser ecb-help ecb-layout ecb-layout-defs ecb-method-browser ecb-mode-line ecb-navigate ecb-speedbar ecb-tod ecb-autogen ecb-jde ecb-upgrade ecb-util ecb-winman-support ecb-semantic-wrapper silentcomp tree-buffer ecb-compatibility ecb-common-browser)
-   requires (xemacs-base semantic eieio fsf-compat edit-utils jde mail-lib eshell ediff xemacs-devel speedbar c-support)
+   requires (xemacs-base semantic cedet-common eieio fsf-compat edit-utils jde mail-lib eshell ediff xemacs-devel speedbar c-support os-utils)
    type regular
 ))
 ))
@@ -373,7 +395,7 @@
    version "1.07"
    author-version "0.1"
    date "2009-02-02"
-   build-date "2009-02-02"
+   build-date "2009-04-02"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority low
@@ -381,8 +403,8 @@
    dump nil
    description "Emacs interface to various PGP implementations."
    filename "pgg-1.07-pkg.tar.gz"
-   md5sum "916c08c56471f04bdce588ac943ae14e"
-   size 34293
+   md5sum "71377728a1bbe35d693131bc5c6ea146"
+   size 34433
    provides (pgg pgg-def pgg-parse pgg-gpg pgg-pgp pgg-pgp5)
    requires (xemacs-base fsf-compat edebug ecrypto)
    type regular
@@ -395,7 +417,7 @@
    version "1.14"
    author-version "No-Upstream-Ver"
    date "2008-04-20"
-   build-date "2008-04-20"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -403,8 +425,8 @@
    dump nil
    description "Perl support."
    filename "perl-modes-1.14-pkg.tar.gz"
-   md5sum "531459fe71d28667ca341f25a0d6e750"
-   size 204091
+   md5sum "6922c3b3772c265331b78a8f693f8c50"
+   size 204149
    provides (cperl-mode perl-mode)
    requires (xemacs-base ispell ps-print edit-utils fsf-compat)
    type regular
@@ -417,7 +439,7 @@
    version "1.13"
    author-version "5.0.0"
    date "2009-01-20"
-   build-date "2009-01-20"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -425,8 +447,8 @@
    dump nil
    description "Python support."
    filename "python-modes-1.13-pkg.tar.gz"
-   md5sum "072de88f2ffffd82acdb55d53200a62c"
-   size 96460
+   md5sum "e72e11db7e3182624cf281e818f9e9cb"
+   size 96486
    provides (pydoc python-mode)
    requires (xemacs-base mail-lib edit-utils fsf-compat text-modes)
    type regular
@@ -439,7 +461,7 @@
    version "1.02"
    author-version "1.6.8"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -447,8 +469,8 @@
    dump nil
    description "Ruby support."
    filename "ruby-modes-1.02-pkg.tar.gz"
-   md5sum "d2a1ca596592bafba72c76158d26747b"
-   size 21889
+   md5sum "9e6f85764cf272e6f58bd5f0287bfba7"
+   size 21794
    provides (inf-ruby ruby-mode rubydb)
    requires (xemacs-base debug)
    type regular
@@ -461,7 +483,7 @@
    version "1.05"
    author-version "No-Upstream-Ver"
    date "2005-12-20"
-   build-date "2005-12-20"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -469,8 +491,8 @@
    dump nil
    description "Fortran support."
    filename "fortran-modes-1.05-pkg.tar.gz"
-   md5sum "2c2545602482660ad0d811b0574a3eed"
-   size 70602
+   md5sum "2abb87e1ea957c34b238e1ab1aef9e5a"
+   size 70542
    provides (f90 fortran)
    requires (xemacs-base)
    type regular
@@ -483,7 +505,7 @@
    version "1.03"
    author-version "No-Upstream-Ver"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -491,8 +513,8 @@
    dump nil
    description "Deprecated collection of DTDs for psgml."
    filename "psgml-dtds-1.03-pkg.tar.gz"
-   md5sum "6d2d68e928a540581ef564d1111fcbf2"
-   size 367476
+   md5sum "55398a8b3fbfd105a74637919ffafa68"
+   size 367261
    provides ()
    requires (xemacs-base psgml edit-utils mail-lib fsf-compat eterm sh-script)
    type regular
@@ -505,7 +527,7 @@
    version "0.08"
    author-version "0.1"
    date "2007-01-14"
-   build-date "2007-01-14"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -513,8 +535,8 @@
    dump nil
    description "DocBook editing support."
    filename "docbookide-0.08-pkg.tar.gz"
-   md5sum "144aa8910ca639ceca16753ab5328c57"
-   size 32061
+   md5sum "f360b11ae86a5b22767188e18f6f596a"
+   size 31978
    provides (dbide-abbrev dbide-data dbide-font dbide-process docbookide)
    requires (xemacs-base ispell mail-lib)
    type regular
@@ -527,7 +549,7 @@
    version "0.21"
    author-version "2.0"
    date "2008-07-26"
-   build-date "2008-07-26"
+   build-date "2009-04-02"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority low
@@ -535,8 +557,8 @@
    dump nil
    description "Crypto functionality in Emacs Lisp."
    filename "ecrypto-0.21-pkg.tar.gz"
-   md5sum "ac51bf91fbb5579ee196f49881a791b9"
-   size 76396
+   md5sum "c336e475107c2bb8aa8b4fe8f17f526b"
+   size 76547
    provides (ascii-armor blowfish des hex-util md4 md5-dl md5-el md5 paranoid rander rc16 rijndael sha1-dl sha1-el sha1)
    requires (xemacs-base)
    type regular
@@ -549,7 +571,7 @@
    version "0.06"
    author-version "3.06"
    date "2006-05-17"
-   build-date "2006-05-17"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -557,8 +579,8 @@
    dump nil
    description "Objective Caml editing support."
    filename "ocaml-0.06-pkg.tar.gz"
-   md5sum "c02043da318499362558c6a6849045a7"
-   size 65300
+   md5sum "47260513fe3763984a53b46f49c9a211"
+   size 65228
    provides (caml-compat camldebug caml caml-font caml-help inf-caml)
    requires (xemacs-base fsf-compat)
    type regular
@@ -571,7 +593,7 @@
    version "1.16"
    author-version "1.14.4"
    date "2005-09-26"
-   build-date "2005-09-26"
+   build-date "2009-04-02"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority low
@@ -579,8 +601,8 @@
    dump nil
    description "Simple Authentication and Security Layer (SASL) library."
    filename "sasl-1.16-pkg.tar.gz"
-   md5sum "2799ab3b97e3d3cd2fd5ca0385b04931"
-   size 27864
+   md5sum "7c1182c8302eaf10fbaf98929c1df8cd"
+   size 27871
    provides (hmac-def hmac-md5 hmac-sha1 ntlm sasl sasl-cram sasl-digest sasl-ntlm sasl-plain sasl-login sasl-anonymous)
    requires (ecrypto)
    type regular
@@ -593,7 +615,7 @@
    version "0.12"
    author-version "3.9.5"
    date "2005-07-27"
-   build-date "2005-07-27"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -601,8 +623,8 @@
    dump nil
    description "SML editing support."
    filename "sml-mode-0.12-pkg.tar.gz"
-   md5sum "017614793fe793e401911c0824356a37"
-   size 82366
+   md5sum "7d7734e38d027c5270ce15ccd7a21f81"
+   size 82455
    provides (sml-compat sml-defs sml-mode sml-move sml-proc sml-util)
    requires (xemacs-base edebug fsf-compat)
    type regular
@@ -615,7 +637,7 @@
    version "1.11"
    author-version "2.1"
    date "2007-02-25"
-   build-date "2007-02-25"
+   build-date "2009-04-02"
    maintainer "Jerry James <james@xemacs.org>"
    distribution xemacs
    priority low
@@ -623,8 +645,8 @@
    dump nil
    description "Haskell editing support."
    filename "haskell-mode-1.11-pkg.tar.gz"
-   md5sum "7c14804de9b47791f4075367fe3837e8"
-   size 110350
+   md5sum "1978ae913c449fe4df84066f21e8cdbe"
+   size 110228
    provides (haskell-decl-scan haskell-doc haskell-font-lock haskell-ghci haskell-hugs haskell-indent haskell-mode haskell-simple-indent inf-haskell)
    requires (dired mail-lib xemacs-base edit-utils)
    type regular
@@ -637,7 +659,7 @@
    version "1.09"
    author-version "0.2.2"
    date "2003-10-28"
-   build-date "2003-10-28"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
@@ -645,8 +667,8 @@
    dump nil
    description "XSL editing support."
    filename "xslide-1.09-pkg.tar.gz"
-   md5sum "998f787ea80d98cdd7ca06c25ae96647"
-   size 39199
+   md5sum "ef6db686daaa77594d63db307efea1e0"
+   size 39083
    provides (xslide-abbrev xslide-data xslide-font xslide-process xslide)
    requires (ispell mail-lib xemacs-base)
    type regular
@@ -659,7 +681,7 @@
    version "1.20"
    author-version "1.20"
    date "2007-02-25"
-   build-date "2007-02-25"
+   build-date "2009-04-02"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
@@ -667,8 +689,8 @@
    dump nil
    description "MULE: find single ISO 8859 character set to encode a buffer."
    filename "latin-unity-1.20-pkg.tar.gz"
-   md5sum "119a4342d1b70cd06c412bb80e69088e"
-   size 106399
+   md5sum "02598d2648ea9d73a722c9e9a3fc9560"
+   size 106349
    provides (latin-unity latin-unity-tables latin-unity-utils)
    requires (mule-base latin-euro-standards mule-ucs leim fsf-compat dired)
    type regular
@@ -681,7 +703,7 @@
    version "1.03"
    author-version "0.4.8"
    date "2008-12-27"
-   build-date "2008-12-27"
+   build-date "2009-04-02"
    maintainer "Marcus Harnisch <marcus.harnisch@gmx.net>"
    distribution xemacs
    priority medium
@@ -689,8 +711,8 @@
    dump nil
    description "Multiple major modes in a single buffer"
    filename "mmm-mode-1.03-pkg.tar.gz"
-   md5sum "bef9953ff9820faef9d8af54bdc3a3a1"
-   size 204740
+   md5sum "aedb03723c468317ab6685804eccf780"
+   size 204759
    provides (mmm-auto mmm-class mmm-cmds mmm-compat mmm-mason mmm-mode mmm-region mmm-rpm mmm-sample mmm-univ mmm-utils mmm-vars)
    requires (xemacs-base fsf-compat )
    type regular
@@ -703,7 +725,7 @@
    version "1.09"
    author-version "No-Upstream-Ver"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "John Paul Wallington <jpw@shootybangbang.com>"
    distribution xemacs
    priority medium
@@ -711,8 +733,8 @@
    dump nil
    description "Advanced replacement for buffer-menu"
    filename "ibuffer-1.09-pkg.tar.gz"
-   md5sum "5132ee34ac4640fdb7a53706ee928e33"
-   size 89926
+   md5sum "e10d55308959f3361d7e743227223b7c"
+   size 87563
    provides (ibuf-ext ibuf-macs ibuffer)
    requires (ibuffer xemacs-base)
    type regular
@@ -725,7 +747,7 @@
    version "2.19"
    author-version "No-Upstream-Ver"
    date "2009-01-13"
-   build-date "2009-01-13"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
@@ -733,8 +755,8 @@
    dump nil
    description "Fundamental XEmacs support, you almost certainly need this."
    filename "xemacs-base-2.19-pkg.tar.gz"
-   md5sum "b11cf876d7719567d624ab8f331df50a"
-   size 524297
+   md5sum "22c1460f29df4face0c8dee8957039c5"
+   size 523819
    provides (add-log advice-preload advice annotations assoc bytedecl case-table chistory comint-xemacs comint compile debug ebuff-menu echistory edmacro ehelp electric enriched env facemenu ffap helper imenu iso-syntax macros novice outline passwd pp regexp-opt regi ring shell skeleton sort thing time-stamp timezone tq xbm-button xpm-button)
    requires ()
    type regular
@@ -747,7 +769,7 @@
    version "1.40"
    author-version "2.0.56"
    date "2008-01-03"
-   build-date "2008-01-03"
+   build-date "2009-04-02"
    maintainer "Kai Groﬂjohann <kai.grossjohann@gmx.net>"
    distribution xemacs
    priority low
@@ -755,8 +777,8 @@
    dump nil
    description "Remote shell-based file editing."
    filename "tramp-1.40-pkg.tar.gz"
-   md5sum "a73a6080fdcf4cb7c98d3c7e59c52d5f"
-   size 304372
+   md5sum "baf8e9a60e156b2f245294c441d1247a"
+   size 304384
    provides (tramp tramp-efs tramp-ftp tramp-smb tramp-util tramp-uu
              tramp-vc trampcache)
    requires (tramp xemacs-base vc efs dired mail-lib gnus ediff sh-script edebug)
@@ -770,7 +792,7 @@
    version "1.96"
    author-version "No-Upstream-Ver"
    date "2009-01-07"
-   build-date "2009-01-07"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
@@ -778,8 +800,8 @@
    dump nil
    description "Miscellaneous support for editing text files."
    filename "text-modes-1.96-pkg.tar.gz"
-   md5sum "2d66028098b28548cebb5299b9b6167c"
-   size 449291
+   md5sum "911beb1916ae3f8ccee422f8d645aa40"
+   size 449531
    provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode whitespace-visual-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
@@ -792,7 +814,7 @@
    version "1.68"
    author-version "R-2_9_9"
    date "2007-10-30"
-   build-date "2007-10-30"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -800,8 +822,8 @@
    dump nil
    description "CVS frontend."
    filename "pcl-cvs-1.68-pkg.tar.gz"
-   md5sum "ee343659958ab4abbad5c57a3d07b054"
-   size 162363
+   md5sum "ad3062f42bc30862bf8233b8a43c0d9f"
+   size 161834
    provides (cvs-compat cvs-edit cvs-log cvs-status pcl-cvs-defs pcl-cvs-info pcl-cvs-parse pcl-cvs-util pcl-cvs)
    requires (xemacs-base elib vc dired edebug ediff edit-utils mail-lib prog-modes tramp gnus)
    type regular
@@ -814,7 +836,7 @@
    version "1.80"
    author-version "No-Upstream-Ver"
    date "2008-07-23"
-   build-date "2008-07-23"
+   build-date "2009-04-02"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority medium
@@ -822,8 +844,8 @@
    dump nil
    description "Fundamental lisp files for providing email support."
    filename "mail-lib-1.80-pkg.tar.gz"
-   md5sum "140150e7db98d9ce602693f486badea8"
-   size 215436
+   md5sum "c2ed141c891578fd5406c9641358b96f"
+   size 210713
    provides (base64 browse-url-xemacs browse-url highlight-headers mail-abbrevs mail-extr mail-utils mailheader netrc pop3 reporter rfc2104 rfc822 rmail rmail-mini rmailout sendmail smtpmail starttls tls)
    requires (eterm xemacs-base fsf-compat sh-script ecrypto)
    type regular
@@ -836,7 +858,7 @@
    version "1.52"
    author-version "2.3.5.1"
    date "2009-02-04"
-   build-date "2009-02-04"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
@@ -844,8 +866,8 @@
    dump nil
    description "Integrated Development Environment for Java."
    filename "jde-1.52-pkg.tar.gz"
-   md5sum "12354d90495bdb14ebc39b71ae7c088c"
-   size 3767445
+   md5sum "d8295e94832ce2517aaa7f1d0069a3e9"
+   size 3767569
    provides (beanshell efc efc-xemacs jde-parse jde-db jde-dbo jde-dbs jde-ant jde-bug jde-checkstyle jde-class jde-compile jde-complete jde-gen jde-help jde-imenu jde-import jde-java-font-lock jde-java-grammar jde-javadoc-gen jde-javadoc jde-jdb jde-make jde-open-source jde-package jde-plugins jde-parse-class jde-run jde-stat jde-util jde-which-method jde-widgets jde-wiz jde-ejb jde-xemacs jde-annotations jde-custom.el jde-junit jde-xref jde-project-file jde-sregex jde-tree-widget regress jde)
    requires (jde cc-mode semantic debug speedbar edit-utils eterm mail-lib xemacs-base xemacs-devel cedet-common eieio elib sh-script fsf-compat os-utils)
    type regular
@@ -858,7 +880,7 @@
    version "1.17"
    author-version "No-Upstream-Ver"
    date "2008-04-14"
-   build-date "2008-04-14"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
@@ -866,8 +888,8 @@
    dump nil
    description "FSF Emacs compatibility files."
    filename "fsf-compat-1.17-pkg.tar.gz"
-   md5sum "b2f4186280f0ee0fd0bbd3f0bdf5ef7e"
-   size 20238
+   md5sum "6096738999cce9e94fd9b7d6e6b23c0a"
+   size 20271
    provides (overlay thingatpt timer x-popup-menu goto-addr)
    requires (xemacs-base)
    type single
@@ -880,7 +902,7 @@
    version "2.40"
    author-version "No-Upstream-Ver"
    date "2008-06-24"
-   build-date "2008-06-24"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
@@ -888,8 +910,8 @@
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
    filename "edit-utils-2.40-pkg.tar.gz"
-   md5sum "387e4257e5426bba0c6285f44cb03a57"
-   size 958840
+   md5sum "d285e407de7f78931a229437497954ac"
+   size 958258
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack highline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
@@ -902,7 +924,7 @@
    version "1.24"
    author-version "10.62a"
    date "2007-10-02"
-   build-date "2007-10-02"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority medium
@@ -910,8 +932,8 @@
    dump nil
    description "MULE: Japanese Language Input Method."
    filename "skk-1.24-pkg.tar.gz"
-   md5sum "8735a78a15e7a9d00ec59784a16418ab"
-   size 1464019
+   md5sum "8f25041ff1b0ef8067970d16c26b31d5"
+   size 1506964
    provides (skk-auto skk-comp skk-cursor skk-develop skk-foreword skk-gadget skk-isearch skk-kakasi skk-kcode skk-leim skk-look skk-num skk-obsolete skk-server skk-tut skk-vars skk-viper skk vip)
    requires (viper mule-base elib xemacs-base apel)
    type regular
@@ -924,7 +946,7 @@
    version "1.12"
    author-version "6.5.6"
    date "2008-02-19"
-   build-date "2008-02-19"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
@@ -932,8 +954,8 @@
    dump nil
    description "Printing functions and utilities"
    filename "ps-print-1.12-pkg.tar.gz"
-   md5sum "d7bb6f68d4f2d00b233c5c28a44ff3d0"
-   size 156197
+   md5sum "4c07993d81e112215deeb1d42bc32322"
+   size 156395
    provides (lpr ps-bdf ps-mule ps-print)
    requires (text-modes xemacs-base)
    type regular
@@ -946,7 +968,7 @@
    version "1.18"
    author-version "No-Upstream-Ver"
    date "2005-09-26"
-   build-date "2005-09-26"
+   build-date "2009-04-02"
    maintainer "Simon Josefsson <simon@josefsson.org>"
    distribution xemacs
    priority low
@@ -954,8 +976,8 @@
    dump nil
    description "Manage Sieve email filtering scripts."
    filename "sieve-1.18-pkg.tar.gz"
-   md5sum "254bfbb81e4204ab8e57066baee8e78f"
-   size 27387
+   md5sum "d82a7040dba403488a4a9e2180115a5b"
+   size 27451
    provides (sieve sieve-mode sieve-manage)
    requires (xemacs-base mail-lib cc-mode sasl ecrypto sh-script)
    type regular
@@ -968,7 +990,7 @@
    version "1.17"
    author-version "0.84"
    date "2008-07-26"
-   build-date "2008-07-26"
+   build-date "2009-04-02"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
@@ -976,8 +998,8 @@
    dump nil
    description "MULE: Extended coding systems (including Unicode) for XEmacs."
    filename "mule-ucs-1.17-pkg.tar.gz"
-   md5sum "6f17b18b39a1cb4bbe52e6ae58c53b6f"
-   size 1300801
+   md5sum "8ff55c63633709a9facdbb3df71e1ea4"
+   size 1300709
    provides (mccl-font mucs-ccl mucs-error mucs-type mucs mule-uni tae tbl-mg trans-util txt-tbl un-data un-define un-supple un-tools un-trbase unicode unidata utf u-cns-1 u-cns-2 u-cns-3 u-cns-4 u-cns-5 u-cns-6 u-cns-7 uascii ubig5 uetiopic ugb2312 uipa uiscii uiso8859-1 uiso8859-14 uiso8859-15 uiso8859-2 uiso8859-3 uiso8859-4 uiso8859-5 uiso8859-6 uiso8859-7 uiso8859-8 uiso8859-9 ujisx0201 ujisx0208 ujisx0212 uksc5601 usisheng usupple utibetan utis620 uviscii)
    requires (mule-base latin-euro-standards)
    type regular
@@ -990,7 +1012,7 @@
    version "1.10"
    author-version "/main/laptop/165"
    date "2005-06-04"
-   build-date "2005-06-04"
+   build-date "2009-04-02"
    maintainer "Adrian Aichner <adrian@xemacs.org>"
    distribution xemacs
    priority low
@@ -998,8 +1020,8 @@
    dump nil
    description "New Clearcase Version Control for XEmacs (UNIX, Windows)."
    filename "clearcase-1.10-pkg.tar.gz"
-   md5sum "956e445057c6c1afd48d898b9736bd22"
-   size 105865
+   md5sum "43341aa6b3b55aa774417a5d1a28be31"
+   size 105866
    provides (clearcase)
    requires (dired mail-lib xemacs-base sh-script)
    type regular
@@ -1012,7 +1034,7 @@
    version "1.16"
    author-version "1.8"
    date "2005-05-10"
-   build-date "2005-05-10"
+   build-date "2009-04-02"
    maintainer "Torsten Hilbrich <dictionary@myrkr.in-berlin.de>"
    distribution xemacs
    priority low
@@ -1020,8 +1042,8 @@
    dump nil
    description "Interface to RFC2229 dictionary servers."
    filename "dictionary-1.16-pkg.tar.gz"
-   md5sum "83011986c60b22aecb5c1246f66c7744"
-   size 40085
+   md5sum "ee0ed09aaecdddad139bae06f2292748"
+   size 40023
    provides (dictionary connection link)
    requires (xemacs-base)
    type regular
@@ -1034,7 +1056,7 @@
    version "1.14"
    author-version "2.02"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "Adrian Aichner <adrian@xemacs.org>"
    distribution stable
    priority low
@@ -1042,8 +1064,8 @@
    dump nil
    description "Build XEmacs from within (UNIX, Windows)."
    filename "build-1.14-pkg.tar.gz"
-   md5sum "927263daa5b6d8097b916f0be5887a62"
-   size 49484
+   md5sum "0fed1f7fe52f18cbb39b3d2f949ca973"
+   size 49554
    provides (build)
    requires (xemacs-base pcl-cvs dired w3 prog-modes)
    type regular
@@ -1056,7 +1078,7 @@
    version "1.12"
    author-version "1.2.1"
    date "2005-07-27"
-   build-date "2005-07-27"
+   build-date "2009-04-02"
    maintainer "Ovidiu Predescu <ovidiu@xemacs.org>"
    distribution xemacs
    priority medium
@@ -1064,10 +1086,10 @@
    dump nil
    description "XSLT processing support."
    filename "xslt-process-1.12-pkg.tar.gz"
-   md5sum "dde00a263877a3bb3a82c6fb96299aab"
-   size 59594
+   md5sum "0415442ecae30013153e27fe41f169e5"
+   size 59562
    provides (xslt-process)
-   requires (jde cc-mode semantic debug speedbar edit-utils eterm mail-lib xemacs-base elib eieio sh-script fsf-compat xemacs-devel)
+   requires (jde cc-mode semantic cedet-common debug speedbar edit-utils eterm mail-lib xemacs-base elib eieio sh-script fsf-compat xemacs-devel os-utils)
    type regular
 ))
 ))
@@ -1078,7 +1100,7 @@
    version "1.06"
    author-version "1.0pre4"
    date "2008-02-19"
-   build-date "2008-02-19"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1086,8 +1108,8 @@
    dump nil
    description "Enhanced Implementation of Emacs Interpreted Objects"
    filename "eieio-1.06-pkg.tar.gz"
-   md5sum "6e5f87863faabb3ace391bf1ad40dab2"
-   size 177634
+   md5sum "766e1a4f18a2851ee5b86081ef0c1ea2"
+   size 177586
    provides (eieio-comp eieio eieio-opt eieio-custom eieio-doc eieio-base tree call-tree chart eieio-speedbar linemark eieio-load lmcompile)
    requires (xemacs-base edebug cedet-common speedbar)
    type regular
@@ -1100,7 +1122,7 @@
    version "1.27"
    author-version "No-Upstream-Ver"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority high
@@ -1108,8 +1130,8 @@
    dump nil
    description "MULE: Wnn (4.2 and 6) support.  SJ3 support."
    filename "egg-its-1.27-pkg.tar.gz"
-   md5sum "6027d90327043f918d8a4ea3143ae7d2"
-   size 261339
+   md5sum "56fab5a537998288ebe1ed62cc690464"
+   size 261680
    provides (egg-cnpinyin egg-cnzhuyin egg-cwnn-leim egg-jisx0201 egg-jsymbol egg-kwnn-leim egg-leim egg-sj3-client egg-sj3-leim egg-sj3 egg-wnn egg)
    requires (leim mule-base fsf-compat xemacs-base)
    type regular
@@ -1122,7 +1144,7 @@
    version "1.16"
    author-version "0.9.9"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
@@ -1130,8 +1152,8 @@
    dump nil
    description "MULE: Lisp Interface to EDICT, Kanji Dictionary."
    filename "edict-1.16-pkg.tar.gz"
-   md5sum "406e55fda150ec0ea22b79580279be95"
-   size 96111
+   md5sum "cfac8c1b49a8f1e8a7d95b1c2e7e3099"
+   size 95965
    provides (dui-registry dui edict-edit edict-english edict-japanese edict-morphology edict-test edict ts-mode)
    requires (mule-base xemacs-base)
    type regular
@@ -1144,7 +1166,7 @@
    version "1.15"
    author-version "1.0"
    date "2005-05-10"
-   build-date "2005-05-10"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority high
@@ -1152,8 +1174,8 @@
    dump nil
    description "MULE: Dictionary support"
    filename "lookup-1.15-pkg.tar.gz"
-   md5sum "975f4d8435cae628e7c6338115a3a542"
-   size 225952
+   md5sum "bc295d2700ece10fd0c18b368c65cb4d"
+   size 226244
    provides (evi-mule evi lookup-content lookup-defs lookup-entry lookup-select lookup-package lookup-select lookup-types lookup-utils lookup-vars lookup-vse lookup ndcookie ndeb ndic ndict ndkks ndmisc ndnmz ndspell ndsrd ndtp sdicf stem)
    requires (mule-base cookie lookup)
    type regular
@@ -1166,7 +1188,7 @@
    version "1.28"
    author-version "No-Upstream-Ver"
    date "2009-01-01"
-   build-date "2009-01-01"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority medium
@@ -1174,8 +1196,8 @@
    dump nil
    description "MULE: Quail.  All non-English and non-Japanese language support."
    filename "leim-1.28-pkg.tar.gz"
-   md5sum "7abbf1fa5ef61f9be79f9bb3d8fd468b"
-   size 1802496
+   md5sum "e3c9c143812ef80a33c35c9244421b4c"
+   size 1802560
    provides ()
    requires (leim mule-base fsf-compat xemacs-base latin-euro-standards)
    type regular
@@ -1188,7 +1210,7 @@
    version "1.28"
    author-version "No-Upstream-Ver"
    date "2008-08-08"
-   build-date "2008-08-08"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority high
@@ -1196,8 +1218,8 @@
    dump nil
    description "MULE: Localized menubars and localized splash screens."
    filename "locale-1.28-pkg.tar.gz"
-   md5sum "6a530e52b989426e76d3709157a2a777"
-   size 74931
+   md5sum "6979dfe846ddd02376220e640d89f95d"
+   size 74913
    provides ()
    requires (mule-base)
    type regular
@@ -1210,7 +1232,7 @@
    version "1.53"
    author-version "No-Upstream-Ver"
    date "2008-08-09"
-   build-date "2008-08-09"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority high
@@ -1218,8 +1240,8 @@
    dump nil
    description "MULE: Basic Mule support."
    filename "mule-base-1.53-pkg.tar.gz"
-   md5sum "40cdc7e5873bc4728b64517b58925971"
-   size 447133
+   md5sum "0581f29376953198a1a19a0dd6d6b0a7"
+   size 447041
    provides (canna-leim canna char-table china-util cyril-util isearch-ext japan-util ccl can-n-egg mule-help)
    requires (fsf-compat xemacs-base apel)
    type regular
@@ -1232,7 +1254,7 @@
    version "1.10"
    author-version "No-Upstream-Ver"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
@@ -1240,8 +1262,8 @@
    dump nil
    description "Mouse enhancement utility."
    filename "strokes-1.10-pkg.tar.gz"
-   md5sum "946a6e0bb3e9384a94a79ecdffdd85d8"
-   size 43728
+   md5sum "02a080bf3267faf90f13007fad9c15f9"
+   size 43702
    provides (strokes)
    requires (text-modes edit-utils mail-lib xemacs-base)
    type regular
@@ -1254,7 +1276,7 @@
    version "1.14"
    author-version "1.17"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
@@ -1262,8 +1284,8 @@
    dump nil
    description "Display time & date on the modeline."
    filename "time-1.14-pkg.tar.gz"
-   md5sum "8956073a18694a8ad91a52c7374c3d66"
-   size 20431
+   md5sum "3137814f4c66bf81c5184c8e36884135"
+   size 20378
    provides (time)
    requires (xemacs-base)
    type regular
@@ -1276,7 +1298,7 @@
    version "1.16"
    author-version "0.3x1"
    date "2008-11-20"
-   build-date "2008-11-20"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1284,8 +1306,8 @@
    dump nil
    description "User interface tool."
    filename "slider-1.16-pkg.tar.gz"
-   md5sum "023100ab8df27f606c8532c5c9ab2f9f"
-   size 12857
+   md5sum "82c02ba57a578643f0033ffa8144de71"
+   size 12899
    provides (slider color-selector)
    requires ()
    type regular
@@ -1298,7 +1320,7 @@
    version "1.11"
    author-version "No-Upstream-Ver"
    date "2004-01-27"
-   build-date "2004-01-27"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1306,8 +1328,8 @@
    dump nil
    description "SGML/Linuxdoc-SGML editing."
    filename "sgml-1.11-pkg.tar.gz"
-   md5sum "8d1cec5b4b005210507b6fe57e2db9a8"
-   size 27506
+   md5sum "74ae0f5ec1752b9b358eb88b5b34aa9c"
+   size 27432
    provides (sgml linuxdoc-sgml)
    requires (xemacs-base)
    type regular
@@ -1320,7 +1342,7 @@
    version "1.45"
    author-version "1.3.2"
    date "2007-06-11"
-   build-date "2007-06-11"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
@@ -1328,8 +1350,8 @@
    dump nil
    description "Validated HTML/SGML editing."
    filename "psgml-1.45-pkg.tar.gz"
-   md5sum "c399c8fe6df74743e230f0d4b2f9abe9"
-   size 307383
+   md5sum "93bb6bfe81ae38856fd91dc52ec9eb5f"
+   size 306758
    provides (iso-sgml psgml-api psgml-charent psgml-debug psgml-dtd psgml-edit psgml-fs psgml-html psgml-ids psgml-info psgml-parse psgml-sysdep psgml-xemacs psgml sgml-mode)
    requires (xemacs-base edit-utils edebug xemacs-devel mail-lib fsf-compat eterm sh-script ps-print)
    type regular
@@ -1342,7 +1364,7 @@
    version "1.28"
    author-version "No-Upstream-Ver"
    date "2005-04-26"
-   build-date "2005-04-26"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1350,8 +1372,8 @@
    dump nil
    description "PC style interface emulation."
    filename "pc-1.28-pkg.tar.gz"
-   md5sum "b3722c793e2f9b977fc0967ed0805efa"
-   size 17720
+   md5sum "4c932d0dff74863e6752d8de7b8abff9"
+   size 17683
    provides (delbs fusion pc-select pending-del s-region)
    requires (xemacs-base)
    type regular
@@ -1364,7 +1386,7 @@
    version "1.32"
    author-version "3.6"
    date "2005-10-16"
-   build-date "2005-10-16"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1372,8 +1394,8 @@
    dump nil
    description "Spell-checking with GNU ispell."
    filename "ispell-1.32-pkg.tar.gz"
-   md5sum "0eceb13fd90b388f744f04bbf83fe4a1"
-   size 83587
+   md5sum "4f7a8360274af217aef873b8800276a9"
+   size 83313
    provides (ispell)
    requires ()
    type regular
@@ -1386,7 +1408,7 @@
    version "1.24"
    author-version "5.9"
    date "2007-09-04"
-   build-date "2007-09-04"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1394,8 +1416,8 @@
    dump nil
    description "HTML editing."
    filename "hm--html-menus-1.24-pkg.tar.gz"
-   md5sum "70ece9ee7dcc6c2bf9147c0bf4729d08"
-   size 179443
+   md5sum "209f2b13670aa598642fe1fc2aeeb07a"
+   size 179268
    provides (adapt hm--date hm--html-configuration hm--html-drag-and-drop hm--html-indentation hm--html-keys hm--html-menu hm--html-mode hm--html-not-standard hm--html html-view internal-drag-and-drop tmpl-minor-mode)
    requires (dired xemacs-base)
    type regular
@@ -1408,7 +1430,7 @@
    version "1.11"
    author-version "No-Upstream-Ver"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1416,8 +1438,8 @@
    dump nil
    description "Set up mode-specific icons for each frame under XEmacs"
    filename "frame-icon-1.11-pkg.tar.gz"
-   md5sum "6fbd58bc7f37328aaf31b420c9a2891f"
-   size 33800
+   md5sum "f41941a72fd2b854e37d8fd8a44c1fe9"
+   size 33793
    provides (forms forms-mode)
    requires ()
    type regular
@@ -1430,7 +1452,7 @@
    version "1.15"
    author-version "2.37"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1438,8 +1460,8 @@
    dump nil
    description "Forms editing support (obsolete, use Widget instead)."
    filename "forms-1.15-pkg.tar.gz"
-   md5sum "5f5cc842399040018bab20f776cf1cf8"
-   size 48747
+   md5sum "bd1deb011e220a936ced45269af339cb"
+   size 48952
    provides (forms forms-mode)
    requires ()
    type regular
@@ -1452,7 +1474,7 @@
    version "1.38"
    author-version "No-Upstream-Ver"
    date "2008-09-29"
-   build-date "2008-09-29"
+   build-date "2009-04-02"
    maintainer "Jeff Miller <jeff.miller@xemacs.org>"
    distribution xemacs
    priority low
@@ -1460,8 +1482,8 @@
    dump nil
    description "Calendar and diary support."
    filename "calendar-1.38-pkg.tar.gz"
-   md5sum "58bb8539f0983d1824ecacd402326301"
-   size 411386
+   md5sum "9aaa226395b6e76df45a71114b7413a1"
+   size 410978
    provides (appt cal-china cal-coptic cal-dst cal-french cal-hebrew cal-islam cal-iso cal-japanese cal-julian cal-mayan cal-move cal-persia cal-tex cal-x cal-xemacs calendar diary-lib holidays lunar solar timeclock todo-mode)
    requires (xemacs-base)
    type regular
@@ -1474,7 +1496,7 @@
    version "1.26"
    author-version "2.02fX3"
    date "2004-09-07"
-   build-date "2004-09-07"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1482,8 +1504,8 @@
    dump nil
    description "Emacs calculator"
    filename "calc-1.26-pkg.tar.gz"
-   md5sum "2ebbdf5c8cba89d50ab6300287697a6b"
-   size 1600637
+   md5sum "d46d49ba91fab4de5df61002fe03980f"
+   size 1607979
    provides (calc-ext calc-macs calc)
    requires (xemacs-base)
    type regular
@@ -1496,7 +1518,7 @@
    version "1.29"
    author-version "1.0pre4"
    date "2008-02-19"
-   build-date "2008-02-19"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1504,8 +1526,8 @@
    dump nil
    description "Provides a separate frame with convenient references."
    filename "speedbar-1.29-pkg.tar.gz"
-   md5sum "91a138f04668fad527c7213369f31e95"
-   size 153300
+   md5sum "f145d65c395cba57c2bae096908769ad"
+   size 153363
    provides (bigclock.el dframe.el rpm.el sb-ant.el sb-gud.el sb-html.el sb-image.el sb-info.el sb-rmail.el sb-texinfo.el sb-w3.el speedbar.el)
    requires (xemacs-base edebug cedet-common)
    type regular
@@ -1518,7 +1540,7 @@
    version "1.05"
    author-version "1.1.6"
    date "2008-07-10"
-   build-date "2008-07-10"
+   build-date "2009-04-02"
    maintainer "XEmacs Dev Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
@@ -1526,8 +1548,8 @@
    dump nil
    description "Provides programmatic completion."
    filename "pcomplete-1.05-pkg.tar.gz"
-   md5sum "cc03e33466f85763e0c2a738c64c63cb"
-   size 37577
+   md5sum "be4d130ad2da1aba22b8caa1aefd3008"
+   size 37596
    provides (pcomplete)
    requires (sh-script xemacs-base)
    type regular
@@ -1537,19 +1559,19 @@
 (package-get-update-base-entry (quote
 (eshell
   (standards-version 1.1
-   version "1.17"
+   version "1.18"
    author-version "0fc80a3f6bb3bb59f42e9ff83cc8b89bf90fe658"
-   date "2009-02-02"
-   build-date "2009-02-02"
+   date "2009-06-28"
+   build-date "2009-06-28"
    maintainer "XEmacs Dev Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Command shell implemented entirely in Emacs Lisp"
-   filename "eshell-1.17-pkg.tar.gz"
-   md5sum "0847f5a40a7243d045e891e3a1efac5e"
-   size 238677
+   filename "eshell-1.18-pkg.tar.gz"
+   md5sum "058d5fc300c570263d438550e20e9192"
+   size 238988
    provides (em-alias em-banner em-basic em-cmpl em-dirs em-glob em-hist em-ls em-pred em-prompt em-rebind em-script em-smart em-term em-unix em-xtra esh-arg esh-cmd esh-ext esh-io esh-maint esh-mode esh-module esh-opt esh-proc esh-test esh-toggle esh-util esh-var eshell)
    requires (xemacs-base eterm)
    type regular
@@ -1562,7 +1584,7 @@
    version "1.13"
    author-version "2.4"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1570,8 +1592,8 @@
    dump nil
    description "A Unix process browsing tool."
    filename "view-process-1.13-pkg.tar.gz"
-   md5sum "05eca7ec61259b47f2a741fc30dcc65f"
-   size 60814
+   md5sum "dcf96de30f840927b36108f95d19186c"
+   size 60673
    provides (view-process-mode)
    requires (xemacs-base)
    type regular
@@ -1584,7 +1606,7 @@
    version "1.41"
    author-version "No-Upstream-Ver"
    date "2008-06-25"
-   build-date "2008-06-25"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
@@ -1592,8 +1614,8 @@
    dump nil
    description "Miscellaneous O/S utilities."
    filename "os-utils-1.41-pkg.tar.gz"
-   md5sum "7428d643d1b006e4fff0acb8267138b2"
-   size 232353
+   md5sum "ba52b3419b0d9beacdccab0381a2c956"
+   size 232400
    provides (archive-mode background crypt++ crypt ftelnet inf-lisp jka-compr mchat rlogin ssh tar-mode telnet terminal uncompress)
    requires (xemacs-base)
    type single
@@ -1606,7 +1628,7 @@
    version "1.34"
    author-version "5.12.0"
    date "2006-05-17"
-   build-date "2006-05-17"
+   build-date "2009-04-02"
    maintainer "ilisp Maintainers <ilisp@cons.org>"
    distribution xemacs
    priority low
@@ -1614,8 +1636,8 @@
    dump nil
    description "Front-end for Inferior Lisp."
    filename "ilisp-1.34-pkg.tar.gz"
-   md5sum "9d430063daab33cdbbded3a6cc4bd7dd"
-   size 345867
+   md5sum "7c851f04710c6fffa96e63c8a0b16b08"
+   size 345415
    provides (bridge comint-ipc completer ilcompat compat-fsf18 compat-fsf-19 compat-fsf-20 ilisp-chs ilisp-cl-easy-menu ilisp-ext ilisp-lw ilisp-key ilisp-menu ilisp-mnb ilisp-scheme-easy-menu ilisp il-luc19 il-luc19)
    requires (xemacs-base mail-lib fsf-compat eterm sh-script)
    type regular
@@ -1628,7 +1650,7 @@
    version "1.16"
    author-version "2.111"
    date "2007-12-17"
-   build-date "2007-12-17"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1636,8 +1658,8 @@
    dump nil
    description "Enhanced front-end for Grep."
    filename "igrep-1.16-pkg.tar.gz"
-   md5sum "f99d18275def445bf752f71b30687581"
-   size 21993
+   md5sum "e6742e7990fb7e3a91ed3661cf25660f"
+   size 21958
    provides (igrep)
    requires (dired xemacs-base efs)
    type regular
@@ -1650,7 +1672,7 @@
    version "1.17"
    author-version "No-Upstream-Ver"
    date "2005-06-27"
-   build-date "2005-06-27"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
@@ -1658,8 +1680,8 @@
    dump nil
    description "Terminal emulation."
    filename "eterm-1.17-pkg.tar.gz"
-   md5sum "3f0508fad96213912261afdc934e5ce8"
-   size 109229
+   md5sum "55a4e5779eb5f480cf41e6bbac6f21b4"
+   size 109120
    provides (eterm)
    requires (xemacs-base)
    type regular
@@ -1672,7 +1694,7 @@
    version "1.65"
    author-version "3.09"
    date "2008-11-23"
-   build-date "2008-11-23"
+   build-date "2009-04-02"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority low
@@ -1680,8 +1702,8 @@
    dump nil
    description "VI emulation support."
    filename "viper-1.65-pkg.tar.gz"
-   md5sum "79d3add39758782b9027499679642b19"
-   size 337639
+   md5sum "bb6f07b3ae6c3167c8e0bfe9b37505ab"
+   size 337625
    provides (viper-cmd viper-ex viper-init viper-keym viper-macs viper-mous viper-util viper)
    requires (xemacs-base)
    type regular
@@ -1694,7 +1716,7 @@
    version "1.14"
    author-version "4.2X"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "Kevin Oberman <oberman@es.net>"
    distribution xemacs
    priority medium
@@ -1702,8 +1724,8 @@
    dump nil
    description "DEC EDIT/TPU support."
    filename "tpu-1.14-pkg.tar.gz"
-   md5sum "f3f5ef913e958e5532a2a682288eac05"
-   size 59529
+   md5sum "dfb7bcf2532a7e8487bf1e1dce36f755"
+   size 59433
    provides (tpu)
    requires ()
    type regular
@@ -1716,7 +1738,7 @@
    version "1.15"
    author-version "No-Upstream-Ver"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
@@ -1724,8 +1746,8 @@
    dump nil
    description "Miscellaneous TeX support."
    filename "textools-1.15-pkg.tar.gz"
-   md5sum "43d33c2e35569a434e7787e7ded2eade"
-   size 79966
+   md5sum "c2369c90ef2682a279e63aad90f4d292"
+   size 79853
    provides (bib-mode bibtex refer-to-bibtex)
    requires (xemacs-base)
    type single
@@ -1738,7 +1760,7 @@
    version "1.30"
    author-version "No-Upstream-Ver"
    date "2005-09-26"
-   build-date "2005-09-26"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
@@ -1746,8 +1768,8 @@
    dump nil
    description "XEmacs TeXinfo support."
    filename "texinfo-1.30-pkg.tar.gz"
-   md5sum "afa4dfa82a93fc7d4b85096621b8acdf"
-   size 145763
+   md5sum "41c8cd50b4bcff77ff80a24f3777ab7f"
+   size 145581
    provides (makeinfo tex-mode texinfmt texinfo texnfo-tex texnfo-upd)
    requires (text-modes xemacs-base)
    type regular
@@ -1760,7 +1782,7 @@
    version "1.34"
    author-version "4.21"
    date "2004-03-15"
-   build-date "2004-03-15"
+   build-date "2009-04-02"
    maintainer "Carsten Dominik <dominik@science.uva.nl>"
    distribution xemacs
    priority medium
@@ -1768,8 +1790,8 @@
    dump nil
    description "Emacs support for LaTeX cross-references, citations.."
    filename "reftex-1.34-pkg.tar.gz"
-   md5sum "161d28002e1a7c80bdaf9facb3559fad"
-   size 352338
+   md5sum "6bb48df91fc5f4af966676d158b20c19"
+   size 353816
    provides (reftex-auc reftex-cite reftex-dcr reftex-vcr reftex-global reftex-index reftex-parse reftex-ref reftex-sel reftex-toc reftex-vars reftex)
    requires (xemacs-base)
    type regular
@@ -1782,7 +1804,7 @@
    version "1.14"
    author-version "No-Upstream-Ver"
    date "2007-08-15"
-   build-date "2007-08-15"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1790,8 +1812,8 @@
    dump nil
    description "DEC EDIT/EDT emulation."
    filename "edt-1.14-pkg.tar.gz"
-   md5sum "39475ea90ad75c0c64e7ebf2948dfc0a"
-   size 62824
+   md5sum "d31feb0bebdd5dcb6234c2ce7f8bf650"
+   size 62769
    provides (edt)
    requires (xemacs-base)
    type regular
@@ -1804,7 +1826,7 @@
    version "1.15"
    author-version "1.34"
    date "2005-04-26"
-   build-date "2005-04-26"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1812,8 +1834,8 @@
    dump nil
    description "Crisp/Brief emulation."
    filename "crisp-1.15-pkg.tar.gz"
-   md5sum "0efd73abddf2e032f520ed60b493d463"
-   size 10436
+   md5sum "198a2d0c7fd85444fbfcf6086dbaf1b2"
+   size 10406
    provides (crisp scroll-lock)
    requires ()
    type regular
@@ -1826,7 +1848,7 @@
    version "1.51"
    author-version "11.84"
    date "2008-11-19"
-   build-date "2008-11-19"
+   build-date "2009-04-02"
    maintainer "Uwe Brauer <oub@mat.ucm.es>"
    distribution xemacs
    priority medium
@@ -1834,8 +1856,8 @@
    dump nil
    description "Basic TeX/LaTeX support."
    filename "auctex-1.51-pkg.tar.gz"
-   md5sum "12e2e90754ab1cab1271c41fcda65b16"
-   size 1002835
+   md5sum "1bc16c52d988aca1a5ad31f1b31b5add"
+   size 1002548
    provides (auc-old auc-tex bib-cite font-latex latex multi-prompt tex-buf tex-info tex-jp tex-mik tex-site tex texmathp hilit-LaTeX tex-font tex-fptex)
    requires (xemacs-base texinfo fsf-compat mail-lib edit-utils)
    type regular
@@ -1848,7 +1870,7 @@
    version "1.22"
    author-version "3.33.12"
    date "2006-08-14"
-   build-date "2006-08-14"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1856,10 +1878,10 @@
    dump nil
    description "Support for VHDL."
    filename "vhdl-1.22-pkg.tar.gz"
-   md5sum "0e5b0d091532895ad8e025cd73518835"
-   size 302693
+   md5sum "a3079801424603796e852f678750beeb"
+   size 302700
    provides (vhdl-mode)
-   requires (xemacs-base edit-utils c-support speedbar ps-print os-utils)
+   requires (xemacs-base edit-utils c-support speedbar ps-print os-utils cedet-common)
    type regular
 ))
 ))
@@ -1870,7 +1892,7 @@
    version "1.11"
    author-version "4.5.1"
    date "2008-07-14"
-   build-date "2008-07-14"
+   build-date "2009-04-02"
    maintainer "Uwe Brauer <oub@xemacs.org>"
    distribution xemacs
    priority high
@@ -1878,8 +1900,8 @@
    dump nil
    description "Semi WYSIWYG for LaTeX, HTML, etc, using additional fonts."
    filename "x-symbol-1.11-pkg.tar.gz"
-   md5sum "daea66a8a86f8fc7ba8c14c6257f9ebc"
-   size 684579
+   md5sum "fdc7926cc2ec2dd954008d4d3a7f6c99"
+   size 684652
    provides (x-symbol-bib x-symbol-hooks x-symbol-image x-symbol-macs x-symbol-mule x-symbol-nomule x-symbol-sgml x-symbol-tex x-symbol-texi x-symbol-vars x-symbol-xmacs x-symbol)
    requires (x-symbol xemacs-base auctex mail-lib)
    type regular
@@ -1892,7 +1914,7 @@
    version "1.46"
    author-version "No-Upstream-Ver"
    date "2009-03-02"
-   build-date "2009-03-02"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1900,8 +1922,8 @@
    dump nil
    description "Version Control for Free systems."
    filename "vc-1.46-pkg.tar.gz"
-   md5sum "918c5587c34577319abde6956a0efe05"
-   size 230720
+   md5sum "a6d9f41d83e8dd8aded6c3110d52626e"
+   size 230816
    provides (vc vc-hooks vc-arch vc-cvs vc-git vc-mcvs vc-rcs vc-sccs vc-svn mercurial vc-xemacs log-edit)
    requires (dired xemacs-base vc mail-lib ediff sh-script pcl-cvs tramp prog-modes elib edebug gnus)
    type regular
@@ -1914,7 +1936,7 @@
    version "1.22"
    author-version "No-Upstream-Ver"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1922,8 +1944,8 @@
    dump nil
    description "Version Control for ClearCase (UnFree) systems."
    filename "vc-cc-1.22-pkg.tar.gz"
-   md5sum "ee4ce6853773d36dd92b53ce2513fd73"
-   size 95028
+   md5sum "5a00fb34e163f241e21e7a7538097423"
+   size 94952
    provides (vc-cc vc-cc-hooks)
    requires (dired xemacs-base)
    type regular
@@ -1936,7 +1958,7 @@
    version "1.24"
    author-version "2.0f"
    date "2008-03-25"
-   build-date "2008-03-25"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -1944,8 +1966,8 @@
    dump nil
    description "Support for editing shell scripts."
    filename "sh-script-1.24-pkg.tar.gz"
-   md5sum "08e200726d9d36a5a810f71d67af2a3f"
-   size 70667
+   md5sum "92c23aa109e3baf5e8670f2e7d1722d7"
+   size 70692
    provides (sh-script executable)
    requires (xemacs-base)
    type regular
@@ -1958,7 +1980,7 @@
    version "1.17"
    author-version "No-Upstream-Ver"
    date "2007-12-28"
-   build-date "2007-12-28"
+   build-date "2009-04-02"
    maintainer "Karl M. Hegbloom <karlheg@bittersweet.inetarena.com>"
    distribution xemacs
    priority low
@@ -1966,8 +1988,8 @@
    dump nil
    description "Front-end support for Inferior Scheme."
    filename "scheme-1.17-pkg.tar.gz"
-   md5sum "45ae2c3cd265489921b6a4be40d9f307"
-   size 38164
+   md5sum "345ff6752a251fb8cd3622e576ebe84e"
+   size 38080
    provides (scheme xscheme cmuscheme cmuscheme48)
    requires (xemacs-base)
    type regular
@@ -1980,7 +2002,7 @@
    version "2.20"
    author-version "No-Upstream-Ver"
    date "2009-02-20"
-   build-date "2009-02-20"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
@@ -1988,8 +2010,8 @@
    dump nil
    description "Support for various programming languages."
    filename "prog-modes-2.20-pkg.tar.gz"
-   md5sum "f70ec2feadd36c8be1c5095e2791a882"
-   size 821805
+   md5sum "4ede26a7b7ad6dbd1381c67fb1023941"
+   size 821877
    provides (autoconf-mode awk-mode c-mode cvs diff-mode eiffel-mode icon javascript-mode ksh-mode lua-mode m4-mode make-mode makefile mode-compile mode-compile-kill modula2 p4 php-mode postscript rexx-mode rpm-spec-mode simula-mode sql tcl teco uil-mode verilog-mode)
    requires (mail-lib xemacs-devel xemacs-base cc-mode fsf-compat edit-utils ediff emerge efs vc speedbar dired ilisp sh-script cedet-common)
    type regular
@@ -2002,7 +2024,7 @@
    version "1.32"
    author-version "5.1"
    date "2005-05-07"
-   build-date "2005-05-07"
+   build-date "2009-04-02"
    maintainer "Carsten Dominik <dominik@astro.uva.nl>"
    distribution xemacs
    priority medium
@@ -2010,8 +2032,8 @@
    dump nil
    description "Editing and Shell mode for the Interactive Data Language"
    filename "idlwave-1.32-pkg.tar.gz"
-   md5sum "3669f4554b9d1a487a5f3a279e5821e9"
-   size 520863
+   md5sum "d45aad81c927d44017ed6dd3f9033b2d"
+   size 521991
    provides (idlw-rinfo idlwave-rinfo idlw-shell idlwave-shell idlw-toolbar idlwave-toolbar idlwave)
    requires (fsf-compat xemacs-base mail-lib)
    type regular
@@ -2024,7 +2046,7 @@
    version "1.11"
    author-version "No-Upstream-Ver"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -2032,8 +2054,8 @@
    dump nil
    description "Another interface over GNU patch."
    filename "emerge-1.11-pkg.tar.gz"
-   md5sum "f47b98cdf120c123bee14ff9d1ff0862"
-   size 61367
+   md5sum "f7be9a2098f172025dd6fc40c294a0cd"
+   size 61306
    provides (emerge)
    requires ()
    type regular
@@ -2046,7 +2068,7 @@
    version "1.77"
    author-version "2.75"
    date "2008-12-01"
-   build-date "2008-12-01"
+   build-date "2009-04-02"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority medium
@@ -2054,8 +2076,8 @@
    dump nil
    description "Interface over GNU patch."
    filename "ediff-1.77-pkg.tar.gz"
-   md5sum "e09576a666db52c21497bbdf30302ea3"
-   size 317283
+   md5sum "14bca579dd7832bb8f0c865bf80ac024"
+   size 317235
    provides (ediff-diff ediff-help ediff-hook ediff-init ediff-merg ediff-mult ediff-ptch ediff-tbar ediff-util ediff-vers ediff-wind ediff)
    requires (pcl-cvs elib dired xemacs-base edebug prog-modes gnus tramp vc)
    type regular
@@ -2068,7 +2090,7 @@
    version "1.18"
    author-version "No-Upstream-Ver"
    date "2006-05-17"
-   build-date "2006-05-17"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -2076,8 +2098,8 @@
    dump nil
    description "GUD, gdb, dbx debugging support."
    filename "debug-1.18-pkg.tar.gz"
-   md5sum "870bec038627d006e9a255c9f3aa7310"
-   size 107997
+   md5sum "c522a906ac07513de5a8cf9cc5989157"
+   size 107909
    provides (dbx debug-toolbar gdb-highlight gdb gdbsrc gud history)
    requires (xemacs-base)
    type regular
@@ -2090,7 +2112,7 @@
    version "1.22"
    author-version "No-Upstream-Ver"
    date "2005-07-27"
-   build-date "2005-07-27"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -2098,8 +2120,8 @@
    dump nil
    description "Basic single-file add-ons for editing C code."
    filename "c-support-1.22-pkg.tar.gz"
-   md5sum "972b0abd7158053f28a2c66c62ce0270"
-   size 78027
+   md5sum "74a109250d5ffa7447e414b893aa3ef7"
+   size 77869
    provides (c-comment-edit cmacexp ctypes hideif hideshow)
    requires (cc-mode xemacs-base)
    type regular
@@ -2112,7 +2134,7 @@
    version "1.14"
    author-version "2.27"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -2120,8 +2142,8 @@
    dump nil
    description "Ada language support."
    filename "ada-1.14-pkg.tar.gz"
-   md5sum "f2635d2b432f2a7cd456df760d622e3c"
-   size 55836
+   md5sum "731d3fd674d41b2fab8c745e4bf93aff"
+   size 55710
    provides (ada-mode ada-stmt)
    requires (xemacs-base)
    type regular
@@ -2134,7 +2156,7 @@
    version "1.45"
    author-version "5.30.10"
    date "2005-05-24"
-   build-date "2005-05-24"
+   build-date "2009-04-02"
    maintainer "Martin Stjernholm <bug-cc-mode@gnu.org>"
    distribution xemacs
    priority medium
@@ -2142,8 +2164,8 @@
    dump nil
    description "C, C++, Objective-C, Java, CORBA IDL, Pike and AWK language support."
    filename "cc-mode-1.45-pkg.tar.gz"
-   md5sum "e1a2e251e57f29ce6e082181c13c7f04"
-   size 524116
+   md5sum "db6a6a54fec93322b92af75277e3f7dc"
+   size 525582
    provides (cc-align cc-awk cc-bytecomp cc-cmds cc-compat cc-defs cc-engine cc-fix cc-fonts cc-guess cc-langs cc-lobotomy cc-menus cc-mode cc-styles cc-vars)
    requires (xemacs-base mail-lib)
    type regular
@@ -2156,7 +2178,7 @@
    version "1.21"
    author-version "2.0pre4"
    date "2009-02-04"
-   build-date "2009-02-04"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -2164,8 +2186,8 @@
    dump nil
    description "Semantic bovinator (Yacc/Lex for XEmacs). Includes Senator."
    filename "semantic-1.21-pkg.tar.gz"
-   md5sum "2f1b44bf608b5abdf9a481466aa2132c"
-   size 1367279
+   md5sum "4fa830faa07ce54b587c1ed909c6d0a1"
+   size 1367556
    provides (semantic-alias semantic-adebug-eieio semantic-adebug semantic-analyze semantic-ast semantic-bnf semantic-cb semantic-chart semantic-complete semantic-ctxt semantic-debug semantic-decorate-mode semantic-decorate semantic-dep semantic-doc semantic-ede-grammar semantic-edit semantic-example semantic-find semantic-format semantic-fw semantic-grammar-wy semantic-grammar semantic-html semantic-ia-sb semantic-ia semantic-idle semantic-imenu semantic-lex-spp semantic-lex semantic-load semantic-make semantic-mru-bookmark semantic-regtest semantic-sb semantic-sort semantic-tag-file semantic-tag-ls semantic-tag semantic-texi semantic-utest semantic-util-modes semantic-util semantic semanticdb-ebrowse semanticdb-el semanticdb-file semanticdb-find semanticdb-mk semanticdb-search semanticdb-skel semanticdb-system semanticdb senator sformat bison-wisent semantic-wisent bovine-debug bovine-grammar-macros bovine-grammar erlang-edoc semantic-bovine semantic-c-by semantic-c semantic-el semantic-erlang-by semantic-erlang semantic-java semantic-make-by semantic-make semantic-scm-by semantic-scm document-vars document wisent-awk-wy wisent-calc-wy wisent-calc wisent-cim-wy wisent-comp wisent-debug wisent-expr wisent-grammar-macros wisent-grammar wisent-java-tags-wy wisent-java-tags wisent-java-wy wisent-java wisent-python-wy wisent-python wisent working)
    requires (ede cedet-common eieio xemacs-base xemacs-devel edit-utils speedbar texinfo fsf-compat cc-mode edebug sgml)
    type regular
@@ -2178,7 +2200,7 @@
    version "1.22"
    author-version "No-Upstream-Ver"
    date "2009-01-13"
-   build-date "2009-01-13"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -2186,8 +2208,8 @@
    dump nil
    description "Other amusements and diversions."
    filename "misc-games-1.22-pkg.tar.gz"
-   md5sum "a81005a3d0d4c640003f39fed2be4a7c"
-   size 170609
+   md5sum "96b3016aa66a89d9e2ef00d6c80c67bb"
+   size 170686
    provides (decipher gomoku hanoi life morse rot13)
    requires (xemacs-base)
    type single
@@ -2200,7 +2222,7 @@
    version "1.16"
    author-version "1.9"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -2208,8 +2230,8 @@
    dump nil
    description "Minehunt Game."
    filename "mine-1.16-pkg.tar.gz"
-   md5sum "3875c5eb3c58306db3c875a18ba56ff6"
-   size 67161
+   md5sum "1dd912389b6299c7404e4bb7bf563547"
+   size 66998
    provides (xmine)
    requires (xemacs-base)
    type regular
@@ -2222,7 +2244,7 @@
    version "1.18"
    author-version "1.04"
    date "2008-07-14"
-   build-date "2008-07-14"
+   build-date "2009-04-02"
    maintainer "Glynn Clements <glynn@gclements.plus.com>"
    distribution xemacs
    priority low
@@ -2230,8 +2252,8 @@
    dump nil
    description "Tetris, Sokoban, and Snake."
    filename "games-1.18-pkg.tar.gz"
-   md5sum "e4ed961bd8a5619d9c932d8410d1be2c"
-   size 37887
+   md5sum "4c8c39de6ab8a3616967694bc2bb6646"
+   size 37961
    provides (gamegrid snake tetris sokoban)
    requires (xemacs-base)
    type regular
@@ -2244,7 +2266,7 @@
    version "1.15"
    author-version "No-Upstream-Ver"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -2252,8 +2274,8 @@
    dump nil
    description "Spook and Yow (Zippy quotes)."
    filename "cookie-1.15-pkg.tar.gz"
-   md5sum "70b4bde06580ec71df2a23aa95808bb7"
-   size 35035
+   md5sum "81e39fa3e694647b2cdfbab77f88bd27"
+   size 35039
    provides (cookie1 yow)
    requires (xemacs-base)
    type regular
@@ -2266,7 +2288,7 @@
    version "1.32"
    author-version "2.35"
    date "2007-02-27"
-   build-date "2007-02-27"
+   build-date "2009-04-02"
    maintainer "Robert Widhopf-Fenk <bbdb@robf.de>"
    distribution xemacs
    priority medium
@@ -2274,8 +2296,8 @@
    dump nil
    description "The Big Brother Data Base"
    filename "bbdb-1.32-pkg.tar.gz"
-   md5sum "43b247335800cfe4bd8bb207725abbbb"
-   size 380002
+   md5sum "b65a62760a91a0e907b7f8261bc3bc67"
+   size 379556
    provides (bbdb-com bbdb-ftp bbdb-gnus bbdb-gui bbdb-hooks bbdb-merge bbdb-mhe bbdb-migrate bbdb-print bbdb-reportmail bbdb-rmail bbdb-sc bbdb-snarf bbdb-srv bbdb-vm bbdb-w3 bbdb-whois bbdb-xemacs bbdb)
    requires (bbdb edit-utils gnus mh-e rmail supercite vm tm apel mail-lib xemacs-base w3 fsf-compat eterm sh-script net-utils os-utils ecrypto)
    type regular
@@ -2288,7 +2310,7 @@
    version "1.16"
    author-version "2.112"
    date "2005-05-10"
-   build-date "2005-05-10"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
@@ -2296,8 +2318,8 @@
    dump nil
    description "ZENIRC IRC Client."
    filename "zenirc-1.16-pkg.tar.gz"
-   md5sum "074e5d8aef2568e9e73bfb227faf61dd"
-   size 277377
+   md5sum "d3741335901e5f60ede8ff10aed7cf57"
+   size 277501
    provides (zenirc-18 zenirc-8ball zenirc-away zenirc-bork zenirc-color zenirc-command-queue zenirc-complete zenirc-ctcp-flood zenirc-dcc zenirc-doto zenirc-fill zenirc-finnish zenirc-format zenirc-fortran zenirc-french zenirc-history zenirc-ignore zenirc-iwantop zenirc-klingon zenirc-latin zenirc-meditate zenirc-netsplit zenirc-notify zenirc-oink zenirc-ojnk zenirc-pjg zenirc-popup zenirc-random-away zenirc-random-nick zenirc-signal zenirc-stamp zenirc-swedish zenirc-trigger zenirc-yow-filter zenirc-yow zenirc)
    requires (zenirc)
    type regular
@@ -2310,7 +2332,7 @@
    version "1.19"
    author-version "1.94.2"
    date "2005-05-10"
-   build-date "2005-05-10"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -2318,8 +2340,8 @@
    dump nil
    description "Messaging in an Emacs World."
    filename "mew-1.19-pkg.tar.gz"
-   md5sum "c3bad6f65dfc096c707ed238b138c940"
-   size 745714
+   md5sum "076340dfe96e2ab4216a6c2390ee3302"
+   size 745239
    provides (mew-addrbook mew-attach mew-bq mew-cache mew-complete mew-decode mew-demo mew-draft mew-encode mew-env mew-ext mew-fib mew-func mew-header mew-highlight mew-lang-jp mew-mark mew-message mew-mime mew-minibuf mew-mule mew-mule0 mew-mule2 mew-mule3 mew-os2 mew-pgp mew-pick mew-refile mew-scan mew-sort mew-summary mew-syntax mew-temacs mew-unix mew-vars mew-virtual mew-win32 mew-xemacs mew)
    requires (mew w3 efs mail-lib xemacs-base fsf-compat)
    type regular
@@ -2332,7 +2354,7 @@
    version "1.39"
    author-version "No-Upstream-Ver"
    date "2008-04-25"
-   build-date "2008-04-25"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -2340,8 +2362,8 @@
    dump nil
    description "Emacs MIME support. Not needed for gnus >= 5.8.0"
    filename "tm-1.39-pkg.tar.gz"
-   md5sum "dd747c6f21e7e28b7facb546b4fa231f"
-   size 335103
+   md5sum "431338247dfd36f6898d9de6dd7c9cfe"
+   size 335497
    provides (char-util cless gnus-art-mime gnus-charset gnus-mime gnus-sum-mime latex-math-symbol mel-b mel-g mel-q mel-u mel message-mime mime-setup mu-bbdb mu-cite range sc-setup signature texi-util tl-atype tl-list tl-misc tl-num tl-seq tl-str tm-bbdb tm-def tm-edit-mc tm-edit tm-ew-d tm-ew-e tm-file tm-ftp tm-html tm-image tm-latex tm-mail tm-mh-e tm-parse tm-partial tm-pgp tm-play tm-rmail tm-setup tm-tar tm-text tm-view tm-vm tmh-comp)
    requires (gnus mh-e rmail vm mailcrypt mail-lib apel xemacs-base fsf-compat sh-script net-utils ecrypto)
    type regular
@@ -2354,7 +2376,7 @@
    version "1.93"
    author-version "5.10.8"
    date "2008-03-25"
-   build-date "2008-03-25"
+   build-date "2009-04-02"
    maintainer "Mike Kupfer <mike.kupfer@xemacs.org>"
    distribution xemacs
    priority medium
@@ -2362,8 +2384,8 @@
    dump nil
    description "The Gnus Newsreader and Mailreader."
    filename "gnus-1.93-pkg.tar.gz"
-   md5sum "23eeed0587f88fc9f624c7534b93d071"
-   size 3496721
+   md5sum "b3e25fa5275f78814df111a99ef3cd66"
+   size 3499050
    provides (binhex canlock compface deuglify earcon flow-fill format-spec gnus-agent gnus-art gnus-async gnus-audio gnus-bcklg gnus-cache gnus-cite gnus-cus gnus-delay gnus-demon gnus-diary gnus-dired gnus-draft gnus-dup gnus-eform gnus-ems gnus-fun gnus-gl gnus-group gnus-int gnus-kill gnus-logic gnus-mh gnus-ml gnus-mlspl gnus-move gnus-msg gnus-nocem gnus-picon gnus-range gnus-registry gnus-salt gnus-score gnus-setup gnus-sieve gnus-soup gnus-spec gnus-srvr gnus-start gnus-sum gnus-topic gnus-undo gnus-util gnus-uu gnus-vm gnus-win gnus-xmas gnus ietf-drums imap mail-parse mail-prsvr mail-source mailcap message messagexmas messcompat mm-bodies mm-decode mm-encode mm-extern mm-partial mm-url mm-util mm-uu mm-view mml-sec mml-smime mml mml1991 mml2015 nnagent nnbabyl nndb nndiary nndir nndoc nndraft nneething nnfolder nngateway nnheader nnheaderxm nnimap nnkiboze nnlistserv nnmail nnmaildir nnmbox nnmh nnml nnnil nnoo nnrss nnslashdot nnsoup nnspool nntp nnultimate nnvirtual nnwarchive nnweb nnwfm parse-time qp rfc1843 rfc2045 rfc2047 rfc2231 score-mode smiley smime spam-report spam-stat spam time-date utf7 uudecode webmail yenc gnus-idna gpg-ring gpg hashcash vcard)
    requires (gnus mail-lib xemacs-base eterm sh-script net-utils os-utils dired mh-e sieve ps-print w3 pgg mailcrypt ecrypto sasl)
    type regular
@@ -2376,7 +2398,7 @@
    version "1.14"
    author-version "No-Upstream-Ver"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -2384,8 +2406,8 @@
    dump nil
    description "An obsolete Emacs mailer."
    filename "rmail-1.14-pkg.tar.gz"
-   md5sum "4409fc7ff5134ff562ff1357a014a41b"
-   size 96995
+   md5sum "e37c529f612336fe4fb30343de1d13d7"
+   size 96880
    provides (rmail-kill rmail-xemacs rmail rmailsort)
    requires (tm apel mail-lib xemacs-base)
    type regular
@@ -2398,7 +2420,7 @@
    version "2.14"
    author-version "3.5.8"
    date "2004-01-17"
-   build-date "2004-01-17"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -2406,8 +2428,8 @@
    dump nil
    description "Support for messaging encryption with PGP."
    filename "mailcrypt-2.14-pkg.tar.gz"
-   md5sum "df1654138b6a146868bb52addb33bf47"
-   size 154180
+   md5sum "0493feca775291a33d082ad92f45b75f"
+   size 154136
    provides (expect mailcrypt)
    requires (mail-lib fsf-compat xemacs-base cookie gnus mh-e rmail vm)
    type regular
@@ -2420,7 +2442,7 @@
    version "1.21"
    author-version "3.55x3"
    date "2005-10-29"
-   build-date "2005-10-29"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -2428,8 +2450,8 @@
    dump nil
    description "An Emacs citation tool for News & Mail messages."
    filename "supercite-1.21-pkg.tar.gz"
-   md5sum "4fb516d03f2d95d9e0e092c994f79df7"
-   size 100802
+   md5sum "ba53f4ed1f5f027d77818eeb085000dc"
+   size 101825
    provides (supercite)
    requires (mail-lib xemacs-base)
    type regular
@@ -2442,7 +2464,7 @@
    version "1.31"
    author-version "7.4.2"
    date "2007-10-15"
-   build-date "2007-10-15"
+   build-date "2009-04-02"
    maintainer "Mike Kupfer <mike.kupfer@xemacs.org>"
    distribution xemacs
    priority low
@@ -2450,10 +2472,10 @@
    dump nil
    description "The XEmacs Interface to the MH Mail System."
    filename "mh-e-1.31-pkg.tar.gz"
-   md5sum "c719416447300950ab3f953b88c0c64d"
-   size 579950
+   md5sum "fe8b28bbf89a511335e1272d3f52bcff"
+   size 579753
    provides (mh-alias mh-comp mh-customize mh-e mh-funcs mh-gnus mh-identity mh-inc mh-index mh-junk mh-loaddefs mh-mime mh-pick mh-seq mh-speed mh-unit mh-utils mh-xemacs-compat mh-xemacs-icons)
-   requires (gnus mail-lib xemacs-base speedbar rmail tm apel sh-script fsf-compat xemacs-devel net-utils eterm os-utils ecrypto)
+   requires (gnus mail-lib xemacs-base rmail tm apel sh-script fsf-compat xemacs-devel net-utils eterm os-utils ecrypto cedet-common speedbar)
    type regular
 ))
 ))
@@ -2464,7 +2486,7 @@
    version "1.17"
    author-version "3.101"
    date "2005-04-09"
-   build-date "2005-04-09"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
@@ -2472,8 +2494,8 @@
    dump nil
    description "XEmacs bug reports."
    filename "gnats-1.17-pkg.tar.gz"
-   md5sum "f048ff33f8b6f724613bd63173b9d9ef"
-   size 188959
+   md5sum "c9ab80ac9b78573e97e66bbad44c192a"
+   size 190501
    provides (gnats gnats-admin send-pr)
    requires (mail-lib xemacs-base)
    type regular
@@ -2486,7 +2508,7 @@
    version "1.16"
    author-version "0.18x"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "SL Baur <steve@xemacs.org>"
    distribution xemacs
    priority low
@@ -2494,8 +2516,8 @@
    dump nil
    description "Footnoting in mail message editing modes."
    filename "footnote-1.16-pkg.tar.gz"
-   md5sum "79dc557f3be890dc6f3e7793fef6f1b6"
-   size 22152
+   md5sum "94f7bafee88277959b974cf7eea2e880"
+   size 22069
    provides (footnote-cyrillic footnote-greek footnote-han footnote-hebrew footnote-kana footnote)
    requires (mail-lib xemacs-base)
    type regular
@@ -2508,7 +2530,7 @@
    version "1.40"
    author-version "1.32"
    date "2007-10-13"
-   build-date "2007-10-13"
+   build-date "2009-04-02"
    maintainer "Oscar Figueiredo <oscar@xemacs.org>"
    distribution xemacs
    priority low
@@ -2516,8 +2538,8 @@
    dump nil
    description "Emacs Unified Directory Client (LDAP, PH)."
    filename "eudc-1.40-pkg.tar.gz"
-   md5sum "a317b05180614b108479b72df63ce3d0"
-   size 79675
+   md5sum "43008f7af72bb78797636c945ec11010"
+   size 79626
    provides (eudc eudc-vars eudc-hotlist eudc-export eudc-bob eudcb-ldap eudcb-ph eudcb-bbdb)
    requires (fsf-compat xemacs-base bbdb mail-lib gnus rmail tm apel eterm sh-script net-utils ecrypto)
    type regular
@@ -2530,7 +2552,7 @@
    version "1.56"
    author-version "N/A"
    date "2008-04-07"
-   build-date "2008-04-07"
+   build-date "2009-04-02"
    maintainer "Steve Youngs <steve@youngs.au.com>"
    distribution xemacs
    priority low
@@ -2538,8 +2560,8 @@
    dump nil
    description "Miscellaneous Networking Utilities."
    filename "net-utils-1.56-pkg.tar.gz"
-   md5sum "7ed355cf5afbf288e6e0442a4acd0e76"
-   size 157356
+   md5sum "42d0728fa387800b16329cfad5178c0f"
+   size 157544
    provides (ilisp-browse-cltl2 xemacsbug feedmail metamail
 	     net-utils rcompile shadowfile webjump webster-www
 	     dig dns dns-mode xml google-query mozmail)
@@ -2554,7 +2576,7 @@
    version "1.35"
    author-version "4.0pre47"
    date "2008-07-23"
-   build-date "2008-07-23"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
@@ -2562,8 +2584,8 @@
    dump nil
    description "A Web browser."
    filename "w3-1.35-pkg.tar.gz"
-   md5sum "d2e8b670e32462bb778fd32e12e16af6"
-   size 696392
+   md5sum "6bbd382ff2992b7c56c99e5873895d78"
+   size 696677
    provides (css devices w3-auto dsssl-flow dsssl font images mm mule-sysdp socks ssl urlauth url-cache url-cookie url-file url-gopher url-gw url-http url-ldap url-mail url-misc url-news url-ns url-parse url-vars url w3-about w3-auto w3-cfg w3-cus w3-display w3-emacs19 w3-e19 w3-e20 w3-elisp w3-emulate w3-forms w3-hot w3-hotindex w3-imap w3-java w3-jscript w3-keyword w3-latex w3-menu w3-mouse w3-parse w3-print w3-props w3-script w3-structure w3-speak w3-style w3-sysdp w3-toolbar w3-vars w3-widget w3-xemacs w3-xemac w3)
    requires (w3 mail-lib xemacs-base ecrypto)
    type regular
@@ -2576,7 +2598,7 @@
    version "8.07"
    author-version "8.0.12-devo"
    date "2008-08-25"
-   build-date "2008-08-25"
+   build-date "2009-04-02"
    maintainer "Robert Widhopf-Fenk <hack@robf.de>"
    distribution xemacs
    priority medium
@@ -2584,8 +2606,8 @@
    dump nil
    description "An Emacs mailer."
    filename "vm-8.07-pkg.tar.gz"
-   md5sum "30034deecc9c17581d45ca354d9da5f7"
-   size 825225
+   md5sum "48b005ad430786b4132a87954ad961cd"
+   size 824326
    provides (tapestry vm-autoload vm-avirtual vm-biff vm-build vm-crypto
                       vm-delete vm-digest vm-edit vm vm-folder vm-grepmail
                       vm-imap vm-license vm-macro vm-mark vm-menu vm-message
@@ -2608,7 +2630,7 @@
    version "1.12"
    author-version "No-Upstream-Ver"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
@@ -2616,8 +2638,8 @@
    dump nil
    description "XEmacs Microsoft sound files."
    filename "sounds-wav-1.12-pkg.tar.gz"
-   md5sum "3045a90ca53b22ebb7aa52f611bafcd3"
-   size 149624
+   md5sum "18346f361a6ee4efef499d6c9f871c54"
+   size 149594
    provides ()
    requires ()
    type regular
@@ -2630,7 +2652,7 @@
    version "1.12"
    author-version "No-Upstream-Ver"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
@@ -2638,8 +2660,8 @@
    dump nil
    description "XEmacs Sun sound files."
    filename "sounds-au-1.12-pkg.tar.gz"
-   md5sum "9bf0b5a2ac38a4fe2d710063ddcaadd3"
-   size 126817
+   md5sum "2390a64428887b945e88a1d09c3ec56e"
+   size 126779
    provides ()
    requires ()
    type regular
@@ -2652,7 +2674,7 @@
    version "1.79"
    author-version "No-Upstream-Ver"
    date "2008-12-27"
-   build-date "2008-12-27"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
@@ -2660,8 +2682,8 @@
    dump nil
    description "Emacs Lisp developer support."
    filename "xemacs-devel-1.79-pkg.tar.gz"
-   md5sum "b90a2af860891042e048bc4439a0567d"
-   size 250368
+   md5sum "a4d4f7d0ee4b69603efbb0b1360da728"
+   size 250407
    provides (checkdoc docref eldoc elp eval-expr find-func hide-copyleft ielm patcher pp trace patch-keywords)
    requires (xemacs-base ispell mail-lib gnus rmail tm apel sh-script net-utils eterm ecrypto)
    type single
@@ -2674,7 +2696,7 @@
    version "1.15"
    author-version "No-Upstream-Ver"
    date "2003-10-31"
-   build-date "2003-10-31"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -2682,8 +2704,8 @@
    dump nil
    description "Support for building with Tooltalk."
    filename "tooltalk-1.15-pkg.tar.gz"
-   md5sum "3d1a4ddbd0da23033a6dc8a8c90849e2"
-   size 9749
+   md5sum "143436026784fb313ca6fa2ee4d790a1"
+   size 9698
    provides ()
    requires ()
    type regular
@@ -2696,7 +2718,7 @@
    version "1.13"
    author-version "1.0"
    date "2008-01-01"
-   build-date "2008-01-01"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
@@ -2704,8 +2726,8 @@
    dump nil
    description "Portable Emacs Lisp utilities library."
    filename "elib-1.13-pkg.tar.gz"
-   md5sum "807f100587ae43cea8cb399119413147"
-   size 80235
+   md5sum "73f8a40970ea396a36f5b2a5906c2de6"
+   size 80308
    provides (avltree bintree cookie dll elib-node queue-f queue-m read stack-f stack-m string)
    requires (xemacs-base )
    type single
@@ -2718,7 +2740,7 @@
    version "1.22"
    author-version "No-Upstream-Ver"
    date "2006-11-20"
-   build-date "2006-11-20"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -2726,8 +2748,8 @@
    dump nil
    description "An Emacs Lisp debugger."
    filename "edebug-1.22-pkg.tar.gz"
-   md5sum "6e09f822e66a8ce871b0cee68387e244"
-   size 115557
+   md5sum "819075e9c109c0501534ef30c8d1f2b0"
+   size 115583
    provides (edebug cl-read cust-print eval-reg cl-specs)
    requires (xemacs-base xemacs-devel)
    type regular
@@ -2740,7 +2762,7 @@
    version "1.16"
    author-version "No-Upstream-Ver"
    date "2004-09-06"
-   build-date "2004-09-06"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
@@ -2748,8 +2770,8 @@
    dump nil
    description "Support for Sparcworks."
    filename "Sun-1.16-pkg.tar.gz"
-   md5sum "e82c814a75cab21586f81c6aef7d6ea9"
-   size 64431
+   md5sum "8030af83c5bdaec35b59f33b86fca239"
+   size 64278
    provides (sccs eos-browser eos-common eos-debugger eos-debugger eos-editor eos-init eos-load eos-menubar eos-toolbar sunpro)
    requires (cc-mode xemacs-base)
    type regular
@@ -2762,7 +2784,7 @@
    version "1.33"
    author-version "10.6"
    date "2007-08-15"
-   build-date "2007-08-15"
+   build-date "2009-04-02"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
@@ -2770,8 +2792,8 @@
    dump nil
    description "A Portable Emacs Library.  Used by XEmacs MIME support."
    filename "apel-1.33-pkg.tar.gz"
-   md5sum "c58491a8929e210e503531dfd4e4c7a2"
-   size 121007
+   md5sum "4be887b5d99078df839350eb5ee8580a"
+   size 120816
    provides (atype emu-20 emu-e19 emu-x20 emu-xemacs emu file-detect filename install mule-caesar path-util richtext std11-parse std11 tinyrich)
    requires (fsf-compat xemacs-base)
    type regular
@@ -2784,7 +2806,7 @@
    version "1.34"
    author-version "1.24"
    date "2007-10-13"
-   build-date "2007-10-13"
+   build-date "2009-04-02"
    maintainer "Mike Sperber <sperber@informatik.uni-tuebingen.de>"
    distribution stable
    priority medium
@@ -2792,8 +2814,8 @@
    dump nil
    description "Treat files on remote systems the same as local files."
    filename "efs-1.34-pkg.tar.gz"
-   md5sum "1f424efc4a55b8da53a7d01136793c9d"
-   size 376920
+   md5sum "a5f5fb55f3f7ea706769dadc2c872d9f"
+   size 376909
    provides (efs)
    requires (xemacs-base dired)
    type regular
@@ -2806,7 +2828,7 @@
    version "1.19"
    author-version "7.16"
    date "2008-01-13"
-   build-date "2008-01-13"
+   build-date "2009-04-02"
    maintainer "Mike Sperber <sperber@deinprogramm.de>"
    distribution stable
    priority medium
@@ -2814,8 +2836,8 @@
    dump nil
    description "Manage file systems."
    filename "dired-1.19-pkg.tar.gz"
-   md5sum "69c51192cd7379bc9bb0de123295daa0"
-   size 203355
+   md5sum "dcfc09008979f9ddd45e00a212129bce"
+   size 203473
    provides (diff dired)
    requires (xemacs-base prog-modes)
    type regular
