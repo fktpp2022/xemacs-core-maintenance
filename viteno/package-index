@@ -136,19 +136,19 @@
 (package-get-update-base-entry (quote
 (latin-euro-standards
   (standards-version 1.1
-   version "1.08"
-   author-version "1.08"
-   date "2007-12-25"
-   build-date "2007-12-25"
+   version "1.09"
+   author-version "1.09"
+   date "2009-07-22"
+   build-date "2009-07-22"
    maintainer "Aidan Kehoe <aidan@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Support for the Latin{7,8,9,10} character sets & coding systems."
-   filename "latin-euro-standards-1.08-pkg.tar.gz"
-   md5sum "1b4a720d12fe2c2f10c17b7e225a379d"
-   size 14049
+   filename "latin-euro-standards-1.09-pkg.tar.gz"
+   md5sum "5773cd05a0e8a9e6d2907ba0908d5ea3"
+   size 14360
    provides ()
    requires (mule-base)
    type regular
@@ -877,19 +877,19 @@
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.40"
+   version "2.41"
    author-version "No-Upstream-Ver"
-   date "2008-06-24"
-   build-date "2008-06-24"
+   date "2009-07-22"
+   build-date "2009-07-22"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.40-pkg.tar.gz"
-   md5sum "387e4257e5426bba0c6285f44cb03a57"
-   size 958840
+   filename "edit-utils-2.41-pkg.tar.gz"
+   md5sum "eaf3cbd1ab9dccb412fd7ac113800cb3"
+   size 958385
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack highline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
