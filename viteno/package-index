@@ -1,6 +1,28 @@
 ;; Package Index file -- Do not edit manually.
 ;;;@@@
 (package-get-update-base-entry (quote
+(cedet-common
+  (standards-version 1.1
+   version "1.02"
+   author-version "1.0pre4"
+   date "2009-07-26"
+   build-date "2009-07-26"
+   maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
+   distribution xemacs
+   priority low
+   category "standard"
+   dump nil
+   description "Emacs Development Environment."
+   filename "ede-1.02-pkg.tar.gz"
+   md5sum "eb7257aba64104d3c26b6cb48847fce1"
+   size 124530
+  provides (autoconf-compat autoconf-edit ede-dired ede-pconf ede-pmake ede-proj-archive ede-proj-aux ede-proj-comp ede-proj-elisp ede-proj-info ede-proj-misc ede-proj-obj ede-proj-prog ede-proj-scheme ede-proj-shared ede-proj ede-simple ede-source ede-speedbar ede-system ede-util ede project-am)
+   requires (xemacs-base prog-modes edebug eieio dired cedet-common speedbar edit-utils)
+   type regular
+))
+))
+;;;@@@
+(package-get-update-base-entry (quote
 (cogre
   (standards-version 1.1
    version "1.02"
