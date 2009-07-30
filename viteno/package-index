@@ -2825,19 +2825,19 @@
 (package-get-update-base-entry (quote
 (dired
   (standards-version 1.0
-   version "1.19"
-   author-version "7.16"
-   date "2008-01-13"
-   build-date "2008-01-13"
+   version "1.20"
+   author-version "7.17"
+   date "2009-07-30"
+   build-date "2009-07-30"
    maintainer "Mike Sperber <sperber@deinprogramm.de>"
    distribution stable
    priority medium
    category "standard"
    dump nil
    description "Manage file systems."
-   filename "dired-1.19-pkg.tar.gz"
-   md5sum "69c51192cd7379bc9bb0de123295daa0"
-   size 203355
+   filename "dired-1.20-pkg.tar.gz"
+   md5sum "6d7a66868d968d259dbb6a8f7376b78b"
+   size 203778
    provides (diff dired)
    requires (xemacs-base prog-modes)
    type regular
