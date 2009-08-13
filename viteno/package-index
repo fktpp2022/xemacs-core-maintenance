@@ -722,19 +722,19 @@
 (package-get-update-base-entry (quote
 (ibuffer
   (standards-version 1.1
-   version "1.09"
+   version "1.10"
    author-version "No-Upstream-Ver"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2009-08-13"
+   build-date "2009-08-13"
    maintainer "John Paul Wallington <jpw@shootybangbang.com>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Advanced replacement for buffer-menu"
-   filename "ibuffer-1.09-pkg.tar.gz"
-   md5sum "5132ee34ac4640fdb7a53706ee928e33"
-   size 89926
+   filename "ibuffer-1.10-pkg.tar.gz"
+   md5sum "e5ad920fbaa7d2d297d304533263469b"
+   size 87849
    provides (ibuf-ext ibuf-macs ibuffer)
    requires (ibuffer xemacs-base)
    type regular
