@@ -700,19 +700,19 @@
 (package-get-update-base-entry (quote
 (mmm-mode
   (standards-version 1.1
-   version "1.03"
+   version "1.04"
    author-version "0.4.8"
-   date "2008-12-27"
-   build-date "2008-12-27"
+   date "2009-08-14"
+   build-date "2009-08-14"
    maintainer "Marcus Harnisch <marcus.harnisch@gmx.net>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Multiple major modes in a single buffer"
-   filename "mmm-mode-1.03-pkg.tar.gz"
-   md5sum "bef9953ff9820faef9d8af54bdc3a3a1"
-   size 204740
+   filename "mmm-mode-1.04-pkg.tar.gz"
+   md5sum "115dbbad524901f509427e2f0d95b8a2"
+   size 205168
    provides (mmm-auto mmm-class mmm-cmds mmm-compat mmm-mason mmm-mode mmm-region mmm-rpm mmm-sample mmm-univ mmm-utils mmm-vars)
    requires (xemacs-base fsf-compat )
    type regular
