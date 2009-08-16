@@ -899,19 +899,19 @@
 (package-get-update-base-entry (quote
 (edit-utils
   (standards-version 1.1
-   version "2.41"
+   version "2.42"
    author-version "No-Upstream-Ver"
-   date "2009-07-22"
-   build-date "2009-07-22"
+   date "2009-08-16"
+   build-date "2009-08-16"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous editor extensions, you probably need this."
-   filename "edit-utils-2.41-pkg.tar.gz"
-   md5sum "eaf3cbd1ab9dccb412fd7ac113800cb3"
-   size 958385
+   filename "edit-utils-2.42-pkg.tar.gz"
+   md5sum "19e867522c91eaa712029f30b14e609c"
+   size 958475
    provides (abbrevlist after-save-commands atomic-extents avoid backup-dir balloon-help big-menubar blink-cursor blink-paren bookmark compare-w completion dabbrev desktop detached-minibuf edit-toolbar fast-lock file-part floating-toolbar flow-ctrl foldout func-menu hippie-exp icomplete id-select info-look iswitchb lazy-lock lazy-shot live-icon makesum man mic-paren paren mode-motion+ outl-mouse outln-18 page-ext blink-paren paren permanent-buffers popper power-macros recent-files redo reportmail resume rsz-minibuf saveconf savehist saveplace scroll-in-place setnu shell-font tempo toolbar-utils tree-menu uniquify vertical-mode where-was-i-db winring autorevert align allout outline narrow-stack highline)
    requires (xemacs-base xemacs-devel fsf-compat dired mail-lib)
    type single
@@ -1185,19 +1185,19 @@
 (package-get-update-base-entry (quote
 (leim
   (standards-version 1.1
-   version "1.28"
+   version "1.29"
    author-version "No-Upstream-Ver"
-   date "2009-01-01"
-   build-date "2009-01-01"
+   date "2009-08-16"
+   build-date "2009-08-16"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority medium
    category "mule"
    dump nil
    description "MULE: Quail.  All non-English and non-Japanese language support."
-   filename "leim-1.28-pkg.tar.gz"
-   md5sum "7abbf1fa5ef61f9be79f9bb3d8fd468b"
-   size 1802496
+   filename "leim-1.29-pkg.tar.gz"
+   md5sum "d074fa58796633ab8c3a2c31e684a820"
+   size 1801900
    provides ()
    requires (leim mule-base fsf-compat xemacs-base latin-euro-standards)
    type regular
@@ -1537,19 +1537,19 @@
 (package-get-update-base-entry (quote
 (pcomplete
   (standards-version 1.1
-   version "1.05"
+   version "1.06"
    author-version "1.1.6"
-   date "2008-07-10"
-   build-date "2008-07-10"
+   date "2009-08-16"
+   build-date "2009-08-16"
    maintainer "XEmacs Dev Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Provides programmatic completion."
-   filename "pcomplete-1.05-pkg.tar.gz"
-   md5sum "cc03e33466f85763e0c2a738c64c63cb"
-   size 37577
+   filename "pcomplete-1.06-pkg.tar.gz"
+   md5sum "fd829a3ca34f9775b831ba054aefb470"
+   size 37844
    provides (pcomplete)
    requires (sh-script xemacs-base)
    type regular
@@ -1691,19 +1691,19 @@
 (package-get-update-base-entry (quote
 (viper
   (standards-version 1.1
-   version "1.65"
+   version "1.66"
    author-version "3.09"
-   date "2008-11-23"
-   build-date "2008-11-23"
+   date "2009-08-16"
+   build-date "2009-08-16"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "VI emulation support."
-   filename "viper-1.65-pkg.tar.gz"
-   md5sum "79d3add39758782b9027499679642b19"
-   size 337639
+   filename "viper-1.66-pkg.tar.gz"
+   md5sum "bc64c2e7e90f21623240ced193f267cd"
+   size 338464
    provides (viper-cmd viper-ex viper-init viper-keym viper-macs viper-mous viper-util viper)
    requires (xemacs-base)
    type regular
@@ -2065,19 +2065,19 @@
 (package-get-update-base-entry (quote
 (ediff
   (standards-version 1.1
-   version "1.77"
+   version "1.78"
    author-version "2.75"
-   date "2008-12-01"
-   build-date "2008-12-01"
+   date "2009-08-16"
+   build-date "2009-08-16"
    maintainer "Michael Kifer <kifer@cs.sunysb.edu>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "Interface over GNU patch."
-   filename "ediff-1.77-pkg.tar.gz"
-   md5sum "e09576a666db52c21497bbdf30302ea3"
-   size 317283
+   filename "ediff-1.78-pkg.tar.gz"
+   md5sum "4e1be00b17c5d4158e4cbce3c299f131"
+   size 318701
    provides (ediff-diff ediff-help ediff-hook ediff-init ediff-merg ediff-mult ediff-ptch ediff-tbar ediff-util ediff-vers ediff-wind ediff)
    requires (pcl-cvs elib dired xemacs-base edebug prog-modes gnus tramp vc)
    type regular
