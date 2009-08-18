@@ -2461,21 +2461,21 @@
 (package-get-update-base-entry (quote
 (mh-e
   (standards-version 1.1
-   version "1.31"
+   version "1.32"
    author-version "7.4.2"
-   date "2007-10-15"
-   build-date "2007-10-15"
+   date "2009-08-18"
+   build-date "2009-08-18"
    maintainer "Mike Kupfer <mike.kupfer@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "The XEmacs Interface to the MH Mail System."
-   filename "mh-e-1.31-pkg.tar.gz"
-   md5sum "c719416447300950ab3f953b88c0c64d"
-   size 579950
+   filename "mh-e-1.32-pkg.tar.gz"
+   md5sum "88cc1c6aafc7e68c5a5973b4df9cf681"
+   size 580383
    provides (mh-alias mh-comp mh-customize mh-e mh-funcs mh-gnus mh-identity mh-inc mh-index mh-junk mh-loaddefs mh-mime mh-pick mh-seq mh-speed mh-unit mh-utils mh-xemacs-compat mh-xemacs-icons)
-   requires (gnus mail-lib xemacs-base speedbar rmail tm apel sh-script fsf-compat xemacs-devel net-utils eterm os-utils ecrypto)
+   requires (gnus mail-lib xemacs-base rmail tm apel sh-script fsf-compat xemacs-devel net-utils eterm os-utils ecrypto cedet-common speedbar)
    type regular
 ))
 ))
@@ -2781,19 +2781,19 @@
 (package-get-update-base-entry (quote
 (apel
   (standards-version 1.1
-   version "1.33"
-   author-version "10.6"
-   date "2007-08-15"
-   build-date "2007-08-15"
+   version "1.34"
+   author-version "10.7"
+   date "2009-08-18"
+   build-date "2009-08-18"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "A Portable Emacs Library.  Used by XEmacs MIME support."
-   filename "apel-1.33-pkg.tar.gz"
-   md5sum "c58491a8929e210e503531dfd4e4c7a2"
-   size 121007
+   filename "apel-1.34-pkg.tar.gz"
+   md5sum "cd98fd95d96960dc55340b229827c148"
+   size 124989
    provides (atype emu-20 emu-e19 emu-x20 emu-xemacs emu file-detect filename install mule-caesar path-util richtext std11-parse std11 tinyrich)
    requires (fsf-compat xemacs-base)
    type regular
