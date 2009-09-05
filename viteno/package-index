@@ -789,19 +789,19 @@
 (package-get-update-base-entry (quote
 (text-modes
   (standards-version 1.1
-   version "1.97"
+   version "1.98"
    author-version "No-Upstream-Ver"
-   date "2009-08-13"
-   build-date "2009-08-13"
+   date "2009-09-05"
+   build-date "2009-09-05"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority high
    category "standard"
    dump nil
    description "Miscellaneous support for editing text files."
-   filename "text-modes-1.97-pkg.tar.gz"
-   md5sum "5f7a4d5ecab67d4e77be826ef82399e9"
-   size 449533
+   filename "text-modes-1.98-pkg.tar.gz"
+   md5sum "24f1bbde6c70cc6539d5bcf56bbcaba1"
+   size 450607
    provides (ansi-color autoinsert crontab-edit desktop-entry-mode filladapt flyspell folding fold-isearch hexl htmlize image-mode iso-acc iso-ascii iso-cvt iso-insert iso-swed rtf-support swedish tabify whitespace-mode whitespace-visual-mode winmgr-mode xpm-mode xrdb-mode apache-mode po-mode po-compat css-mode)
    requires (ispell fsf-compat xemacs-base)
    type regular
