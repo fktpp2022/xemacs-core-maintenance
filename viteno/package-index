@@ -260,19 +260,19 @@
 (package-get-update-base-entry (quote
 (erc
   (standards-version 1.0
-   version "0.22"
+   version "0.23"
    author-version "Version 5.1.2 Revision: 1.796.2.6"
-   date "2008-07-23"
-   build-date "2008-07-23"
+   date "2009-09-15"
+   build-date "2009-09-15"
    maintainer "Adrian Aichner <adrian@xemacs.org>"
    distribution stable
    priority low
    category "standard"
    dump nil
    description "ERC is an Emacs InternetRelayChat client."
-   filename "erc-0.22-pkg.tar.gz"
-   md5sum "0141592d326aa33a287d040fd1e9076d"
-   size 516437
+   filename "erc-0.23-pkg.tar.gz"
+   md5sum "60947fcef27ed68a6b4703beb2a1a3fc"
+   size 517288
    provides (erc)
    requires (edit-utils fsf-compat gnus pcomplete xemacs-base text-modes ispell viper)
    type regular
@@ -1229,19 +1229,19 @@
 (package-get-update-base-entry (quote
 (mule-base
   (standards-version 1.1
-   version "1.54"
+   version "1.55"
    author-version "No-Upstream-Ver"
-   date "2009-09-02"
-   build-date "2009-09-02"
+   date "2009-09-15"
+   build-date "2009-09-15"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Basic Mule support."
-   filename "mule-base-1.54-pkg.tar.gz"
-   md5sum "9bfb8abc0821fcb1e4215874126fcb03"
-   size 445635
+   filename "mule-base-1.55-pkg.tar.gz"
+   md5sum "2b5b808d75d3e6342a00125b8a0e0559"
+   size 445754
    provides (canna-leim canna char-table china-util cyril-util isearch-ext japan-util ccl can-n-egg mule-help)
    requires (fsf-compat xemacs-base apel)
    type regular
@@ -2595,19 +2595,19 @@
 (package-get-update-base-entry (quote
 (vm
   (standards-version 1.1
-   version "8.07"
+   version "8.08"
    author-version "8.0.12-devo"
-   date "2008-08-25"
-   build-date "2008-08-25"
+   date "2009-09-15"
+   build-date "2009-09-15"
    maintainer "Robert Widhopf-Fenk <hack@robf.de>"
    distribution xemacs
    priority medium
    category "standard"
    dump nil
    description "An Emacs mailer."
-   filename "vm-8.07-pkg.tar.gz"
-   md5sum "30034deecc9c17581d45ca354d9da5f7"
-   size 825225
+   filename "vm-8.08-pkg.tar.gz"
+   md5sum "6b12fd446ba8b302294ebaf944eb12f0"
+   size 825312
    provides (tapestry vm-autoload vm-avirtual vm-biff vm-build vm-crypto
                       vm-delete vm-digest vm-edit vm vm-folder vm-grepmail
                       vm-imap vm-license vm-macro vm-mark vm-menu vm-message
