@@ -436,19 +436,19 @@
 (package-get-update-base-entry (quote
 (python-modes
   (standards-version 1.1
-   version "1.13"
+   version "1.14"
    author-version "5.0.0"
-   date "2009-01-20"
-   build-date "2009-01-20"
+   date "2009-09-30"
+   build-date "2009-09-30"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "Python support."
-   filename "python-modes-1.13-pkg.tar.gz"
-   md5sum "072de88f2ffffd82acdb55d53200a62c"
-   size 96460
+   filename "python-modes-1.14-pkg.tar.gz"
+   md5sum "7da2e0ac09cb99a931405755f097981f"
+   size 97116
    provides (pydoc python-mode)
    requires (xemacs-base mail-lib edit-utils fsf-compat text-modes)
    type regular
@@ -1229,19 +1229,19 @@
 (package-get-update-base-entry (quote
 (mule-base
   (standards-version 1.1
-   version "1.55"
+   version "1.56"
    author-version "No-Upstream-Ver"
-   date "2009-09-15"
-   build-date "2009-09-15"
+   date "2009-09-30"
+   build-date "2009-09-30"
    maintainer "XEmacs Development Team <xemacs-beta@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Basic Mule support."
-   filename "mule-base-1.55-pkg.tar.gz"
-   md5sum "2b5b808d75d3e6342a00125b8a0e0559"
-   size 445754
+   filename "mule-base-1.56-pkg.tar.gz"
+   md5sum "71ee0c546df792727c602157f561b218"
+   size 445956
    provides (canna-leim canna char-table china-util cyril-util isearch-ext japan-util ccl can-n-egg mule-help)
    requires (fsf-compat xemacs-base apel)
    type regular
