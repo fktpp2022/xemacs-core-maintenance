@@ -180,19 +180,19 @@
 (package-get-update-base-entry (quote
 (xwem
   (standards-version 1.1
-   version "1.22"
+   version "1.23"
    author-version "lg@xwem.org--2005/xwem--main--2.1--versionfix-1"
-   date "2006-04-03"
-   build-date "2006-04-03"
+   date "2009-10-02"
+   build-date "2009-10-02"
    maintainer "Zajcev Evgeny <zevlg@yandex.ru>"
    distribution xemacs
    priority low
    category "standard"
    dump nil
    description "X Emacs Window Manager."
-   filename "xwem-1.22-pkg.tar.gz"
-   md5sum "30320d93c47ae18e2ecde757ce31856c"
-   size 649363
+   filename "xwem-1.23-pkg.tar.gz"
+   md5sum "1497d6eaa9d6e4548e7fa9895848ee10"
+   size 649490
    provides (ixwem xwem-appcollect xwem-battery xwem-clgen 
              xwem-clients xwem-clswi xwem-compat xwem-desktop 
              xwem-diagram xwem-edmacro xwem-edprops xwem-events 
@@ -987,19 +987,19 @@
 (package-get-update-base-entry (quote
 (mule-ucs
   (standards-version 1.1
-   version "1.17"
+   version "1.18"
    author-version "0.84"
-   date "2008-07-26"
-   build-date "2008-07-26"
+   date "2009-10-02"
+   build-date "2009-10-02"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Extended coding systems (including Unicode) for XEmacs."
-   filename "mule-ucs-1.17-pkg.tar.gz"
-   md5sum "6f17b18b39a1cb4bbe52e6ae58c53b6f"
-   size 1300801
+   filename "mule-ucs-1.18-pkg.tar.gz"
+   md5sum "b23ea02b09b861338bc8f45690dfad52"
+   size 1301082
    provides (mccl-font mucs-ccl mucs-error mucs-type mucs mule-uni tae tbl-mg trans-util txt-tbl un-data un-define un-supple un-tools un-trbase unicode unidata utf u-cns-1 u-cns-2 u-cns-3 u-cns-4 u-cns-5 u-cns-6 u-cns-7 uascii ubig5 uetiopic ugb2312 uipa uiscii uiso8859-1 uiso8859-14 uiso8859-15 uiso8859-2 uiso8859-3 uiso8859-4 uiso8859-5 uiso8859-6 uiso8859-7 uiso8859-8 uiso8859-9 ujisx0201 ujisx0208 ujisx0212 uksc5601 usisheng usupple utibetan utis620 uviscii)
    requires (mule-base latin-euro-standards)
    type regular
@@ -1053,19 +1053,19 @@
 (package-get-update-base-entry (quote
 (build
   (standards-version 1.0
-   version "1.14"
+   version "1.15"
    author-version "2.02"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2009-10-02"
+   build-date "2009-10-02"
    maintainer "Adrian Aichner <adrian@xemacs.org>"
    distribution stable
    priority low
    category "standard"
    dump nil
    description "Build XEmacs from within (UNIX, Windows)."
-   filename "build-1.14-pkg.tar.gz"
-   md5sum "927263daa5b6d8097b916f0be5887a62"
-   size 49484
+   filename "build-1.15-pkg.tar.gz"
+   md5sum "090bd26e17384bda6a3ad6915dffb67a"
+   size 49849
    provides (build)
    requires (xemacs-base pcl-cvs dired w3 prog-modes)
    type regular
@@ -1141,19 +1141,19 @@
 (package-get-update-base-entry (quote
 (edict
   (standards-version 1.1
-   version "1.16"
+   version "1.17"
    author-version "0.9.9"
-   date "2003-10-31"
-   build-date "2003-10-31"
+   date "2009-10-02"
+   build-date "2009-10-02"
    maintainer "Stephen J. Turnbull <stephen@xemacs.org>"
    distribution mule
    priority high
    category "mule"
    dump nil
    description "MULE: Lisp Interface to EDICT, Kanji Dictionary."
-   filename "edict-1.16-pkg.tar.gz"
-   md5sum "406e55fda150ec0ea22b79580279be95"
-   size 96111
+   filename "edict-1.17-pkg.tar.gz"
+   md5sum "de89c96980fe7cb16852ece7cb86cdad"
+   size 96241
    provides (dui-registry dui edict-edit edict-english edict-japanese edict-morphology edict-test edict ts-mode)
    requires (mule-base xemacs-base)
    type regular
