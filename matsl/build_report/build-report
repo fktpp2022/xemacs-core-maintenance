@@ -2,8 +2,16 @@
 
 # build-report -- Build XEmacs and create a build report suitable for
 # sending to build-reports@xemacs.org.
+#
+# Usage:
+#    build-report [-i] [-t]
+#      -i -- Don't do the install step
+#      -t -- Don't do the test step
 
 BASE=/src/xemacs
+
+installflag=1
+testflag=1
 
 create_report ()
 {
@@ -14,14 +22,15 @@ create_report ()
     echo >> xemacs-build-report.err
     $BASE/build-report-filter xemacs-make-all.err >> xemacs-build-report.err
 
-    echo >> xemacs-build-report.err
-    $BASE/build-report-filter xemacs-make-check.err >> xemacs-build-report.err
+    if [ $testflag ]; then
+	echo >> xemacs-build-report.err
+	$BASE/build-report-filter xemacs-make-check.err >> xemacs-build-report.err
+    fi
 
-    echo >> xemacs-build-report.err
-    $BASE/build-report-filter xemacs-make-check-temacs.err >> xemacs-build-report.err
-
-    echo >> xemacs-build-report.err
-    $BASE/build-report-filter xemacs-make-install.err >> xemacs-build-report.err
+    if [ $installflag ]; then
+	echo >> xemacs-build-report.err
+	$BASE/build-report-filter xemacs-make-install.err >> xemacs-build-report.err
+    fi
 }
 
 compile_et_al ()
@@ -29,11 +38,25 @@ compile_et_al ()
     make distclean
     sh CONFIG
     make all 2>&1 | tee xemacs-make-all.err
-    make check 2>&1 | tee xemacs-make-check.err
-    make check-temacs 2>&1 | tee xemacs-make-check-temacs.err
-    make install 2>&1 | tee xemacs-make-install.err
+
+    if [ $testflag ]; then
+	make check 2>&1 | tee xemacs-make-check.err
+    fi
+
+    if [ $installflag ]; then
+	make install 2>&1 | tee xemacs-make-install.err
+    fi
 }
 
+while getopts it name
+do
+  case $name in
+      i) installflag=;;
+      t) testflag=;;
+      ?) printf "Usage: %s [-i] [-t]\n" $0
+         exit 2;;
+  esac
+done
 
 compile_et_al
 
