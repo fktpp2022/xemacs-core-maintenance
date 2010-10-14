@@ -26,9 +26,6 @@ ignoreDirNames = re.compile('\.|\.\.|\.hg|CVS')
 # Don't bother with these files at all.
 ignoreFiles = re.compile('.*\.(bmp|gpg|ico|png|ps\.gz|xbm|xpm|orig)$|\.(cvs|hg)(ignore|tags)|README.*|.*(~|ChangeLog|NEWS)|depend|dir|install-sh|COPYING')
 
-## gplv2 = re.compile('GNU General Public License as published by the Free Software Foundation; either version(|s) 2(| of the License), or \(at your option\) any later version\.')
-## lgplv2 = re.compile('GNU Library General Public License as published by the Free Software Foundation; either version 2(| of the License), or \(at your option\) any later version\.')
-
 # Generic copyleft
 genericCopyleft = """This file is part of XEmacs.
 
@@ -89,7 +86,6 @@ def findFiles(p):
             findFiles(fn)
             continue
 
-        # checkGPLv2(fn)
         checkFile(fn)
 
 ### Patterns - List of license patterns defined by the tripple:
