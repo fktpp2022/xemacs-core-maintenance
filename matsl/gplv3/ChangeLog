@@ -1,4 +1,9 @@
-2009-03-05  Mats Lidell  <mats.lidell@cag.se>
+2010-10-14  Mats Lidell  <matsl@xemacs.org>
+
+	* substgplv2: Version used to do the first GPLv3 or later move.
+	* nonsense.py: Support file of limited value.
+
+2009-03-05  Mats Lidell  <matsl@xemacs.org>
 
 	* findgplv2 (checkGPLv2): Verbose on lgplv2 should say just that. 
 	(findFiles): Be verbose on ignored files as well.
