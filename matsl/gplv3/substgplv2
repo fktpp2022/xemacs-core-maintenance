@@ -100,6 +100,14 @@ def findFiles(p):
 licensePatterns = [
 
 # Pattern zero...
+# Already converted?
+[
+"Free Software Foundation, either version 3 of the License, or \(at your",
+"gplv3",
+None,
+],
+
+# Pattern one...
 [
 """This file is part of (GNU |X)Emacs.
 
@@ -113,7 +121,7 @@ licensePatterns = [
 genericCopyleft + " */\n",
 ],
 
-# Pattern one...
+# Pattern two...
 [
 """This file is part of (GNU |X)Emacs.
 
@@ -127,7 +135,7 @@ along with (GNU |X)Emacs; see the file COPYING.  If not, write to\s+the\s+Free\s
 genericCopyleft,
 ],
 
-# Pattern two...
+# Pattern three...
 [
 """\s*This file is part of (GNU |X)Emacs.
 
@@ -142,7 +150,7 @@ genericCopyleft,
 None,
 ],
 
-# Pattern three...
+# Pattern four...
 [
 """   This program is free software; you can redistribute it and/or modify\s+it\s+under the terms of the GNU General Public License as published by\s+the\s+Free Software Foundation; either version 2, or \(at your option\)\s+any\s+later version.
 
@@ -158,7 +166,7 @@ None,
 insertPrefixCommentChar(genericCopyleft, "   ") + " */",
 ],
 
-# Pattern four...
+# Pattern five...
 [
 """# This file is part of (GNU |X)Emacs.
 (#|\s)*
@@ -174,7 +182,7 @@ insertPrefixCommentChar(genericCopyleft, "   ") + " */",
 insertPrefixCommentChar(genericCopyleft, "# ") + "\n",
 ],
 
-# Pattern five...
+# Pattern six...
 [
 """## This file is part of (GNU |X)Emacs.
 
@@ -190,7 +198,7 @@ insertPrefixCommentChar(genericCopyleft, "# ") + "\n",
 removeCommentWhitespaceLines("## ", insertPrefixCommentChar(genericCopyleft, "## ")) +"\n",
 ],
 
-# Pattern six...
+# Pattern seven...
 [
 """# This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -211,7 +219,7 @@ removeCommentWhitespaceLines("## ", insertPrefixCommentChar(genericCopyleft, "##
 removeCommentWhitespaceLines("# ", insertPrefixCommentChar(genericCopyleft, "# ")) + "\n",
 ],
 
-# Pattern seven...
+# Pattern eight...
 [
 """; This file is part of (GNU |X)Emacs.
 ;
@@ -234,7 +242,7 @@ removeCommentWhitespaceLines("# ", insertPrefixCommentChar(genericCopyleft, "# "
 removeCommentWhitespaceLines("; ", insertPrefixCommentChar(genericCopyleft, "; ")) + "\n",
 ],
 
-# Pattern eigth...
+# Pattern nine...
 [
 """;; This file is (NOT |)part of (GNU |X|SX)Emacs.
 (;;|\s*)
@@ -250,7 +258,7 @@ removeCommentWhitespaceLines("; ", insertPrefixCommentChar(genericCopyleft, "; "
 removeCommentWhitespaceLines(";; ", insertPrefixCommentChar(genericCopyleft, ";; ")) + "\n",
 ],
 
-# Pattern nine...
+# Pattern ten...
 [
 """;;; This file is part of (GNU |X)Emacs.
 (;;;|\s*)
@@ -267,7 +275,7 @@ removeCommentWhitespaceLines(";; ", insertPrefixCommentChar(genericCopyleft, ";;
 removeCommentWhitespaceLines(";;; ", insertPrefixCommentChar(genericCopyleft, ";; ")) + "\n",
 ],
 
-# Pattern ten...
+# Pattern eleven...
 [
 """This library is free software; you can redistribute it and/or
 modify it under the terms of the GNU Library General Public
@@ -289,7 +297,7 @@ Boston, MA 02111-1307, USA. \*/
 None,
 ],
 
-# Pattern eleven...
+# Pattern twelve...
 [
 """This file is not considered part of GNU Emacs.
 
@@ -311,7 +319,7 @@ Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
 genericCopyleft,
 ],
 
-# Pattern twelve...
+# Pattern thirteen...
 [
 """    (This document|XEmacs) is free software; you can redistribute it and/or modify\s+it\s+under the terms of the GNU General Public License as published by
     the Free Software Foundation; either version 2( of the License|), or\s+\(at your option\)\s+any later version.
@@ -326,13 +334,13 @@ genericCopyleft,
 removeCommentWhitespaceLines("    ", insertPrefixCommentChar(genericCopyleft, "    ")),
 ],
 
-# Pattern thirteen...
+# Pattern fourteen...
 ["""@c See the file lispref.texi for copying conditions.""",
  "copyleft",
  None,
 ],
 
-# Pattern forteen...
+# Pattern fifteen...
 ["""([Cc]opyright|COPYRIGHT)""",
  "unknown(C)",
  None,
