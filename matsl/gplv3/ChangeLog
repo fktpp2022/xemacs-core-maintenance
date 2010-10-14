@@ -1,10 +1,11 @@
 2010-10-14  Mats Lidell  <matsl@xemacs.org>
 
+	* substgplv2: Removed commented out code. 
 	* substgplv2 (licensePatterns): Added pattern for finding GPLv3
 	or later files.
 
 2010-10-14  Mats Lidell  <matsl@xemacs.org>
-
+	
 	* substgplv2: Version used to do the first GPLv3 or later move.
 	* nonsense.py: Support file of limited value.
 
