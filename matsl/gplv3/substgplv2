@@ -24,7 +24,7 @@ substitute = False
 ignoreDirNames = re.compile('\.|\.\.|\.hg|CVS')
 
 # Don't bother with these files at all.
-ignoreFiles = re.compile('.*\.(bmp|gpg|ico|png|ps\.gz|xbm|xpm|orig)$|\.(cvs|hg)(ignore|tags)|README.*|.*(~|ChangeLog|NEWS)|depend|dir|install-sh|COPYING')
+ignoreFiles = re.compile('.*\.(bmp|gpg|ico|ps\.gz|orig)$|\.(cvs|hg)(ignore|tags)|README.*|.*(~|ChangeLog|NEWS)|depend|dir|install-sh|COPYING')
 
 # Generic copyleft
 genericCopyleft = """This file is part of XEmacs.
@@ -98,7 +98,7 @@ licensePatterns = [
 # Pattern zero...
 # Already converted?
 [
-"Free Software Foundation, either version 3 of the License, or \(at your",
+"Free Software Foundation, either version 3 of the License, or(\s|#|;|\*)+\(at your(\s|#|;|\*)+option\) any later version.",
 "gplv3",
 None,
 ],
@@ -366,8 +366,10 @@ def checkGPLv2(f):
         m = pat.search(text)
         if m:
             # We got a match
-            printFile(copy[1], f, None, str(pos), copy[2])
-            assert(not f in nonsense.nonsense)
+            if copy[1] == "unknown(C)" and f in nonsense.nonsense:
+                printFile("?!!", f, nonsense.nonsense[f], "Nonsense", None)
+            else:
+                printFile(copy[1], f, None, str(pos), copy[2])
             return pos
     if f in nonsense.nonsense:
         printFile("?!!", f, nonsense.nonsense[f], "Nonsense", None)

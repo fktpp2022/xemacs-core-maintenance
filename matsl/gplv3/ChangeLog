@@ -1,3 +1,13 @@
+2010-11-02  Mats Lidell  <matsl@xemacs.org>
+
+	* substgplv2 (licensePatterns): Handle some more line breaks in
+	the GPLv3 license text.
+	* substgplv2 (ignoreFiles): Don't ignore the bitmap formats png,
+	xbm and xpm.
+	* substgplv2 (checkGPLv2): Use nonsense.
+	* nonsense.py (nonsense): Added more files that needs special
+	treatment.
+
 2010-10-14  Mats Lidell  <matsl@xemacs.org>
 
 	* substgplv2: Removed commented out code. 
