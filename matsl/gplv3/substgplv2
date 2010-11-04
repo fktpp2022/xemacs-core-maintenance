@@ -12,6 +12,7 @@ import sys
 import os
 import re
 import getopt
+import subprocess
 
 import nonsense
 
@@ -74,19 +75,10 @@ def fileToStr(f):
     return ' '.join(lines)
 
 def findFiles(p):
-    for f in os.listdir(p):
-        fn = os.path.join(p, f)
-        isdir = os.path.isdir(fn)
-
-        if (not isdir and ignoreFiles.match(f)) or (isdir and ignoreDirNames.match(f)):
-            if verbose: printFile("no(C)", fn, None, "ignored", None)
-            continue
-
-        if isdir:
-            findFiles(fn)
-            continue
-
-        checkFile(fn)
+    os.chdir(p)
+    output = subprocess.Popen(["hg", "manifest"], stdout=subprocess.PIPE)
+    for fn in output.communicate()[0].split():
+        checkFile(fn)       
 
 ### Patterns - List of license patterns defined by the tripple:
 ### regular expression matching the license, the name of the license
