@@ -66,9 +66,7 @@ nonsense = {
     "src/emacs-marshals.c" : "Generated.",
     "src/emacs-widget-accessors.c" : "Generated.",
     "src/intl-auto-encap-win32.c" : "Generated",
-    "src/intl-auto-encap-win32.c" : "Generated.",
     "src/intl-auto-encap-win32.h" : "Generated",
-    "src/intl-auto-encap-win32.h" : "Generated.",
     "src/libsst.c" : "Compatible license.",
     "src/libsst.h" : "Compatible license.",
     "src/libst.h" : "Compatible copyright.",
@@ -82,5 +80,15 @@ nonsense = {
     "src/sunplay.c" : "Compatible copyright.",
     "src/depend" : "Generated",
     "tests/tooltalk/beeps.el" : TO_SHORT,
-    "tests/gtk/UNIMPLEMENTED" : "Does notes need a license?"
+    "tests/gtk/UNIMPLEMENTED" : "Does notes need a license?",
+    "modules/common/configure-pre.ac" : TO_SHORT,
+    "etc/gtkrc" : TO_SHORT,
+    "version.sh.in" : TO_SHORT,
+    "lib-src/README" : TO_SHORT,
+    "nt/Installation.el" : TO_SHORT,
+    "etc/package-index.LATEST.gpg" : "Generated",
+    "etc/sample.Xresources" : "Only commited by Stephen and Aidan -> GPLv2?",
+    "etc/InstallGuide" : "Humor!? According to the file included by permission of the author!?",
+    "lisp/mule/mule-locale.txt" : "Only commited by Ben -> GPLv2?",
+    "modules/common/configure-post.ac" : "Only commited by Ben -> GPLv2?"
 } 
