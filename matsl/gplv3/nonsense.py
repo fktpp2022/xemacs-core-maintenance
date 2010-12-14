@@ -82,7 +82,7 @@ nonsense = {
     "tests/tooltalk/beeps.el" : TO_SHORT,
     "tests/gtk/UNIMPLEMENTED" : "Does notes need a license?",
     "modules/common/configure-pre.ac" : TO_SHORT,
-    "etc/gtkrc" : TO_SHORT,
+    "etc/gtkrc" : "Permission to go GPLv3 or later given by author Malcolm Purvis",
     "version.sh.in" : TO_SHORT,
     "lib-src/README" : TO_SHORT,
     "nt/Installation.el" : TO_SHORT,
