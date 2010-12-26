@@ -90,5 +90,6 @@ nonsense = {
     "etc/sample.Xresources" : "Only commited by Stephen and Aidan -> GPLv2?",
     "etc/InstallGuide" : "Humor!? According to the file included by permission of the author!?",
     "lisp/mule/mule-locale.txt" : "Only commited by Ben -> GPLv2?",
-    "modules/common/configure-post.ac" : "Only commited by Ben -> GPLv2?"
+    "modules/common/configure-post.ac" : "Only commited by Ben -> GPLv2?",
+    "CHANGES-beta" : "Steven Turnbull fixes this when doing the release",
 } 

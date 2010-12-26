@@ -90,7 +90,7 @@ licensePatterns = [
 # Pattern zero...
 # Already converted?
 [
-"Free Software Foundation, either version 3 of(\s|#|;|%|\*)+the License, or(\s|#|;|%|\*)+\(at your(\s|#|;|%|\*)+option\) any later version.",
+"Free Software Foundation, either version 3 of(\s|#|;|%|!|\*)+the License, or(\s|#|;|%|!|\*)+\(at your(\s|#|;|%|!|\*)+option\) any later version.",
 "gplv3",
 None,
 ],

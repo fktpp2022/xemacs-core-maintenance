@@ -1,3 +1,8 @@
+2010-12-26  Mats Lidell  <matsl@xemacs.org>
+
+	* substgplv2 (licensePatterns): Added ! to gplv3-pattern.
+	* nonsense.py (nonsense): Added comment about CHANGES-beta.
+
 2010-11-22  Mats Lidell  <matsl@xemacs.org>
 
 	* nonsense.py (nonsense): Some more files that can be explained.
